@@ -95,6 +95,56 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void ARingWhoseLongerDiagonalsDoNotLineUpIsPairedTheOtherWay()
+        {
+            float[][] columns =
+            {
+                new[] { 1f, 0f, 1f, 2f },
+                new[] { 0f, 1f, -1f, 1f },
+                new[] { -1f, 0f, 1f, 2f },
+                new[] { 0f, -1f, -1f, 1f },
+            };
+            List<IPXVertex> bottom = new List<IPXVertex>();
+            List<IPXVertex> top = new List<IPXVertex>();
+            foreach (float[] column in columns)
+            {
+                bottom.Add(Vertex(column[0], column[2], column[1]));
+                top.Add(Vertex(column[0], column[3], column[1]));
+            }
+
+            List<IPXFace> faces = new List<IPXFace>();
+            for (int at = 0; at < columns.Length; at++)
+            {
+                int next = (at + 1) % columns.Length;
+                if (at % 2 == 0)
+                {
+                    faces.Add(new FakeFace(bottom[at], bottom[next], top[next]));
+                    faces.Add(new FakeFace(bottom[at], top[next], top[at]));
+                }
+                else
+                {
+                    faces.Add(new FakeFace(bottom[at], bottom[next], top[at]));
+                    faces.Add(new FakeFace(bottom[next], top[next], top[at]));
+                }
+            }
+
+            Material("材質", faces.ToArray());
+
+            ComposedEditFixture.Value(Cut(ParentAll(), All(), RatiosOf(0.5)));
+
+            IList<IPXVertex> made = Made();
+            Assert.Equal(4, made.Count);
+            foreach (float[] column in columns)
+            {
+                IPXVertex middle = Assert.Single(made, v => Math.Abs(v.Position.X - column[0]) < Near
+                    && Math.Abs(v.Position.Z - column[1]) < Near);
+                Assert.Equal((column[2] + column[3]) / 2f, middle.Position.Y, 4);
+            }
+
+            Assert.Empty(Cracks());
+        }
+
+        [Fact]
         public void TheRatioCountsFromTheSideOfTheLowestNumberedVertexAlongTheWholeStrip()
         {
             List<IPXVertex> top = new List<IPXVertex>();

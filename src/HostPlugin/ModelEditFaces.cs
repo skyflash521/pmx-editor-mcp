@@ -7,9 +7,6 @@ using PEPlugin.SDX;
 
 namespace PmxEditorMcp
 {
-    /// <summary>
-    /// 指した面の向き・対角線・押し出し・共有頂点の分離を行うツール。
-    /// </summary>
     public static class ModelEditFaces
     {
         public const string ToolName = "model_edit_faces";
@@ -22,7 +19,11 @@ namespace PmxEditorMcp
 
         public const string SeparateSharedVertices = "separateSharedVertices";
 
+        public const string LoopCut = "loopCut";
+
         public const string DistanceName = "distance";
+
+        public const string RatiosName = "ratios";
 
         public const string ChangedName = "changed";
 
@@ -35,7 +36,7 @@ namespace PmxEditorMcp
         /// <summary>受け取れる操作。スキーマが並べる順。</summary>
         public static IList<string> Operations
         {
-            get { return new[] { Flip, SwapDiagonal, Extrude, SeparateSharedVertices }; }
+            get { return new[] { Flip, SwapDiagonal, Extrude, SeparateSharedVertices, LoopCut }; }
         }
 
         public static void AddTo(McpMethodTable methods, ComposedEdit edit)
@@ -63,6 +64,7 @@ namespace PmxEditorMcp
                 TargetNames.Element.Selected,
                 TargetNames.Element.Numbered,
                 DistanceName,
+                RatiosName,
             };
             methods.Add(ToolName, edit.Method(known, Run));
         }
@@ -101,6 +103,12 @@ namespace PmxEditorMcp
                 return ComposedEditResult.Refuse(code, message);
             }
 
+            IList<float> ratios;
+            if (!TryRatios(context, operation, out ratios, out code, out message))
+            {
+                return ComposedEditResult.Refuse(code, message);
+            }
+
             IList<int> counts = model.Material.Select(m => m.Faces.Count).ToList();
             List<KeyValuePair<IPXMaterial, IPXFace>> picked =
                 new List<KeyValuePair<IPXMaterial, IPXFace>>();
@@ -129,9 +137,87 @@ namespace PmxEditorMcp
                 case Extrude:
                     return Raised(model, picked, distance);
 
+                case LoopCut:
+                    return Cut(model, picked, ratios);
+
                 default:
                     return Separated(model, picked);
             }
+        }
+
+        /// <summary>
+        /// loopCut のときだけ受け取る、0より大きく1より小さい数の狭義の昇順の並びを読む。ほかの操作で
+        /// 渡されていれば偽を返す。
+        /// </summary>
+        private static bool TryRatios(
+            McpMethodContext context,
+            string operation,
+            out IList<float> ratios,
+            out string code,
+            out string message)
+        {
+            ratios = new float[0];
+            code = null;
+            message = null;
+            object given;
+            bool pointed = context.Params.TryGetValue(RatiosName, out given);
+            if (operation != LoopCut)
+            {
+                if (!pointed)
+                {
+                    return true;
+                }
+
+                code = ToolEnvelope.InvalidArgument;
+                message = RatiosName + " を渡せるのは " + LoopCut + " のときだけである。";
+
+                return false;
+            }
+
+            code = ToolEnvelope.InvalidArgument;
+            message = RatiosName + " は " + LoopCut
+                + " のときに渡す、0より大きく1より小さい数を小さい順に1つ以上並べたものでなければならない。";
+            object[] items = given as object[];
+            if (items == null || items.Length == 0)
+            {
+                return false;
+            }
+
+            List<float> taken = new List<float>();
+            foreach (object item in items)
+            {
+                float ratio;
+                if (!ValueInput.TrySingle(item, out ratio)
+                    || !(ratio > 0f && ratio < 1f)
+                    || (taken.Count > 0 && !(ratio > taken[taken.Count - 1])))
+                {
+                    return false;
+                }
+
+                taken.Add(ratio);
+            }
+
+            ratios = taken;
+            code = null;
+            message = null;
+
+            return true;
+        }
+
+        private static ComposedEditResult Cut(
+            IPXPmx model, IList<KeyValuePair<IPXMaterial, IPXFace>> picked, IList<float> ratios)
+        {
+            int changed;
+            int vertices;
+            int faces;
+            string message;
+            if (!FaceLoopCut.TryCut(
+                model, picked, ratios, out changed, out vertices, out faces, out message))
+            {
+                return ComposedEditResult.Refuse(ToolEnvelope.InvalidArgument, message);
+            }
+
+            return Answer(changed, vertices, faces);
         }
 
         private static ComposedEditResult Flipped(
