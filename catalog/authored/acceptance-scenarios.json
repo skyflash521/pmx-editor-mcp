@@ -28295,6 +28295,40 @@
         },
         {
           "kind": "tool",
+          "tool": "model_list_nodes",
+          "arguments": {
+            "all": true,
+            "fields": [
+              "name"
+            ]
+          },
+          "record": {
+            "name": "semiStandardNodesBefore",
+            "path": "total",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_node_items",
+          "arguments": {
+            "parentAll": true,
+            "all": true
+          },
+          "record": {
+            "name": "semiStandardNodeItemsBefore",
+            "path": "total",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
           "tool": "model_add_semi_standard_bones",
           "arguments": {
             "items": [
@@ -28431,6 +28465,46 @@
               {
                 "path": "items.0.parent",
                 "equals": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_nodes",
+          "arguments": {
+            "all": true,
+            "fields": [
+              "name"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "total",
+                "equals": {
+                  "$from": "semiStandardNodesBefore"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_node_items",
+          "arguments": {
+            "parentAll": true,
+            "all": true
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "total",
+                "equals": {
+                  "$from": "semiStandardNodeItemsBefore"
+                }
               }
             ]
           }

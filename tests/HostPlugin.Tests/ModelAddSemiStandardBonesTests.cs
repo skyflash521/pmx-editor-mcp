@@ -197,8 +197,18 @@ namespace PmxEditorMcp.Tests
             FakeVertex heel = Vertex(-1f, 0.5f, 0.5f, "右足首");
             FakeVertex toes = Vertex(-1f, 0.2f, -1.2f, "右足首");
             FakeBody body = Body("右すね", "右ひざ", 4f);
+            FakeVertex spread = Vertex(-1f, 0.2f, -1.2f, "右足首", "右ひざ");
+            Now(spread).Weight1 = 0.98f;
+            Now(spread).Weight2 = 0.01f;
+            Now(spread).Bone3 = Named("右足");
+            Now(spread).Weight3 = 0.01f;
 
             Add("legD");
+
+            Near(0.3f, Share(spread, "右足先EX"));
+            Near(0.7f, Share(spread, "右足首D"));
+            Near(0f, Share(spread, "右ひざD"));
+            Near(0f, Share(spread, "右足D"));
 
             Near(1f, Share(thigh, "右足D"));
             Near(1f, Share(shin, "右ひざD"));
