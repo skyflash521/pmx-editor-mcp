@@ -246,7 +246,7 @@ namespace PmxEditorMcp.Tests
                 new EventSequenceIssuer(),
                 new object(),
                 () => new InlineInvoker());
-            ClientProcess owner = StubClientProcess.Exited(ClientId);
+            ClientProcess owner = StubClientProcess.ExitedUnwatched(ClientId);
 
             Session created;
             Assert.True(store.TryResolve(null, owner, out created));

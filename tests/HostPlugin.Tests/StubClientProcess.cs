@@ -67,5 +67,27 @@ namespace PmxEditorMcp.Tests
         {
             return new ClientProcess(id, new ManualResetEvent(true));
         }
+
+        /// <summary>
+        /// 終わったと答えるが、終わりを待つ見張りには合図しないプロセス。見張りがセッションを
+        /// 片付ける前の状態に留まる。
+        /// </summary>
+        public static ClientProcess ExitedUnwatched(int id)
+        {
+            return new ClientProcess(id, new UnsignaledExit());
+        }
+
+        private sealed class UnsignaledExit : WaitHandle
+        {
+            public UnsignaledExit()
+            {
+                SafeWaitHandle = new ManualResetEvent(false).SafeWaitHandle;
+            }
+
+            public override bool WaitOne(int millisecondsTimeout)
+            {
+                return true;
+            }
+        }
     }
 }
