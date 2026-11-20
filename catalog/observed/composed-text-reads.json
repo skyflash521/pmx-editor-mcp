@@ -10,6 +10,7 @@
     {"tool": "editor_press_saving_item", "input": "file", "minLength": 1, "basis": "EditorPressSavingItem.cs が絶対パスでない文字を受け付けず、空の文字は絶対パスでない。"},
     {"tool": "editor_press_saving_item", "input": "path[]", "basis": "UiTree.cs の Steps が文字でさえあれば受け取る。"},
     {"tool": "editor_press_saving_item", "input": "window", "choicesFrom": "windowForms", "basis": "EditorPressSavingItem.cs が空の文字を受け付けず、観測台帳の form と path から組んだ書き込む項目の表に無い名前を受け付けない。"},
+    {"tool": "model_add_semi_standard_bones", "input": "items[]", "choices": ["upperBody2", "waist", "groove", "legIkParent", "legD", "armTwist", "wristTwist", "shoulderP", "thumb0", "dummy", "master", "viewCenter"], "basis": "ModelAddSemiStandardBones.cs の TryItems が Items にない名前を受け付けない。"},
     {"tool": "model_clean_faces", "input": "operation", "choices": ["invalid", "duplicate", "duplicateInMaterial"], "basis": "ModelCleanFaces.cs が ComposedOperation.TryTake で Operations にない名前を受け付けない。"},
     {"tool": "model_copy_from_reference", "input": "operation", "choices": ["bodyNameFromBone", "jointNameFromBodyA", "jointNameFromBodyB", "jointPositionFromBone", "jointPositionFromSameNameBone", "jointRotationFromBodyA", "jointRotationFromBodyB", "jointRotationBetweenBodies"], "basis": "ModelCopyFromReference.cs が ComposedOperation.TryTake で Operations にない名前を受け付けない。"},
     {"tool": "model_create_physics", "input": "operation", "choices": ["bodyFollowBone", "bodyPhysics", "joint", "bodyAndJoint", "bodyAtVertices", "splitBodies", "fitBodiesToChains"], "basis": "ModelCreatePhysics.cs が ComposedOperation.TryTake で Operations にない名前を受け付けない。"},
@@ -77,6 +78,7 @@
     {"tool": "editor_find_operation", "input": "texts", "least": 1, "basis": "UiFind.cs が空の並びを受け付けない。"},
     {"tool": "editor_press_item", "input": "path", "least": 1, "basis": "UiPressItem.cs が空の並びを受け付けない。"},
     {"tool": "editor_press_saving_item", "input": "path", "least": 1, "basis": "EditorPressSavingItem.cs が空の並びを受け付けない。"},
+    {"tool": "model_add_semi_standard_bones", "input": "items", "least": 1, "basis": "ModelAddSemiStandardBones.cs の TryItems が空の並びと同じ名前の重なりを受け付けない。"},
     {"tool": "session_select_lists_from_view", "input": "kinds", "least": 1, "basis": "ComposedInput.cs の TryChoices が空の並びを受け付けない。"},
     {"tool": "view_select_elements", "input": "kinds", "least": 1, "basis": "ViewSelectElements.cs の TryKinds が空の並びを受け付けない。"}
   ]

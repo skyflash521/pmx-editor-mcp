@@ -1330,6 +1330,106 @@
       }
     },
     {
+      "tool": "model_add_semi_standard_bones",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "pmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
+              "name": "suppressUndo",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            },
+            {
+              "name": "items",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "shape": "text"
+              },
+              "required": true,
+              "uniqueItems": true
+            },
+            {
+              "name": "excludeMaterialIndices",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "name": "addToFrames",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "added",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "shape": "number"
+            }
+          },
+          {
+            "name": "skipped",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "members": [
+                {
+                  "name": "item",
+                  "origin": "hostOutput",
+                  "shape": "text"
+                },
+                {
+                  "name": "side",
+                  "origin": "hostOutput",
+                  "shape": "text"
+                },
+                {
+                  "name": "reason",
+                  "origin": "hostOutput",
+                  "shape": "text"
+                },
+                {
+                  "name": "missing",
+                  "origin": "hostOutput",
+                  "element": {
+                    "origin": "hostOutput",
+                    "shape": "text"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "changedVertices",
+            "origin": "hostOutput",
+            "shape": "number"
+          }
+        ]
+      }
+    },
+    {
       "tool": "model_add_soft_bodies",
       "branches": [
         {

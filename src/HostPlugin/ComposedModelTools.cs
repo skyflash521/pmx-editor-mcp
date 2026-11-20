@@ -33,6 +33,7 @@ namespace PmxEditorMcp
             ModelSetDeformType.AddTo(methods, edit);
             ModelSetPassGroups.AddTo(methods, edit);
             ModelEditBones.AddTo(methods, edit, builder);
+            ModelAddSemiStandardBones.AddTo(methods, edit, builder);
             ModelCreatePhysics.AddTo(methods, edit, builder);
             ModelEditMorphs.AddTo(methods, edit, builder);
             ModelMorphFromMoved.AddTo(methods, edit, builder);

@@ -533,10 +533,23 @@ namespace PmxEditorMcp
 
         private static ComposedEditResult Rooted(IPXPmx model, IPXPmxBuilder builder)
         {
+            int loose = model.Bone.Count(bone => bone.Parent == null);
+
+            return Root(model, builder) == null
+                ? Answer(new int[0], 0, 0)
+                : Answer(new[] { 0 }, loose, 0);
+        }
+
+        /// <summary>
+        /// 「全ての親」を並びの先頭へ足し、親を持たないボーンをすべてその子にする。親を持たない
+        /// ボーンが無ければ何も足さず null を返す。
+        /// </summary>
+        internal static IPXBone Root(IPXPmx model, IPXPmxBuilder builder)
+        {
             IList<IPXBone> loose = model.Bone.Where(bone => bone.Parent == null).ToList();
             if (loose.Count == 0)
             {
-                return Answer(new int[0], 0, 0);
+                return null;
             }
 
             IPXBone made = builder.Bone();
@@ -552,7 +565,7 @@ namespace PmxEditorMcp
                 bone.Parent = made;
             }
 
-            return Answer(new[] { 0 }, loose.Count, 0);
+            return made;
         }
 
         private static ComposedEditResult Staged(

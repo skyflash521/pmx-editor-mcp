@@ -209,6 +209,26 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void TheToeAndThumbSplitsKeepTheDeformOfTheVertex()
+        {
+            FakeVertex toes = Vertex(-1f, 0.2f, -1.2f, "右足首", "右ひざ");
+            Now(toes).Weight1 = 0.98f;
+            Now(toes).Weight2 = 0.02f;
+            Now(toes).SDEF = true;
+            FakeVertex thumb = Vertex(-8.5f, 14.5f, 0.2f, "右手首", "右親指１");
+            Now(thumb).Weight1 = 0.98f;
+            Now(thumb).Weight2 = 0.02f;
+            Now(thumb).SDEF = true;
+
+            Add("legD", "thumb0");
+
+            Assert.True(Now(toes).SDEF);
+            Near(0.3f, Share(toes, "右足先EX"));
+            Assert.True(Now(thumb).SDEF);
+            Assert.True(Share(thumb, "右親指０") > 0f);
+        }
+
+        [Fact]
         public void TheArmTwistSitsOnTheArmWithTheSplitBonesBeside()
         {
             Vertex(-3.233f, 15f, 0.4f, "右腕");

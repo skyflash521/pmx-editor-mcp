@@ -1,5 +1,6 @@
 {
   "inputs": [
+    {"tool": "model_add_semi_standard_bones", "input": "excludeMaterialIndices[]", "of": "material", "with": {"items": ["groove"]}},
     {"tool": "model_clean_faces", "input": "indices[]", "of": "material", "with": {"operation": "invalid"}},
     {"tool": "model_clean_faces", "input": "range", "of": "material", "form": "range", "with": {"operation": "invalid"}},
     {"tool": "model_clean_faces", "input": "ranges[]", "of": "material", "form": "range", "with": {"operation": "invalid"}},
@@ -277,6 +278,7 @@
     {"tool": "editor_find_operation", "input": "offset"},
     {"tool": "editor_get_screen_structure", "input": "depth"},
     {"tool": "editor_get_screen_structure", "input": "offset"},
+    {"tool": "model_add_semi_standard_bones", "input": "pmxHandle"},
     {"tool": "model_clean_faces", "input": "pmxHandle"},
     {"tool": "model_compare_shape", "input": "basePmxHandle"},
     {"tool": "model_compare_shape", "input": "pmxHandle"},
