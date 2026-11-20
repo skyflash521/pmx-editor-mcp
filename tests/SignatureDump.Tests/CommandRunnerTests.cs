@@ -565,6 +565,47 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void HostSourcesSubcommandStopsAtTheFirstSourceThatFails()
+        {
+            string structure = Path.Combine(_root, "ui-structure.json");
+            File.WriteAllText(structure, "{}");
+            string written = Path.Combine(_root, "ui.g.cs");
+            StringWriter error = new StringWriter();
+
+            int code = CommandRunner.Run(
+                new[]
+                {
+                    CommandRunner.HostSourcesCommand,
+                    Path.Combine(_root, "no-editor"),
+                    Path.Combine(_root, "map.json"),
+                    Path.Combine(_root, "ledger.json"),
+                    Path.Combine(_root, "roles.json"),
+                    Path.Combine(_root, "assignments.json"),
+                    Path.Combine(_root, "schemas.json"),
+                    Path.Combine(_root, "contract.md"),
+                    structure,
+                    Path.Combine(_root, "relay.g.cs"),
+                    Path.Combine(_root, "tools.g.cs"),
+                    written,
+                },
+                new StringWriter(),
+                error);
+
+            Assert.Equal(ExitCodes.InputUnavailable, code);
+            Assert.Single(
+                error.ToString().Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries),
+                line => line.StartsWith("対象のアセンブリが無い", StringComparison.Ordinal));
+            Assert.False(File.Exists(written));
+
+            int argumentCode = CommandRunner.Run(
+                new[] { CommandRunner.HostSourcesCommand },
+                new StringWriter(),
+                new StringWriter());
+
+            Assert.Equal(ExitCodes.InvalidArguments, argumentCode);
+        }
+
+        [Fact]
         public void ToolMappingSubcommandRunsTheCollation()
         {
             int code = CommandRunner.Run(
@@ -760,9 +801,11 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 usage,
                 StringComparison.Ordinal);
             Assert.Contains(
-                CommandRunner.RelaySourceCommand
+                CommandRunner.HostSourcesCommand
                     + " <PMXエディタ導入ディレクトリ> <能力対応表の正本のパス> <能力台帳のパス>"
-                    + " <書き出し先パス>",
+                    + " <型役割表の正本のパス> <共通契約割当の正本のパス> <スキーマ正本のパス>"
+                    + " <共通契約の正本のパス> <画面の構造の台帳のパス>"
+                    + " <中継の書き出し先パス> <結び付きの書き出し先パス> <画面の構造の書き出し先パス>",
                 usage,
                 StringComparison.Ordinal);
             Assert.Contains(

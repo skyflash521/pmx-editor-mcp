@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import {
-    CAPPED_CODE, bundlesOf, derivedLimitOf, isReady, judgeResult, killDescendants,
+    CAPPED_CODE, bundlesOf, derivedLimitOf, descendantsKilled, isReady, judgeResult,
     pathsTouch, runCapped, splitIntoForms, stagesOf, verdictOf, weightOf, withoutEditorOf, withoutEditorRefusal,
 } from './checks.mjs';
 
@@ -21,6 +21,21 @@ function spawnsGrandchildAt(path) {
 
     return ['-e', 'require(\'node:child_process\').spawn(process.execPath,'
         + ` ['-e', ${JSON.stringify(grandchild)}], { stdio: 'ignore' }); ${sleeps}`];
+}
+
+/** {@link spawnsGrandchildAt} の相手を子として起動して待機する相手。番号を書くのは曾孫になる。 */
+function spawnsGreatGrandchildAt(path) {
+    return ['-e', 'require(\'node:child_process\').spawn(process.execPath,'
+        + ` ${JSON.stringify(spawnsGrandchildAt(path))}, { stdio: 'ignore' }); ${sleeps}`];
+}
+
+function aliveNow(pid) {
+    try {
+        process.kill(pid, 0);
+        return true;
+    } catch {
+        return false;
+    }
 }
 
 /** その置き場に書かれた番号。まだ無ければ0。 */
@@ -67,13 +82,13 @@ function observe() {
         const born = join(work, 'born.txt');
         const wholeBorn = join(work, 'whole.txt');
 
-        const whole = spawn('node', spawnsGrandchildAt(wholeBorn), { stdio: 'ignore' });
+        const whole = spawn('node', spawnsGreatGrandchildAt(wholeBorn), { stdio: 'ignore' });
 
         const never = new AbortController();
         const bornCut = new AbortController();
         const began = process.hrtime.bigint();
-        const [capped, tree, , uncapped, unlimited, missing] = await Promise.all([
-            runCapped(never.signal, { file: 'node', args: ['-e', sleeps], limitSeconds: 0.5 }),
+        const [capped, tree, , uncapped, unlimited, missing, wholeGrandchild] = await Promise.all([
+            runCapped(never.signal, { file: 'node', args: ['-e', sleeps], limitSeconds: 0.1 }),
             runCapped(bornCut.signal,
                 { file: 'node', args: spawnsGrandchildAt(born), limitSeconds: 0 }),
             idBornIn(born).then((id) => { bornCut.abort(); return id; }),
@@ -82,12 +97,12 @@ function observe() {
             runCapped(never.signal,
                 { file: 'node', args: ['-e', 'process.exit(5)'], limitSeconds: 0 }),
             runCapped(never.signal, { file: 'pmx-editor-mcp-居ない相手', args: [], limitSeconds: 9 }),
+            idBornIn(wholeBorn).then(async (id) => { await descendantsKilled(whole.pid); return id; }),
         ]);
         const cutSeconds = Number(process.hrtime.bigint() - began) / 1e9;
 
         const grandchild = idIn(born);
-        const wholeGrandchild = await idBornIn(wholeBorn);
-        killDescendants(process.pid);
+        const rootLeft = aliveNow(whole.pid);
         rmSync(work, { recursive: true, force: true });
 
         const grandchildLeft = grandchild > 0 && await stillAlive(grandchild);
@@ -98,7 +113,7 @@ function observe() {
         }
 
         return { capped, tree, uncapped, unlimited, missing, cutSeconds, grandchild,
-            grandchildLeft, wholeGrandchild, wholeLeft };
+            grandchildLeft, wholeGrandchild, wholeLeft, rootLeft };
     })();
 }
 
@@ -150,6 +165,7 @@ const items = [
     { named: '実行停止前の子孫', wanted: true,
         got: async () => (await observe()).wholeGrandchild > 0 },
     { named: '実行停止後の子孫', wanted: false, got: async () => (await observe()).wholeLeft },
+    { named: '実行停止後の頂点', wanted: true, got: async () => (await observe()).rootLeft },
     { named: '上限内の終了コード', wanted: 3, got: async () => (await observe()).uncapped.code },
     { named: '上限なしの終了コード', wanted: 5, got: async () => (await observe()).unlimited.code },
     { named: '起動できない相手の終了コード', wanted: 1,

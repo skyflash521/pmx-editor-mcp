@@ -1041,7 +1041,7 @@ $checks[$build] = New-Check `
     -Stage 1 `
     -Produces $buildOutput `
     -Run @('dotnet', 'build', 'PmxEditorMcp.sln',
-        '--no-incremental', '-p:UseSharedCompilation=false')
+        '--no-incremental')
 $checks['スクリプト構文'] = New-Check `
     -Groups @('スクリプト') `
     -LimitSeconds 5 `

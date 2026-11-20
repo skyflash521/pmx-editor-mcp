@@ -55,8 +55,11 @@ namespace PmxEditorMcp.SignatureDump
         /// <summary>能力対応表とスキーマ正本が、写像の規則に合うことを照合する。</summary>
         public const string ToolMappingCommand = "tool-mapping";
 
-        /// <summary>行キーからSDKのメンバーを直接呼ぶ中継をC#の本文として書き出す。</summary>
-        public const string RelaySourceCommand = "relay-source";
+        /// <summary>
+        /// ホストへ組み込むC#の本文——行キーからSDKのメンバーを直接呼ぶ中継・ツールの結び付き・
+        /// 画面の構造——を、1回の実行でまとめて書き出す。
+        /// </summary>
+        public const string HostSourcesCommand = "host-sources";
 
         /// <summary>ツールの名前から呼ぶ行へ結び付ける表をC#として書き出す。</summary>
         public const string ToolBindingsCommand = "tool-bindings";
@@ -85,8 +88,6 @@ namespace PmxEditorMcp.SignatureDump
         /// <summary>同梱する第三者ライセンス表示を、出荷台帳と転記元から組み立てて書き出す。</summary>
         public const string ThirdPartyCommand = "thirdparty";
 
-        /// <summary>画面の構造の台帳を、組み込むC#として書き出す。</summary>
-        public const string UiStructureSourceCommand = "ui-structure-source";
 
         public static int Run(string[] args, TextWriter output, TextWriter error)
         {
@@ -211,9 +212,9 @@ namespace PmxEditorMcp.SignatureDump
                 return ToolMappingRunner.Run(rest, output, error);
             }
 
-            if (string.Equals(args[0], RelaySourceCommand, StringComparison.Ordinal))
+            if (string.Equals(args[0], HostSourcesCommand, StringComparison.Ordinal))
             {
-                return RelaySourceRunner.Run(rest, output, error);
+                return HostSourceRunner.Run(rest, output, error);
             }
 
             if (string.Equals(args[0], ToolBindingsCommand, StringComparison.Ordinal))
@@ -254,11 +255,6 @@ namespace PmxEditorMcp.SignatureDump
             if (string.Equals(args[0], ThirdPartyCommand, StringComparison.Ordinal))
             {
                 return ThirdPartyNoticeRunner.Run(rest, output, error);
-            }
-
-            if (string.Equals(args[0], UiStructureSourceCommand, StringComparison.Ordinal))
-            {
-                return UiStructureSourceRunner.Run(rest, output, error);
             }
 
             error.WriteLine("知らない下位コマンド: " + args[0]);
@@ -331,9 +327,11 @@ namespace PmxEditorMcp.SignatureDump
                         + " <型役割表の正本のパス> <共通契約割当の正本のパス>"
                         + " <能力対応表の正本のパス> <スキーマ正本のパス>");
             error.WriteLine(
-                RelaySourceCommand
+                HostSourcesCommand
                     + " <PMXエディタ導入ディレクトリ> <能力対応表の正本のパス> <能力台帳のパス>"
-                    + " <書き出し先パス>");
+                    + " <型役割表の正本のパス> <共通契約割当の正本のパス> <スキーマ正本のパス>"
+                    + " <共通契約の正本のパス> <画面の構造の台帳のパス>"
+                    + " <中継の書き出し先パス> <結び付きの書き出し先パス> <画面の構造の書き出し先パス>");
             error.WriteLine(
                 ToolBindingsCommand
                     + " <PMXエディタ導入ディレクトリ> <能力台帳のパス> <型役割表の正本のパス>"
@@ -377,8 +375,6 @@ namespace PmxEditorMcp.SignatureDump
             error.WriteLine(
                 ThirdPartyCommand
                     + " <書き出し先パス> <標準の本文の置き場> <出荷台帳のパス>...");
-            error.WriteLine(
-                UiStructureSourceCommand + " <画面の構造の台帳のパス> <書き出し先パス>");
         }
     }
 }
