@@ -174,6 +174,92 @@ namespace PmxEditorMcp
             return found;
         }
 
+        /// <summary>
+        /// 問い合わせの点ごとに、最も近い <paramref name="points"/> までの距離を返す。有限な点が
+        /// 1つも無いか、問い合わせの点が有限でなければ正の無限大を返す。
+        /// </summary>
+        public static double[] NearestDistances(IList<Vec> points, IList<Vec> queries)
+        {
+            Vec[] finite = points.Where(IsFinite).ToArray();
+            int[] order = Enumerable.Range(0, finite.Length).ToArray();
+            int[] axes = new int[finite.Length];
+            Split(finite, order, axes, 0, finite.Length);
+            double[] found = new double[queries.Count];
+            for (int at = 0; at < found.Length; at++)
+            {
+                double best = double.PositiveInfinity;
+                if (IsFinite(queries[at]))
+                {
+                    Closest(finite, order, axes, 0, finite.Length, queries[at], ref best);
+                }
+
+                found[at] = best;
+            }
+
+            return found;
+        }
+
+        private static double Along(Vec at, int axis)
+        {
+            return axis == 0 ? at.X : axis == 1 ? at.Y : at.Z;
+        }
+
+        private static void Split(Vec[] points, int[] order, int[] axes, int from, int to)
+        {
+            if (to - from <= 1)
+            {
+                return;
+            }
+
+            int axis = Enumerable.Range(0, 3)
+                .OrderByDescending(held => Spread(points, order, from, to, held))
+                .First();
+            Array.Sort(order, from, to - from, Comparer<int>.Create(
+                (left, right) => Along(points[left], axis).CompareTo(Along(points[right], axis))));
+            int middle = (from + to) / 2;
+            axes[middle] = axis;
+            Split(points, order, axes, from, middle);
+            Split(points, order, axes, middle + 1, to);
+        }
+
+        private static double Spread(Vec[] points, int[] order, int from, int to, int axis)
+        {
+            double low = double.PositiveInfinity;
+            double high = double.NegativeInfinity;
+            for (int at = from; at < to; at++)
+            {
+                double value = Along(points[order[at]], axis);
+                low = Math.Min(low, value);
+                high = Math.Max(high, value);
+            }
+
+            return high - low;
+        }
+
+        private static void Closest(Vec[] points, int[] order, int[] axes, int from, int to, Vec query, ref double best)
+        {
+            if (to <= from)
+            {
+                return;
+            }
+
+            int middle = (from + to) / 2;
+            Vec pivot = points[order[middle]];
+            best = Math.Min(best, (pivot - query).Length);
+            if (to - from == 1)
+            {
+                return;
+            }
+
+            double offset = Along(query, axes[middle]) - Along(pivot, axes[middle]);
+            bool lower = offset < 0;
+            Closest(points, order, axes, lower ? from : middle + 1, lower ? middle : to, query, ref best);
+            if (Math.Abs(offset) < best)
+            {
+                Closest(points, order, axes, lower ? middle + 1 : from, lower ? to : middle, query, ref best);
+            }
+        }
+
         private static Dictionary<CellKey, List<int>> Grid(IList<Vec> points, double cell)
         {
             Dictionary<CellKey, List<int>> cells = new Dictionary<CellKey, List<int>>();
