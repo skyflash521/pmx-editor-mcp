@@ -16,6 +16,12 @@ namespace PmxEditorMcp.SignatureDump
         /// <summary>凍結した組と列挙から除外一覧を確定して書き出す。</summary>
         public const string ExcludedSignaturesCommand = "excluded-signatures";
 
+        /// <summary>
+        /// <see cref="ExcludedBaselineCommand"/> と <see cref="ExcludedSignaturesCommand"/> を1回の起動で続けて行う。
+        /// 前者が失敗したら後者を行わない。
+        /// </summary>
+        public const string ExcludedCommand = "excluded";
+
         /// <summary>台帳と正本が公開APIを過不足なく覆っていることを照合する。</summary>
         public const string LedgerCoverageCommand = "ledger-coverage";
 
@@ -117,6 +123,25 @@ namespace PmxEditorMcp.SignatureDump
             }
         }
 
+        private static int RunExcluded(string[] args, TextWriter output, TextWriter error)
+        {
+            if (args.Length != 5)
+            {
+                error.WriteLine(
+                    "引数は5つ: <PMXエディタ導入ディレクトリ> <能力台帳のパス> <凍結した除外の組の正本のパス>"
+                        + " <ベースラインの書き出し先パス> <除外一覧の書き出し先パス>");
+                return ExitCodes.InvalidArguments;
+            }
+
+            int baseline = ExcludedBaselineRunner.Run(new[] { args[0], args[1], args[2], args[3] }, output, error);
+            if (baseline != ExitCodes.Success)
+            {
+                return baseline;
+            }
+
+            return ExcludedSignatureRunner.Run(new[] { args[0], args[3], args[4] }, output, error);
+        }
+
         private static int Dispatch(string[] args, TextWriter output, TextWriter error)
         {
             if (args.Length == 0)
@@ -140,6 +165,11 @@ namespace PmxEditorMcp.SignatureDump
             if (string.Equals(args[0], ExcludedSignaturesCommand, StringComparison.Ordinal))
             {
                 return ExcludedSignatureRunner.Run(rest, output, error);
+            }
+
+            if (string.Equals(args[0], ExcludedCommand, StringComparison.Ordinal))
+            {
+                return RunExcluded(rest, output, error);
             }
 
             if (string.Equals(args[0], LedgerCoverageCommand, StringComparison.Ordinal))
@@ -272,6 +302,10 @@ namespace PmxEditorMcp.SignatureDump
             error.WriteLine(
                 ExcludedSignaturesCommand
                     + " <PMXエディタ導入ディレクトリ> <ベースライン正本のパス> <書き出し先パス>");
+            error.WriteLine(
+                ExcludedCommand
+                    + " <PMXエディタ導入ディレクトリ> <能力台帳のパス> <凍結した除外の組の正本のパス>"
+                    + " <ベースラインの書き出し先パス> <除外一覧の書き出し先パス>");
             error.WriteLine(
                 LedgerCoverageCommand
                     + " <PMXエディタ導入ディレクトリ> <能力台帳のパス> <除外一覧のパス>"

@@ -14,19 +14,28 @@ process.chdir(root);
 
 const sleeps = 'setInterval(() => {}, 1000);';
 
-/** その置き場へ自分の番号を書いてから待機する孫を、1つ起動して待機する相手。 */
-function spawnsGrandchildAt(path) {
+/**
+ * その置き場へ自分の番号を書いてから待機する孫を、1つ起動して待機する相手。selfAt を渡すと、相手自身の番号も
+ * そこへ書く。
+ */
+function spawnsGrandchildAt(path, selfAt) {
     const grandchild = `require('node:fs').writeFileSync(${JSON.stringify(path)},`
         + ` String(process.pid)); ${sleeps}`;
+    const self = selfAt
+        ? `require('node:fs').writeFileSync(${JSON.stringify(selfAt)}, String(process.pid)); `
+        : '';
 
-    return ['-e', 'require(\'node:child_process\').spawn(process.execPath,'
+    return ['-e', self + 'require(\'node:child_process\').spawn(process.execPath,'
         + ` ['-e', ${JSON.stringify(grandchild)}], { stdio: 'ignore' }); ${sleeps}`];
 }
 
-/** {@link spawnsGrandchildAt} の相手を子として起動して待機する相手。番号を書くのは曾孫になる。 */
-function spawnsGreatGrandchildAt(path) {
+/**
+ * {@link spawnsGrandchildAt} の相手を子として起動して待機する相手。番号を書くのは曾孫で、子は自分の番号を
+ * childAt へ書く。
+ */
+function spawnsGreatGrandchildAt(path, childAt) {
     return ['-e', 'require(\'node:child_process\').spawn(process.execPath,'
-        + ` ${JSON.stringify(spawnsGrandchildAt(path))}, { stdio: 'ignore' }); ${sleeps}`];
+        + ` ${JSON.stringify(spawnsGrandchildAt(path, childAt))}, { stdio: 'ignore' }); ${sleeps}`];
 }
 
 function aliveNow(pid) {
@@ -81,8 +90,9 @@ function observe() {
         const work = mkdtempSync(join(tmpdir(), 'pmx-editor-mcp-stub-'));
         const born = join(work, 'born.txt');
         const wholeBorn = join(work, 'whole.txt');
+        const wholeChildBorn = join(work, 'whole-child.txt');
 
-        const whole = spawn('node', spawnsGreatGrandchildAt(wholeBorn), { stdio: 'ignore' });
+        const whole = spawn('node', spawnsGreatGrandchildAt(wholeBorn, wholeChildBorn), { stdio: 'ignore' });
 
         const never = new AbortController();
         const bornCut = new AbortController();
@@ -102,18 +112,33 @@ function observe() {
         const cutSeconds = Number(process.hrtime.bigint() - began) / 1e9;
 
         const grandchild = idIn(born);
+        const wholeChild = idIn(wholeChildBorn);
         const rootLeft = aliveNow(whole.pid);
         rmSync(work, { recursive: true, force: true });
 
         const grandchildLeft = grandchild > 0 && await stillAlive(grandchild);
-        const wholeLeft = wholeGrandchild > 0 && await stillAlive(wholeGrandchild);
-        for (const one of [grandchildLeft ? grandchild : 0, wholeLeft ? wholeGrandchild : 0,
-            whole.pid]) {
-            if (one) spawnSync('taskkill', ['/T', '/F', '/PID', String(one)], { stdio: 'ignore' });
+        const wholeChildLeft = wholeChild > 0 && await stillAlive(wholeChild);
+        const wholeGrandchildLeft = wholeGrandchild > 0 && await stillAlive(wholeGrandchild);
+        const wholeLeft = wholeGrandchildLeft || wholeChildLeft;
+        let rootStopped = false;
+        if (!grandchildLeft && !wholeLeft) {
+            try {
+                process.kill(whole.pid);
+            } catch {
+            }
+
+            rootStopped = !await stillAlive(whole.pid);
+        }
+
+        if (!rootStopped) {
+            for (const one of [grandchildLeft ? grandchild : 0, wholeGrandchildLeft ? wholeGrandchild : 0,
+                wholeChildLeft ? wholeChild : 0, whole.pid]) {
+                if (one) spawnSync('taskkill', ['/T', '/F', '/PID', String(one)], { stdio: 'ignore' });
+            }
         }
 
         return { capped, tree, uncapped, unlimited, missing, cutSeconds, grandchild,
-            grandchildLeft, wholeGrandchild, wholeLeft, rootLeft };
+            grandchildLeft, wholeGrandchild, wholeChild, wholeLeft, rootLeft };
     })();
 }
 
@@ -163,7 +188,7 @@ const items = [
     { named: '打ち切り前の子孫', wanted: true, got: async () => (await observe()).grandchild > 0 },
     { named: '打ち切り後の子孫', wanted: false, got: async () => (await observe()).grandchildLeft },
     { named: '実行停止前の子孫', wanted: true,
-        got: async () => (await observe()).wholeGrandchild > 0 },
+        got: async () => (await observe()).wholeGrandchild > 0 && (await observe()).wholeChild > 0 },
     { named: '実行停止後の子孫', wanted: false, got: async () => (await observe()).wholeLeft },
     { named: '実行停止後の頂点', wanted: true, got: async () => (await observe()).rootLeft },
     { named: '上限内の終了コード', wanted: 3, got: async () => (await observe()).uncapped.code },

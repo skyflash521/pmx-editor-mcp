@@ -865,6 +865,12 @@ function Test-PackageContents {
     param([string]$Form)
 
     if ($Form -eq $wholeForm) {
+        foreach ($left in @(Get-ChildItem -LiteralPath 'dist' -Directory -Filter 'pmx-editor-mcp-check-contents-*' -ErrorAction Ignore)) {
+            if ($left.Name -match '^pmx-editor-mcp-check-contents-(\d+)-' -and
+                -not (Get-Process -Id ([int]$Matches[1]) -ErrorAction Ignore)) {
+                Remove-Item -LiteralPath $left.FullName -Recurse -Force
+            }
+        }
         $said = @(pwsh -NoProfile -File scripts/package.ps1)
         if ($LASTEXITCODE -ne 0) { throw "配布パッケージを組み立てられない。" }
         $script:packageVersion = [System.IO.Path]::GetFileNameWithoutExtension($said[-1]).
@@ -888,9 +894,25 @@ function Test-PackageContents {
     $version = $script:packageVersion
     $staged = Join-Path 'dist' "pmx-editor-mcp-$version"
 
-    $copy = Join-Path ([System.IO.Path]::GetTempPath()) ('contents-' + [guid]::NewGuid().ToString('N'))
-    Copy-Item -Path $staged -Destination $copy -Recurse
+    # 正しくない内容物を作る手順は LICENSE.txt・INSTALL.md の末尾へ書き足すので、この2つをハードリンクにすると
+    # 配布物の原本まで書き換わる。ハードリンクは同じボリュームの中でしか張れず、張れないファイルシステムもある。
+    $copy = Join-Path 'dist' ('pmx-editor-mcp-check-contents-' + $PID + '-' + [guid]::NewGuid().ToString('N'))
+    $rewritten = @((Get-PackageTables).copies)
+    New-Item -ItemType Directory -Path $copy | Out-Null
     try {
+        foreach ($file in Get-ChildItem -LiteralPath $staged -File) {
+            $placed = Join-Path $copy $file.Name
+            if ($rewritten -contains $file.Name) {
+                Copy-Item -LiteralPath $file.FullName -Destination $placed
+            } else {
+                try {
+                    New-Item -ItemType HardLink -Path $placed -Target $file.FullName | Out-Null
+                } catch {
+                    Copy-Item -LiteralPath $file.FullName -Destination $placed
+                }
+            }
+        }
+
         $spoils = Get-PackageSpoils -Copy $copy
         if (-not $spoils.Contains($Form)) { throw "知らない形: $Form" }
 
@@ -1048,13 +1070,9 @@ $checks['スクリプト構文'] = New-Check `
     -Needs $noArtifact `
     -WithoutEditor `
     -Body {
-        $bad = @()
-        foreach ($file in Get-ChildItem scripts/*.mjs) {
-            $said = node --check $file.FullName 2>&1
-            if ($LASTEXITCODE -ne 0) { $bad += ($file.Name + ': ' + (@($said) -join '; ')) }
-        }
-        $global:LASTEXITCODE = 0
-        if ($bad) { throw ($bad -join "`n") }
+        $files = @(Get-ChildItem scripts/*.mjs | ForEach-Object { $_.FullName })
+        $said = node --experimental-vm-modules --no-warnings scripts/syntax-check.mjs @files 2>&1
+        if ($LASTEXITCODE -ne 0) { throw (@($said) -join "`n") }
     }
 $checks['スクリプト構文(PowerShell)'] = New-Check `
     -Groups @('スクリプト') `
@@ -1076,22 +1094,14 @@ $checks['文書のリンク'] = New-Check `
     -LimitSeconds 3 `
     -Needs $noArtifact `
     -WithoutEditor `
-    -Body {
-        $documents = @(git -c core.quotepath=off ls-files --cached --others --exclude-standard -- '*.md')
-        if ($LASTEXITCODE -ne 0) { throw "文書の一覧を読めない。" }
-        $documents = @($documents | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
-        lychee --offline --no-progress --include-fragments @documents
-    }
+    -Run @('node', 'scripts/link-check.mjs')
 $checks[$derivation] = New-Check `
     -Groups @('定義') `
     -LimitSeconds 3 `
     -Needs $buildOutput `
     -Bundle $exclusionBundle `
     -Produces $exclusionList `
-    -Body {
-        & $dump excluded-baseline $editorDir $ledger $frozenExclusions $baseline
-        if ($LASTEXITCODE -eq 0) { & $dump excluded-signatures $editorDir $baseline $excluded }
-    }
+    -Run @($dump, 'excluded', $editorDir, $ledger, $frozenExclusions, $baseline, $excluded)
 $checks['summaryコメントの位置'] = New-Check `
     -Groups @('コード') `
     -LimitSeconds 3 `
@@ -1109,7 +1119,7 @@ $checks['整形'] = New-Check `
     -Needs $buildOutput `
     -Stage 3 `
     -Bundle $msbuildBundle `
-    -Run @('dotnet', 'format', 'PmxEditorMcp.sln', '--verify-no-changes')
+    -Run @('dotnet', 'format', 'PmxEditorMcp.sln', '--verify-no-changes', '--no-restore')
 $checks['テスト'] = New-Check `
     -Groups @('定義', 'コード') `
     -LimitSeconds 62 `
@@ -1221,7 +1231,7 @@ $checks['受入シナリオの照合'] = New-Check `
 $checks['ブリッジの単独起動'] = New-Check `
     -Groups @('ブリッジ配布') `
     -LimitSeconds 17 `
-    -Needs $noArtifact `
+    -Needs $buildOutput `
     -Stage 3 `
     -Bundle $msbuildBundle `
     -Run @('pwsh', '-NoProfile', '-File', 'scripts/bridge-standalone.ps1')
