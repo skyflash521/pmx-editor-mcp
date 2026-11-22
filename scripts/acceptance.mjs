@@ -12,6 +12,7 @@ import path from "node:path";
 import process from "node:process";
 import url from "node:url";
 import { McpClient } from "./mcp-client.mjs";
+import { keepAndWrite, restore } from "./overwrite-restore.mjs";
 
 /**
  * 操作役と前置を待つ上限。操作役は1回の呼び出しの中で待ちを最大3つ重ねる(押す・待受が
@@ -655,9 +656,10 @@ async function listEditors(control) {
 /** 後始末をして、成ったかどうかを返す。 */
 async function cleanUp(control) {
     try {
+        const restored = restoreOverwritten();
         await closeEditors(control);
 
-        return true;
+        return restored;
     } catch (thrown) {
         console.error("後始末に失敗しました: " + thrown.message);
 
@@ -728,6 +730,26 @@ async function operate(step, remembered, control) {
     return number;
 }
 
+/** writeText が書き換えたファイル。後始末で元の中身へ戻す。 */
+const overwritten = new Set();
+
+/** writeText が書き換えたファイルを元の中身へ戻す。戻せなかったものがあれば偽を返す。 */
+function restoreOverwritten() {
+    let restored = true;
+    for (const target of overwritten) {
+        try {
+            restore(target);
+        } catch (thrown) {
+            console.error("書き換えたファイルを戻せませんでした(" + target + "): " + thrown.message);
+            restored = false;
+        }
+    }
+
+    overwritten.clear();
+
+    return restored;
+}
+
 /** ファイルの用意と後始末を1つ行う。期待と違えばその理由を返す。 */
 function handleFile(step) {
     const target = expand(step.path);
@@ -751,6 +773,13 @@ function handleFile(step) {
 
     if (step.action === "expectPresent") {
         return fs.existsSync(target) ? null : "作られているはずのものがありません: " + target;
+    }
+
+    if (step.action === "writeText") {
+        keepAndWrite(target, expand(step.text));
+        overwritten.add(target);
+
+        return null;
     }
 
     return fs.existsSync(target) ? "無いはずのものがあります: " + target : null;

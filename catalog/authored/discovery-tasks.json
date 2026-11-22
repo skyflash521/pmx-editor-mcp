@@ -254,6 +254,17 @@
       ]
     },
     {
+      "task": "TransformView の表示フレームを指定した番号へ移す",
+      "searches": [
+        [
+          "再生フレーム位置"
+        ]
+      ],
+      "tools": [
+        "motion_set_transform_view_frame"
+      ]
+    },
+    {
       "task": "VMD の1フレームの姿勢を TransformView へ当てる",
       "searches": [
         [

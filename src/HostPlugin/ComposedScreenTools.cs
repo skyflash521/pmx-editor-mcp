@@ -75,6 +75,7 @@ namespace PmxEditorMcp
             MotionSetCameraView.AddTo(methods, screen, forms);
             MotionApplyCurrentPose.AddTo(methods, screen, forms);
             MotionSetTransformViewIk.AddTo(methods, screen, forms);
+            MotionSetTransformViewFrame.AddTo(methods, screen, forms);
             EditorPressSavingItem.AddTo(methods, screen, forms);
             MotionRotateBoneAboutAxis.AddTo(methods, screen, transformView, keys);
             MotionSetTransformViewVmdFrame.AddTo(methods, screen, transformView, poses);

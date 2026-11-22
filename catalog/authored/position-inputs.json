@@ -352,6 +352,7 @@
     {"tool": "model_validate_pmx", "input": "pmxHandle"},
     {"tool": "motion_get_vmd_camera_view", "input": "vmd"},
     {"tool": "motion_get_vmd_camera_view", "input": "frames[]"},
+    {"tool": "motion_set_transform_view_frame", "input": "frame"},
     {"tool": "motion_set_transform_view_vmd_frame", "input": "frame"},
     {"tool": "motion_set_transform_view_vmd_frame", "input": "vmd"},
     {"tool": "session_release_handle", "input": "handles[]"},

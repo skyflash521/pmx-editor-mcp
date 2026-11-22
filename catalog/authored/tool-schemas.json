@@ -40998,6 +40998,36 @@
       }
     },
     {
+      "tool": "motion_set_transform_view_frame",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "frame",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": true,
+              "bounds": {
+                "minimum": 0,
+                "maximum": 2147483647
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "frame",
+            "origin": "hostOutput",
+            "shape": "number"
+          }
+        ]
+      }
+    },
+    {
       "tool": "motion_set_transform_view_ik",
       "branches": [
         {

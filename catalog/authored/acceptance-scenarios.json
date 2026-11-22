@@ -3211,6 +3211,30 @@
           }
         },
         {
+          "kind": "file",
+          "action": "ensureDirectory",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance"
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_to_file_vmd",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "poseVmd"
+              }
+            ],
+            "args": {
+              "path": "%TEMP%\\pmx-editor-mcp-acceptance\\フレーム移動.vmd",
+              "trimKeys": false
+            },
+            "confirm": true
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
           "kind": "tool",
           "tool": "session_release_handle",
           "arguments": {
@@ -3222,6 +3246,179 @@
           },
           "expect": {
             "ok": true
+          }
+        },
+        {
+          "kind": "file",
+          "action": "writeText",
+          "path": "%PMX_EDITOR_MCP_TEST_EDITOR_DIR%\\_data\\VMDリスト.txt",
+          "text": "%TEMP%\\pmx-editor-mcp-acceptance\\フレーム移動.vmd\r\n"
+        },
+        {
+          "kind": "tool",
+          "tool": "editor_press_item",
+          "arguments": {
+            "window": "PmxViewForm.TransformView",
+            "path": [
+              "menuStrip1",
+              "MenuItem_Mode",
+              "MenuItem_MotionPlay"
+            ],
+            "checked": true
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "checked",
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_set_transform_view_frame",
+          "arguments": {
+            "frame": 30
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "frame",
+                "equals": 30
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_apply_current_pose",
+          "arguments": {},
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_bones",
+          "arguments": {
+            "all": true,
+            "fields": [
+              "position"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "items.0.position",
+                "equals": [
+                  0,
+                  19,
+                  0
+                ],
+                "within": 0.0001
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "session_undo",
+          "arguments": {},
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_set_transform_view_frame",
+          "arguments": {
+            "frame": 0
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "frame",
+                "equals": 0
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_apply_current_pose",
+          "arguments": {},
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_bones",
+          "arguments": {
+            "all": true,
+            "fields": [
+              "position"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "items.0.position",
+                "equals": [
+                  0,
+                  9,
+                  0
+                ],
+                "within": 0.0001
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "session_undo",
+          "arguments": {},
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "editor_press_item",
+          "arguments": {
+            "window": "PmxViewForm.TransformView",
+            "path": [
+              "menuStrip1",
+              "MenuItem_Mode",
+              "MenuItem_MotionPlay"
+            ],
+            "checked": false
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "checked",
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_set_transform_view_frame",
+          "arguments": {
+            "frame": 30
+          },
+          "expect": {
+            "ok": false,
+            "code": "TOOL_NOT_APPLICABLE"
           }
         },
         {

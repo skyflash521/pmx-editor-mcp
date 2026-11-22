@@ -652,9 +652,26 @@ function Test-AcceptanceRunner {
         $restarts = @($defined.scenarios.steps | Where-Object { $_.kind -eq 'server' }).Count
         $asked = @(Get-AcceptanceOperations -Defined $defined)
 
+        $written = Join-Path $env:TEMP 'pmx-editor-mcp-acceptance-written.txt'
+        $kept = Join-Path $env:TEMP 'pmx-editor-mcp-acceptance-kept.txt'
+        $original = '元の中身'
+        Set-Content -LiteralPath $kept -Value $original -Encoding UTF8 -NoNewline
+
         $ran = Invoke-AcceptanceRunner -Cases $Cases -Broken '' -At 0
         if ($ran.Code -ne 0) {
             throw "期待どおりの応答で通して走らせて合格しない: $($ran.Said)"
+        }
+
+        $traces = @($written)
+        foreach ($file in @($written, $kept)) {
+            foreach ($suffix in @('.pmx-editor-mcp-original', '.pmx-editor-mcp-absent', '.pmx-editor-mcp-written')) {
+                $traces += $file + $suffix
+            }
+        }
+        $left = @($traces | Where-Object { Test-Path -LiteralPath $_ })
+        if ($left) { throw "書き換えたファイルを後始末で戻していない: $($left -join '・')" }
+        if ((Get-Content -LiteralPath $kept -Raw -Encoding UTF8) -ne $original) {
+            throw "書き換える前にあったファイルの中身を後始末で戻していない: $kept"
         }
 
         $held = Get-Content $Progress -Raw | ConvertFrom-Json
