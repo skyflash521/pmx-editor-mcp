@@ -35,7 +35,7 @@ $e2eStub = 'scripts/e2e-stub-cases.json'
 $e2eStubForms = 'scripts/e2e-stub-forms.json'
 
 <#
-    形を1つも壊さない通しの実行を指す綴り。どの照合もこの綴りで通しを走らせる。
+    どの項目も期待どおりにした通しの実行を指す綴り。どの照合もこの綴りで通しを走らせる。
 #>
 $wholeForm = '通し'
 
@@ -47,7 +47,8 @@ function Invoke-AcceptanceRunner {
     <#
         .SYNOPSIS
         応答を作る相手と操作役の代わりを立てて受入の実行器を通しで走らせ、終了コードと書き出した
-        ものを返す。Broken を与えると、At が指すツールの呼び出しで、その形の期待だけを違えさせる。
+        ものを返す。Broken を与えると、その種類の期待だけが満たされない応答を返させる。At はそれを返すツールの呼び出しの
+        番号で、file と imageAsText はこの番号を見ず、どの呼び出しにも効く。
     #>
     param([string]$Cases, [string]$Broken, [int]$At)
 
@@ -82,7 +83,7 @@ function Invoke-CheckClient {
     <#
         .SYNOPSIS
         応答を作る待受の代わりを立てて確認クライアントを走らせ、終了コードと書き出したものを返す。
-        Broken を与えると、その項目だけを違えた応答を返させる。
+        Broken を与えると、その項目だけが契約と異なる応答を返させる。
     #>
     param([string]$Broken)
 
@@ -113,7 +114,7 @@ function Invoke-CheckClient {
 function Get-CheckClientForms {
     <#
         .SYNOPSIS
-        確認クライアントが見る応答の項目と、それを違えたときに咎めるはずの項目の番号。
+        確認クライアントが見る応答の項目と、その項目が契約と異なるときに咎めるはずの項目の番号。
         前半は応答の中身を見る層、後半はその手前で行そのものを見る層。
     #>
     [ordered]@{
@@ -146,7 +147,7 @@ function Test-CheckClient {
     <#
         .SYNOPSIS
         確認クライアントが、返った応答を契約と突き合わせて合否を出すことを確かめる。通しでは契約
-        どおりの応答で合格することを、形を指したときはその項目だけを違えた実行が当の項目を咎めて
+        どおりの応答で合格することを、形を指したときはその項目だけが契約と異なる応答で当の項目を咎めて
         落ちることを見る。
     #>
     param([string]$Form)
@@ -162,10 +163,10 @@ function Test-CheckClient {
     if (-not $forms.Contains($Form)) { throw "知らない形: $Form" }
 
     $ran = Invoke-CheckClient -Broken $Form
-    if ($ran.Code -eq 0) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -eq 0) { throw "$Form が契約と異なっても不合格にならない: $($ran.Said)" }
 
     if ($ran.Fell -notcontains $forms[$Form]) {
-        throw "$Form を違えたのに $($forms[$Form]) 番の項目を咎めていない: $($ran.Said)"
+        throw "$Form が契約と異なるのに $($forms[$Form]) 番の項目を咎めていない: $($ran.Said)"
     }
 }
 
@@ -173,7 +174,7 @@ function Invoke-McpCheckClient {
     <#
         .SYNOPSIS
         応答を作るMCPサーバーの代わりを相手にMCPの確認クライアントを走らせ、終了コードと書き出した
-        ものを返す。Broken を与えると、その項目だけを違えた応答を返させる。
+        ものを返す。Broken を与えると、その種類の、契約に無い行を応答より前の標準出力へ混ぜさせる。
     #>
     param([string]$Broken)
 
@@ -190,7 +191,7 @@ function Invoke-McpCheckClient {
 function Get-McpCheckClientForms {
     <#
         .SYNOPSIS
-        MCPの確認クライアントが咎めるはずの、応答の違え方。
+        MCPの確認クライアントが咎めるはずの、標準出力へ混ぜる契約に無い行の種類。
     #>
     @('stdout.nonjson', 'stdout.blank')
 }
@@ -199,7 +200,7 @@ function Test-McpCheckClient {
     <#
         .SYNOPSIS
         MCPの確認クライアントが、サーバーの応答を契約と突き合わせて合否を出すことを確かめる。通しでは
-        契約どおりの応答で合格することを、形を指したときはその項目だけを違えた実行が落ちることを見る。
+        契約どおりの応答で合格することを、形を指したときはその種類の行を標準出力へ混ぜた実行が落ちることを見る。
     #>
     param([string]$Form)
 
@@ -213,14 +214,14 @@ function Test-McpCheckClient {
     if ((Get-McpCheckClientForms) -notcontains $Form) { throw "知らない形: $Form" }
 
     $ran = Invoke-McpCheckClient -Broken $Form
-    if ($ran.Code -eq 0) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -eq 0) { throw "$Form が契約と異なっても不合格にならない: $($ran.Said)" }
 }
 
 function Invoke-LiveHostRunner {
     <#
         .SYNOPSIS
         エディタと待受と確認クライアントの代わりを立てて実機動作確認を走らせ、終了コードと
-        書き出したものを返す。Broken を与えると、その観測だけを違えさせる。
+        書き出したものを返す。Broken を与えると、その観測だけが期待と異なるようにする。
     #>
     param([string]$Broken)
 
@@ -251,7 +252,7 @@ function Invoke-LiveHostRunner {
 function Get-LiveHostRunnerForms {
     <#
         .SYNOPSIS
-        実機動作確認が突き合わせる観測の種類と、それを違えたときに落ちるはずの件の番号。
+        実機動作確認が突き合わせる観測の種類と、その観測が期待と異なるときに落ちるはずの件の番号。
     #>
     [ordered]@{
         'client.code' = 1
@@ -266,8 +267,8 @@ function Test-LiveHostRunner {
     <#
         .SYNOPSIS
         実機動作確認が、観測したものを期待と突き合わせて合否を出すことを確かめる。通しでは期待
-        どおりの観測で全件が合格し、違える形が覆う件と走った件が揃うことを、形を指したときは
-        その観測だけを違えた実行で当の件が落ちることを見る。
+        どおりの観測で全件が合格し、形が覆う件と走った件が揃うことを、形を指したときは
+        その観測だけが期待と異なる実行で当の件が落ちることを見る。
     #>
     param([string]$Form)
 
@@ -279,7 +280,7 @@ function Test-LiveHostRunner {
         $uncovered = @(Compare-Object -ReferenceObject @($forms.Values) `
             -DifferenceObject @($ran.Ran)).Count
         if ($uncovered -ne 0) {
-            throw "違える形が覆う件と、走った件が揃っていない: $($ran.Said)"
+            throw "形が覆う件と、走った件が揃っていない: $($ran.Said)"
         }
 
         return
@@ -288,10 +289,10 @@ function Test-LiveHostRunner {
     if (-not $forms.Contains($Form)) { throw "知らない形: $Form" }
 
     $ran = Invoke-LiveHostRunner -Broken $Form
-    if ($ran.Code -eq 0) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -eq 0) { throw "$Form が期待と異なっても不合格にならない: $($ran.Said)" }
 
     if ($ran.Fell -notcontains $forms[$Form]) {
-        throw "$Form を違えたのに $($forms[$Form]) 番の件が落ちていない: $($ran.Said)"
+        throw "$Form が期待と異なるのに $($forms[$Form]) 番の件が落ちていない: $($ran.Said)"
     }
 }
 
@@ -299,7 +300,7 @@ function Invoke-LiveClientRunner {
     <#
         .SYNOPSIS
         呼び出しの記録を作るクライアントと操作役の代わりを立てて参照クライアントの実機動作確認を
-        走らせ、終了コードと書き出したものを返す。Broken を与えると、その項目だけを違えさせる。
+        走らせ、終了コードと書き出したものを返す。Broken を与えると、その項目だけが期待と異なるようにする。
     #>
     param([string]$Broken)
 
@@ -330,7 +331,7 @@ function Invoke-LiveClientRunner {
 function Get-LiveClientRunnerForms {
     <#
         .SYNOPSIS
-        参照クライアントの実機動作確認が突き合わせる記録の項目と、それを違えたときに落ちるはずの
+        参照クライアントの実機動作確認が突き合わせる記録の項目と、その項目が期待と異なるときに落ちるはずの
         観点の番号。
     #>
     [ordered]@{
@@ -351,7 +352,7 @@ function Test-LiveClientRunner {
         .SYNOPSIS
         参照クライアントの実機動作確認が、呼び出しの記録を期待と突き合わせて合否を出すことを
         確かめる。通しでは期待どおりの記録で合格し、定義の件数だけ歩くことを、形を指したときは
-        その項目だけを違えた実行が当の咎めで落ちることを見る。
+        その項目だけが期待と異なる実行が当の咎めで落ちることを見る。
     #>
     param([string]$Form)
 
@@ -371,10 +372,10 @@ function Test-LiveClientRunner {
     if (-not $forms.Contains($Form)) { throw "知らない形: $Form" }
 
     $ran = Invoke-LiveClientRunner -Broken $Form
-    if ($ran.Code -eq 0) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -eq 0) { throw "$Form が期待と異なっても不合格にならない: $($ran.Said)" }
 
     if ($ran.Fell -notcontains $forms[$Form]) {
-        throw "$Form を違えたのに $($forms[$Form]) 番の観点が落ちていない: $($ran.Said)"
+        throw "$Form が期待と異なるのに $($forms[$Form]) 番の観点が落ちていない: $($ran.Said)"
     }
 }
 
@@ -510,7 +511,8 @@ function Invoke-E2eRunner {
     <#
         .SYNOPSIS
         応答を作る相手と操作役の代わりを立てて自動E2E検査の実行器を走らせ、終了コードと
-        書き出したものを返す。Broken を与えると、At が指す検査でその形の期待だけを違えさせる。
+        書き出したものを返す。Broken を与えると、その種類の期待だけが満たされない応答を返させる。At はそれを返す検査の
+        番号で、names・unresolved・disabled はこの番号を見ず、ツールの一覧と中継の状態の応答に効く。
     #>
     param([string]$Cases, [string]$Broken, [int]$At)
 
@@ -578,8 +580,8 @@ function Test-E2eRunner {
     <#
         .SYNOPSIS
         自動E2E検査の実行器が、返った応答を期待と突き合わせて合否を出すことを確かめる。期待
-        どおりの応答を与えた通しの実行は全件を合格で終え、そのうえで、期待の形ごとにその形だけを
-        違えた実行が不合格になる。
+        どおりの応答を与えた通しの実行は全件を合格で終え、そのうえで、期待の種類ごとに、その期待だけが
+        満たされない実行が不合格になる。
     #>
     param([string]$Cases, [string]$Form)
 
@@ -602,7 +604,7 @@ function Test-E2eRunner {
     $beyond = Get-FormsBeyondCases -Path $e2eStubForms
     if ($beyond.Contains($Form) -and $beyond[$Form] -eq 'wholeRun') {
         $ran = Invoke-E2eRunner -Cases $Cases -Broken $Form -At -1
-        if ($ran.Code -ne 1) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+        if ($ran.Code -ne 1) { throw "$Form の期待が満たされなくても不合格にならない: $($ran.Said)" }
 
         return
     }
@@ -624,10 +626,10 @@ function Test-E2eRunner {
     if ($broken -like 'viewImage.*') { $broken = 'viewImage' }
     if ($broken -eq 'called.prompt') { $broken = 'prompt' }
     $ran = Invoke-E2eRunner -Cases $Cases -Broken $broken -At $at
-    if ($ran.Code -ne 1) { throw "$Form の期待を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -ne 1) { throw "$Form の期待が満たされなくても不合格にならない: $($ran.Said)" }
 
     if ($ran.Fell -notcontains $at) {
-        throw "$Form の期待を違えたのに $at 番の検査が落ちていない: $($ran.Said)"
+        throw "$Form の期待が満たされないのに $at 番の検査が落ちていない: $($ran.Said)"
     }
 }
 
@@ -638,7 +640,7 @@ function Test-AcceptanceRunner {
         確かめる。期待どおりの応答を与えた通しの実行は、全シナリオを合格で終え、定義に並ぶツールの
         呼び出し・エディタとホストの操作・サーバーの起動し直しを1件残らずこなさなければならない。
         数えるのはいずれも応答を作った側と操作役の代わりで、実行器の自己申告ではない。そのうえで、
-        期待の形ごとにその形だけを違えた実行が不合格になることを見る。
+        期待の種類ごとに、その期待だけが満たされない実行が不合格になることを見る。
     #>
     param([string]$Cases, [string]$Progress, [string]$Operations, [string]$Editors,
         [string]$Form)
@@ -677,9 +679,9 @@ function Test-AcceptanceRunner {
     $beyond = Get-FormsBeyondCases -Path $acceptanceStubForms
     if ($beyond.Contains($Form) -and $beyond[$Form] -eq 'broken') {
         $ran = Invoke-AcceptanceRunner -Cases $Cases -Broken $Form -At 0
-        if ($ran.Code -ne 1) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+        if ($ran.Code -ne 1) { throw "$Form の期待が満たされなくても不合格にならない: $($ran.Said)" }
 
-        Assert-NoEditorLeft -Editors $Editors -What "$Form を違えた実行"
+        Assert-NoEditorLeft -Editors $Editors -What "$Form の期待が満たされない実行"
 
         return
     }
@@ -710,10 +712,10 @@ function Test-AcceptanceRunner {
     $at = $forms[$Form]
     $ran = Invoke-AcceptanceRunner -Cases $Cases -Broken $Form -At $at
     if ($ran.Code -ne 1) {
-        throw "$Form の期待を $at 件目の呼び出しで違えても不合格にならない: $($ran.Said)"
+        throw "$at 件目の呼び出しで $Form の期待が満たされなくても不合格にならない: $($ran.Said)"
     }
 
-    Assert-NoEditorLeft -Editors $Editors -What "$Form の期待を違えた実行"
+    Assert-NoEditorLeft -Editors $Editors -What "$Form の期待が満たされない実行"
 }
 
 function Assert-DerivedForms {
@@ -810,7 +812,7 @@ $packageVersion = $null
 function Get-PackageTables {
     <#
         .SYNOPSIS
-        内容物を確かめる側が突き合わせる表。違え方の形はここから導く。正本は確かめる側が持つ。
+        内容物を確かめる側が突き合わせる表。正しくない内容物の種類はここから導く。正本は確かめる側が持つ。
     #>
     if ($null -eq $script:packageTables) {
         $script:packageTables = & 'scripts/package-contents.ps1' -List | ConvertFrom-Json
@@ -822,7 +824,7 @@ function Get-PackageTables {
 function Get-PackageSpoils {
     <#
         .SYNOPSIS
-        内容物へ入れる違え方と、その入れ方。欠落は内容物1つにつき1つ作る。
+        正しくない内容物の種類と、写しをその状態にする手順。欠落は内容物1つにつき1つ作る。
     #>
     param([string]$Copy)
 
@@ -858,9 +860,9 @@ function Get-PackageSpoils {
 function Test-PackageContents {
     <#
         .SYNOPSIS
-        内容物を確かめる側が、中身を違えたときに落ちることを見る。通しでは組み立てたものが通り、
-        組み立てる側がバージョンを綴りで持っていないことを見る。形を指したときは、その違えを写しへ入れた
-        実行が落ちることを見る。
+        内容物を確かめる側が、内容物が正しくないときに落ちることを見る。通しでは組み立てたものが通り、
+        組み立てる側がバージョンを綴りで持っていないことを見る。形を指したときは、その形に当たる理由で
+        落ちることを見る。
     #>
     param([string]$Form)
 

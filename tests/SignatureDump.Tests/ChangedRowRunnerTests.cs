@@ -49,7 +49,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             return Row(key, "read", "根拠。");
         }
 
-        /// <summary>持つとは限らない項目を1つ持つ行。中の値だけを違えられる。</summary>
         private static string WithPostcondition(string key, string effectType)
         {
             return Row(

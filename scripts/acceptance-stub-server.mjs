@@ -173,19 +173,12 @@ function png(width, height, shade) {
     ]).toString("base64");
 }
 
-/**
- * 段が画像を期待していれば、返す画像を詰めた文字列。違えるときは大きさを変える。先に覚えた画像と
- * 違うことを求める段では、塗る値を変えて別の画像を返し、違えるときだけ同じ値で塗る。
- */
 function drawn(broken, options, differing) {
     const shade = differing && broken !== "image.differsFrom" ? DIFFERING_SHADE : PLAIN_SHADE;
 
     return png(options.view.width + (broken === "image" ? 1 : 0), options.view.height, shade);
 }
 
-/**
- * 接続先の知らせの行。期待が相手を述べていれば、その相手を名乗る。違えるときは別の相手を名乗る。
- */
 function notice(expect, remembered, firstEditor, broken) {
     const shift = broken ? 1 : 0;
     const wanted = expect.notice === undefined

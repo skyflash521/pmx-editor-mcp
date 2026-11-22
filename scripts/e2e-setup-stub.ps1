@@ -13,10 +13,11 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$Cases,
 
-    # 期待を違えさせる結末の形。空なら違えない。
+    # 期待どおりにしない結末の種類。空ならすべて期待どおりにする。
     [string]$Broken = "",
 
-    # 期待を違えさせる検査の番。
+    # 結末を期待どおりにしない検査の番号。検査そのものは行う。names・unresolved・disabled はこの番号を見ず、
+    # ツールの一覧と中継の状態の応答に効く。
     [int]$At = -1
 )
 

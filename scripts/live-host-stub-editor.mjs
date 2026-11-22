@@ -14,14 +14,13 @@ const PIPE_PREFIX = "pmx-editor-mcp-";
 /** 状態を持ち越す置き場の名前の書き出し。操作役の代わりと同じ綴りを使う。 */
 const STATE_PREFIX = "pmx-editor-mcp-livehost-stub-";
 
-/** 待受を残す違え方が、1つ目の停止でだけ効くようにする印の置き場。 */
 const IGNORED_NAME = "pmx-editor-mcp-livehost-stub-ignored.txt";
 
 /** 状態の綴り。待受を開けているか、閉じたか、終わるかを表す。 */
 const RUNNING = "running";
 const CLOSED = "closed";
 
-/** 題材が違える形を伝える環境変数。操作役・待受・確認クライアントの代わりが同じ値を読む。 */
+/** 題材がどの形で期待と異なる結果を作るかを伝える環境変数。操作役・待受・確認クライアントの代わりが同じ値を読む。 */
 const BROKEN_NAME = "PMX_EDITOR_MCP_STUB_BROKEN";
 
 /** 起動を1回ぶん記す行。実行器がこの書き出しで数える。 */

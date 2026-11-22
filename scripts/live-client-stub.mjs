@@ -1,6 +1,6 @@
 // 参照クライアントの実機動作確認を確かめるための、呼び出しの記録を作って返すだけのクライアント。
 // 実物と同じ形の流れる記録を書き出し、実行器が読む項目——呼んだツール・乗った引数・返りの本文・
-// 誤りの印・画像の数——を、そのとおりに埋めるか、1か所だけ違えて埋める。
+// 誤りの印・画像の数——を、そのとおりに埋めるか、1か所だけ期待と異なる値で埋める。
 // 実機のエディタもブリッジも参照クライアントも要らない。
 
 import process from "node:process";
@@ -24,7 +24,6 @@ const UNREACHED = "<tool_use_error>作ったクライアント側の拒否であ
 /** 画像の塊に詰める中身。実行器は数だけを見る。 */
 const DRAWN = "iVBORw0KGgo=";
 
-/** 違え方の名前。実行器が見る項目ごとに1つずつ置く。 */
 const BROKEN = [
     "call", "arguments", "result", "refused", "image.missing", "image.extra", "unreached", "isError", "ended",
 ];
@@ -47,14 +46,13 @@ function parseArguments(args) {
 
         broken = args[at + 1] ?? "";
         if (broken !== "" && !BROKEN.includes(broken)) {
-            return { error: "知らない違え方: " + broken };
+            return { error: "知らない形: " + broken };
         }
     }
 
     return { broken };
 }
 
-/** 呼び出しへ乗せる引数。違えるときは、要る引数のうち1つを落とす。 */
 function input(one, broken) {
     const given = { ...one.arguments };
     const names = Object.keys(given);
@@ -91,7 +89,6 @@ function failed(broken) {
     return broken === "refused" || broken === "unreached" || broken === "isError";
 }
 
-/** その違え方を当てる呼び出しか。当たるのは1件に限る。 */
 function applies(one, at, broken) {
     if (broken === "image.missing") {
         return one.image;

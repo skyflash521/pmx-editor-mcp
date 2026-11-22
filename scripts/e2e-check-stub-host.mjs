@@ -1,6 +1,6 @@
 // 実機動作確認の確認クライアントを確かめるための、応答を作って返すだけの待受。
 // 確認クライアントが要求を省いたときに送る2件——ハンドシェイクと ping——へ、契約どおりの応答か、
-// その中の1か所だけを違えた応答を返す。実機のエディタもホストも要らない。
+// その中の1か所だけが契約と異なる応答を返す。実機のエディタもホストも要らない。
 
 import net from "node:net";
 import path from "node:path";
@@ -61,7 +61,6 @@ function parseArguments(args) {
     return { parsed };
 }
 
-/** ハンドシェイクの応答。違える形は、確認クライアントが見る項目ごとに1つずつ置く。 */
 function handshake(broken) {
     if (broken === "handshake.error") {
         return { error: REFUSED };
@@ -90,10 +89,6 @@ function ping(broken) {
     return { result: broken === "ping.value" ? "ぽん" : PONG };
 }
 
-/**
- * 返す1行。応答の中身より手前——行の符号化・JSONの形・jsonrpc・識別子・result と error の
- * 排他——を違える形は、組み立てた行そのものへ手を入れる。
- */
 function written(request, broken) {
     const said = {
         jsonrpc: broken === "wire.jsonrpc" ? "1.0" : JSONRPC_VERSION,

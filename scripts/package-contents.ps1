@@ -11,7 +11,7 @@ param(
     [Parameter(Mandatory = $true, ParameterSetName = 'Check')]
     [string]$Version,
 
-    # 確かめずに、突き合わせる表を書き出す。違え方の形はこれから導く。
+    # 確かめずに、突き合わせる表を書き出す。正しくない内容物の種類はこれから導く。
     [Parameter(Mandatory = $true, ParameterSetName = 'List')]
     [switch]$List
 )

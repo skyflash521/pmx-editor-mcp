@@ -34,10 +34,9 @@ $LiveHostStubRunning = "running"
 $LiveHostStubStopped = "stopped"
 $LiveHostStubClosed = "closed"
 
-# 題材が違える形を伝える環境変数。操作役・待受・確認クライアントの代わりが同じ値を読む。
+# 題材がどの形で期待と異なる結果を作るかを伝える環境変数。操作役・待受・確認クライアントの代わりが同じ値を読む。
 $LiveHostStubBrokenName = "PMX_EDITOR_MCP_STUB_BROKEN"
 
-# 待受を残す違え方が、1つ目の停止でだけ効くようにする印の置き場の名前。
 $LiveHostStubIgnoredName = "pmx-editor-mcp-livehost-stub-ignored.txt"
 
 # 題材が、状態の変わるのを諦めるまでの秒数。実物の操作役の既定と同じ値を採る。
