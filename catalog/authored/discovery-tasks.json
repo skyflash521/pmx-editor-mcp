@@ -322,6 +322,50 @@
       "tools": [
         "model_find_vertex_bounds"
       ]
+    },
+    {
+      "task": "面に使われていない単独の頂点を数え、その位置を引く",
+      "searches": [
+        [
+          "単独"
+        ]
+      ],
+      "tools": [
+        "model_validate_pmx"
+      ]
+    },
+    {
+      "task": "面非参照の頂点を数え、その位置を引く",
+      "searches": [
+        [
+          "面非参照"
+        ]
+      ],
+      "tools": [
+        "model_validate_pmx"
+      ]
+    },
+    {
+      "task": "未使用の頂点を数え、その位置を引く",
+      "searches": [
+        [
+          "未使用"
+        ]
+      ],
+      "tools": [
+        "model_validate_pmx"
+      ]
+    },
+    {
+      "task": "孤立した頂点を数え、その位置を引く",
+      "searches": [
+        [
+          "孤立"
+        ]
+      ],
+      "tools": [
+        "model_validate_pmx"
+      ]
     }
   ]
 }
