@@ -215,8 +215,8 @@ namespace PmxEditorMcp
         /// 反映で変えたリストの行で、分からなければ null。<paramref name="rewritten"/> は要素の
         /// 数を変えずに中身だけを書き換えた種類で、渡せばそれを映し直しの手がかりにする。
         /// 反映で panel が 0 のまま表情枠に登録されたモーフが新しくできたら、その警告を
-        /// <paramref name="context"/> へ置く。<paramref name="vertices"/> を渡し、流れが位置の並びを取る反映の
-        /// 行を持てば、その位置の頂点だけを反映する。
+        /// <paramref name="context"/> へ置く。Undoの記録を止め戻しする行で抑止を指定され、<paramref name="vertices"/>
+        /// を渡し、流れが位置の並びを取る反映の行を持てば、その位置の頂点だけを反映する。
         /// </summary>
         public bool TryCommit(
             PmxTarget target,
@@ -242,7 +242,9 @@ namespace PmxEditorMcp
             }
 
             object part = Part(rewritten, suppressUndo);
-            int[] indexed = vertices != null && _flow.IndexedCommit != null ? vertices.ToArray() : null;
+            int[] indexed = vertices != null && _flow.IndexedCommit != null && _flow.StopUndo != null && suppressUndo
+                ? vertices.ToArray()
+                : null;
             bool reflected = false;
             if (_flow.StopUndo != null && suppressUndo)
             {
@@ -252,7 +254,7 @@ namespace PmxEditorMcp
             }
             else
             {
-                reflected = indexed != null ? ReflectVertices(target, indexed) : Reflect(target, suppressUndo, part);
+                reflected = Reflect(target, suppressUndo, part);
             }
 
             if (reflected)

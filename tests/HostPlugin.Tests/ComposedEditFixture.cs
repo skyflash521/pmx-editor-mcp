@@ -129,6 +129,9 @@ namespace PmxEditorMcp.Tests
         public IList<KeyValuePair<PEPlugin.Pmx.PmxUpdateObject, int>> Partials { get; } =
             new List<KeyValuePair<PEPlugin.Pmx.PmxUpdateObject, int>>();
 
+        /// <summary>頂点の位置の並びだけを反映した回の、その並び。</summary>
+        public IList<int[]> Indexed { get; } = new List<int[]>();
+
         /// <summary>最後の反映が、Undoの記録を止めている間に届いたか。</summary>
         public bool Suppressed { get; private set; }
 
@@ -397,6 +400,7 @@ namespace PmxEditorMcp.Tests
                             _editor.Start();
                             try
                             {
+                                Indexed.Add((int[])arguments[2]);
                                 FakeEditorState.ReflectVertices(
                                     Model, (PEPlugin.Pmx.IPXPmx)arguments[0], (int[])arguments[2]);
                             }

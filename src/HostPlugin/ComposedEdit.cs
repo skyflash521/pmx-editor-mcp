@@ -46,7 +46,10 @@ namespace PmxEditorMcp
         /// </summary>
         public IList<string> Rewritten { get; }
 
-        /// <summary>頂点だけを書き換えたときの、書き換えた頂点の位置。反映はこの頂点に限る。ほかは null。</summary>
+        /// <summary>
+        /// 頂点だけを書き換えたときの、書き換えた頂点の位置。Undoの記録を止める呼び出しでは、反映をこの頂点に
+        /// 限る。ほかは null。
+        /// </summary>
         public IList<int> Vertices { get; }
 
         public static ComposedEditResult Complete(object value)
@@ -76,7 +79,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 頂点の中身だけを書き換えて済んだ結末を作る。<paramref name="vertices"/> に書き換えた頂点の位置を
-        /// 渡し、反映はその頂点に限る。
+        /// 渡す。Undoの記録を止める呼び出しでは、反映をその頂点に限る。
         /// </summary>
         public static ComposedEditResult CompleteRewritingVertices(
             object value, IList<string> kinds, IList<int> vertices)

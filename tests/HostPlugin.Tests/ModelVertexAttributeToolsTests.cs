@@ -738,7 +738,25 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void AVertexWithARatioOfZeroStaysAsItWasWhileAnotherVertexMovesInTheSameCall()
+        public void ReplacingTheBoneWhileRecordingUndoReflectsTheWholeModel()
+        {
+            IList<IPXBone> bones = Bones("元", "先");
+            FakeVertex vertex = Vertex(0f, 0f, 0f);
+            Weigh(vertex, NowAll(bones)[0], 1f);
+
+            Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1));
+
+            Assert.Empty(_fixture.Indexed);
+            Assert.Empty(_fixture.Partials);
+            Near(1.0, Share(vertex, NowAll(bones)[1]));
+        }
+
+        [Fact]
+        public void AVertexWithARatioOfZeroStaysAsItWasWhileAnotherVertexMovesInTheSameCallWithoutUndo()
         {
             IList<IPXBone> bones = Bones("元", "先", "甲");
             FakeVertex start = Vertex(0f, 0f, 0f);
@@ -749,7 +767,8 @@ namespace PmxEditorMcp.Tests
             FakeVertex end = Vertex(2f, 0f, 0f);
             Weigh(end, NowAll(bones)[0], 1f);
 
-            IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
+            IDictionary<string, object> value = ComposedEditFixture.Value(Weights(Undo(
+                true,
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
                 ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
@@ -760,9 +779,10 @@ namespace PmxEditorMcp.Tests
                     {
                         { "axis", "x" }, { "from", 0.0 }, { "to", 2.0 },
                     },
-                })));
+                }))));
 
             Assert.Equal(1, value[ModelEditWeights.ChangedName]);
+            Assert.Equal(new[] { 1 }, _fixture.Indexed.Single());
             Near(1.0, Share(end, NowAll(bones)[1]));
             Near(0.6, Now(start).Weight1);
             Near(0.6, Now(start).Weight2);
