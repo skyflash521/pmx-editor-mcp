@@ -122,8 +122,8 @@ namespace PmxEditorMcp.Bridge.Tests
                 {
                     "model_find_unpaired_mirror_vertices",
                     new Listing(
-                        new[] { "count", "inexactCount" },
-                        "0".Length + "0".Length,
+                        new[] { "count" },
+                        "0".Length,
                         "vertices",
                         "{\"vertex\":0,\"gap\":0}".Length)
                 },

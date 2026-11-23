@@ -22,14 +22,13 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void ASymmetricModelHasNoUnpairedOrInexactVertices()
+        public void ASymmetricModelHasNoUnpairedVertices()
         {
             Symmetric();
 
             IDictionary<string, object> value = Find("x", All());
 
             Assert.Equal(0, value["count"]);
-            Assert.Equal(0, value["inexactCount"]);
             Assert.Empty(Listed(value));
             Assert.False(value.ContainsKey("nextOffset"));
         }
@@ -43,7 +42,6 @@ namespace PmxEditorMcp.Tests
             IDictionary<string, object> value = Find("x", All());
 
             Assert.Equal(2, value["count"]);
-            Assert.Equal(0, value["inexactCount"]);
             IDictionary<string, object>[] listed = Listed(value);
             Assert.Equal(new[] { 0, 1 }, listed.Select(row => (int)row["vertex"]).ToArray());
             Assert.Equal(0.1, Convert.ToDouble(listed[0]["gap"]), Digits);
@@ -51,7 +49,7 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void AVertexMovedWithinTheToleranceIsNotUnpairedButInexact()
+        public void AVertexMovedWithinTheToleranceIsNotUnpaired()
         {
             Symmetric();
             Move(0, 1.0005f, 0f, 0f);
@@ -59,18 +57,17 @@ namespace PmxEditorMcp.Tests
             IDictionary<string, object> value = Find("x", All());
 
             Assert.Equal(0, value["count"]);
-            Assert.Equal(2, value["inexactCount"]);
+            Assert.Empty(Listed(value));
         }
 
         [Fact]
-        public void AVertexNextToTheAxisIsItsOwnPartnerAndNotInexact()
+        public void AVertexNextToTheAxisIsItsOwnPartner()
         {
             Vertex(0.0004f, 3f, 1f);
 
             IDictionary<string, object> value = Find("x", All());
 
             Assert.Equal(0, value["count"]);
-            Assert.Equal(0, value["inexactCount"]);
         }
 
         [Fact]

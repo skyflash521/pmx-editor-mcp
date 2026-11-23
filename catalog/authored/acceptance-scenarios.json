@@ -28710,7 +28710,7 @@
     },
     {
       "id": 50,
-      "title": "鏡像の位置に相手を持たない頂点を洗い出してもモデルは変わらない",
+      "title": "鏡像の位置に相手を持たない頂点を洗い出してもモデルは変わらず、相手を持つ頂点へは鏡像のウェイトを写せる",
       "steps": [
         {
           "kind": "tool",
@@ -28810,10 +28810,6 @@
                 "equals": 2
               },
               {
-                "path": "inexactCount",
-                "equals": 0
-              },
-              {
                 "path": "vertices.0.vertex",
                 "equals": 2
               },
@@ -28883,6 +28879,145 @@
                   1,
                   0
                 ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_insert_elements",
+          "arguments": {
+            "kind": "bone",
+            "operation": "new",
+            "count": 2
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "ranges.0.start",
+                "equals": 1
+              },
+              {
+                "path": "ranges.0.count",
+                "equals": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_update_bones",
+          "arguments": {
+            "indices": [
+              1,
+              2
+            ],
+            "values": [
+              {
+                "name": "左腕"
+              },
+              {
+                "name": "右腕"
+              }
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "updated",
+                "equals": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_update_vertices",
+          "arguments": {
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "values": [
+              {
+                "bone1": 1,
+                "weight1": 1
+              },
+              {
+                "bone1": 0,
+                "weight1": 1
+              },
+              {
+                "bone1": 0,
+                "weight1": 1
+              },
+              {
+                "bone1": 0,
+                "weight1": 1
+              }
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "updated",
+                "equals": 4
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_edit_weights",
+          "arguments": {
+            "operation": "fromMirror",
+            "indices": [
+              1,
+              3
+            ],
+            "axis": "x"
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "changed",
+                "equals": 1
+              },
+              {
+                "path": "unpaired",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_vertices",
+          "arguments": {
+            "indices": [
+              1,
+              3
+            ],
+            "fields": [
+              "bone1"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "items.0.bone1",
+                "equals": 2
+              },
+              {
+                "path": "items.1.bone1",
+                "equals": 0
               }
             ]
           }

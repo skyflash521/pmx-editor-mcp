@@ -89,6 +89,8 @@ namespace PmxEditorMcp
 
         public const string ChangedName = "changed";
 
+        public const string UnpairedName = "unpaired";
+
         /// <summary>受け取れる操作。スキーマが並べる順。</summary>
         public static IList<string> Operations
         {
@@ -278,6 +280,7 @@ namespace PmxEditorMcp
             IList<IList<KeyValuePair<IPXBone, float>>> before =
                 picked.Select(VertexWeights.All).ToList();
             IList<V3[]> sdefBefore = picked.Select(Sdef).ToList();
+            int unpaired = 0;
             switch (operation)
             {
                 case Average:
@@ -297,7 +300,7 @@ namespace PmxEditorMcp
                     break;
 
                 case FromMirror:
-                    Mirrored(model, picked, axis);
+                    unpaired = Mirrored(model, chosen, axis);
                     break;
 
                 case ReplaceBone:
@@ -366,12 +369,16 @@ namespace PmxEditorMcp
                     && SameSdef(picked[at], sdefBefore[at]) ? 0 : 1;
             }
 
-            return ComposedEditResult.CompleteRewriting(
-                new Dictionary<string, object>(StringComparer.Ordinal)
-                {
-                    { ChangedName, changed },
-                },
-                new[] { ScreenRefresh.WeightKind });
+            Dictionary<string, object> value = new Dictionary<string, object>(StringComparer.Ordinal)
+            {
+                { ChangedName, changed },
+            };
+            if (string.Equals(operation, FromMirror, StringComparison.Ordinal))
+            {
+                value.Add(UnpairedName, unpaired);
+            }
+
+            return ComposedEditResult.CompleteRewriting(value, new[] { ScreenRefresh.WeightKind });
         }
 
         private static V3[] Sdef(IPXVertex vertex)
@@ -1783,27 +1790,21 @@ namespace PmxEditorMcp
                 : Vectors.Add(bone.Position, bone.ToOffset);
         }
 
-        private static void Mirrored(IPXPmx model, IList<IPXVertex> picked, string axis)
+        /// <summary>鏡像の相手から写し、相手を持たない頂点の数を返す。</summary>
+        private static int Mirrored(IPXPmx model, IList<int> chosen, string axis)
         {
-            Dictionary<string, IPXVertex> spots =
-                new Dictionary<string, IPXVertex>(StringComparer.Ordinal);
-            foreach (IPXVertex vertex in model.Vertex)
-            {
-                spots[Spot(vertex.Position)] = vertex;
-            }
-
+            int[] pointed = chosen.Distinct().ToArray();
+            IDictionary<int, int> partners =
+                MirrorPartners.OfVertices(model, MirrorPartners.AxisIndex(axis), pointed);
             List<KeyValuePair<IPXVertex, IPXVertex>> pairs =
                 new List<KeyValuePair<IPXVertex, IPXVertex>>();
-            foreach (IPXVertex vertex in picked)
+            foreach (KeyValuePair<int, int> partner in partners)
             {
-                IPXVertex twin;
-                if (!spots.TryGetValue(Spot(MirrorPartners.Across(vertex.Position, axis)), out twin)
-                    || ReferenceEquals(twin, vertex))
+                if (partner.Key != partner.Value)
                 {
-                    continue;
+                    pairs.Add(new KeyValuePair<IPXVertex, IPXVertex>(
+                        model.Vertex[partner.Key], (IPXVertex)model.Vertex[partner.Value].Clone()));
                 }
-
-                pairs.Add(new KeyValuePair<IPXVertex, IPXVertex>(vertex, (IPXVertex)twin.Clone()));
             }
 
             foreach (KeyValuePair<IPXVertex, IPXVertex> pair in pairs)
@@ -1820,16 +1821,8 @@ namespace PmxEditorMcp
                 vertex.SDEF = twin.SDEF;
                 VertexWeights.MirrorSdef(vertex, twin, point => MirrorPartners.Across(point, axis));
             }
-        }
 
-        /// <summary>同じ点を同じ綴りで表す鍵。</summary>
-        private static string Spot(V3 given)
-        {
-            return string.Join(
-                "/",
-                given.X.ToString("R", CultureInfo.InvariantCulture),
-                given.Y.ToString("R", CultureInfo.InvariantCulture),
-                given.Z.ToString("R", CultureInfo.InvariantCulture));
+            return pointed.Count(at => !partners.ContainsKey(at));
         }
     }
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using PEPlugin.Pmx;
 using Vec = PmxEditorMcp.SurfaceGeometry.Vec;
@@ -12,8 +11,6 @@ namespace PmxEditorMcp
         public const string ToolName = "model_find_unpaired_mirror_vertices";
 
         public const string CountName = "count";
-
-        public const string InexactCountName = "inexactCount";
 
         public const string VerticesName = "vertices";
 
@@ -83,7 +80,6 @@ namespace PmxEditorMcp
                 .OrderByDescending(one => one.Gap)
                 .ThenBy(one => one.Vertex)
                 .ToList();
-            int inexact = InexactCount(model, partners, axis);
             object[] rows = unpaired.Select(Row).ToArray();
             Page<object> page;
             if (!Paging.TryTake(
@@ -91,41 +87,22 @@ namespace PmxEditorMcp
                     offset,
                     limit,
                     ResponseSize.ValueChars(context.BudgetChars),
-                    taken => ResponseSize.Serializer.Serialize(Valued(unpaired, inexact, offset, taken)).Length,
+                    taken => ResponseSize.Serializer.Serialize(Valued(unpaired, offset, taken)).Length,
                     out page))
             {
                 return ComposedEditResult.Refuse(
                     ToolEnvelope.ResponseTooLarge, "値の枠に1件も収まらない。");
             }
 
-            return ComposedEditResult.Complete(Valued(unpaired, inexact, offset, page.Items), page.Warnings);
-        }
-
-        private static int InexactCount(IPXPmx model, IDictionary<int, int> partners, string axis)
-        {
-            HashSet<string> spots = new HashSet<string>(
-                model.Vertex.Select(vertex => Spot(vertex.Position)), StringComparer.Ordinal);
-
-            return partners.Count(pair => pair.Key != pair.Value
-                && !spots.Contains(Spot(MirrorPartners.Across(model.Vertex[pair.Key].Position, axis))));
-        }
-
-        private static string Spot(PEPlugin.SDX.V3 given)
-        {
-            return string.Join(
-                "/",
-                given.X.ToString("R", CultureInfo.InvariantCulture),
-                given.Y.ToString("R", CultureInfo.InvariantCulture),
-                given.Z.ToString("R", CultureInfo.InvariantCulture));
+            return ComposedEditResult.Complete(Valued(unpaired, offset, page.Items), page.Warnings);
         }
 
         private static IDictionary<string, object> Valued(
-            List<Unpaired> unpaired, int inexact, int offset, IList<object> taken)
+            List<Unpaired> unpaired, int offset, IList<object> taken)
         {
             Dictionary<string, object> value = new Dictionary<string, object>(StringComparer.Ordinal)
             {
                 { CountName, unpaired.Count },
-                { InexactCountName, inexact },
                 { VerticesName, taken.ToArray() },
             };
             int next = Math.Min(offset, unpaired.Count) + taken.Count;

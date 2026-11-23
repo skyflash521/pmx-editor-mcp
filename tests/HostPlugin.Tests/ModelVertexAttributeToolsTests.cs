@@ -383,6 +383,45 @@ namespace PmxEditorMcp.Tests
             Near(1.0, Share(right, NowAll(bones)[1]));
         }
 
+        [Fact]
+        public void TakingTheWeightFromTheMirrorTakesAPartnerWithinTheMirrorTolerance()
+        {
+            IList<IPXBone> bones = Bones("左腕", "右腕");
+            FakeVertex left = Vertex(1f, 0f, 0f);
+            Weigh(left, NowAll(bones)[0], 1f);
+            FakeVertex right = Vertex(-1.0005f, 0.0003f, 0f);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
+                Operation(ModelEditWeights.FromMirror),
+                ComposedEditFixture.Given("indices", new object[] { 1 }),
+                ComposedEditFixture.Given(ModelEditWeights.AxisName, ModelEditVertices.AxisX)));
+
+            Near(1.0, Share(right, NowAll(bones)[1]));
+            Assert.Equal(1, value[ModelEditWeights.ChangedName]);
+            Assert.Equal(0, value[ModelEditWeights.UnpairedName]);
+        }
+
+        [Fact]
+        public void TakingTheWeightFromTheMirrorReturnsTheVerticesWithoutAPartnerAndLeavesThemAsTheyWere()
+        {
+            IList<IPXBone> bones = Bones("左腕", "右腕");
+            FakeVertex left = Vertex(1f, 0f, 0f);
+            Weigh(left, NowAll(bones)[0], 1f);
+            FakeVertex far = Vertex(-1.01f, 0f, 0f);
+            Weigh(far, NowAll(bones)[0], 1f);
+            FakeVertex paired = Vertex(-1f, 0f, 0f);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
+                Operation(ModelEditWeights.FromMirror),
+                ComposedEditFixture.Given("indices", new object[] { 1, 2 }),
+                ComposedEditFixture.Given(ModelEditWeights.AxisName, ModelEditVertices.AxisX)));
+
+            Near(1.0, Share(far, NowAll(bones)[0]));
+            Near(1.0, Share(paired, NowAll(bones)[1]));
+            Assert.Equal(1, value[ModelEditWeights.ChangedName]);
+            Assert.Equal(1, value[ModelEditWeights.UnpairedName]);
+        }
+
         [Theory]
         [InlineData("左腕捩左", "右腕捩左", "右腕捩右")]
         [InlineData("右腕捩右", "左腕捩右", "左腕捩左")]

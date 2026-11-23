@@ -8266,6 +8266,11 @@
             "name": "changed",
             "origin": "hostOutput",
             "shape": "number"
+          },
+          {
+            "name": "unpaired",
+            "origin": "hostOutput",
+            "shape": "number"
           }
         ]
       }
@@ -10369,11 +10374,6 @@
         "members": [
           {
             "name": "count",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "inexactCount",
             "origin": "hostOutput",
             "shape": "number"
           },
