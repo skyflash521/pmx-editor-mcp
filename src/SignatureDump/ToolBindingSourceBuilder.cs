@@ -1378,22 +1378,25 @@ namespace PmxEditorMcp.SignatureDump
                 ? string.Empty
                 : ", " + CSharpText.Quote(UndoRow(assignments, signatures, commit, StopUndoMember))
                     + ", " + CSharpText.Quote(UndoRow(assignments, signatures, commit, ResumeUndoMember));
-            string partial = Partial(assignments, signatures, commit);
+            string partial = Partial(assignments, signatures, commit, "System.Int32");
+            string indexed = Partial(assignments, signatures, commit, "System.Int32[]");
 
             return "new PmxFlow(" + CSharpText.Quote(read) + ", " + CSharpText.Quote(commit) + ", "
                 + (received ? CSharpText.Quote(DeclaringTypeOf(read)) : "null") + ", "
                 + Slots(signatures, read) + ", " + Slots(signatures, commit) + paired
-                + (partial == null ? string.Empty : ", partialCommit: " + CSharpText.Quote(partial)) + ")";
+                + (partial == null ? string.Empty : ", partialCommit: " + CSharpText.Quote(partial))
+                + (indexed == null ? string.Empty : ", indexedCommit: " + CSharpText.Quote(indexed)) + ")";
         }
 
         /// <summary>
-        /// 反映と同じ受け手が持つ、複製と反映する区分と位置を取る反映の行。複製編集の流れへ
-        /// 割り当てた行のうち、この形のものを採る。持たない流れでは null。
+        /// 反映と同じ受け手が持つ、複製と反映する区分と、<paramref name="position"/> の型の位置を取る
+        /// 反映の行。複製編集の流れへ割り当てた行のうち、この形のものを採る。持たない流れでは null。
         /// </summary>
         private static string Partial(
             CommonAssignmentTable assignments,
             IDictionary<string, SignatureRecord> signatures,
-            string commit)
+            string commit,
+            string position)
         {
             string owner = DeclaringTypeOf(commit);
             string[] found = assignments.Assignments
@@ -1402,18 +1405,18 @@ namespace PmxEditorMcp.SignatureDump
                     && signatures.ContainsKey(a.SignatureKey)
                     && string.Equals(DeclaringTypeOf(a.SignatureKey), owner, StringComparison.Ordinal))
                 .Select(a => a.SignatureKey)
-                .Where(key => PartialShape(signatures[key].Parameters))
+                .Where(key => PartialShape(signatures[key].Parameters, position))
                 .ToArray();
 
             return found.Length == 1 ? found[0] : null;
         }
 
-        private static bool PartialShape(IList<ParameterRecord> parameters)
+        private static bool PartialShape(IList<ParameterRecord> parameters, string position)
         {
             return parameters.Count == 3
                 && string.Equals(parameters[0].TypeName, PmxTypeName, StringComparison.Ordinal)
                 && string.Equals(parameters[1].TypeName, UpdateObjectTypeName, StringComparison.Ordinal)
-                && string.Equals(parameters[2].TypeName, "System.Int32", StringComparison.Ordinal);
+                && string.Equals(parameters[2].TypeName, position, StringComparison.Ordinal);
         }
 
         /// <summary>その反映が、Undoの記録を止めるかどうかを引数で取るか。</summary>

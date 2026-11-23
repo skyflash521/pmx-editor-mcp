@@ -26,6 +26,9 @@ namespace PmxEditorMcp.Tests
         private const string PartialCommitKey =
             "PEPlugin.Pmx.IPXPmxConnector.Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32)";
 
+        private const string IndexedCommitKey =
+            "PEPlugin.Pmx.IPXPmxConnector.Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32[])";
+
         private readonly string _root;
 
         private readonly HostLog _log;
@@ -81,7 +84,8 @@ namespace PmxEditorMcp.Tests
                     new[] { FlowSlot.Pmx },
                     StopUndoKey,
                     ResumeUndoKey,
-                    PartialCommitKey),
+                    PartialCommitKey,
+                    IndexedCommitKey),
                 typeof(PEPlugin.Pmx.IPXPmx),
                 _undo,
                 _cache);
@@ -380,6 +384,26 @@ namespace PmxEditorMcp.Tests
                             }
 
                             UndoLocked = false;
+
+                            return null;
+                        }
+                    },
+                    {
+                        IndexedCommitKey,
+                        (target, arguments) =>
+                        {
+                            Commits++;
+                            Suppressed = UndoLocked;
+                            _editor.Start();
+                            try
+                            {
+                                FakeEditorState.ReflectVertices(
+                                    Model, (PEPlugin.Pmx.IPXPmx)arguments[0], (int[])arguments[2]);
+                            }
+                            finally
+                            {
+                                _editor.Stop();
+                            }
 
                             return null;
                         }

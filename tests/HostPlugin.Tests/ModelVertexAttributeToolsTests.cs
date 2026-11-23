@@ -664,6 +664,187 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void ReplacingTheBoneWithARatioMovesOnlyThatShareOfTheWeight()
+        {
+            IList<IPXBone> bones = Bones("元", "先");
+            FakeVertex vertex = Vertex(0f, 0f, 0f);
+            Weigh(vertex, NowAll(bones)[0], 1f);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.25)));
+
+            Near(0.75, Share(vertex, NowAll(bones)[0]));
+            Near(0.25, Share(vertex, NowAll(bones)[1]));
+            Assert.Equal(1, value[ModelEditWeights.ChangedName]);
+        }
+
+        [Fact]
+        public void ReplacingTheBoneAlongARampMovesMoreTowardItsEndAndLeavesItsStartAlone()
+        {
+            IList<IPXBone> bones = Bones("元", "先");
+            FakeVertex start = Vertex(0f, 0f, 0f);
+            FakeVertex middle = Vertex(1f, 0f, 0f);
+            FakeVertex end = Vertex(2f, 0f, 0f);
+            foreach (FakeVertex vertex in new[] { start, middle, end })
+            {
+                Weigh(vertex, NowAll(bones)[0], 1f);
+            }
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.5),
+                ComposedEditFixture.Given(ModelPlaceElements.RampName, new object[]
+                {
+                    new Dictionary<string, object>(StringComparer.Ordinal)
+                    {
+                        { "axis", "x" }, { "from", 0.0 }, { "to", 2.0 },
+                    },
+                })));
+
+            Near(1.0, Share(start, NowAll(bones)[0]));
+            Near(0.25, Share(middle, NowAll(bones)[1]));
+            Near(0.5, Share(end, NowAll(bones)[1]));
+            Near(0.5, Share(end, NowAll(bones)[0]));
+            Assert.Equal(2, value[ModelEditWeights.ChangedName]);
+        }
+
+        [Fact]
+        public void ReplacingTheBoneWithARatioOfZeroLeavesEvenAnUnsettledVertexAsItWas()
+        {
+            IList<IPXBone> bones = Bones("元", "先", "甲");
+            FakeVertex vertex = Vertex(0f, 0f, 0f);
+            Now(vertex).Bone1 = NowAll(bones)[0];
+            Now(vertex).Weight1 = 0.6f;
+            Now(vertex).Bone2 = NowAll(bones)[2];
+            Now(vertex).Weight2 = 0.6f;
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.0)));
+
+            Assert.Equal(0, value[ModelEditWeights.ChangedName]);
+            Near(0.6, Now(vertex).Weight1);
+            Near(0.6, Now(vertex).Weight2);
+        }
+
+        [Fact]
+        public void AVertexWithARatioOfZeroStaysAsItWasWhileAnotherVertexMovesInTheSameCall()
+        {
+            IList<IPXBone> bones = Bones("元", "先", "甲");
+            FakeVertex start = Vertex(0f, 0f, 0f);
+            Now(start).Bone1 = NowAll(bones)[0];
+            Now(start).Weight1 = 0.6f;
+            Now(start).Bone2 = NowAll(bones)[2];
+            Now(start).Weight2 = 0.6f;
+            FakeVertex end = Vertex(2f, 0f, 0f);
+            Weigh(end, NowAll(bones)[0], 1f);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelPlaceElements.RampName, new object[]
+                {
+                    new Dictionary<string, object>(StringComparer.Ordinal)
+                    {
+                        { "axis", "x" }, { "from", 0.0 }, { "to", 2.0 },
+                    },
+                })));
+
+            Assert.Equal(1, value[ModelEditWeights.ChangedName]);
+            Near(1.0, Share(end, NowAll(bones)[1]));
+            Near(0.6, Now(start).Weight1);
+            Near(0.6, Now(start).Weight2);
+        }
+
+        [Fact]
+        public void MovingPartOfAnSdefVertexToAThirdBoneReleasesTheSdef()
+        {
+            IList<IPXBone> bones = Bones("元", "先", "手首");
+            FakeVertex vertex = Vertex(0f, 0f, 0f);
+            Now(vertex).SDEF = true;
+            Now(vertex).Bone1 = NowAll(bones)[0];
+            Now(vertex).Weight1 = 0.5f;
+            Now(vertex).Bone2 = NowAll(bones)[2];
+            Now(vertex).Weight2 = 0.5f;
+
+            Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.5));
+
+            Assert.False(Now(vertex).SDEF);
+            Near(0.25, Share(vertex, NowAll(bones)[0]));
+            Near(0.25, Share(vertex, NowAll(bones)[1]));
+            Near(0.5, Share(vertex, NowAll(bones)[2]));
+        }
+
+        [Fact]
+        public void MovingPartOfTheWeightIsRefusedWhenTheVertexWouldHoldMoreBonesThanItsSlots()
+        {
+            IList<IPXBone> bones = Bones("元", "先", "甲", "乙", "丙");
+            FakeVertex vertex = Vertex(0f, 0f, 0f);
+            Now(vertex).Bone1 = NowAll(bones)[0];
+            Now(vertex).Weight1 = 0.375f;
+            Now(vertex).Bone2 = NowAll(bones)[2];
+            Now(vertex).Weight2 = 0.0625f;
+            Now(vertex).Bone3 = NowAll(bones)[3];
+            Now(vertex).Weight3 = 0.3125f;
+            Now(vertex).Bone4 = NowAll(bones)[4];
+            Now(vertex).Weight4 = 0.25f;
+
+            Assert.Equal(ToolEnvelope.NotApplicable, ComposedEditFixture.Code(Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.5))));
+            Near(0.375, Now(vertex).Weight1);
+            Near(0.0625, Now(vertex).Weight2);
+        }
+
+        [Fact]
+        public void ARatioOutsideZeroToOneOrARatioOrRampWithAnotherOperationIsRefused()
+        {
+            IList<IPXBone> bones = Bones("元", "先");
+            FakeVertex vertex = Vertex(0f, 0f, 0f);
+            Weigh(vertex, NowAll(bones)[0], 1f);
+            KeyValuePair<string, object> ramp = ComposedEditFixture.Given(ModelPlaceElements.RampName, new object[]
+            {
+                new Dictionary<string, object>(StringComparer.Ordinal) { { "axis", "x" }, { "from", 0.0 }, { "to", 2.0 } },
+            });
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.RatioName, 1.5))));
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(Weights(
+                Operation(ModelEditWeights.Normalize),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.5))));
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(Weights(
+                Operation(ModelEditWeights.Normalize),
+                ComposedEditFixture.Given("all", true),
+                ramp)));
+            Near(1.0, Share(vertex, NowAll(bones)[0]));
+        }
+
+        [Fact]
         public void ReplacingTheBoneAddsUpWhenTheOtherBoneAlreadyHoldsAShare()
         {
             IList<IPXBone> bones = Bones("元", "先");

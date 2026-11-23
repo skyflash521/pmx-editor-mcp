@@ -1253,6 +1253,37 @@ namespace PmxEditorMcp.Tests
         }
 
         /// <summary>
+        /// 位置の並びを取る反映。並べた位置の頂点だけを、ウェイトをそろえてから現在のPMXへ写す。
+        /// </summary>
+        public static void ReflectVertices(FakePmx state, IPXPmx passed, int[] indices)
+        {
+            if (state == null)
+            {
+                throw new ArgumentNullException(nameof(state));
+            }
+
+            if (passed == null)
+            {
+                throw new ArgumentNullException(nameof(passed));
+            }
+
+            if (indices == null)
+            {
+                throw new ArgumentNullException(nameof(indices));
+            }
+
+            Tables taken = new Tables(passed);
+            Tables old = new Tables(state);
+            foreach (int index in indices)
+            {
+                NormalizeWeight(passed.Vertex[index], passed.Bone, taken.Bone);
+                Put(state, s => s.Vertex, passed.Vertex, index);
+            }
+
+            Relink(state, taken, old);
+        }
+
+        /// <summary>
         /// 反映の行が <paramref name="passed"/> を受け取ったときに、<paramref name="state"/> へ
         /// 写す。<paramref name="part"/> が <see cref="PmxUpdateObject.All"/> なら全部を、ほかは
         /// その区分の並びだけを写す。<paramref name="index"/> は区分の中の位置で、-1 は区分の全体。

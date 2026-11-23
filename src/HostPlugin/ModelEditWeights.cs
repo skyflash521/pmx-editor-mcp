@@ -55,6 +55,8 @@ namespace PmxEditorMcp
 
         public const string StrengthName = "strength";
 
+        public const string RatioName = "ratio";
+
         public const string AxisName = "axis";
 
         public const string ProjectionName = "projection";
@@ -139,6 +141,8 @@ namespace PmxEditorMcp
                 TargetNames.Element.Selected,
                 ModelFindVertexBounds.MaterialIndicesName,
                 StrengthName,
+                RatioName,
+                ModelPlaceElements.RampName,
                 AxisName,
                 FromBoneName,
                 ToBoneName,
@@ -208,6 +212,7 @@ namespace PmxEditorMcp
 
             int fromBone;
             int toBone;
+            Func<V3, float> share;
             if (!ComposedInput.TryPosition(
                     context,
                     FromBoneName,
@@ -226,7 +231,8 @@ namespace PmxEditorMcp
                     out toBone,
                     out code,
                     out message)
-                || !TryBones(operation, fromBone, toBone, out code, out message))
+                || !TryBones(operation, fromBone, toBone, out code, out message)
+                || !TryShare(context, operation, out share, out code, out message))
             {
                 return ComposedEditResult.Refuse(code, message);
             }
@@ -267,7 +273,18 @@ namespace PmxEditorMcp
             IList<IPXVertex> picked = chosen.Select(at => model.Vertex[at]).ToList();
             if (string.Equals(operation, ReplaceBone, StringComparison.Ordinal))
             {
-                picked = Holding(picked, model.Bone[fromBone]);
+                picked = Holding(picked, model.Bone[fromBone]).Where(vertex => share(vertex.Position) > 0f).ToList();
+                string crowded = Crowded(model, picked, model.Bone[fromBone], model.Bone[toBone], share);
+                if (crowded != null)
+                {
+                    return ComposedEditResult.Refuse(ToolEnvelope.NotApplicable, crowded);
+                }
+
+                if (picked.Count == 0)
+                {
+                    return ComposedEditResult.CompleteUntouched(
+                        new Dictionary<string, object>(StringComparer.Ordinal) { { ChangedName, 0 } });
+                }
             }
 
             IList<KeyValuePair<IPXVertex, IList<KeyValuePair<IPXBone, float>>>> ramp = null;
@@ -304,7 +321,7 @@ namespace PmxEditorMcp
                     break;
 
                 case ReplaceBone:
-                    Replaced(picked, model.Bone[fromBone], model.Bone[toBone]);
+                    Replaced(picked, model.Bone[fromBone], model.Bone[toBone], share);
                     break;
 
                 case SplitTowardTip:
@@ -376,6 +393,16 @@ namespace PmxEditorMcp
             if (string.Equals(operation, FromMirror, StringComparison.Ordinal))
             {
                 value.Add(UnpairedName, unpaired);
+            }
+
+            if (string.Equals(operation, ReplaceBone, StringComparison.Ordinal))
+            {
+                HashSet<IPXVertex> moved = new HashSet<IPXVertex>(picked);
+
+                return ComposedEditResult.CompleteRewritingVertices(
+                    value,
+                    new[] { ScreenRefresh.WeightKind },
+                    chosen.Where(at => moved.Contains(model.Vertex[at])).Distinct().ToList());
             }
 
             return ComposedEditResult.CompleteRewriting(value, new[] { ScreenRefresh.WeightKind });
@@ -1095,23 +1122,110 @@ namespace PmxEditorMcp
                 .ToList();
         }
 
-        private static void Replaced(IEnumerable<IPXVertex> held, IPXBone from, IPXBone to)
+        private static void Replaced(
+            IEnumerable<IPXVertex> held, IPXBone from, IPXBone to, Func<V3, float> shareOf)
         {
             foreach (IPXVertex vertex in held)
             {
-                if (vertex.SDEF)
+                float part = shareOf(vertex.Position);
+                if (part <= 0f)
+                {
+                    continue;
+                }
+
+                if (part >= 1f && vertex.SDEF)
                 {
                     ReplacedInSlots(vertex, from, to);
                     continue;
                 }
 
-                VertexWeights.Write(
-                    vertex,
-                    VertexWeights.Settled(VertexWeights.Read(vertex).Select(share =>
-                        ReferenceEquals(share.Key, from)
-                            ? new KeyValuePair<IPXBone, float>(to, share.Value)
-                            : share)));
+                List<KeyValuePair<IPXBone, float>> shares = new List<KeyValuePair<IPXBone, float>>();
+                foreach (KeyValuePair<IPXBone, float> one in VertexWeights.Read(vertex))
+                {
+                    if (!ReferenceEquals(one.Key, from))
+                    {
+                        shares.Add(one);
+                        continue;
+                    }
+
+                    shares.Add(new KeyValuePair<IPXBone, float>(to, one.Value * part));
+                    if (part < 1f)
+                    {
+                        shares.Add(new KeyValuePair<IPXBone, float>(from, one.Value * (1f - part)));
+                    }
+                }
+
+                VertexWeights.Write(vertex, VertexWeights.Settled(shares));
             }
+        }
+
+        /// <summary>一部だけを移すと持つボーンが枠の数を超える頂点があれば、それを述べた文を返す。</summary>
+        private static string Crowded(
+            IPXPmx model, IEnumerable<IPXVertex> held, IPXBone from, IPXBone to, Func<V3, float> shareOf)
+        {
+            foreach (IPXVertex vertex in held)
+            {
+                if (shareOf(vertex.Position) >= 1f)
+                {
+                    continue;
+                }
+
+                HashSet<IPXBone> bones = new HashSet<IPXBone>(
+                    VertexWeights.Read(vertex).Where(one => one.Value > 0f).Select(one => one.Key)) { to };
+                if (bones.Count > VertexWeights.Slots)
+                {
+                    return "頂点 " + model.Vertex.IndexOf(vertex) + " は " + FromBoneName + " を残したまま "
+                        + ToBoneName + " を足すと持つボーンが " + VertexWeights.Slots + " 本を超えるので、何も変えない。";
+                }
+            }
+
+            return null;
+        }
+
+        private static bool TryShare(
+            McpMethodContext context,
+            string operation,
+            out Func<V3, float> share,
+            out string code,
+            out string message)
+        {
+            share = spot => 1f;
+            float ratio = 1f;
+            if (context.Params.ContainsKey(RatioName)
+                && !ComposedInput.TryFloat(
+                    context, RatioName, operation, new[] { ReplaceBone }, 0f, 1f, out ratio, out code, out message))
+            {
+                return false;
+            }
+
+            code = null;
+            message = null;
+            if (!context.Params.ContainsKey(ModelPlaceElements.RampName))
+            {
+                float only = ratio;
+                share = spot => only;
+
+                return true;
+            }
+
+            if (!string.Equals(operation, ReplaceBone, StringComparison.Ordinal))
+            {
+                code = ToolEnvelope.InvalidArgument;
+                message = ModelPlaceElements.RampName + " を渡せるのは " + ReplaceBone + " のときだけである。";
+
+                return false;
+            }
+
+            Func<V3, float> ramp;
+            if (!ModelPlaceElements.TryRamp(context, out ramp, out code, out message))
+            {
+                return false;
+            }
+
+            float scaled = ratio;
+            share = spot => scaled * ramp(spot);
+
+            return true;
         }
 
         private static void Split(IEnumerable<IPXVertex> picked)

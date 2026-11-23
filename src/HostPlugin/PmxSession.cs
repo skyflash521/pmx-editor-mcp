@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using PEPlugin.Pmx;
 
 namespace PmxEditorMcp
@@ -214,7 +215,8 @@ namespace PmxEditorMcp
         /// 反映で変えたリストの行で、分からなければ null。<paramref name="rewritten"/> は要素の
         /// 数を変えずに中身だけを書き換えた種類で、渡せばそれを映し直しの手がかりにする。
         /// 反映で panel が 0 のまま表情枠に登録されたモーフが新しくできたら、その警告を
-        /// <paramref name="context"/> へ置く。
+        /// <paramref name="context"/> へ置く。<paramref name="vertices"/> を渡し、流れが位置の並びを取る反映の
+        /// 行を持てば、その位置の頂点だけを反映する。
         /// </summary>
         public bool TryCommit(
             PmxTarget target,
@@ -224,7 +226,8 @@ namespace PmxEditorMcp
             out string code,
             out string message,
             string listRow = null,
-            IList<string> rewritten = null)
+            IList<string> rewritten = null,
+            IList<int> vertices = null)
         {
             if (target == null)
             {
@@ -239,14 +242,17 @@ namespace PmxEditorMcp
             }
 
             object part = Part(rewritten, suppressUndo);
+            int[] indexed = vertices != null && _flow.IndexedCommit != null ? vertices.ToArray() : null;
             bool reflected = false;
             if (_flow.StopUndo != null && suppressUndo)
             {
-                _undo.Run(new UndoRows(this), () => reflected = Reflect(target, false, part));
+                _undo.Run(
+                    new UndoRows(this),
+                    () => reflected = indexed != null ? ReflectVertices(target, indexed) : Reflect(target, false, part));
             }
             else
             {
-                reflected = Reflect(target, suppressUndo, part);
+                reflected = indexed != null ? ReflectVertices(target, indexed) : Reflect(target, suppressUndo, part);
             }
 
             if (reflected)
@@ -268,7 +274,8 @@ namespace PmxEditorMcp
             }
 
             code = ToolEnvelope.NotApplicable;
-            message = "複製したPMXを反映できない: " + (part == null ? _flow.Commit : _flow.PartialCommit);
+            message = "複製したPMXを反映できない: "
+                + (indexed != null ? _flow.IndexedCommit : part == null ? _flow.Commit : _flow.PartialCommit);
 
             return false;
         }
@@ -310,6 +317,20 @@ namespace PmxEditorMcp
             }
 
             return parts.Count == 1 ? (object)parts[0] : null;
+        }
+
+        /// <summary>複製のうち、並べた位置の頂点だけを反映する行を1度呼ぶ。</summary>
+        private bool ReflectVertices(PmxTarget target, int[] vertices)
+        {
+            object ignored;
+            SdkRelayRefusal refusal;
+
+            return _relay.TryInvoke(
+                _flow.IndexedCommit,
+                Receiver(),
+                new[] { target.Pmx, PmxUpdateObject.Vertex, (object)vertices },
+                out ignored,
+                out refusal);
         }
 
         /// <summary>

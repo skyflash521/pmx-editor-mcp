@@ -37,6 +37,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
         private const string PartialCommitKey =
             Connector + ".Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32)";
 
+        private const string IndexedCommitKey =
+            Connector + ".Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32[])";
+
         private const string StopUndoKey = Connector + ".LockUndo()";
 
         private const string ResumeUndoKey = Connector + ".UnlockUndo()";
@@ -587,7 +590,8 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Contains(
                 "new PmxFlow(\"" + StateReadKey + "\", \"" + CommitKey + "\", \"" + Connector
                     + "\", new FlowSlot[] {  }, new FlowSlot[] { FlowSlot.Pmx }, \"" + StopUndoKey
-                    + "\", \"" + ResumeUndoKey + "\", partialCommit: \"" + PartialCommitKey + "\");",
+                    + "\", \"" + ResumeUndoKey + "\", partialCommit: \"" + PartialCommitKey
+                    + "\", indexedCommit: \"" + IndexedCommitKey + "\");",
                 source.Text);
             Assert.Contains(
                 "new PmxFlow(\"" + BridgeReadKey + "\", \"" + BridgeCommitKey
@@ -982,6 +986,25 @@ namespace PmxEditorMcp.SignatureDump.Tests
                     false,
                     OperationDirection.Write),
                 new SignatureRecord(
+                    IndexedCommitKey,
+                    Connector,
+                    MemberKind.Method,
+                    "Update",
+                    false,
+                    0,
+                    new[]
+                    {
+                        new ParameterRecord(
+                            "pmx", "PEPlugin.Pmx.IPXPmx", ParameterDirection.In, false),
+                        new ParameterRecord(
+                            "obj", "PEPlugin.Pmx.PmxUpdateObject", ParameterDirection.In, false),
+                        new ParameterRecord("indices", "System.Int32[]", ParameterDirection.In, false),
+                    },
+                    "System.Void",
+                    false,
+                    false,
+                    OperationDirection.Write),
+                new SignatureRecord(
                     StopUndoKey,
                     Connector,
                     MemberKind.Method,
@@ -1032,6 +1055,11 @@ namespace PmxEditorMcp.SignatureDump.Tests
                         "題材の根拠。"),
                     new CommonAssignmentRecord(
                         PartialCommitKey,
+                        CommonAssignmentKind.InternalFlow,
+                        "duplicateEdit",
+                        "題材の根拠。"),
+                    new CommonAssignmentRecord(
+                        IndexedCommitKey,
                         CommonAssignmentKind.InternalFlow,
                         "duplicateEdit",
                         "題材の根拠。"),

@@ -8071,6 +8071,50 @@
               }
             },
             {
+              "name": "ratio",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false,
+              "bounds": {
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            {
+              "name": "ramp",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "axis",
+                    "origin": "hostInput",
+                    "shape": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "from",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "to",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "curve",
+                    "origin": "hostInput",
+                    "shape": "text",
+                    "required": false
+                  }
+                ]
+              }
+            },
+            {
               "name": "axis",
               "origin": "hostInput",
               "shape": "text",
