@@ -111,7 +111,7 @@ namespace PmxEditorMcp
             StringBuilder body = new StringBuilder();
             foreach (IntPtr child in children)
             {
-                if (!IsStatic(child))
+                if (!IsStatic(child) || !IsWindowVisible(child))
                 {
                     continue;
                 }
@@ -133,9 +133,15 @@ namespace PmxEditorMcp
             return body.ToString();
         }
 
+        /// <summary>ダイアログのラベルか、WinForms の Label か。</summary>
         private static bool IsStatic(IntPtr window)
         {
-            return IsClass(window, "Static");
+            StringBuilder name = new StringBuilder(MaxTextLength);
+            GetClassName(window, name, name.Capacity);
+            string found = name.ToString();
+
+            return string.Equals(found, "Static", StringComparison.Ordinal)
+                || found.StartsWith("WindowsForms10.STATIC.", StringComparison.Ordinal);
         }
 
         private static bool IsDialog(IntPtr window)
@@ -152,10 +158,17 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// ウィンドウの文字列。上限までに応答が無ければ空とする。
+        /// ウィンドウの文字列。システムが控えている文字列をメッセージを送らずに読み、空なら文字列を問い合わせる。
+        /// 問い合わせに上限までに応答が無ければ空とする。
         /// </summary>
         private string Text(IntPtr window)
         {
+            StringBuilder kept = new StringBuilder(MaxTextLength);
+            if (InternalGetWindowText(window, kept, kept.Capacity) > 0)
+            {
+                return kept.ToString();
+            }
+
             StringBuilder text = new StringBuilder(MaxTextLength);
             IntPtr answered;
             IntPtr got = SendMessageTimeout(
@@ -209,5 +222,8 @@ namespace PmxEditorMcp
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern int GetClassName(IntPtr window, StringBuilder text, int count);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern int InternalGetWindowText(IntPtr window, StringBuilder text, int count);
     }
 }
