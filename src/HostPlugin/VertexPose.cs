@@ -270,7 +270,18 @@ namespace PmxEditorMcp
             out Vec position,
             out Vec normal)
         {
-            Vec x = Vec.Of(vertex.Position);
+            return TrySkin(vertex, Vec.Of(vertex.Position), poseOf, out position, out normal);
+        }
+
+        /// <summary>頂点の位置の代わりに rest を静止した位置として変形する。</summary>
+        internal static bool TrySkin(
+            IPXVertex vertex,
+            Vec rest,
+            Func<IPXBone, BonePose> poseOf,
+            out Vec position,
+            out Vec normal)
+        {
+            Vec x = rest;
             Vec n = Vec.Of(vertex.Normal);
             position = x;
             normal = n;

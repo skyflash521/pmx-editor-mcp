@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PEPlugin.Pmx;
+using PEPlugin.SDX;
 using Xunit;
 
 namespace PmxEditorMcp.Tests
@@ -274,6 +275,99 @@ namespace PmxEditorMcp.Tests
                 ComposedEditFixture.Given("boxes", new object[] { 1.0 }));
 
             Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+        }
+
+        [Fact]
+        public void AVertexMorphIsMeasuredWithItsOffsetTimesTheValueWithoutChangingTheModel()
+        {
+            IPXVertex vertex = Vertex(0f, 0f, 0f);
+            Vertex(0f, 1f, 0f);
+            FakeMorph morph = new FakeMorph("足");
+            morph.Offsets.Add(new FakeVertexMorphOffset(vertex) { Offset = new V3(0f, -4f, 0f) });
+            _fixture.Model.Morph.Add(morph);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Find(
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given("morphs", new object[] { Morph(0, 0.5) })));
+
+            Assert.Equal(new object[] { 0f, -2f, 0f }, (object[])value["min"]);
+            Assert.Equal(0f, vertex.Position.Y);
+        }
+
+        [Fact]
+        public void AGroupMorphMovesTheVerticesByItsVertexMorphAndThenByItsBoneMorph()
+        {
+            FakeBone bone = new FakeBone("センター");
+            _fixture.Model.Bone.Add(bone);
+            FakeVertex vertex = new FakeVertex(0f, 1f, 0f) { Bone1 = bone, Weight1 = 1f };
+            _fixture.Model.Vertex.Add(vertex);
+            FakeMorph shape = new FakeMorph("素足頂点");
+            shape.Offsets.Add(new FakeVertexMorphOffset(vertex) { Offset = new V3(1f, 0f, 0f) });
+            FakeMorph place = new FakeMorph("素足位置", MorphKind.Bone);
+            place.Offsets.Add(new FakeBoneMorphOffset(bone)
+            {
+                Translation = new V3(0f, -3f, 0f),
+                Rotation = new Q(0f, 0f, (float)Math.Sqrt(0.5), (float)Math.Sqrt(0.5)),
+            });
+            FakeMorph group = new FakeMorph("素足", MorphKind.Group);
+            group.Offsets.Add(new FakeGroupMorphOffset(shape) { Ratio = 1f });
+            group.Offsets.Add(new FakeGroupMorphOffset(place) { Ratio = 1f });
+            _fixture.Model.Morph.Add(shape);
+            _fixture.Model.Morph.Add(place);
+            _fixture.Model.Morph.Add(group);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Find(
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given("morphs", new object[] { Morph(2, 1.0) })));
+
+            object[] min = (object[])value["min"];
+            Assert.Equal(-1.0, Convert.ToDouble(min[0]), 5);
+            Assert.Equal(-2.0, Convert.ToDouble(min[1]), 5);
+            Assert.Equal(0.0, Convert.ToDouble(min[2]), 5);
+        }
+
+        [Fact]
+        public void AFlipMorphGivesTheMorphItPicksItsRatio()
+        {
+            IPXVertex vertex = Vertex(0f, 0f, 0f);
+            FakeMorph low = new FakeMorph("下");
+            low.Offsets.Add(new FakeVertexMorphOffset(vertex) { Offset = new V3(0f, -1f, 0f) });
+            FakeMorph high = new FakeMorph("上");
+            high.Offsets.Add(new FakeVertexMorphOffset(vertex) { Offset = new V3(0f, 1f, 0f) });
+            FakeMorph flip = new FakeMorph("切替", MorphKind.Flip);
+            flip.Offsets.Add(new FakeGroupMorphOffset(low) { Ratio = 1f });
+            flip.Offsets.Add(new FakeGroupMorphOffset(high) { Ratio = 2f });
+            _fixture.Model.Morph.Add(low);
+            _fixture.Model.Morph.Add(high);
+            _fixture.Model.Morph.Add(flip);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Find(
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given("morphs", new object[] { Morph(1, 0.5), Morph(2, 1.0) })));
+
+            Assert.Equal(new object[] { 0f, 2f, 0f }, (object[])value["min"]);
+        }
+
+        [Fact]
+        public void AMorphOutsideTheModelOrGivenTwiceOrWithoutAFiniteValueIsRefused()
+        {
+            Vertex(0f, 0f, 0f);
+            _fixture.Model.Morph.Add(new FakeMorph("足"));
+
+            Assert.Equal(ToolEnvelope.IndexOutOfRange, ComposedEditFixture.Code(Find(
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given("morphs", new object[] { Morph(1, 1.0) }))));
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(Find(
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given("morphs", new object[] { Morph(0, 1.0), Morph(0, 0.5) }))));
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(Find(
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given("morphs", new object[] { Morph(0, double.NaN) }))));
+        }
+
+        private static IDictionary<string, object> Morph(int index, double value)
+        {
+            return new Dictionary<string, object>(StringComparer.Ordinal) { { "index", index }, { "value", value } };
         }
 
         private IDictionary<string, object> Find(params KeyValuePair<string, object>[] given)

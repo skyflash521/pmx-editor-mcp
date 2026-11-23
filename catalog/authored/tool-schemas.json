@@ -10550,6 +10550,31 @@
               "origin": "hostInput",
               "shape": "boolean",
               "required": false
+            },
+            {
+              "name": "morphs",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "index",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "value",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             }
           ],
           "choices": [

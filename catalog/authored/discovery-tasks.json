@@ -311,6 +311,17 @@
       "tools": [
         "how_to_update"
       ]
+    },
+    {
+      "task": "モーフを当てた後の頂点の位置の範囲を、モデルを変えずに測る",
+      "searches": [
+        [
+          "モーフを当てた後の位置"
+        ]
+      ],
+      "tools": [
+        "model_find_vertex_bounds"
+      ]
     }
   ]
 }
