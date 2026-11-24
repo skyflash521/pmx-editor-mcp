@@ -366,6 +366,18 @@
       "tools": [
         "model_validate_pmx"
       ]
+    },
+    {
+      "task": "PmxView の視点を、中心と X・Y・Z の回転の角度と距離で読み書きする",
+      "searches": [
+        [
+          "カメラの角度"
+        ]
+      ],
+      "tools": [
+        "view_get_camera_angles",
+        "view_set_camera_angles"
+      ]
     }
   ]
 }

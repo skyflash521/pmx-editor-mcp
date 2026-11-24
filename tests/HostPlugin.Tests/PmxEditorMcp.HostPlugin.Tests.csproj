@@ -20,6 +20,7 @@
     <!-- 画像の受け渡しの題材を組み立て、返った画像の形式と大きさを読むため。 -->
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Numerics" />
   </ItemGroup>
 
   <ItemGroup>
