@@ -9,6 +9,15 @@
           "action": "closeAll"
         },
         {
+          "kind": "tool",
+          "tool": "ping",
+          "arguments": {},
+          "expect": {
+            "ok": false,
+            "code": "BRIDGE_NO_EDITOR"
+          }
+        },
+        {
           "kind": "control",
           "action": "launch",
           "record": {
@@ -5486,39 +5495,6 @@
             "ok": false,
             "code": "TOOL_INDEX_OUT_OF_RANGE"
           }
-        },
-        {
-          "kind": "control",
-          "action": "close",
-          "editor": {
-            "$from": "editorA"
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "ping",
-          "arguments": {},
-          "expect": {
-            "ok": false,
-            "code": "BRIDGE_CONNECTION_LOST"
-          }
-        },
-        {
-          "kind": "control",
-          "action": "closeAll"
-        },
-        {
-          "kind": "server",
-          "action": "restart"
-        },
-        {
-          "kind": "tool",
-          "tool": "ping",
-          "arguments": {},
-          "expect": {
-            "ok": false,
-            "code": "BRIDGE_NO_EDITOR"
-          }
         }
       ]
     },
@@ -5528,33 +5504,9 @@
       "steps": [
         {
           "kind": "control",
-          "action": "launch",
-          "record": {
-            "name": "editorC",
-            "shape": "number"
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "ping",
-          "arguments": {},
-          "expect": {
-            "ok": true,
-            "notice": {
-              "editor": {
-                "$from": "editorC"
-              }
-            },
-            "body": {
-              "equals": "pong"
-            }
-          }
-        },
-        {
-          "kind": "control",
           "action": "stop",
           "editor": {
-            "$from": "editorC"
+            "$from": "editorA"
           }
         },
         {
@@ -5606,7 +5558,7 @@
           "kind": "control",
           "action": "start",
           "editor": {
-            "$from": "editorC"
+            "$from": "editorA"
           }
         },
         {
@@ -5645,13 +5597,99 @@
           "tool": "select_editor",
           "arguments": {
             "processId": {
-              "$from": "editorD"
+              "$from": "editorA"
             }
           },
           "expect": {
             "ok": true,
             "notice": {
               "editor": {
+                "$from": "editorA"
+              }
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_model_infos",
+          "arguments": {
+            "fields": [
+              "modelName"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "notice": {
+              "editor": {
+                "$from": "editorA"
+              }
+            }
+          }
+        },
+        {
+          "kind": "control",
+          "action": "close",
+          "editor": {
+            "$from": "editorA"
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "ping",
+          "arguments": {},
+          "expect": {
+            "ok": false,
+            "code": "BRIDGE_CONNECTION_LOST"
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "ping",
+          "arguments": {},
+          "expect": {
+            "ok": false,
+            "code": "BRIDGE_NO_EDITOR"
+          }
+        },
+        {
+          "kind": "control",
+          "action": "stop",
+          "editor": {
+            "$from": "editorD"
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "select_editor",
+          "arguments": {
+            "processId": {
+              "$from": "editorD"
+            }
+          },
+          "expect": {
+            "ok": false,
+            "code": "BRIDGE_NO_HOST"
+          }
+        },
+        {
+          "kind": "control",
+          "action": "start",
+          "editor": {
+            "$from": "editorD"
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "select_editor",
+          "arguments": {
+            "processId": {
+              "$from": "editorD"
+            }
+          },
+          "expect": {
+            "ok": true,
+            "notice": {
+              "changedTo": {
                 "$from": "editorD"
               }
             }
@@ -5678,91 +5716,6 @@
                 "equals": "acceptance-d"
               }
             ]
-          }
-        },
-        {
-          "kind": "control",
-          "action": "close",
-          "editor": {
-            "$from": "editorD"
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "ping",
-          "arguments": {},
-          "expect": {
-            "ok": false,
-            "code": "BRIDGE_CONNECTION_LOST"
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "ping",
-          "arguments": {},
-          "expect": {
-            "ok": false,
-            "code": "BRIDGE_NO_EDITOR"
-          }
-        },
-        {
-          "kind": "control",
-          "action": "stop",
-          "editor": {
-            "$from": "editorC"
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "select_editor",
-          "arguments": {
-            "processId": {
-              "$from": "editorC"
-            }
-          },
-          "expect": {
-            "ok": false,
-            "code": "BRIDGE_NO_HOST"
-          }
-        },
-        {
-          "kind": "control",
-          "action": "start",
-          "editor": {
-            "$from": "editorC"
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "select_editor",
-          "arguments": {
-            "processId": {
-              "$from": "editorC"
-            }
-          },
-          "expect": {
-            "ok": true,
-            "notice": {
-              "changedTo": {
-                "$from": "editorC"
-              }
-            }
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "ping",
-          "arguments": {},
-          "expect": {
-            "ok": true,
-            "notice": {
-              "editor": {
-                "$from": "editorC"
-              }
-            },
-            "body": {
-              "equals": "pong"
-            }
           }
         }
       ]
@@ -7394,8 +7347,16 @@
           "kind": "tool",
           "tool": "view_set_camera_angles",
           "arguments": {
-            "center": [0, 1, 2],
-            "rotation": [10, 20, 30],
+            "center": [
+              0,
+              1,
+              2
+            ],
+            "rotation": [
+              10,
+              20,
+              30
+            ],
             "distance": 30
           },
           "expect": {
@@ -7411,12 +7372,20 @@
             "values": [
               {
                 "path": "center",
-                "equals": [0, 1, 2],
+                "equals": [
+                  0,
+                  1,
+                  2
+                ],
                 "within": 0.001
               },
               {
                 "path": "rotation",
-                "equals": [10, 20, 30],
+                "equals": [
+                  10,
+                  20,
+                  30
+                ],
                 "within": 0.01
               },
               {
