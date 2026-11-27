@@ -5,6 +5,7 @@
     {"tool": "editor_get_screen_structure", "input": "depth", "reads": "integer", "least": 0, "most": 100, "basis": "UiTree.cs が0以上 MaxDepth(100)以下の整数として読む。"},
     {"tool": "editor_get_screen_structure", "input": "offset", "reads": "integer", "least": 0, "most": 2147483647, "basis": "UiTree.cs が ComposedInput.TryNumber で0以上 int の最大値以下の整数として読む。"},
     {"tool": "model_add_semi_standard_bones", "input": "excludeMaterialIndices[]", "reads": "integer", "least": -2147483648, "most": 2147483647, "basis": "ModelAddSemiStandardBones.cs の TryExcluded が PositionInput.TryMany で int の範囲の整数として読む。"},
+    {"tool": "model_add_auto_luminous_morphs", "input": "pmxHandle", "reads": "integer", "least": -9223372036854775808, "most": 9223372036854775807, "basis": "ComposedEdit.cs が long の範囲の整数として読む。"},
     {"tool": "model_add_semi_standard_bones", "input": "pmxHandle", "reads": "integer", "least": -9223372036854775808, "most": 9223372036854775807, "basis": "ComposedEdit.cs が long の範囲の整数として読む。"},
     {"tool": "model_clean_faces", "input": "indices[]", "reads": "integer", "least": -2147483648, "most": 2147483647, "basis": "TargetInput.cs が int の範囲の整数として読む。"},
     {"tool": "model_clean_faces", "input": "pmxHandle", "reads": "integer", "least": -9223372036854775808, "most": 9223372036854775807, "basis": "ComposedEdit.cs が long の範囲の整数として読む。"},

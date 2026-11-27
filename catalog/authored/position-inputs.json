@@ -284,6 +284,7 @@
     {"tool": "editor_find_operation", "input": "offset"},
     {"tool": "editor_get_screen_structure", "input": "depth"},
     {"tool": "editor_get_screen_structure", "input": "offset"},
+    {"tool": "model_add_auto_luminous_morphs", "input": "pmxHandle"},
     {"tool": "model_add_semi_standard_bones", "input": "pmxHandle"},
     {"tool": "model_clean_faces", "input": "pmxHandle"},
     {"tool": "model_compare_shape", "input": "basePmxHandle"},

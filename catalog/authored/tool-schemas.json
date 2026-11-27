@@ -484,6 +484,59 @@
       }
     },
     {
+      "tool": "model_add_auto_luminous_morphs",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "pmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
+              "name": "suppressUndo",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            },
+            {
+              "name": "names",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "shape": "text"
+              },
+              "required": false,
+              "uniqueItems": true
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "added",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "shape": "number"
+            }
+          },
+          {
+            "name": "skipped",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "shape": "text"
+            }
+          }
+        ]
+      }
+    },
+    {
       "tool": "model_add_bodies",
       "branches": [
         {

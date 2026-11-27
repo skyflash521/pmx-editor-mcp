@@ -330,6 +330,11 @@
       "duty": "開いているウィンドウの中の、ファイルへ書くメニュー項目かボタンを1つ押し、そのあとエディタが出す保存のダイアログと確認のダイアログへ答える。window と path は editor_press_item と同じ形で、押せるのは editor_press_item が「このツールで押して行う」と示す部品である。保存のダイアログで書き先を訊く部品では、file に在るフォルダの中の、拡張子の付いたファイルを指す絶対パスを渡す。同じ名前のファイルが在れば置き換える。決まった場所へ書く部品では file を渡さない。confirm に真を渡す。押したあとエディタが出す確認のうち、その部品がふつうに訊くものには、はいで答える。答えた確認のダイアログの本文を、出た順に messages に返す。それ以外のダイアログが出たら、いいえかキャンセルで閉じ、本文を添えて TOOL_OPERATION_FAILED を返す。エディタがファイルを書かなかったとき、書く途中の失敗を画面に出さずに続けたときも TOOL_OPERATION_FAILED を返す。TOOL_OPERATION_FAILED のときは、file と決まった書き先を押す前へ戻す。PmxForm のエクスポートは、保存のダイアログのあとのサイズ調整他のダイアログを、初めの値のまま OK で閉じる。エクスポートで拡張子 .pmx・.pmd のファイルへ書くときは TOOL_NOT_APPLICABLE を返し、session_save_pmx_file・session_save_pmd_file が受け持つ。クリップボードへも書く部品は押さずに TOOL_NOT_APPLICABLE を返し、書かなくする入り切りがあれば名指す。ウィンドウが閉じているときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ。エディタが人の応答を待つ表示を出しているとき、部品がいまは押せないときも TOOL_NOT_APPLICABLE を返す。"
     },
     {
+      "tool": "model_add_auto_luminous_morphs",
+      "branching": false,
+      "duty": "AutoLuminous が表情で発光を制御するのに使うダミーモーフを足す。names に名前を並べ、省くと次の9つすべてを足す: LightUp・LightOff・LightBlink・LightBS・LightUpE・LightDuty・LightMin・LClockUp・LClockDown。並べた順によらずこの順に足す。足すモーフは頂点モーフで、パネルはその他(4)、オフセットは先頭の頂点を動かさないもの1つだけで、表情枠の末尾へ登録する。同じ名前(完全一致)のモーフが既にある名前は足さない。added に足したモーフの位置を、skipped に既にあったので足さなかった名前を返す。頂点の無いモデルでは何も足さず TOOL_NOT_APPLICABLE を返す。"
+    },
+    {
       "tool": "model_add_semi_standard_bones",
       "branching": false,
       "duty": "標準ボーンを持つモデルへ、items に並べた種類の準標準ボーンを足し、親子・付与・ウェイト・剛体を付け替える。種類は upperBody2(上半身2)・waist(腰と腰キャンセル)・groove(グルーブ)・legIkParent(足IK親)・legD(足D・ひざD・足首D・足先EX)・armTwist(腕捩と分割ボーン)・wristTwist(手捩と分割ボーン)・shoulderP(肩Pと肩C)・thumb0(親指０)・dummy(ダミー)・master(全ての親)・viewCenter(操作中心)で、並べた順によらずこの順に足す。元のボーンは名前の完全一致で探す(足ＩＫ・つま先ＩＫ は全角)。左右のある種類は左右それぞれで判定し、足すボーンと同じ名前が既にある側と元のボーンが欠ける側は足さずに、skipped へ item・side(right・left、左右の無い種類は none)・reason(exists・missingBase)・missing(欠けた元のボーンの名前。下半身が親を持たないときは 下半身の親)を返す。excludeMaterialIndices に挙げた材質の面が使う頂点はウェイトを変えない。addToFrames(既定は真)が真なら、腰キャンセル・Dボーン・捩りの分割ボーン・肩C を除く足したボーンを元のボーンと同じ表示枠の隣(足IK親・肩P・親指０ は前)へ入れ、腰とグルーブは元のボーンが Root 枠と表情枠のほかのどの枠にも無ければセンター枠へ入れる。全ての親は Root 枠を自分だけにし、操作中心は addToFrames が真のときだけ Root 枠を自分だけにする。addToFrames が真なら、全ての親と操作中心は、元の先頭ボーンが Root 枠と表情枠のほかのどの枠にも無いときそれをセンター枠の先頭へ入れる。added は足したボーンの位置を小さい順に、changedVertices はウェイトを変えた頂点の数を返す。"
