@@ -156,6 +156,26 @@ namespace PmxEditorMcp.Tests
         }
 
         [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ApplyToNoVerticesIsNotApplicableAndChangesNothing(bool faceless)
+        {
+            Vertices(1);
+            Material("空");
+
+            IDictionary<string, object> envelope = Call(
+                "apply",
+                Given("materialIndices", faceless ? new object[] { 0 } : new object[0]),
+                Given("red", "1+"),
+                Given("morphName", "光"));
+
+            Assert.Equal("TOOL_NOT_APPLICABLE", ComposedEditFixture.Code(envelope));
+            Assert.Equal(0, _fixture.Commits);
+            Assert.Empty(_fixture.Model.Morph);
+            Assert.Equal(0, _fixture.Model.Header.UVACount);
+        }
+
+        [Theory]
         [InlineData(null)]
         [InlineData("set")]
         public void AnOperationThatIsNotApplyOrClearIsRefused(string operation)

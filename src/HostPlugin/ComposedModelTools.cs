@@ -35,6 +35,7 @@ namespace PmxEditorMcp
             ModelEditBones.AddTo(methods, edit, builder);
             ModelAddSemiStandardBones.AddTo(methods, edit, builder);
             ModelAddAutoLuminousMorphs.AddTo(methods, edit, builder);
+            ModelEditAutoLuminous.AddTo(methods, edit, builder);
             ModelCreatePhysics.AddTo(methods, edit, builder);
             ModelEditMorphs.AddTo(methods, edit, builder);
             ModelMorphFromMoved.AddTo(methods, edit, builder);

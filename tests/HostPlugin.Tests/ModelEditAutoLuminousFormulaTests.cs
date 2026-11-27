@@ -182,6 +182,7 @@ namespace PmxEditorMcp.Tests
         [InlineData("pi")]
         [InlineData("1,5")]
         [InlineData("base")]
+        [InlineData("sign(0.0/0)")]
         public void AFormulaThePluginCannotComputeIsRefused(string formula)
         {
             Vertices(1);
