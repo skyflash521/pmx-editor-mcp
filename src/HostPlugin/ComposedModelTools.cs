@@ -45,6 +45,7 @@ namespace PmxEditorMcp
             ModelValidatePmx.AddTo(methods, edit);
             ModelFindReferrers.AddTo(methods, edit);
             ModelFindMaterialVertices.AddTo(methods, edit);
+            ModelFindAutoLuminous.AddTo(methods, edit);
             ModelFindVertexBounds.AddTo(methods, edit);
             ModelFindBoneWeights.AddTo(methods, edit);
             ModelFindSurfaceDistances.AddTo(methods, edit);
