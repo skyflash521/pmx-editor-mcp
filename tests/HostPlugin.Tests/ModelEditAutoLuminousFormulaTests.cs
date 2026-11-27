@@ -198,7 +198,7 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void TheSettingLogOfTheSampleModelGivesTheValuesTheSampleModelHolds()
+        public void TheSettingLogOfAutoLuminous4Sample5GivesTheValuesItsVerticesHold()
         {
             float[][] positions =
             {
