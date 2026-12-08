@@ -505,6 +505,43 @@ namespace PmxEditorMcp.Bridge.Tests
                     .ToArray());
         }
 
+        [Theory]
+        [InlineData("view_capture_image")]
+        [InlineData("view_get_client_image_pmd_view_connector")]
+        [InlineData("view_get_client_image_sub_view_connector")]
+        public void EachImageOfAViewWithoutThePoseNamesTheToolThatTakesThePose(string tool)
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "TransformView で付けただけで形状へ入れていない姿勢は、PmxView の変形同期の間を除き写らない。"
+                    + "その姿勢のまま撮るには motion_get_client_image を使う",
+                descriptions[tool],
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void TheImageOfTheTransformViewTellsHowToLeaveOutTheBonesAndTheHandle()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+            string description = descriptions["motion_get_client_image"];
+
+            Assert.Contains(
+                "ボーンの線は view_update_view_setting_connector に view の transformView と visibleBone の偽を渡して消す。",
+                description,
+                StringComparison.Ordinal);
+            Assert.Contains(
+                "ハンドルは editor_press_item で TransformView のツールバーの「ハンドル表示」(tsOperate/tbOpC1_Handle)を切って消す。",
+                description,
+                StringComparison.Ordinal);
+            Assert.Contains(
+                "視点は motion_set_camera_view で、視野角は view_update_view_setting_connector に view の transformView と perspective を渡して入れる",
+                description,
+                StringComparison.Ordinal);
+        }
+
         [Fact]
         public void EachSourceOfAChildElementCarriesTheNameOfItsKind()
         {
