@@ -378,6 +378,20 @@
         "view_get_camera_angles",
         "view_set_camera_angles"
       ]
+    },
+    {
+      "task": "頂点のエッジ倍率を読み書きし、1から変わった頂点を表示で絞り込み、選ぶ",
+      "searches": [
+        [
+          "エッジ倍率"
+        ]
+      ],
+      "tools": [
+        "model_list_vertices",
+        "model_update_vertices",
+        "view_filter_display",
+        "view_select_related"
+      ]
     }
   ]
 }

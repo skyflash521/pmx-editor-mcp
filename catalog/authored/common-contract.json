@@ -372,7 +372,7 @@
     {
       "tool": "model_edit_auto_luminous",
       "branching": false,
-      "duty": "AutoLuminous の頂点発光を、指した頂点の追加UV1〜3へ設定(apply)または消去(clear)する。頂点は indices・range・ranges・all・selected・materialIndices のどれか1つで指し、materialIndices ではその材質の面が使う頂点を指す。apply は、追加UV1に (0.2, 0.7, 周期, テクスチャモード + 色指定×10)、追加UV2に (red, green, blue, power)、追加UV3に (textureSubtract, phase, popup, 0) を書き、追加UV4は変えない。周期は interval の絶対値で、rectBlink(既定は偽)が真なら矩形波の点滅として負にする。色指定は colorType の rgb が0・hsv が1で、hsv のときは red・green・blue に色相・彩度・明度を渡す。テクスチャモードは textureMode の multiply が0・ignore が1・highlight が2である。既定は rgb と multiply で、1つの面が使う頂点では colorType と textureMode をそろえる。ヘッダの追加UV数が3より少なければ3にする。textureSubtract・popup・q・red・green・blue・power・interval・phase は数式の文字で、省くと0になる。数式は頂点ごとに計算し、変数として X・Y・Z(位置)、NX・NY・NZ(法線)、U・V(UV)、DR・DG・DB・DA(拡散色)、SR・SG・SB(反射色)、SP(反射強度)、AR・AG・AB(環境色)と、q 以外の数式では Q(q の値)を使える。材質の変数は、materialIndices で指したときはその頂点を使う材質(複数あれば、指した材質のうちモデルで後に並ぶもの)の値で、ほかの指し方では DA が1、残りが0である。演算子は優先の高い順に、単項の - ! ~、* / %、+ -、<< >>、< <= > >=、== !=、& And、^ Xor、| Or、&&、|| で、同じ優先のものは左から計算する。関数は abs・sin・cos・tan・acos・asin・atan・atan2・atan2s・sinh・cosh・tanh・round(偶数丸め)・trunc・ceiling・floor・frac・exp・exp2・ln・log・log2・logv・pow・sign・sqrt・max・min・rnd()・pi()・saturate・length(引数1〜3個)・lerp・int である。整数どうしの演算は整数になり、1/2 は0、1.0/2 は0.5である。名前は大文字と小文字を区別せず、小数点は . である。数だけの文字は、その数として読む。morphName を渡すと追加UV2モーフを作り、morphRed・morphGreen・morphBlue・morphPower の数式で求めた変化後の値から、追加UV2へ書いた値を引いた差を頂点ごとのオフセットにする。これらの数式では BASE で追加UV2へ書いた値を使え、省いた成分は変えない。overwriteMorph(既定は真)が真なら、同じ名前の先頭のモーフの種類とオフセットを置き換え、偽なら新しいモーフを足す。新しいモーフはパネルをその他にして、表情枠の末尾へ登録する。数式を読めない・計算できない(知らない名前、引数の数の違い、整数の0除算を含む)とき、書く値が単精度で有限でないときは、モデルを変えずに invalid_argument になり、その入力の名前を伝える。apply で指した頂点が1つも無いときは、モデルを変えずに not_applicable になる。clear は、指した頂点のうち頂点発光のある頂点(model_find_auto_luminous が探す頂点)だけ追加UV1〜3を0にし、追加UV数とモーフは変えない。changed に書いた頂点の数を返し、モーフを作ったときは morphIndex にその位置を、morphOffsets にオフセットの数を返す。"
+      "duty": "AutoLuminous の頂点発光を、指した頂点の追加UV1〜3へ設定(apply)または消去(clear)する。頂点は indices・range・ranges・all・selected・materialIndices のどれか1つで指し、materialIndices ではその材質の面が使う頂点を指す。apply は、追加UV1に (0.2, 0.7, 周期, テクスチャモード + 色指定×10)、追加UV2に (red, green, blue, power)、追加UV3に (textureSubtract, phase, popup, 0) を書き、追加UV4は変えない。周期は interval の絶対値で、rectBlink(既定は偽)が真なら矩形波の点滅として負にする。色指定は colorType の rgb が0・hsv が1で、hsv のときは red・green・blue に色相・彩度・明度を渡す。テクスチャモードは textureMode の multiply が0・ignore が1・highlight が2である。既定は rgb と multiply で、1つの面が使う頂点では colorType と textureMode をそろえる。ヘッダの追加UV数が3より少なければ3にする。textureSubtract・popup・q・red・green・blue・power・interval・phase は数式の文字で、省くと0になる。数式は頂点ごとに計算し、変数として X・Y・Z(位置)、NX・NY・NZ(法線)、U・V(UV)、DR・DG・DB・DA(拡散色)、SR・SG・SB(反射色)、SP(反射強度)、AR・AG・AB(環境色)と、q 以外の数式では Q(q の値)を使える。材質の変数は、materialIndices で指したときはその頂点を使う材質(複数あれば、指した材質のうちモデルで後に並ぶもの)の値で、ほかの指し方では DA が1、残りが0である。演算子は優先の高い順に、単項の - ! ~、* / %、+ -、<< >>、< <= > >=、== !=、& And、^ Xor、| Or、&&、|| で、同じ優先のものは左から計算する。関数は abs・sin・cos・tan・acos・asin・atan・atan2・atan2s・sinh・cosh・tanh・round(偶数丸め)・trunc・ceiling・floor・frac・exp・exp2・ln・log・log2・logv・pow・sign・sqrt・max・min・rnd()・pi()・saturate・length(引数1〜3個)・lerp・int である。整数どうしの演算は整数になり、1/2 は0、1.0/2 は0.5である。名前は大文字と小文字を区別せず、小数点は . である。数だけの文字は、その数として読む。morphName を渡すと追加UV2モーフを作り、morphRed・morphGreen・morphBlue・morphPower の数式で求めた変化後の値から、追加UV2へ書いた値を引いた差を頂点ごとのオフセットにする。これらの数式では BASE で追加UV2へ書いた値を使え、省いた成分は変えない。overwriteMorph(既定は真)が真なら、同じ名前の先頭のモーフのモーフ種類とオフセットを置き換え、偽なら新しいモーフを足す。新しいモーフはパネルをその他にして、表情枠の末尾へ登録する。数式を読めない・計算できない(知らない名前、引数の数の違い、整数の0除算を含む)とき、書く値が単精度で有限でないときは、モデルを変えずに invalid_argument になり、その入力の名前を伝える。apply で指した頂点が1つも無いときは、モデルを変えずに not_applicable になる。clear は、指した頂点のうち頂点発光のある頂点(model_find_auto_luminous が探す頂点)だけ追加UV1〜3を0にし、追加UV数とモーフは変えない。changed に書いた頂点の数を返し、モーフを作ったときは morphIndex にその位置を、morphOffsets にオフセットの数を返す。"
     },
     {
       "tool": "model_edit_bones",
@@ -537,7 +537,7 @@
     {
       "tool": "motion_get_vmd_camera_view",
       "branching": false,
-      "duty": "VMD のカメラを、フレームごとに読む。vmd に VMD のハンドルを、frames にフレームの番号を渡す。frames の並びのまま、cameras に、フレーム frame・視点の位置 position・注視点 target・上の向き upVector・視野角 fov(度)を返す。position・target・upVector は3つの数の並びで、PMXエディタの VME がカメラの結果として返すのと同じ値である。キーとキーの間のフレームは、キーの補間曲線で補間した値になる。vmd に使えないハンドルを渡したとき、VMD でないハンドルを渡したときは TOOL_INVALID_HANDLE を、VMD にカメラのキーが無いときは TOOL_NOT_APPLICABLE を、frames が多くて返す値が応答の枠に収まらないときは TOOL_RESPONSE_TOO_LARGE を返す。最後のキーより後のフレームは、最後のキーの値になる。motion_set_vmd_vme は、PMX から初期化した VME では VMD のキーを登録しない。カメラの視点は VME を通さずにこのツールで読む。"
+      "duty": "VMD のカメラを、フレームごとに読む。vmd に VMD のハンドルを、frames にフレームの番号を渡す。frames の並びのまま、cameras に、フレーム frame・視点位置 position・注視点 target・上の向き upVector・視野角 fov(度)を返す。position・target・upVector は3つの数の並びで、PMXエディタの VME がカメラの結果として返すのと同じ値である。キーとキーの間のフレームは、キーの補間曲線で補間した値になる。vmd に使えないハンドルを渡したとき、VMD でないハンドルを渡したときは TOOL_INVALID_HANDLE を、VMD にカメラのキーが無いときは TOOL_NOT_APPLICABLE を、frames が多くて返す値が応答の枠に収まらないときは TOOL_RESPONSE_TOO_LARGE を返す。最後のキーより後のフレームは、最後のキーの値になる。motion_set_vmd_vme は、PMX から初期化した VME では VMD のキーを登録しない。カメラの視点は VME を通さずにこのツールで読む。"
     },
     {
       "tool": "motion_rotate_bone_about_axis",
@@ -547,7 +547,7 @@
     {
       "tool": "motion_set_camera_view",
       "branching": false,
-      "duty": "TransformView の視点を動かす。position に視点の位置を、target に見る先を、upVector に上の向きを、それぞれ渡す。PMXView の視点をいったんそこへ入れ、PMXView の表示メニューのカメラ同期で TransformView へ写してから、PMXView の視点と同期の入り切りを呼び出しの前へ戻す。同期で写し、SubView の視点も同じ位置へ動く。TransformView か SubView のカメラをロックしていると、その視点は動かない。PMXView が4画面モードのとき、カメラ同期の項目がいまは押せないときは TOOL_NOT_APPLICABLE を返す。撮るには続けて motion_get_client_image を呼ぶ。成功したときは何も返さない。"
+      "duty": "TransformView の視点を動かす。position に視点位置を、target に見る先を、upVector に上の向きを、それぞれ渡す。PMXView の視点をいったんそこへ入れ、PMXView の表示メニューのカメラ同期で TransformView へ写してから、PMXView の視点と同期の入り切りを呼び出しの前へ戻す。同期で写し、SubView の視点も同じ位置へ動く。TransformView か SubView のカメラをロックしていると、その視点は動かない。PMXView が4画面モードのとき、カメラ同期の項目がいまは押せないときは TOOL_NOT_APPLICABLE を返す。撮るには続けて motion_get_client_image を呼ぶ。成功したときは何も返さない。"
     },
     {
       "tool": "motion_set_transform_view_frame",
@@ -572,7 +572,7 @@
     {
       "tool": "session_select_lists_from_view",
       "branching": false,
-      "duty": "画面の選択を、リストの選択へ写す。material は選んだ面を持つ材質を材質のリストで選び、bone は選んだボーンのうち先頭をボーンのリストで選ぶ。ボーンのリストは1つしか選べない。画面でその種類を1つも選んでいなければ、リストの選択も空にする。selected に写した要素の数を返す。"
+      "duty": "画面の選択を、リストの選択へ写す。material は選んだ面を持つ材質を材質リストで選び、bone は選んだボーンのうち先頭をボーンリストで選ぶ。ボーンリストは1つしか選べない。画面でその種類を1つも選んでいなければ、リストの選択も空にする。selected に写した要素の数を返す。"
     },
     {
       "tool": "session_update_all_lists",
@@ -582,7 +582,7 @@
     {
       "tool": "view_capture_image",
       "branching": false,
-      "duty": "PmxViewの画像を撮る。position に視点の位置を、target に見る先を、upVector に上の向きを、それぞれ渡すと、撮る前に視点をそこへ入れて描き直し、撮ったあとは呼び出しの前の視点へ戻して描き直す。3つのうち一部だけを渡すと受け付けない。どれも渡さなければ、いまの視点のまま撮る。perspective に視野角(度)を渡すと、撮る間だけ視野角をそこへ入れ、撮ったあとは元の視野角へ戻す。視点の3つとは独立に渡せる。ニアクリップ面は、PmxViewの表示設定のZ範囲の手前の値(既定は1)の距離にあり、このツールはその値を変えない。小さな部品を大きく写すには、視点をその距離より離したまま perspective を小さくして視野角を絞る。エディタが画像を撮れなかったときは TOOL_OPERATION_FAILED を返す。値は画像そのもので、ブリッジがMCPの画像として返す。"
+      "duty": "PmxViewの画像を撮る。position に視点位置を、target に見る先を、upVector に上の向きを、それぞれ渡すと、撮る前に視点をそこへ入れて描き直し、撮ったあとは呼び出しの前の視点へ戻して描き直す。3つのうち一部だけを渡すと受け付けない。どれも渡さなければ、いまの視点のまま撮る。perspective に視野角(度)を渡すと、撮る間だけ視野角をそこへ入れ、撮ったあとは元の視野角へ戻す。視点の3つとは独立に渡せる。ニアクリップ面は、PmxViewの表示設定のZ範囲の手前の値(既定は1)の距離にあり、このツールはその値を変えない。小さな部品を大きく写すには、視点をその距離より離したまま perspective を小さくして視野角を絞る。エディタが画像を撮れなかったときは TOOL_OPERATION_FAILED を返す。値は画像そのもので、ブリッジがMCPの画像として返す。"
     },
     {
       "tool": "view_clear_vmd_view",
@@ -592,7 +592,7 @@
     {
       "tool": "view_filter_display",
       "branching": false,
-      "duty": "画面の絞込みの表示を、画面の選択から決める。materialsFromVertices は画面で選んでいる頂点を使う材質だけを表示に残し、materialsFromFaces は画面で選んでいる面を持つ材質だけを残す。excludeMaterialsFromFaces は、いま表示している材質からその面を持つ材質を外す。verticesByEdgeScale はエッジの倍率が1でない頂点だけを絞込みの表示に出す。面の位置はモデル全体の通し番号で、材質の区切りをまたいで数える。shown に表示へ残した数を返す。"
+      "duty": "画面の絞込みの表示を、画面の選択から決める。materialsFromVertices は画面で選んでいる頂点を使う材質だけを表示に残し、materialsFromFaces は画面で選んでいる面を持つ材質だけを残す。excludeMaterialsFromFaces は、いま表示している材質からその面を持つ材質を外す。verticesByEdgeScale はエッジ倍率が1でない頂点だけを絞込みの表示に出す。面の位置はモデル全体の通し番号で、材質の区切りをまたいで数える。shown に表示へ残した数を返す。"
     },
     {
       "tool": "view_get_camera_angles",
@@ -632,7 +632,7 @@
     {
       "tool": "view_select_related",
       "branching": false,
-      "duty": "画面の選択を、関連する要素で選び直す。verticesToFaces は頂点から面へ、角の頂点がすべて選ばれている面を選ぶ。facesToVertices は面から頂点へ、その面が使う頂点を選ぶ。expandAdjacentFaces は面から面へ、選んだ面と辺でつながる一続きの面の表示中のものを選ぶ。materialToFaces は選択を読まず、materialIndices か materialSelected で指した材質の面を、materialToVertices はその面が使う頂点を選ぶ。verticesToMaterials は頂点から面へ、その頂点を使う材質の面を選ぶ。facesToMaterials は面から面へ、その面を持つ材質の面を選ぶ。excludeFacesMaterials は面から面へ、それ以外の材質の面を選ぶ。unusedVertices はどの面にも使われていない頂点を、edgeScaleChangedVertices はエッジの倍率が1でない頂点を、選択を読まずに選ぶ。bonesToWeightedVertices はボーンから頂点へ、そのボーンに0でないウェイトが乗る頂点を選ぶ。uvRegionVertices は選択を読まず、minU・maxU・minV・maxV で指したUVの範囲に入る頂点を選ぶ。端の値は範囲に入り、UVを持たない頂点は入らない。materialIndices を添えると、その材質の面が使う頂点だけへ絞る。maxU は minU 以上、maxV は minV 以上でなければ受け付けない。materialIndices と materialSelected は material で始まる2つと uvRegionVertices、UVの範囲の4つは uvRegionVertices のときだけ渡す。読んだ選択は既定で残り、releaseSource に真を渡すと空になる。選択を読まない操作と、読む種類と選び直す種類が同じ操作では何も起きない。選び直した種類を kind に、選んだ要素の数を selected に返す。mode は選んだ結果の入れ方で、replace(既定)は置き換え、add は加え、subtract は除き、intersect は重なりだけを残す。"
+      "duty": "画面の選択を、関連する要素で選び直す。verticesToFaces は頂点から面へ、角の頂点がすべて選ばれている面を選ぶ。facesToVertices は面から頂点へ、その面が使う頂点を選ぶ。expandAdjacentFaces は面から面へ、選んだ面と辺でつながる一続きの面の表示中のものを選ぶ。materialToFaces は選択を読まず、materialIndices か materialSelected で指した材質の面を、materialToVertices はその面が使う頂点を選ぶ。verticesToMaterials は頂点から面へ、その頂点を使う材質の面を選ぶ。facesToMaterials は面から面へ、その面を持つ材質の面を選ぶ。excludeFacesMaterials は面から面へ、それ以外の材質の面を選ぶ。unusedVertices はどの面にも使われていない頂点を、edgeScaleChangedVertices はエッジ倍率が1でない頂点を、選択を読まずに選ぶ。bonesToWeightedVertices はボーンから頂点へ、そのボーンに0でないウェイトが乗る頂点を選ぶ。uvRegionVertices は選択を読まず、minU・maxU・minV・maxV で指したUVの範囲に入る頂点を選ぶ。端の値は範囲に入り、UVを持たない頂点は入らない。materialIndices を添えると、その材質の面が使う頂点だけへ絞る。maxU は minU 以上、maxV は minV 以上でなければ受け付けない。materialIndices と materialSelected は material で始まる2つと uvRegionVertices、UVの範囲の4つは uvRegionVertices のときだけ渡す。読んだ選択は既定で残り、releaseSource に真を渡すと空になる。選択を読まない操作と、読む種類と選び直す種類が同じ操作では何も起きない。選び直した種類を kind に、選んだ要素の数を selected に返す。mode は選んだ結果の入れ方で、replace(既定)は置き換え、add は加え、subtract は除き、intersect は重なりだけを残す。"
     },
     {
       "tool": "view_set_camera_angles",
