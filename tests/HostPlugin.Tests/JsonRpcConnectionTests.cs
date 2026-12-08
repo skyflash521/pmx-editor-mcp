@@ -83,6 +83,47 @@ namespace PmxEditorMcp.Tests
             Assert.False(undo.HasLeftover, "接続が終わっても止まったまま残っている。");
         }
 
+        [Fact]
+        public void TheStepLeftForAfterTheAnswerRunsOnceTheAnswerIsWritten()
+        {
+            List<int> writtenBefore = new List<int>();
+            ExchangeStream stream = new ExchangeStream(Lines(new[] { Handshake(), Request(2, "probe") }));
+            McpMethodTable methods = new McpMethodTable();
+            methods.Add("probe", context =>
+            {
+                context.AfterResponse = () => writtenBefore.Add(stream.MessageCount);
+                return null;
+            });
+
+            using (stream)
+            {
+                CreateConnection(methods).Handle(stream, new InlineInvoker());
+            }
+
+            Assert.Equal(new[] { 2 }, writtenBefore);
+        }
+
+        [Fact]
+        public void TheStepLeftForAfterTheAnswerDoesNotRunWhenTheAnswerCannotBeWritten()
+        {
+            bool ran = false;
+            ExchangeStream stream = new ExchangeStream(Lines(new[] { Handshake(), Request(2, "probe") }));
+            stream.FailWritesAfter(1);
+            McpMethodTable methods = new McpMethodTable();
+            methods.Add("probe", context =>
+            {
+                context.AfterResponse = () => ran = true;
+                return null;
+            });
+
+            using (stream)
+            {
+                Assert.ThrowsAny<IOException>(() => CreateConnection(methods).Handle(stream, new InlineInvoker()));
+            }
+
+            Assert.False(ran);
+        }
+
         /// <summary>初めの何回かは戻せない相手。止めたまま残る様子を作るのに使う。</summary>
         private sealed class StubUndoLock : IUndoLock
         {

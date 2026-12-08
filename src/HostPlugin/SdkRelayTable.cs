@@ -128,6 +128,43 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
+        /// 行キーの指すメンバーを、呼ぶ前から拒むと分かっているか。拒むときは真で、
+        /// <paramref name="refusal"/> がその理由。
+        /// </summary>
+        public bool Refuses(string rowKey, out SdkRelayRefusal refusal)
+        {
+            if (rowKey == null)
+            {
+                throw new ArgumentNullException(nameof(rowKey));
+            }
+
+            if (_unresolved.Contains(rowKey))
+            {
+                refusal = SdkRelayRefusal.Unresolved;
+                return true;
+            }
+
+            lock (_gate)
+            {
+                if (_disabled.Contains(rowKey))
+                {
+                    refusal = SdkRelayRefusal.Disabled;
+                    return true;
+                }
+            }
+
+            if (!_calls.ContainsKey(rowKey))
+            {
+                refusal = SdkRelayRefusal.Unknown;
+                return true;
+            }
+
+            refusal = SdkRelayRefusal.None;
+
+            return false;
+        }
+
+        /// <summary>
         /// 行キーの指すメンバーを呼ぶ。拒否したときは偽で、<paramref name="refusal"/> がその理由。
         /// 呼び出しが型かメンバーの解決の失敗で落ちた行は、以後無効にする。
         /// </summary>
@@ -145,27 +182,12 @@ namespace PmxEditorMcp
 
             result = null;
 
-            if (_unresolved.Contains(rowKey))
+            if (Refuses(rowKey, out refusal))
             {
-                refusal = SdkRelayRefusal.Unresolved;
                 return false;
             }
 
-            lock (_gate)
-            {
-                if (_disabled.Contains(rowKey))
-                {
-                    refusal = SdkRelayRefusal.Disabled;
-                    return false;
-                }
-            }
-
-            SdkCall call;
-            if (!_calls.TryGetValue(rowKey, out call))
-            {
-                refusal = SdkRelayRefusal.Unknown;
-                return false;
-            }
+            SdkCall call = _calls[rowKey];
 
             try
             {

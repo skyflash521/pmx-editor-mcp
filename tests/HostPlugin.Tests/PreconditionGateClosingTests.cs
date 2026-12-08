@@ -49,19 +49,28 @@ namespace PmxEditorMcp.Tests
         public void ClosingWithSomethingToRedoIsRefused(int redoable)
         {
             FormDouble form = new FormDouble { UndoCount = 0, RedoCount = redoable };
+            McpMethodContext context;
 
-            IDictionary<string, object> envelope = Call(form);
+            IDictionary<string, object> envelope = Call(form, out context);
 
             Assert.True(form.Closed == 0, "エディタが確認のダイアログを出しうる状態で閉じた。");
             Assert.Equal(ToolEnvelope.NotApplicable, Code(envelope));
+            Assert.Null(context.AfterResponse);
         }
 
         [Fact]
-        public void ClosingWithNoHistoryCloses()
+        public void ClosingWithNoHistoryClosesOnceTheAnswerIsWritten()
         {
             FormDouble form = new FormDouble { UndoCount = 0, RedoCount = 0 };
+            McpMethodContext context;
 
-            Call(form);
+            IDictionary<string, object> envelope = Call(form, out context);
+
+            Assert.True((bool)envelope["ok"]);
+            Assert.Equal(0, form.Closed);
+            Assert.NotNull(context.AfterResponse);
+
+            context.AfterResponse();
 
             Assert.Equal(1, form.Closed);
         }
@@ -70,11 +79,26 @@ namespace PmxEditorMcp.Tests
         public void ClosingWithSomethingToUndoIsRefused()
         {
             FormDouble form = new FormDouble { UndoCount = 2, RedoCount = 0 };
+            McpMethodContext context;
 
-            IDictionary<string, object> envelope = Call(form);
+            IDictionary<string, object> envelope = Call(form, out context);
 
             Assert.Equal(0, form.Closed);
             Assert.Equal(ToolEnvelope.NotApplicable, Code(envelope));
+            Assert.Null(context.AfterResponse);
+        }
+
+        [Fact]
+        public void ClosingIsDroppedWhenSomethingToUndoAppearsAfterTheAnswer()
+        {
+            FormDouble form = new FormDouble { UndoCount = 0, RedoCount = 0 };
+            McpMethodContext context;
+            Call(form, out context);
+
+            form.UndoCount = 1;
+            context.AfterResponse();
+
+            Assert.Equal(0, form.Closed);
         }
 
         private static string Code(IDictionary<string, object> envelope)
@@ -84,7 +108,7 @@ namespace PmxEditorMcp.Tests
             return (string)((IDictionary<string, object>)envelope["error"])["code"];
         }
 
-        private IDictionary<string, object> Call(FormDouble form)
+        private IDictionary<string, object> Call(FormDouble form, out McpMethodContext context)
         {
             IPEFormConnector connector = form.Connector;
             SdkRelayTable relay = GeneratedSdkRelay.Create();
@@ -127,12 +151,14 @@ namespace PmxEditorMcp.Tests
             McpMethod method;
             Assert.True(methods.TryGet(ToolName, out method), "登録されていないツール: " + ToolName);
 
-            return (IDictionary<string, object>)method(new McpMethodContext(
+            context = new McpMethodContext(
                 new Dictionary<string, object>(StringComparer.Ordinal) { { ToolDispatch.ConfirmName, true } },
                 new InlineInvoker(),
                 100000,
                 new HandleLedger(_log, new HandleIdIssuer()),
-                new EventQueue(new EventSequenceIssuer())));
+                new EventQueue(new EventSequenceIssuer()));
+
+            return (IDictionary<string, object>)method(context);
         }
 
         private sealed class FormDouble : RealProxy

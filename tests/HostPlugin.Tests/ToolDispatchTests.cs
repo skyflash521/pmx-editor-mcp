@@ -49,6 +49,8 @@ namespace PmxEditorMcp.Tests
 
         private const string RedoCountKey = "Sdk.Form.RedoCount()";
 
+        private const string CloseKey = "Sdk.Form.Close()";
+
         private const string BumpKey = "Sdk.Form.Bump()";
 
         private const string PickedKey = "Sdk.Form.Picked()";
@@ -550,6 +552,57 @@ namespace PmxEditorMcp.Tests
 
             Assert.True((bool)envelope["ok"]);
             Assert.Equal("a.pmx", _target.Saved);
+        }
+
+        [Fact]
+        public void ClosingTheEditorIsLeftForAfterTheAnswerIsWritten()
+        {
+            McpMethodContext context = new McpMethodContext(
+                Arguments("confirm", true), new InlineInvoker(), 100000, Ledger(), Events());
+
+            IDictionary<string, object> envelope = (IDictionary<string, object>)Method("session_close")(context);
+
+            Assert.True(ToolEnvelope.Succeeded(envelope));
+            Assert.Equal(0, _target.Closed);
+            Assert.NotNull(context.AfterResponse);
+
+            context.AfterResponse();
+
+            Assert.Equal(1, _target.Closed);
+        }
+
+        [Fact]
+        public void ClosingTheEditorIsNotLeftForAfterTheAnswerWhenTheUiThreadReportsItStalled()
+        {
+            McpMethodContext context = new McpMethodContext(
+                Arguments("confirm", true), new RunThenStalledInvoker(), 100000, Ledger(), Events());
+
+            IDictionary<string, object> envelope = (IDictionary<string, object>)Method("session_close")(context);
+
+            Assert.False(ToolEnvelope.Succeeded(envelope));
+            Assert.Null(context.AfterResponse);
+        }
+
+        private sealed class RunThenStalledInvoker : IUiInvoker
+        {
+            public UiInvocation TryInvokeOnUi(Action action)
+            {
+                action();
+                return UiInvocation.Blocked("確認の表示が出ている。");
+            }
+        }
+
+        [Fact]
+        public void ClosingTheEditorThroughAMemberTheRelayRefusesIsRefusedBeforeTheAnswer()
+        {
+            McpMethodContext context = new McpMethodContext(
+                Arguments("confirm", true), new InlineInvoker(), 100000, Ledger(), Events());
+
+            IDictionary<string, object> envelope =
+                (IDictionary<string, object>)Method("session_close_unresolved")(context);
+
+            Assert.Equal(ToolEnvelope.NotApplicable, Code(envelope));
+            Assert.Null(context.AfterResponse);
         }
 
         [Fact]
@@ -2248,6 +2301,14 @@ namespace PmxEditorMcp.Tests
                     { CountKey, (target, arguments) => ((Target)target).Count },
                     { RedoCountKey, (target, arguments) => ((Target)target).RedoCount },
                     {
+                        CloseKey,
+                        (target, arguments) =>
+                        {
+                            ((Target)target).Closed++;
+                            return null;
+                        }
+                    },
+                    {
                         SetNamesKey,
                         (target, arguments) =>
                         {
@@ -2771,6 +2832,28 @@ namespace PmxEditorMcp.Tests
                         typeof(System.Drawing.Bitmap))
                 },
                 {
+                    "session_close",
+                    new ToolCall(
+                        CloseKey,
+                        Direct(),
+                        ToolAccess.Whole(),
+                        DangerKind.Shutdown,
+                        new ToolArgument[0],
+                        new ToolArgument[0],
+                        null)
+                },
+                {
+                    "session_close_unresolved",
+                    new ToolCall(
+                        LostKey,
+                        Direct(),
+                        ToolAccess.Whole(),
+                        DangerKind.Shutdown,
+                        new ToolArgument[0],
+                        new ToolArgument[0],
+                        null)
+                },
+                {
                     "session_save",
                     new ToolCall(
                         SaveKey,
@@ -3245,6 +3328,8 @@ namespace PmxEditorMcp.Tests
             public int Count { get; set; }
 
             public int RedoCount { get; set; }
+
+            public int Closed { get; set; }
 
             public string SizeText { get; set; } = "0";
 

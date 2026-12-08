@@ -1064,6 +1064,7 @@ namespace PmxEditorMcp
             EditStage stage = EditStage.BeforeCommit;
             Exception failure;
             UiInvocation unavailable;
+            Action shutdown = null;
             if (!Run(context, () =>
             {
                 PmxTarget target;
@@ -1098,6 +1099,31 @@ namespace PmxEditorMcp
                 }
 
                 called = column[0].Item;
+                if (call.Danger == DangerKind.Shutdown)
+                {
+                    SdkRelayRefusal known;
+                    if (_relay.Refuses(call.RowKey, out known))
+                    {
+                        refused = Refusal.Of(call.RowKey, known);
+
+                        return;
+                    }
+
+                    object receiver = called;
+                    shutdown = ShuttingDown(
+                        context.Ui,
+                        call.RowKey,
+                        receiver,
+                        arguments,
+                        () =>
+                        {
+                            Refusal changed;
+                            return TryMet(context, precondition, receiver, out changed);
+                        });
+
+                    return;
+                }
+
                 stage = Changing(call.Receiver, target);
                 PmxTarget before = null;
                 if (measures && !TryCurrent(context, out before, out refused))
@@ -1225,6 +1251,7 @@ namespace PmxEditorMcp
                 return refused.Envelope;
             }
 
+            context.AfterResponse = shutdown;
             if (call.Outputs.Count != 0)
             {
                 return Written(call, result);
@@ -1272,6 +1299,41 @@ namespace PmxEditorMcp
             {
                 DrawnImages.Release(call.RowKey, result);
             }
+        }
+
+        /// <summary>
+        /// エディタを終える呼び出し。エディタは終わる途中でこのプラグインを片付け、応答を書き出す先の
+        /// 接続も閉じる。
+        /// </summary>
+        private Action ShuttingDown(
+            IUiInvoker ui, string rowKey, object receiver, object[] arguments, Func<bool> stillMet)
+        {
+            return () =>
+            {
+                UiInvocation ran = ui.TryInvokeOnUi(() =>
+                {
+                    if (!stillMet())
+                    {
+                        _log.Write("応答のあとに前提条件が崩れたので、エディタを終えなかった: " + rowKey);
+                        return;
+                    }
+
+                    object value;
+                    SdkRelayRefusal refusal;
+                    if (!_relay.TryInvoke(rowKey, receiver, arguments, out value, out refusal))
+                    {
+                        _log.Write("エディタを終える呼び出しを中継できなかった: " + rowKey + "(" + refusal + ")");
+                    }
+                });
+                if (!ran.DidStart)
+                {
+                    _log.Write("エディタを終える呼び出しをUIスレッドへ渡せなかった: " + rowKey);
+                }
+                else if (!ran.DidRun)
+                {
+                    _log.Write("エディタを終える呼び出しは、UIスレッドが進まず終わりを確かめられなかった: " + rowKey);
+                }
+            };
         }
 
         private static int Most(McpMethodContext context)

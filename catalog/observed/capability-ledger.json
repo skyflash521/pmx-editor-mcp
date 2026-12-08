@@ -52,7 +52,7 @@
       "target": "IPEFormConnector.Close",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "契約注記: 危険操作(エディタ終了)。該当は Close()。呼び出しには確認が要る"
+      "remarks": "契約注記: 危険操作(エディタ終了)。該当は Close()。呼び出しには確認が要る。成功は終了を求めたことだけを表す。閉じたかは list_editors で確かめる"
     },
     {
       "id": "CAP-007",
