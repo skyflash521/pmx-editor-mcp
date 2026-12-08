@@ -145,6 +145,16 @@ namespace PmxEditorMcp
                         ToolEnvelope.InvalidArgument, FileName + " は在るフォルダの中のファイルを指す: " + file);
                 }
 
+                string normalized = FullPath(file);
+                if (normalized == null || Path.GetExtension(normalized).Length <= 1)
+                {
+                    return ComposedEditResult.Refuse(
+                        ToolEnvelope.InvalidArgument,
+                        "この項目は書き先を訊くので、" + FileName + " に拡張子の付いたファイルの絶対パスを与える。");
+                }
+
+                file = normalized;
+
                 string instead;
                 if (item.SdkToolsByExtension.TryGetValue(Path.GetExtension(file), out instead))
                 {
@@ -339,6 +349,27 @@ namespace PmxEditorMcp
         private static string Listed(IList<string> lines, int beyond)
         {
             return string.Join(" / ", lines) + (beyond == 0 ? "" : " / ほか" + beyond + "件");
+        }
+
+        private static string FullPath(string path)
+        {
+            try
+            {
+                string full = Path.GetFullPath(path);
+                return full.IndexOf(Path.AltDirectorySeparatorChar) >= 0 ? null : full;
+            }
+            catch (ArgumentException)
+            {
+                return null;
+            }
+            catch (NotSupportedException)
+            {
+                return null;
+            }
+            catch (PathTooLongException)
+            {
+                return null;
+            }
         }
 
         private static bool IsFullyQualified(string path)

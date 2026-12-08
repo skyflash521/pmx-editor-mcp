@@ -334,6 +334,7 @@ namespace PmxEditorMcp.Tests
         [Theory]
         [InlineData("書き出し.pmx", "session_save_pmx_file")]
         [InlineData("書き出し.PMD", "session_save_pmd_file")]
+        [InlineData("書き出し.pmx ", "session_save_pmx_file")]
         public void AnExportThatTheSdkCanWriteIsRefusedAndTheToolIsNamed(string name, string tool)
         {
             using (Folder folder = new Folder())
@@ -564,6 +565,27 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void AFileGivenWithForwardSlashesIsWrittenWhereItPoints()
+        {
+            using (Folder folder = new Folder())
+            {
+                string path = folder.Path("設定.xml");
+                OnSta(() =>
+                {
+                    using (ComposedScreenFixture fixture = new ComposedScreenFixture())
+                    using (Screen screen = new Screen(fixture))
+                    {
+                        ComposedScreenFixture.Value(Call(fixture, SaveAs, path.Replace('\\', '/'), true));
+
+                        Assert.Equal(new[] { path }, screen.Chosen);
+                    }
+                });
+
+                Assert.Equal(Screen.Written, File.ReadAllText(path));
+            }
+        }
+
+        [Fact]
         public void TheSaveDialogIsAnsweredWithoutShowingOnTheScreen()
         {
             using (Folder folder = new Folder())
@@ -698,6 +720,18 @@ namespace PmxEditorMcp.Tests
                         Assert.Equal(
                             ToolEnvelope.InvalidArgument,
                             ComposedScreenFixture.Code(Call(fixture, SaveAs, folder.Path("設定"), true)));
+                        Assert.Equal(
+                            ToolEnvelope.InvalidArgument,
+                            ComposedScreenFixture.Code(Call(fixture, SaveAs, folder.Path("設:定.xml"), true)));
+                        Assert.Equal(
+                            ToolEnvelope.InvalidArgument,
+                            ComposedScreenFixture.Code(Call(fixture, SaveAs, folder.Path("設定.xml."), true)));
+                        Assert.Equal(
+                            ToolEnvelope.InvalidArgument,
+                            ComposedScreenFixture.Code(Call(fixture, SaveAs, folder.Path("設定. "), true)));
+                        Assert.Equal(
+                            ToolEnvelope.InvalidArgument,
+                            ComposedScreenFixture.Code(Call(fixture, SaveAs, @"\\?\" + folder.Root + "/設定.xml", true)));
                         Assert.Equal(
                             ToolEnvelope.InvalidArgument,
                             ComposedScreenFixture.Code(Call(fixture, SaveDefault, folder.Path("設定.xml"), true)));
