@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using PEPlugin.Pmx;
 
 namespace PmxEditorMcp
 {
@@ -43,7 +44,7 @@ namespace PmxEditorMcp
                 { "PmxViewForm.TransMorphSlider|menuStrip1/MenuItem_Edit/MenuItem_SaveGroup", SavingItem.Asking() },
                 { "PmxViewForm.TransSendView|btnSend", SavingItem.Fixed() },
                 { "PmxViewForm.TransSlider|menuStrip1/MenuItem_File/MenuItem_Save", SavingItem.Asking() },
-                { "PmxViewForm.TransformView|menuStrip1/MenuItem_Edit/MenuItem_Vpd/MenuItem_Vpd_Save", SavingItem.Asking(1) },
+                { "PmxViewForm.TransformView|menuStrip1/MenuItem_Edit/MenuItem_Vpd/MenuItem_Vpd_Save", SavingItem.Asking(1).AtModelFolder() },
                 { "PmxViewForm.UVSkinTexForm|btnCreate", SavingItem.Asking() },
                 { "PmxViewForm.VmdListView|menuStrip1/MenuItem_File/MenuItem_SaveList", SavingItem.Fixed(2).At("VMDリスト.txt") },
                 { "PmxViewForm.VmdListView|menuStrip1/MenuItem_File/MenuItem_SaveAs", SavingItem.Asking(1) },
@@ -85,7 +86,7 @@ namespace PmxEditorMcp
                     new List<string> { UiPressItem.WindowName, UiPressItem.PathName, FileName, ToolDispatch.ConfirmName },
                     ScreenNeeds.None,
                     ScreenRefreshKind.None,
-                    (context, parts) => Run(context, forms)));
+                    (context, parts) => Run(context, screen, forms)));
         }
 
         /// <summary>このツールで押す項目の、ウィンドウの型の完全名と項目までの名前の並びを縦棒で繋いだもの。</summary>
@@ -99,7 +100,8 @@ namespace PmxEditorMcp
             return ItemsByWindowAndPath.ContainsKey(window + "|" + string.Join("/", path));
         }
 
-        private static ComposedEditResult Run(McpMethodContext context, Func<IEnumerable<Form>> forms)
+        private static ComposedEditResult Run(
+            McpMethodContext context, ComposedScreen screen, Func<IEnumerable<Form>> forms)
         {
             bool confirm;
             string code;
@@ -180,6 +182,23 @@ namespace PmxEditorMcp
                 return ComposedEditResult.Refuse(
                     ToolEnvelope.NotApplicable,
                     "そのウィンドウは開いていない。" + UiOpenWindow.ToolName + " で開いてから呼ぶ: " + window);
+            }
+
+            if (item.OpensAtModelFolder)
+            {
+                object pmx;
+                if (!screen.TryReadCurrent(context, out pmx, out code, out message))
+                {
+                    return ComposedEditResult.Refuse(code, message);
+                }
+
+                if (string.IsNullOrEmpty(((IPXPmx)pmx).FilePath))
+                {
+                    return ComposedEditResult.Refuse(
+                        ToolEnvelope.NotApplicable,
+                        "押さなかった。この項目で保存するには、編集中のモデルがファイルのパスを持つことが要る。"
+                            + "session_save_pmx_file で保存するか、session_open_pmx_file で開いてから呼ぶ。");
+                }
             }
 
             string touching = ClipboardTouched(form, window, path, item);
@@ -272,7 +291,8 @@ namespace PmxEditorMcp
 
             if (failure != null)
             {
-                return ComposedEditResult.Refuse(ToolEnvelope.OperationFailed, UiAnswering.Told(failure, agreed));
+                return ComposedEditResult.Refuse(
+                    ToolEnvelope.OperationFailed, UiAnswering.Told(failure + Thrown(thrownText), agreed));
             }
 
             if (swallowed.Count > 0)
@@ -295,9 +315,7 @@ namespace PmxEditorMcp
                     ToolEnvelope.OperationFailed,
                     UiAnswering.Told(
                         "エディタがファイルを書かなかった" + (target == null ? "" : ": " + target) + "。"
-                            + (string.IsNullOrEmpty(thrownText)
-                                ? ""
-                                : "押している間にエディタが画面に出さずに捕まえた例外: " + thrownText),
+                            + Thrown(thrownText),
                         agreed));
             }
 
@@ -305,6 +323,13 @@ namespace PmxEditorMcp
             {
                 { MessagesName, agreed.ToArray() },
             });
+        }
+
+        private static string Thrown(string thrownText)
+        {
+            return string.IsNullOrEmpty(thrownText)
+                ? ""
+                : "押している間にエディタの中で投げられた例外: " + thrownText;
         }
 
         /// <summary>
@@ -440,8 +465,10 @@ namespace PmxEditorMcp
                 IDictionary<string, string> sdkToolsByExtension,
                 Func<string, string> lacking,
                 string target,
-                string[] clipboardSwitch = null)
+                string[] clipboardSwitch = null,
+                bool opensAtModelFolder = false)
             {
+                OpensAtModelFolder = opensAtModelFolder;
                 ClipboardSwitch = clipboardSwitch;
                 Target = target;
                 Lacking = lacking;
@@ -476,6 +503,8 @@ namespace PmxEditorMcp
             /// </summary>
             internal string[] ClipboardSwitch { get; }
 
+            internal bool OpensAtModelFolder { get; }
+
             /// <summary>書かれたファイルの中身が形式として揃っていなければ、どう揃っていないかを述べた文。揃っていれば null。</summary>
             internal Func<string, string> Lacking { get; }
 
@@ -501,7 +530,8 @@ namespace PmxEditorMcp
                     SdkToolsByExtension,
                     Lacking,
                     Target,
-                    ClipboardSwitch);
+                    ClipboardSwitch,
+                    OpensAtModelFolder);
             }
 
             internal SavingItem Instead(string extension, string tool)
@@ -511,17 +541,22 @@ namespace PmxEditorMcp
                     { extension, tool },
                 };
 
-                return new SavingItem(AsksFile, Questions, Cautions, Following, tools, Lacking, Target, ClipboardSwitch);
+                return new SavingItem(
+                    AsksFile, Questions, Cautions, Following, tools, Lacking, Target, ClipboardSwitch, OpensAtModelFolder);
             }
 
             internal SavingItem Checked(Func<string, string> lacking)
             {
-                return new SavingItem(AsksFile, Questions, Cautions, Following, SdkToolsByExtension, lacking, Target, ClipboardSwitch);
+                return new SavingItem(
+                    AsksFile, Questions, Cautions, Following, SdkToolsByExtension, lacking, Target, ClipboardSwitch,
+                    OpensAtModelFolder);
             }
 
             internal SavingItem At(string target)
             {
-                return new SavingItem(AsksFile, Questions, Cautions, Following, SdkToolsByExtension, Lacking, target, ClipboardSwitch);
+                return new SavingItem(
+                    AsksFile, Questions, Cautions, Following, SdkToolsByExtension, Lacking, target, ClipboardSwitch,
+                    OpensAtModelFolder);
             }
 
             /// <summary>
@@ -531,7 +566,14 @@ namespace PmxEditorMcp
             internal SavingItem ClipboardOnlyWith(params string[] clipboardSwitch)
             {
                 return new SavingItem(
-                    AsksFile, Questions, Cautions, Following, SdkToolsByExtension, Lacking, Target, clipboardSwitch);
+                    AsksFile, Questions, Cautions, Following, SdkToolsByExtension, Lacking, Target, clipboardSwitch,
+                    OpensAtModelFolder);
+            }
+
+            internal SavingItem AtModelFolder()
+            {
+                return new SavingItem(
+                    AsksFile, Questions, Cautions, Following, SdkToolsByExtension, Lacking, Target, ClipboardSwitch, true);
             }
 
             private static string Whole(string file)

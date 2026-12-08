@@ -236,6 +236,101 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void ADialogThatNeverOpensCarriesWhatTheEditorThrewInside()
+        {
+            using (Folder folder = new Folder())
+            {
+                string path = folder.Path("設定.xml");
+                OnSta(() =>
+                {
+                    using (ComposedScreenFixture fixture = new ComposedScreenFixture())
+                    using (Screen screen = new Screen(fixture))
+                    {
+                        screen.FailBeforeDialog = true;
+
+                        IDictionary<string, object> answered = Call(fixture, SaveAs, path, true);
+
+                        Assert.Equal(ToolEnvelope.OperationFailed, ComposedScreenFixture.Code(answered));
+                        string message = ComposedEditFixture.Message(answered);
+                        Assert.Contains("System.ArgumentException", message);
+                        Assert.Contains("初めのフォルダを決められない", message);
+                    }
+                });
+            }
+        }
+
+        private const string PoseWindow = "PmxViewForm.TransformView";
+
+        private static readonly string[] SavePose = { "menuStrip1", "MenuItem_Edit", "MenuItem_Vpd", "MenuItem_Vpd_Save" };
+
+        [Fact]
+        public void SavingAPoseForAModelWithoutAFileIsRefusedBeforePressing()
+        {
+            using (Folder folder = new Folder())
+            {
+                string path = folder.Path("姿勢.vpd");
+                OnSta(() =>
+                {
+                    using (ComposedScreenFixture fixture = new ComposedScreenFixture())
+                    using (PoseScreen screen = new PoseScreen(fixture))
+                    {
+                        fixture.Model.FilePath = string.Empty;
+
+                        IDictionary<string, object> answered = Call(fixture, PoseWindow, SavePose, path, true);
+
+                        Assert.Equal(ToolEnvelope.NotApplicable, ComposedScreenFixture.Code(answered));
+                        Assert.Equal(
+                            "押さなかった。この項目で保存するには、編集中のモデルがファイルのパスを持つことが要る。session_save_pmx_file で保存するか、session_open_pmx_file で開いてから呼ぶ。",
+                            ComposedEditFixture.Message(answered));
+                        Assert.Equal(0, screen.Presses);
+                    }
+                });
+            }
+        }
+
+        [Fact]
+        public void SavingAPoseWhileItsWindowIsClosedPointsToOpeningItFirst()
+        {
+            using (Folder folder = new Folder())
+            {
+                string path = folder.Path("姿勢.vpd");
+                OnSta(() =>
+                {
+                    using (ComposedScreenFixture fixture = new ComposedScreenFixture())
+                    {
+                        fixture.Model.FilePath = string.Empty;
+
+                        IDictionary<string, object> answered = Call(fixture, PoseWindow, SavePose, path, true);
+
+                        Assert.Equal(ToolEnvelope.NotApplicable, ComposedScreenFixture.Code(answered));
+                        Assert.Contains(UiOpenWindow.ToolName, ComposedEditFixture.Message(answered));
+                    }
+                });
+            }
+        }
+
+        [Fact]
+        public void SavingAPoseForAModelWithAFilePresses()
+        {
+            using (Folder folder = new Folder())
+            {
+                string path = folder.Path("姿勢.vpd");
+                OnSta(() =>
+                {
+                    using (ComposedScreenFixture fixture = new ComposedScreenFixture())
+                    using (PoseScreen screen = new PoseScreen(fixture))
+                    {
+                        fixture.Model.FilePath = folder.Path("モデル.pmx");
+
+                        Call(fixture, PoseWindow, SavePose, path, true);
+
+                        Assert.Equal(1, screen.Presses);
+                    }
+                });
+            }
+        }
+
+        [Fact]
         public void OnlyTheFirstOfManyExceptionsThrownInsideAreCarriedAndTheRestAreCounted()
         {
             using (Folder folder = new Folder())
@@ -903,6 +998,40 @@ namespace PmxEditorMcp.Tests
             }
         }
 
+        private sealed class PoseScreen : IDisposable
+        {
+            private readonly Form _view;
+
+            internal PoseScreen(ComposedScreenFixture fixture)
+            {
+                _view = new Form
+                {
+                    Name = "TransformView",
+                    ShowInTaskbar = false,
+                    StartPosition = FormStartPosition.Manual,
+                    Location = new Point(-32000, -32000),
+                };
+                ToolStripMenuItem save = new ToolStripMenuItem("VPD保存") { Name = SavePose[3] };
+                save.Click += (sender, e) => Presses++;
+                ToolStripMenuItem vpd = new ToolStripMenuItem("VPD") { Name = SavePose[2] };
+                vpd.DropDownItems.Add(save);
+                ToolStripMenuItem edit = new ToolStripMenuItem("編集") { Name = SavePose[1] };
+                edit.DropDownItems.Add(vpd);
+                MenuStrip strip = new MenuStrip { Name = SavePose[0] };
+                strip.Items.Add(edit);
+                _view.Controls.Add(strip);
+                _view.Show();
+                fixture.Forms.Add(_view);
+            }
+
+            internal int Presses { get; private set; }
+
+            public void Dispose()
+            {
+                _view.Dispose();
+            }
+        }
+
         private sealed class Screen : IDisposable
         {
             internal const string Written = "表示の設定";
@@ -953,6 +1082,8 @@ namespace PmxEditorMcp.Tests
 
             internal bool FailInside { get; set; }
 
+            internal bool FailBeforeDialog { get; set; }
+
             internal int FailuresInside { get; set; } = 1;
 
             public void Dispose()
@@ -963,6 +1094,19 @@ namespace PmxEditorMcp.Tests
             private void Save()
             {
                 Saves++;
+                if (FailBeforeDialog)
+                {
+                    try
+                    {
+                        throw new ArgumentException("初めのフォルダを決められない");
+                    }
+                    catch (Exception)
+                    {
+                    }
+
+                    return;
+                }
+
                 using (SaveFileDialog dialog = new SaveFileDialog { Filter = "XML(*.xml)|*.xml", InitialDirectory = DialogStartFolder.Path })
                 {
                     if (dialog.ShowDialog() != DialogResult.OK)

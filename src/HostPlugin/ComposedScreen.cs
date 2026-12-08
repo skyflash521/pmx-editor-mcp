@@ -108,6 +108,26 @@ namespace PmxEditorMcp
             _setting = setting ?? (() => null);
         }
 
+        /// <summary>UIスレッドの中で呼ぶ。</summary>
+        public bool TryReadCurrent(McpMethodContext context, out object pmx, out string code, out string message)
+        {
+            if (context == null)
+            {
+                throw new ArgumentNullException(nameof(context));
+            }
+
+            pmx = null;
+            PmxTarget target;
+            if (!_session.TryTake(null, context.Handles, out target, out code, out message, reading: true))
+            {
+                return false;
+            }
+
+            pmx = target.Pmx;
+
+            return true;
+        }
+
         /// <summary>
         /// <paramref name="body"/> を、画面のコネクタとPMXを受け取る呼び出しにする。
         /// <paramref name="known"/> はそのツールが受け取る項目の名前、<paramref name="needs"/> は

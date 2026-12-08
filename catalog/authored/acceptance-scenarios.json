@@ -2686,6 +2686,130 @@
         },
         {
           "kind": "tool",
+          "tool": "session_initialize_pmx",
+          "arguments": {
+            "confirm": true
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "file",
+          "action": "ensureMissing",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance\\姿勢の題材.pmx"
+        },
+        {
+          "kind": "file",
+          "action": "ensureMissing",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance\\保存後の姿勢.vpd"
+        },
+        {
+          "kind": "tool",
+          "tool": "editor_press_saving_item",
+          "arguments": {
+            "window": "PmxViewForm.TransformView",
+            "path": [
+              "menuStrip1",
+              "MenuItem_Edit",
+              "MenuItem_Vpd",
+              "MenuItem_Vpd_Save"
+            ],
+            "file": "%TEMP%\\pmx-editor-mcp-acceptance\\保存後の姿勢.vpd",
+            "confirm": true
+          },
+          "expect": {
+            "ok": false,
+            "code": "TOOL_NOT_APPLICABLE",
+            "body": {
+              "equals": "TOOL_NOT_APPLICABLE: 押さなかった。この項目で保存するには、編集中のモデルがファイルのパスを持つことが要る。session_save_pmx_file で保存するか、session_open_pmx_file で開いてから呼ぶ。"
+            }
+          }
+        },
+        {
+          "kind": "file",
+          "action": "expectMissing",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance\\保存後の姿勢.vpd"
+        },
+        {
+          "kind": "tool",
+          "tool": "session_save_pmx_file",
+          "arguments": {
+            "path": "%TEMP%\\pmx-editor-mcp-acceptance\\姿勢の題材.pmx",
+            "confirm": true
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "editor_press_saving_item",
+          "arguments": {
+            "window": "PmxViewForm.TransformView",
+            "path": [
+              "menuStrip1",
+              "MenuItem_Edit",
+              "MenuItem_Vpd",
+              "MenuItem_Vpd_Save"
+            ],
+            "file": "%TEMP%\\pmx-editor-mcp-acceptance\\保存後の姿勢.vpd",
+            "confirm": true
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "file",
+          "action": "expectPresent",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance\\保存後の姿勢.vpd"
+        },
+        {
+          "kind": "tool",
+          "tool": "session_open_pmx_file",
+          "arguments": {
+            "path": "%TEMP%\\pmx-editor-mcp-acceptance\\題材.pmx",
+            "confirm": true
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_update_transform_view_connector",
+          "arguments": {
+            "selectedBoneIndex": 0
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_update_transform_view_connector",
+          "arguments": {
+            "boneTranslateXyz": [
+              0,
+              2,
+              0
+            ]
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_bone_translate",
+          "arguments": {},
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
           "tool": "model_list_bones",
           "arguments": {
             "all": true,
