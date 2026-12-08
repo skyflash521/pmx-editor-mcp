@@ -3491,10 +3491,15 @@ namespace PmxEditorMcp
                     {
                         string lacking;
                         if (!VmePathPoints.TryWrite(
-                            writing[which].Fields[field].RowKey,
-                            column[at].Item,
-                            pointing[which][field],
-                            out lacking))
+                                writing[which].Fields[field].RowKey,
+                                column[at].Item,
+                                pointing[which][field],
+                                out lacking)
+                            || !MorphOffsetKinds.TryWrite(
+                                writing[which].Fields[field].RowKey,
+                                column[at].Item,
+                                pointing[which][field],
+                                out lacking))
                         {
                             refused = new Refusal(
                                 ToolEnvelope.Failure(ToolEnvelope.InvalidArgument, lacking));
@@ -3795,6 +3800,21 @@ namespace PmxEditorMcp
                             "親の列の件数"))
                     {
                         refused = new Refusal(ToolEnvelope.Failure(code, message));
+
+                        return;
+                    }
+                }
+
+                foreach (Assignment assignment in assignments)
+                {
+                    string stray;
+                    if (!MorphOffsetKinds.TryAdd(
+                        byHandle ? assignment.Owner : owners[assignment.Parent],
+                        assignment.Items,
+                        out stray))
+                    {
+                        refused = new Refusal(
+                            ToolEnvelope.Failure(ToolEnvelope.InvalidArgument, stray));
 
                         return;
                     }

@@ -532,6 +532,19 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Fact]
+        public void UpdatingMorphsTellsThatTheKindMustFitTheOffsetsHeld()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "オフセットを持つモーフの kind は、持っているオフセットに合う種類へだけ書ける。"
+                    + "Group と Flip、UV と UVA1〜UVA4 はそれぞれ同じ型のオフセットを受け付ける",
+                descriptions["model_update_morphs"],
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void ApplyingTheMaterialFilterTellsThatAnUnbuiltListLeavesNothing()
         {
             IDictionary<string, string> descriptions = ShippedDescriptions(false)

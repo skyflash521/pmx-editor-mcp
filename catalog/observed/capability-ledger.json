@@ -2831,6 +2831,14 @@
       "remarks": "全公開メンバーへのアクセス(型単位)"
     },
     {
+      "id": "CAP-483",
+      "category": "モデルデータ型",
+      "target": "IPXMorph.Kind",
+      "status": "提供",
+      "owner": "モデル",
+      "remarks": "契約注記: オフセットを持つモーフの kind は、持っているオフセットに合う種類へだけ書ける。Group と Flip、UV と UVA1〜UVA4 はそれぞれ同じ型のオフセットを受け付ける"
+    },
+    {
       "id": "CAP-477",
       "category": "モデルデータ型",
       "target": "IPXMorph.Panel",
