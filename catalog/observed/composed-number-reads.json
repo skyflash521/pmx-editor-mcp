@@ -179,6 +179,7 @@
     {"tool": "model_edit_weights", "input": "ratio", "reads": "real", "least": 0, "most": 1, "basis": "ModelEditWeights.cs が ComposedInput.TryFloat で0以上1以下の単精度の数として読む。"},
     {"tool": "model_edit_weights", "input": "sourceSmoothRadius", "reads": "real", "least": 0, "leastExcluded": true, "most": 3.4028234663852886e38, "basis": "ModelEditWeights.cs の TrySmoothRadius が ComposedInput.TryFloat で読み、0以下を受け付けない。"},
     {"tool": "model_edit_weights", "input": "surfaceMaterialIndices[]", "reads": "integer", "least": -2147483648, "most": 2147483647, "basis": "ModelFindSurfaceDistances.cs の TryMaterials が int の範囲の整数として読む。"},
+    {"tool": "model_edit_weights", "input": "surfacePmxHandle", "reads": "integer", "least": -9223372036854775808, "most": 9223372036854775807, "basis": "ModelEditWeights.cs の TrySurfaceModel が long の範囲の整数として読む。"},
     {"tool": "model_edit_weights", "input": "strength", "reads": "real", "least": 0, "most": 1, "basis": "ModelEditWeights.cs が ComposedInput.TryFloat で0以上1以下の単精度の数として読む。"},
     {"tool": "model_edit_weights", "input": "targetIndices[]", "reads": "integer", "least": -2147483648, "most": 2147483647, "basis": "ModelEditWeights.cs が ComposedInput.TryIndices で int の範囲の整数として読む。"},
     {"tool": "model_edit_weights", "input": "threshold", "reads": "real", "least": 0, "most": 3.4028234663852886e38, "basis": "ModelEditWeights.cs が ComposedInput.TryFloat で0以上の単精度の有限の数として読む。"},

@@ -8463,6 +8463,12 @@
               }
             },
             {
+              "name": "surfacePmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
               "name": "projection",
               "origin": "hostInput",
               "shape": "text",

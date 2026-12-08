@@ -61,6 +61,8 @@ namespace PmxEditorMcp
 
         public const string ProjectionName = "projection";
 
+        public const string SurfacePmxHandleName = "surfacePmxHandle";
+
         public const string ProjectionNearest = "nearest";
 
         public const string ProjectionRay = "ray";
@@ -147,6 +149,7 @@ namespace PmxEditorMcp
                 FromBoneName,
                 ToBoneName,
                 ModelFindSurfaceDistances.SurfaceMaterialIndicesName,
+                SurfacePmxHandleName,
                 ProjectionName,
                 ExcludeBonesName,
                 MaxBonesName,
@@ -502,6 +505,8 @@ namespace PmxEditorMcp
 
             public ISet<IPXBone> Excluded { get; set; }
 
+            public Func<IPXBone, IPXBone> Bone { get; set; }
+
             public int MaxBones { get; set; }
 
             public float MinWeight { get; set; }
@@ -555,6 +560,7 @@ namespace PmxEditorMcp
             string[] names =
             {
                 ModelFindSurfaceDistances.SurfaceMaterialIndicesName,
+                SurfacePmxHandleName,
                 ProjectionName,
                 ExcludeBonesName,
                 MaxBonesName,
@@ -585,9 +591,11 @@ namespace PmxEditorMcp
             float falloffSmooth = 0f;
             ISet<IPXBone> excluded = new HashSet<IPXBone>(ReferenceComparer<IPXBone>.Instance);
             input = new SurfaceInput();
-            if (!ModelFindSurfaceDistances.TryMaterials(
+            IPXPmx surfaced;
+            if (!TrySurfaceModel(context, model, out surfaced, out code, out message)
+                || !ModelFindSurfaceDistances.TryMaterials(
                     context,
-                    model,
+                    surfaced,
                     ModelFindSurfaceDistances.SurfaceMaterialIndicesName,
                     out materials,
                     out code,
@@ -634,7 +642,25 @@ namespace PmxEditorMcp
 
             code = null;
             message = null;
-            input.Tree = SurfaceGeometry.SurfaceTree.Of(model, materials);
+            input.Bone = bone => bone;
+            if (!ReferenceEquals(surfaced, model))
+            {
+                Func<IPXBone, IPXBone> named = NamedHere(model);
+                IPXBone unmatched = Weighing(surfaced, materials).FirstOrDefault(bone => named(bone) == null);
+                if (unmatched != null)
+                {
+                    code = ToolEnvelope.NotApplicable;
+                    message = SurfacePmxHandleName + " のモデルのボーン「" + unmatched.Name
+                        + "」とその祖先のどれとも同じ名前のボーンがこのモデルに無い。";
+                    input = null;
+
+                    return false;
+                }
+
+                input.Bone = named;
+            }
+
+            input.Tree = SurfaceGeometry.SurfaceTree.Of(surfaced, materials);
             if (input.Tree == null)
             {
                 code = ToolEnvelope.NotApplicable;
@@ -653,6 +679,122 @@ namespace PmxEditorMcp
             input.FalloffSmooth = falloffSmooth;
 
             return true;
+        }
+
+        private static bool TrySurfaceModel(
+            McpMethodContext context,
+            IPXPmx model,
+            out IPXPmx surfaced,
+            out string code,
+            out string message)
+        {
+            surfaced = model;
+            code = null;
+            message = null;
+            object given;
+            if (!context.Params.TryGetValue(SurfacePmxHandleName, out given))
+            {
+                return true;
+            }
+
+            long id;
+            if (given == null || !ValueInput.TryInteger(given, out id))
+            {
+                code = ToolEnvelope.InvalidArgument;
+                message = SurfacePmxHandleName + " は整数でなければならない。";
+
+                return false;
+            }
+
+            object held;
+            if (id < int.MinValue || id > int.MaxValue
+                || !context.Handles.TryGet((int)id, out held)
+                || !(held is IPXPmx))
+            {
+                code = ToolEnvelope.InvalidHandle;
+                message = SurfacePmxHandleName + " が指すハンドルがモデルを持っていない: " + id;
+
+                return false;
+            }
+
+            if (ReferenceEquals(held, model))
+            {
+                code = ToolEnvelope.InvalidArgument;
+                message = SurfacePmxHandleName + " に編集するモデルそのものは渡せない。同じモデルの面を使うなら省く。";
+
+                return false;
+            }
+
+            surfaced = (IPXPmx)held;
+
+            return true;
+        }
+
+        private static Func<IPXBone, IPXBone> NamedHere(IPXPmx model)
+        {
+            Dictionary<string, IPXBone> byName = new Dictionary<string, IPXBone>(StringComparer.Ordinal);
+            foreach (IPXBone bone in model.Bone)
+            {
+                if (bone.Name != null && !byName.ContainsKey(bone.Name))
+                {
+                    byName.Add(bone.Name, bone);
+                }
+            }
+
+            Dictionary<IPXBone, IPXBone> found =
+                new Dictionary<IPXBone, IPXBone>(ReferenceComparer<IPXBone>.Instance);
+
+            return bone =>
+            {
+                if (bone == null)
+                {
+                    return null;
+                }
+
+                IPXBone here;
+                if (found.TryGetValue(bone, out here))
+                {
+                    return here;
+                }
+
+                here = null;
+                HashSet<IPXBone> passed = new HashSet<IPXBone>(ReferenceComparer<IPXBone>.Instance);
+                for (IPXBone up = bone; here == null && up != null && passed.Add(up); up = up.Parent)
+                {
+                    if (up.Name != null)
+                    {
+                        byName.TryGetValue(up.Name, out here);
+                    }
+                }
+
+                found.Add(bone, here);
+
+                return here;
+            };
+        }
+
+        private static IList<IPXBone> Weighing(IPXPmx model, IEnumerable<int> materials)
+        {
+            HashSet<IPXBone> seen = new HashSet<IPXBone>(ReferenceComparer<IPXBone>.Instance);
+            List<IPXBone> bones = new List<IPXBone>();
+            foreach (int material in materials.Distinct())
+            {
+                foreach (IPXFace face in model.Material[material].Faces)
+                {
+                    foreach (IPXVertex corner in ViewSelection.Corners(face).Where(corner => corner != null))
+                    {
+                        foreach (KeyValuePair<IPXBone, float> share in VertexWeights.Read(corner))
+                        {
+                            if (share.Value > 0f && seen.Add(share.Key))
+                            {
+                                bones.Add(share.Key);
+                            }
+                        }
+                    }
+                }
+            }
+
+            return bones;
         }
 
         private static bool TrySmoothRadius(
@@ -862,7 +1004,7 @@ namespace PmxEditorMcp
             return new Plan
             {
                 Vertex = vertex,
-                Sdef = Sdefed(hit),
+                Sdef = Sdefed(hit, input.Bone),
                 Fade = Faded(input, (hit.Point - at).Length),
                 Copied = Copied(hit, input),
             };
@@ -1004,9 +1146,10 @@ namespace PmxEditorMcp
 
                 foreach (KeyValuePair<IPXBone, float> share in VertexWeights.Read(hit.Corners[corner]))
                 {
-                    if (share.Value > 0f && !input.Excluded.Contains(share.Key))
+                    IPXBone here = input.Bone(share.Key);
+                    if (share.Value > 0f && !input.Excluded.Contains(here))
                     {
-                        mixed.Add(new KeyValuePair<IPXBone, float>(share.Key, (float)(share.Value * by)));
+                        mixed.Add(new KeyValuePair<IPXBone, float>(here, (float)(share.Value * by)));
                     }
                 }
             }
@@ -1024,7 +1167,7 @@ namespace PmxEditorMcp
                 settled.Where((share, at) => at == 0 || share.Value >= input.MinWeight).ToList());
         }
 
-        private static SdefSource Sdefed(SurfaceGeometry.Hit hit)
+        private static SdefSource Sdefed(SurfaceGeometry.Hit hit, Func<IPXBone, IPXBone> here)
         {
             IPXVertex first = hit.Corners[0];
             if (!hit.Corners.All(corner => corner.SDEF
@@ -1032,7 +1175,7 @@ namespace PmxEditorMcp
                     && corner.Bone2 != null
                     && ReferenceEquals(corner.Bone1, first.Bone1)
                     && ReferenceEquals(corner.Bone2, first.Bone2))
-                || ReferenceEquals(first.Bone1, first.Bone2))
+                || ReferenceEquals(here(first.Bone1), here(first.Bone2)))
             {
                 return null;
             }
@@ -1041,8 +1184,8 @@ namespace PmxEditorMcp
 
             return new SdefSource
             {
-                Bone1 = first.Bone1,
-                Bone2 = first.Bone2,
+                Bone1 = here(first.Bone1),
+                Bone2 = here(first.Bone2),
                 C = Blended(hit.Corners, by, corner => corner.SDEF_C),
                 R0 = Blended(hit.Corners, by, corner => corner.SDEF_R0),
                 R1 = Blended(hit.Corners, by, corner => corner.SDEF_R1),

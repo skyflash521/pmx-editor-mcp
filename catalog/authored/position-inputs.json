@@ -315,6 +315,7 @@
     {"tool": "model_edit_weights", "input": "iterations"},
     {"tool": "model_edit_weights", "input": "maxBones"},
     {"tool": "model_edit_weights", "input": "pmxHandle"},
+    {"tool": "model_edit_weights", "input": "surfacePmxHandle"},
     {"tool": "model_find_auto_luminous", "input": "limit"},
     {"tool": "model_find_auto_luminous", "input": "offset"},
     {"tool": "model_find_auto_luminous", "input": "pmxHandle"},
