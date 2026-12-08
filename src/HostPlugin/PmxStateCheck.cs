@@ -259,6 +259,11 @@ namespace PmxEditorMcp
             Listed(items, UnusedVerticesName, unused);
         }
 
+        internal static bool DeformsAsSdef(IPXVertex vertex)
+        {
+            return DeformOf(vertex) == Deform.Sdef;
+        }
+
         /// <summary>エディタの変形方式。0でないウェイトが1つなら、SDEF と QDEF の印があっても BDEF1 になる。</summary>
         private static Deform DeformOf(IPXVertex vertex)
         {
