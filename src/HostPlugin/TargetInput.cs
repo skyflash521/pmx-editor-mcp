@@ -157,8 +157,7 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// その並びの中で、指した位置を解く。位置は昇順で重なりを持たない。解けなければ偽で、
-        /// 拒否の内容を渡す。
+        /// その並びの中で、指した位置を解く。解けなければ偽で、拒否の内容を渡す。
         /// </summary>
         public static bool TryPositions(
             IDictionary<string, object> parameters,
@@ -167,7 +166,8 @@ namespace PmxEditorMcp
             out IList<int> positions,
             out string code,
             out string message,
-            ScreenPick selected = null)
+            ScreenPick selected = null,
+            bool listed = false)
         {
             positions = null;
             TargetRequest request;
@@ -197,7 +197,9 @@ namespace PmxEditorMcp
                 return false;
             }
 
-            positions = resolved.Indices.OrderBy(at => at).ToList();
+            positions = listed
+                ? resolved.Indices.ToList()
+                : resolved.Indices.OrderBy(at => at).ToList();
 
             return true;
         }

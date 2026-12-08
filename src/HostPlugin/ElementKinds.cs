@@ -523,7 +523,8 @@ namespace PmxEditorMcp
             IList<int> owners,
             out IList<IList<int>> positions,
             out string code,
-            out string message)
+            out string message,
+            bool listed = false)
         {
             if (context == null)
             {
@@ -560,7 +561,7 @@ namespace PmxEditorMcp
                     return false;
                 }
 
-                IList<IList<int>> split = Split(resolved.Indices, counts);
+                IList<IList<int>> split = Split(resolved.Indices, counts, listed);
                 positions = owners.Select(owner => split[owner]).ToList();
 
                 return true;
@@ -570,7 +571,7 @@ namespace PmxEditorMcp
             foreach (int owner in owners)
             {
                 IList<int> chosen;
-                if (!TryFacePositionsOf(context, counts, owner, out chosen, out code, out message))
+                if (!TryFacePositionsOf(context, counts, owner, listed, out chosen, out code, out message))
                 {
                     return false;
                 }
@@ -587,9 +588,10 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// モデル全体で数えた面の通し番号を、材質ごとの面の並びの中の位置へ分ける。
-        /// <paramref name="counts"/> は材質ごとの面の数で、材質の並びの順に渡す。位置は材質ごとに昇順。
+        /// <paramref name="counts"/> は材質ごとの面の数で、材質の並びの順に渡す。
         /// </summary>
-        public static IList<IList<int>> Split(IEnumerable<int> numbers, IList<int> counts)
+        public static IList<IList<int>> Split(
+            IEnumerable<int> numbers, IList<int> counts, bool listed = false)
         {
             if (numbers == null)
             {
@@ -620,9 +622,12 @@ namespace PmxEditorMcp
                 split[at].Add(number - starts[at]);
             }
 
-            foreach (List<int> positions in split)
+            if (!listed)
             {
-                positions.Sort();
+                foreach (List<int> positions in split)
+                {
+                    positions.Sort();
+                }
             }
 
             return split;
@@ -632,6 +637,7 @@ namespace PmxEditorMcp
             McpMethodContext context,
             IList<int> counts,
             int owner,
+            bool listed,
             out IList<int> positions,
             out string code,
             out string message)
@@ -644,7 +650,8 @@ namespace PmxEditorMcp
                 out positions,
                 out code,
                 out message,
-                picked))
+                picked,
+                listed))
             {
                 return true;
             }
@@ -662,8 +669,8 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// 指した相手ごとに、その相手の並びの中で指した要素の位置を解く。位置は昇順で重なりを
-        /// 持たない。解けなければ偽で、拒否の内容を渡す。
+        /// 指した相手ごとに、その相手の並びの中で指した要素の位置を解く。解けなければ偽で、
+        /// 拒否の内容を渡す。
         /// </summary>
         public static bool TryPositions(
             McpMethodContext context,
@@ -672,7 +679,8 @@ namespace PmxEditorMcp
             IList<object> owners,
             out IList<IList<int>> positions,
             out string code,
-            out string message)
+            out string message,
+            bool listed = false)
         {
             if (context == null)
             {
@@ -712,7 +720,8 @@ namespace PmxEditorMcp
                     owners.Select(owner => places[owner]).ToList(),
                     out positions,
                     out code,
-                    out message);
+                    out message,
+                    listed);
             }
 
             List<IList<int>> taken = new List<IList<int>>();
@@ -743,7 +752,8 @@ namespace PmxEditorMcp
                     out chosen,
                     out code,
                     out message,
-                    picked))
+                    picked,
+                    listed))
                 {
                     return false;
                 }

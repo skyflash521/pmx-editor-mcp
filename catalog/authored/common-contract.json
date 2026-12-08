@@ -512,7 +512,7 @@
     {
       "tool": "model_reorder_elements",
       "branching": false,
-      "duty": "指した要素を並びの中で動かす。kind のうち親が並びを持つ5つ(face・ikLink・morphOffset・nodeItem・softBodyAnchor)では parentIndices・parentRange・parentAll のどれか1つで親を指し、残りの8つでは親を指さない。動かす対象は indices・range・ranges・all・selected のどれか1つで指す。move が to のときだけ toIndex に行き先の位置を渡す。指した要素どうしの前後は保たれ、要素を指す参照は変わらない。ranges に、動いた後の位置を連なった区間ごとに start と count の組で返す。組が値の枠に収まらないときは何も動かさず response_too_large を返す。modelIndices・modelRanges は kind が face のときだけ渡せ、全部の材質の面を材質の順につないだ列の位置(モデル全体で数えた面の通し番号)で指す。親と、indices・range・ranges・all・selected とは一緒に渡さない。modelIndices・modelRanges のときも toIndex は動かす面を持つ材質の中の位置で指し、ranges の位置はモデル全体で数えた通し番号で返す。親を複数指したとき、indices・range の位置は指した親のそれぞれの中で数える。"
+      "duty": "指した要素を並びの中で動かす。kind のうち親が並びを持つ5つ(face・ikLink・morphOffset・nodeItem・softBodyAnchor)では parentIndices・parentRange・parentAll のどれか1つで親を指し、残りの8つでは親を指さない。動かす対象は indices・range・ranges・all・selected のどれか1つで指す。move が to のときだけ toIndex に行き先の位置を渡す。givenOrder を省くか偽にすると、指した要素どうしの前後は保たれる。任意の順に並べ直すには、move を top・bottom・to にして givenOrder を真にする。指した要素を indices・ranges・modelIndices・modelRanges に並べた順へ並べ替えて置き、面は材質ごとにその材質の面を並べた順に置く。givenOrder を真にした並べ直しでは range・all・selected と一緒に渡さない。kind が node では、Root枠と表情枠が先頭にこの順で残らない並びにすると、何も動かさず operation_failed になる。要素を指す参照は変わらない。ranges に、動いた後の位置を連なった区間ごとに start と count の組で返す。組が値の枠に収まらないときは何も動かさず response_too_large を返す。modelIndices・modelRanges は kind が face のときだけ渡せ、全部の材質の面を材質の順につないだ列の位置(モデル全体で数えた面の通し番号)で指す。親と、indices・range・ranges・all・selected とは一緒に渡さない。modelIndices・modelRanges のときも toIndex は動かす面を持つ材質の中の位置で指し、ranges の位置はモデル全体で数えた通し番号で返す。親を複数指したとき、indices・range の位置は指した親のそれぞれの中で数える。"
     },
     {
       "tool": "model_set_deform_type",

@@ -19269,6 +19269,12 @@
               "bounds": {
                 "minimum": 0
               }
+            },
+            {
+              "name": "givenOrder",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
             }
           ],
           "choices": [
@@ -19368,6 +19374,12 @@
               "bounds": {
                 "minimum": 0
               }
+            },
+            {
+              "name": "givenOrder",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
             }
           ],
           "choices": [

@@ -25,6 +25,8 @@ namespace PmxEditorMcp
 
         public const string RangesName = "ranges";
 
+        public const string GivenOrderName = "givenOrder";
+
         /// <summary>受け取れる動かし方。スキーマが並べる順。</summary>
         public static IList<string> Moves
         {
@@ -54,6 +56,7 @@ namespace PmxEditorMcp
                 TargetNames.Element.NumberedRanges,
                 MoveName,
                 ToIndexName,
+                GivenOrderName,
             };
             methods.Add(ToolName, edit.Method(known, Run));
         }
@@ -66,8 +69,10 @@ namespace PmxEditorMcp
             string message;
             string move;
             int? to;
+            bool listed;
             if (!ElementScope.TryTake(context, pmx, out kind, out owners, out code, out message)
-                || !TryMove(context, out move, out to, out code, out message))
+                || !TryMove(context, out move, out to, out code, out message)
+                || !TryGivenOrder(context, move, out listed, out code, out message))
             {
                 return ComposedEditResult.Refuse(code, message);
             }
@@ -79,7 +84,8 @@ namespace PmxEditorMcp
             bool numbered = TargetInput.Numbers(context.Params, TargetNames.Element);
             int before = 0;
             IList<IList<int>> pointed;
-            if (!ElementScope.TryPositions(context, pmx, kind, owners, out pointed, out code, out message))
+            if (!ElementScope.TryPositions(
+                context, pmx, kind, owners, out pointed, out code, out message, listed))
             {
                 return ComposedEditResult.Refuse(code, message);
             }
@@ -217,6 +223,57 @@ namespace PmxEditorMcp
             }
 
             return written;
+        }
+
+        private static bool TryGivenOrder(
+            McpMethodContext context, string move, out bool listed, out string code, out string message)
+        {
+            listed = false;
+            code = ToolEnvelope.InvalidArgument;
+            object given;
+            if (!context.Params.TryGetValue(GivenOrderName, out given))
+            {
+                code = null;
+                message = null;
+
+                return true;
+            }
+
+            if (!(given is bool))
+            {
+                message = GivenOrderName + " は真偽でなければならない。";
+
+                return false;
+            }
+
+            listed = (bool)given;
+            if (listed && (string.Equals(move, Up, StringComparison.Ordinal)
+                || string.Equals(move, Down, StringComparison.Ordinal)))
+            {
+                message = GivenOrderName + " を真にできるのは " + MoveName + " が "
+                    + Top + "・" + Bottom + "・" + To + " のときだけである。";
+
+                return false;
+            }
+
+            string unordered = new[]
+            {
+                TargetNames.Element.Range, TargetNames.Element.All, TargetNames.Element.Selected,
+            }.FirstOrDefault(name => context.Params.ContainsKey(name));
+            if (listed && unordered != null)
+            {
+                message = GivenOrderName + " を真にするときは " + unordered + " でなく "
+                    + TargetNames.Element.Indices + "・" + TargetNames.Element.Ranges + "・"
+                    + TargetNames.Element.Numbered + "・" + TargetNames.Element.NumberedRanges
+                    + " のどれかで、置きたい順に並べて指す。";
+
+                return false;
+            }
+
+            code = null;
+            message = null;
+
+            return true;
         }
 
         private static bool TryMove(
