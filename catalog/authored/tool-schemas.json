@@ -3305,26 +3305,6 @@
       }
     },
     {
-      "tool": "model_clone_header",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "model_clone_ik",
       "branches": [
         {
@@ -4064,26 +4044,6 @@
                 "shape": "number"
               },
               "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "model_clone_model_info",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
             }
           ]
         }

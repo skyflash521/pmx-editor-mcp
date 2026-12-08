@@ -348,6 +348,20 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PEPlugin.Pmx.IPXHeader.Clone()",
+                "PEPlugin.Pmx.IPXHeader", "System.Object",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Pmx.IPXModelInfo.Clone()",
+                "PEPlugin.Pmx.IPXModelInfo", "System.Object",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
                 "PEPlugin.Pmx.IPXPmx.FromFile(System.String)",
                 "PEPlugin.Pmx.IPXPmx", "System.Void",
                 MemberKind.Method, false, false, false, OperationDirection.Write,
@@ -641,6 +655,18 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "CAP-340", "モデルデータ型", "IPXHeader",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.Model,
+                "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_headers・model_update_headers でPMXを指して読み書きする",
+            },
+            new object[]
+            {
+                "CAP-341", "モデルデータ型", "IPXModelInfo",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.Model,
+                "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_model_infos・model_update_model_infos でPMXを指して読み書きする",
+            },
+            new object[]
+            {
                 "CAP-390", "VMD/VMEビルダ", "IPEBuilder.CreateVmd",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
                 "非対応件数: 2。他のオーバーロードを提供。契約注記: PMDを引数に取る版はレガシーのため対象外",
@@ -718,6 +744,16 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "CAP-339",
                 "PEPlugin.Pmx.IPXPmx.FromStream(System.IO.Stream)",
                 "PEPlugin.Pmx.IPXPmx.ToStream(System.IO.Stream)",
+            },
+            new[]
+            {
+                "CAP-340",
+                "PEPlugin.Pmx.IPXHeader.Clone()",
+            },
+            new[]
+            {
+                "CAP-341",
+                "PEPlugin.Pmx.IPXModelInfo.Clone()",
             },
             new[]
             {

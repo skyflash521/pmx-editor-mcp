@@ -2764,7 +2764,7 @@
       "target": "IPXHeader",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_headers・model_update_headers でPMXを指して読み書きする"
     },
     {
       "id": "CAP-341",
@@ -2772,7 +2772,7 @@
       "target": "IPXModelInfo",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_model_infos・model_update_model_infos でPMXを指して読み書きする"
     },
     {
       "id": "CAP-342",

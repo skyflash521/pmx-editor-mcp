@@ -395,6 +395,14 @@ namespace PmxEditorMcp.Bridge.Tests
                 over.Count == 0, "説明文が上限の文字数を超える: " + string.Join("・", over));
         }
 
+        [Theory]
+        [InlineData("model_clone_header")]
+        [InlineData("model_clone_model_info")]
+        public void ACopyNoToolTakesIsNotShipped(string tool)
+        {
+            Assert.DoesNotContain(tool, GeneratedToolDefinitions.Create().Select(d => d.Name));
+        }
+
         [Fact]
         public void TheShippedToolNamesDoNotRepeat()
         {

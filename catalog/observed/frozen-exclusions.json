@@ -42,6 +42,26 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-340",
+      "status": "提供",
+      "target": "IPXHeader",
+      "remarks": "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_headers・model_update_headers でPMXを指して読み書きする",
+      "signatures": [
+        "PEPlugin.Pmx.IPXHeader.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-341",
+      "status": "提供",
+      "target": "IPXModelInfo",
+      "remarks": "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_model_infos・model_update_model_infos でPMXを指して読み書きする",
+      "signatures": [
+        "PEPlugin.Pmx.IPXModelInfo.Clone()"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-390",
       "status": "提供",
       "target": "IPEBuilder.CreateVmd",

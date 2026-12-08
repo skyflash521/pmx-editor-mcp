@@ -141,7 +141,6 @@ namespace PmxEditorMcp.Bridge.Tests
 
         [Theory]
         [InlineData("model_clone_pmx")]
-        [InlineData("model_clone_header")]
         [InlineData("motion_clone_vmd_bone_key")]
         [InlineData("model_add_semi_standard_bones")]
         [InlineData("motion_add_vmd_bone_keys")]

@@ -2481,19 +2481,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Pmx.IPXHeader.Clone()",
-      "editKind": "read",
-      "basis": "PMXヘッダインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Pmx.IPXHeader.StringEncode()",
       "editKind": "duplicateEdit",
       "updateSpec": {
@@ -3283,19 +3270,6 @@
       "embeddedIn": [
         "model_list_morph_offsets",
         "model_update_morph_offsets"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXModelInfo.Clone()",
-      "editKind": "read",
-      "basis": "モデル情報インターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
