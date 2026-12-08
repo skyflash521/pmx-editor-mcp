@@ -652,8 +652,8 @@ namespace PmxEditorMcp.Tests
             IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("indices", new object[] { 0, 1 }),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1)));
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 })));
 
             Near(0.0, Share(holding, NowAll(bones)[0]));
             Near(0.6, Share(holding, NowAll(bones)[1]));
@@ -673,8 +673,8 @@ namespace PmxEditorMcp.Tests
             IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }),
                 ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.25)));
 
             Near(0.75, Share(vertex, NowAll(bones)[0]));
@@ -697,8 +697,8 @@ namespace PmxEditorMcp.Tests
             IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }),
                 ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.5),
                 ComposedEditFixture.Given(ModelPlaceElements.RampName, new object[]
                 {
@@ -728,8 +728,8 @@ namespace PmxEditorMcp.Tests
             IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }),
                 ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.0)));
 
             Assert.Equal(0, value[ModelEditWeights.ChangedName]);
@@ -747,8 +747,8 @@ namespace PmxEditorMcp.Tests
             Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1));
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }));
 
             Assert.Empty(_fixture.Indexed);
             Assert.Empty(_fixture.Partials);
@@ -771,8 +771,8 @@ namespace PmxEditorMcp.Tests
                 true,
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }),
                 ComposedEditFixture.Given(ModelPlaceElements.RampName, new object[]
                 {
                     new Dictionary<string, object>(StringComparer.Ordinal)
@@ -802,8 +802,8 @@ namespace PmxEditorMcp.Tests
             Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }),
                 ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.5));
 
             Assert.False(Now(vertex).SDEF);
@@ -829,8 +829,8 @@ namespace PmxEditorMcp.Tests
             Assert.Equal(ToolEnvelope.NotApplicable, ComposedEditFixture.Code(Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }),
                 ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.5))));
             Near(0.375, Now(vertex).Weight1);
             Near(0.0625, Now(vertex).Weight2);
@@ -850,8 +850,8 @@ namespace PmxEditorMcp.Tests
             Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }),
                 ComposedEditFixture.Given(ModelEditWeights.RatioName, 1.5))));
             Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(Weights(
                 Operation(ModelEditWeights.Normalize),
@@ -877,8 +877,8 @@ namespace PmxEditorMcp.Tests
             Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1));
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }));
 
             Near(0.0, Share(vertex, NowAll(bones)[0]));
             Near(1.0, Share(vertex, NowAll(bones)[1]));
@@ -898,8 +898,8 @@ namespace PmxEditorMcp.Tests
             IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1)));
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 })));
 
             Assert.Equal(0, value[ModelEditWeights.ChangedName]);
             Near(0.3, Share(bare, NowAll(bones)[2]));
@@ -919,8 +919,8 @@ namespace PmxEditorMcp.Tests
             IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1)));
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 })));
 
             Assert.Equal(0, value[ModelEditWeights.ChangedName]);
             Assert.Same(NowAll(bones)[0], Now(empty).Bone2);
@@ -940,8 +940,8 @@ namespace PmxEditorMcp.Tests
             Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1));
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }));
 
             Near(0.5, Share(vertex, NowAll(bones)[1]));
             Near(0.5, Share(vertex, NowAll(bones)[2]));
@@ -963,8 +963,8 @@ namespace PmxEditorMcp.Tests
             Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1));
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }));
 
             IPXVertex now = Now(vertex);
             Assert.True(now.SDEF);
@@ -990,8 +990,8 @@ namespace PmxEditorMcp.Tests
             Weights(
                 Operation(ModelEditWeights.ReplaceBone),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0),
-                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, 1));
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1 }));
 
             Assert.False(Now(vertex).SDEF);
             Assert.Equal("先", Now(vertex).Bone1.Name);
@@ -1000,20 +1000,99 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void ReplacingTheBoneNeedsBothBonesInsideTheModelAndDifferent()
+        public void ReplacingSeveralBonesInOneCallMovesEachShareByTheWeightsBeforeTheCall()
         {
-            Bones("元", "先");
+            IList<IPXBone> bones = Bones("甲", "乙", "丙");
+            FakeVertex first = Vertex(0f, 0f, 0f);
+            Weigh(first, NowAll(bones)[0], 1f);
+            FakeVertex second = Vertex(1f, 0f, 0f);
+            Weigh(second, NowAll(bones)[1], 1f);
+            FakeVertex both = Vertex(2f, 0f, 0f);
+            Now(both).Bone1 = NowAll(bones)[0];
+            Now(both).Weight1 = 0.25f;
+            Now(both).Bone2 = NowAll(bones)[1];
+            Now(both).Weight2 = 0.75f;
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0, 1 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1, 2 })));
+
+            Near(1.0, Share(first, NowAll(bones)[1]));
+            Near(1.0, Share(second, NowAll(bones)[2]));
+            Near(0.25, Share(both, NowAll(bones)[1]));
+            Near(0.75, Share(both, NowAll(bones)[2]));
+            Near(0.0, Share(both, NowAll(bones)[0]));
+            Assert.Equal(3, value[ModelEditWeights.ChangedName]);
+        }
+
+        [Fact]
+        public void SwappingTwoBonesOfAnSdefVertexInOneCallKeepsBothSlotsAndTheSdef()
+        {
+            IList<IPXBone> bones = Bones("甲", "乙");
+            FakeVertex vertex = Vertex(0f, 0f, 0f);
+            Now(vertex).SDEF = true;
+            Now(vertex).Bone1 = NowAll(bones)[0];
+            Now(vertex).Weight1 = 0.3f;
+            Now(vertex).Bone2 = NowAll(bones)[1];
+            Now(vertex).Weight2 = 0.7f;
+            Now(vertex).SDEF_R0 = new V3(1f, 0f, 0f);
+            Now(vertex).SDEF_R1 = new V3(0f, 1f, 0f);
+
+            Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0, 1 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 1, 0 }));
+
+            IPXVertex now = Now(vertex);
+            Assert.True(now.SDEF);
+            Near(0.3, Share(vertex, NowAll(bones)[1]));
+            Near(0.7, Share(vertex, NowAll(bones)[0]));
+            bool firstIsSecondBone = now.Bone1.Name == "乙";
+            V3 centreOfSecondBone = firstIsSecondBone ? now.SDEF_R0 : now.SDEF_R1;
+            V3 centreOfFirstBone = firstIsSecondBone ? now.SDEF_R1 : now.SDEF_R0;
+            Near(1.0, centreOfSecondBone.X);
+            Near(1.0, centreOfFirstBone.Y);
+        }
+
+        [Fact]
+        public void MovingPartOfSeveralBonesIsRefusedWhenTogetherTheyWouldExceedTheSlots()
+        {
+            IList<IPXBone> bones = Bones("甲", "乙", "丙", "丁", "戊");
+            FakeVertex vertex = Spread(bones, 0.5f, 0.25f, 0.25f);
+
+            Assert.Equal(ToolEnvelope.NotApplicable, ComposedEditFixture.Code(Weights(
+                Operation(ModelEditWeights.ReplaceBone),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0, 1 }),
+                ComposedEditFixture.Given(ModelEditWeights.ToBoneName, new object[] { 3, 4 }),
+                ComposedEditFixture.Given(ModelEditWeights.RatioName, 0.5))));
+            Near(0.5, Share(vertex, NowAll(bones)[0]));
+            Near(0.0, Share(vertex, NowAll(bones)[3]));
+        }
+
+        [Fact]
+        public void ReplacingTheBoneNeedsPairedListsOfBonesInsideTheModelEachMovingToAnotherBone()
+        {
+            Bones("元", "先", "他");
             Vertex(0f, 0f, 0f);
             object[][] wrong =
             {
-                new object[] { 0, null, ToolEnvelope.InvalidArgument },
-                new object[] { null, 1, ToolEnvelope.InvalidArgument },
-                new object[] { 0, 0.5, ToolEnvelope.InvalidArgument },
-                new object[] { "a", 1, ToolEnvelope.InvalidArgument },
-                new object[] { 0, 2, ToolEnvelope.IndexOutOfRange },
-                new object[] { -1, 1, ToolEnvelope.IndexOutOfRange },
-                new object[] { 1, -1, ToolEnvelope.IndexOutOfRange },
-                new object[] { 1, 1, ToolEnvelope.InvalidArgument },
+                new object[] { new object[] { 0 }, null, ToolEnvelope.InvalidArgument },
+                new object[] { null, new object[] { 1 }, ToolEnvelope.InvalidArgument },
+                new object[] { new object[] { 0 }, new object[] { 0.5 }, ToolEnvelope.InvalidArgument },
+                new object[] { new object[] { "a" }, new object[] { 1 }, ToolEnvelope.InvalidArgument },
+                new object[] { new object[] { 0 }, new object[] { 3 }, ToolEnvelope.IndexOutOfRange },
+                new object[] { new object[] { -1 }, new object[] { 1 }, ToolEnvelope.IndexOutOfRange },
+                new object[] { new object[] { 1 }, new object[] { -1 }, ToolEnvelope.IndexOutOfRange },
+                new object[] { new object[] { 1 }, new object[] { 1 }, ToolEnvelope.InvalidArgument },
+                new object[] { new object[] { 0, 1 }, new object[] { 1, 1 }, ToolEnvelope.InvalidArgument },
+                new object[] { 0, 1, ToolEnvelope.InvalidArgument },
+                new object[] { new object[0], new object[0], ToolEnvelope.InvalidArgument },
+                new object[] { new object[] { 0, 1 }, new object[] { 2 }, ToolEnvelope.InvalidArgument },
+                new object[] { new object[] { 0, 0 }, new object[] { 1, 2 }, ToolEnvelope.InvalidArgument },
             };
             foreach (object[] pair in wrong)
             {
@@ -1047,7 +1126,7 @@ namespace PmxEditorMcp.Tests
             IDictionary<string, object> envelope = Weights(
                 Operation(ModelEditWeights.Normalize),
                 ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, 0));
+                ComposedEditFixture.Given(ModelEditWeights.FromBoneName, new object[] { 0 }));
 
             Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
         }

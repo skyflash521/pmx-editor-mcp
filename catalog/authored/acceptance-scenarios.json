@@ -8111,8 +8111,12 @@
           "arguments": {
             "operation": "replaceBone",
             "all": true,
-            "fromBone": 0,
-            "toBone": 1
+            "fromBone": [
+              0
+            ],
+            "toBone": [
+              1
+            ]
           },
           "expect": {
             "ok": true,
@@ -8235,8 +8239,12 @@
           "arguments": {
             "operation": "replaceBone",
             "all": true,
-            "fromBone": 0,
-            "toBone": 1
+            "fromBone": [
+              0
+            ],
+            "toBone": [
+              1
+            ]
           },
           "expect": {
             "ok": true,
@@ -8338,8 +8346,12 @@
           "arguments": {
             "operation": "replaceBone",
             "all": true,
-            "fromBone": 1,
-            "toBone": 0,
+            "fromBone": [
+              1
+            ],
+            "toBone": [
+              0
+            ],
             "ratio": 0.5,
             "suppressUndo": true
           },
@@ -8419,8 +8431,101 @@
           "arguments": {
             "operation": "replaceBone",
             "all": true,
-            "fromBone": 0,
-            "toBone": 1
+            "fromBone": [
+              0,
+              1
+            ],
+            "toBone": [
+              1,
+              2
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "changed",
+                "equals": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_find_bone_weights",
+          "arguments": {
+            "all": true
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "total",
+                "equals": 2
+              },
+              {
+                "path": "bones.0.index",
+                "equals": 2
+              },
+              {
+                "path": "bones.0.weightSum",
+                "equals": 2.25
+              },
+              {
+                "path": "bones.1.index",
+                "equals": 1
+              },
+              {
+                "path": "bones.1.weightSum",
+                "equals": 0.75
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "session_undo",
+          "arguments": {},
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_find_bone_weights",
+          "arguments": {
+            "all": true
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "total",
+                "equals": 3
+              },
+              {
+                "path": "bones.1.index",
+                "equals": 0
+              },
+              {
+                "path": "bones.1.weightSum",
+                "equals": 1.5
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_edit_weights",
+          "arguments": {
+            "operation": "replaceBone",
+            "all": true,
+            "fromBone": [
+              0
+            ],
+            "toBone": [
+              1
+            ]
           },
           "expect": {
             "ok": true,

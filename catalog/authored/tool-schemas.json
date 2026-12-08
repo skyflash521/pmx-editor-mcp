@@ -8428,19 +8428,26 @@
             {
               "name": "fromBone",
               "origin": "hostInput",
-              "shape": "number",
               "required": false,
-              "bounds": {
-                "minimum": 0
-              }
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
+              },
+              "uniqueItems": true
             },
             {
               "name": "toBone",
               "origin": "hostInput",
-              "shape": "number",
               "required": false,
-              "bounds": {
-                "minimum": 0
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
               }
             },
             {
