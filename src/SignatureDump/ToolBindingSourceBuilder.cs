@@ -367,6 +367,83 @@ namespace PmxEditorMcp.SignatureDump
             return responding;
         }
 
+        public static IDictionary<string, ISet<string>> Unread(
+            ToolMap map, TypeRoleTable roles, InventoryRecord inventory)
+        {
+            if (map == null)
+            {
+                throw new ArgumentNullException(nameof(map));
+            }
+
+            if (roles == null)
+            {
+                throw new ArgumentNullException(nameof(roles));
+            }
+
+            if (inventory == null)
+            {
+                throw new ArgumentNullException(nameof(inventory));
+            }
+
+            IDictionary<string, SignatureRecord> signatures = inventory.Signatures.ToDictionary(
+                s => s.Key, s => s, StringComparer.Ordinal);
+            IDictionary<string, TypeRoleRecord> byType = roles.Types.ToDictionary(
+                t => TypeDefinitionName.OfElement(t.TypeName), t => t, StringComparer.Ordinal);
+            IDictionary<string, IList<string>> concrete = ElementCollectionEvidence.ConcreteTypes(
+                inventory,
+                roles.Types.ToDictionary(
+                    t => TypeDefinitionName.OfElement(t.TypeName), t => t.Role, StringComparer.Ordinal));
+            Dictionary<string, Dictionary<string, HashSet<string>>> sets =
+                new Dictionary<string, Dictionary<string, HashSet<string>>>(StringComparer.Ordinal);
+            foreach (ToolMapRow row in map.Rows)
+            {
+                SignatureRecord signature;
+                if (!signatures.TryGetValue(row.SignatureKey, out signature)
+                    || (signature.MemberKind != MemberKind.Property
+                        && signature.MemberKind != MemberKind.Field))
+                {
+                    continue;
+                }
+
+                foreach (Embedding target in Aggregations(row, signature, byType, concrete))
+                {
+                    Dictionary<string, HashSet<string>> kinds;
+                    if (!sets.TryGetValue(target.Tool, out kinds))
+                    {
+                        kinds = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+                        sets.Add(target.Tool, kinds);
+                    }
+
+                    string kind = target.ItemType ?? string.Empty;
+                    HashSet<string> names;
+                    if (!kinds.TryGetValue(kind, out names))
+                    {
+                        names = new HashSet<string>(StringComparer.Ordinal);
+                        kinds.Add(kind, names);
+                    }
+
+                    names.Add(SdkShapeEvidence.MemberNameOf(signature.MemberName));
+                }
+            }
+
+            Dictionary<string, ISet<string>> unread =
+                new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
+            foreach (KeyValuePair<string, Dictionary<string, HashSet<string>>> tool in sets)
+            {
+                HashSet<string> declared;
+                if (tool.Value.Count > 1 && tool.Value.TryGetValue(string.Empty, out declared))
+                {
+                    HashSet<string> only = new HashSet<string>(declared, StringComparer.Ordinal);
+                    only.ExceptWith(tool.Value
+                        .Where(k => k.Key.Length > 0)
+                        .SelectMany(k => k.Value));
+                    unread.Add(tool.Key, only);
+                }
+            }
+
+            return unread;
+        }
+
         /// <summary>
         /// その行が項目を持ち込む取得と更新のツール。名前と、そのツールが書き込む側かどうかを返す。
         /// 埋め込み先が取得と更新のどちらでもないものは返さない。

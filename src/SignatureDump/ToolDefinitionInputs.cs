@@ -579,6 +579,16 @@ namespace PmxEditorMcp.SignatureDump
                 _roles, TypeGroupEvidence.OwnersByType(_ledger, inventory));
         }
 
+        public IDictionary<string, ISet<string>> Unread(InventoryRecord inventory)
+        {
+            if (inventory == null)
+            {
+                throw new ArgumentNullException(nameof(inventory));
+            }
+
+            return ToolBindingSourceBuilder.Unread(Map, OwnedRoles(inventory), inventory);
+        }
+
         /// <summary>SDKに由来する項目から、その項目が写す型の名前へ。</summary>
         public IDictionary<SchemaItem, string> SdkTypes(InventoryRecord inventory)
         {
@@ -794,7 +804,8 @@ namespace PmxEditorMcp.SignatureDump
                 _methodNotes,
                 _propertyNotes,
                 Schemas,
-                SdkTypes(inventory));
+                SdkTypes(inventory),
+                Unread(inventory));
         }
 
         /// <summary>素材から組み立てた説明文に、合成ツールの説明文を足したもの。</summary>

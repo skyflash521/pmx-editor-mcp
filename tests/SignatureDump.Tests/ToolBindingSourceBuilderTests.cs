@@ -765,6 +765,25 @@ namespace PmxEditorMcp.SignatureDump.Tests
             };
         }
 
+        [Fact]
+        public void OnlyTheFieldsNoConcreteTypeOfADividedListCarriesAreUnread()
+        {
+            SignatureRecord lone = Carried(Vertex, "Lone", "System.Int32");
+            SignatureRecord shared = Carried(Vertex, "Shared", "System.Int32");
+            SignatureRecord leafShared = Carried(Leaf, "Shared", "System.Int32");
+            SignatureRecord[] signatures = { lone, shared, leafShared };
+
+            IDictionary<string, ISet<string>> unread = ToolBindingSourceBuilder.Unread(
+                new ToolMap(signatures
+                    .Select(s => Embedded(s, "model_list_vertices").Row)
+                    .ToList()),
+                Roles(),
+                new InventoryRecord(
+                    "題材", "0.0.0.0", Kinds(Vertex, Leaf).ToList(), new TypeRecord[0], signatures));
+
+            Assert.Equal(new[] { "lone" }, unread["model_list_vertices"].ToArray());
+        }
+
         /// <summary>ハンドルで指す型を並べるリストの題材。</summary>
         private static Binding Kepts()
         {

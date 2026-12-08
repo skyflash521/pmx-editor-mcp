@@ -302,6 +302,24 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Fact]
+        public void ListingNodeItemsOffersOnlyTheFieldsItsItemsAreReadWith()
+        {
+            JsonSchema schema = SchemaOf("model_list_node_items");
+
+            Assert.True(Takes(schema, "{\"all\":true,\"fields\":[\"itemType\",\"bone\",\"morph\"]}"));
+            foreach (string unread in new[] { "boneItem", "isBone", "isMorph", "morphItem" })
+            {
+                Assert.False(Takes(schema, "{\"all\":true,\"fields\":[\"" + unread + "\"]}"));
+            }
+
+            string description = GeneratedToolDefinitions.Create()
+                .Single(d => d.Name == "model_list_node_items").Description;
+            Assert.DoesNotContain("isBone", description, StringComparison.Ordinal);
+            Assert.DoesNotContain("morphItem", description, StringComparison.Ordinal);
+            Assert.DoesNotContain("モーフ要素への参照", description, StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void ListingBonesByPositionAndByHandleAtOnceIsNotTaken()
         {
             JsonSchema schema = SchemaOf("model_list_bones");

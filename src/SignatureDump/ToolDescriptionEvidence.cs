@@ -26,7 +26,8 @@ namespace PmxEditorMcp.SignatureDump
             IDictionary<string, string> methodNotes,
             IDictionary<string, string> propertyNotes,
             ToolSchemaTable schemas,
-            IDictionary<SchemaItem, string> sdkTypes = null)
+            IDictionary<SchemaItem, string> sdkTypes = null,
+            IDictionary<string, ISet<string>> unread = null)
         {
             if (map == null)
             {
@@ -135,7 +136,8 @@ namespace PmxEditorMcp.SignatureDump
                     listedTypes,
                     heldNotes,
                     makers,
-                    madeTerms));
+                    madeTerms,
+                    unread));
             }
 
             foreach (Aggregated tool in aggregations)
@@ -155,7 +157,8 @@ namespace PmxEditorMcp.SignatureDump
                     listedTypes,
                     heldNotes,
                     makers,
-                    madeTerms));
+                    madeTerms,
+                    unread));
             }
 
             foreach (KeyValuePair<string, TypeRoleRecord> element in ElementTools(
@@ -176,7 +179,8 @@ namespace PmxEditorMcp.SignatureDump
                     listedTypes,
                     heldNotes,
                     makers,
-                    madeTerms));
+                    madeTerms,
+                    unread));
             }
 
             materials.Sort(
@@ -464,7 +468,8 @@ namespace PmxEditorMcp.SignatureDump
             ISet<string> listedTypes,
             IDictionary<string, string> heldNotes,
             IDictionary<string, IList<string>> makers,
-            IDictionary<string, IndexTerm> madeTerms)
+            IDictionary<string, IndexTerm> madeTerms,
+            IDictionary<string, ISet<string>> unread)
         {
             SignatureRecord signature = named == null
                 ? OneType(tool, rows, signatures)
@@ -473,6 +478,16 @@ namespace PmxEditorMcp.SignatureDump
             string group = ToolGroups.TokenOf(role.Group);
             string qualifier = Qualifier(tool, group, role);
             string action = ActionWord(tool, group, qualifier);
+            ISet<string> skipped;
+            if (unread == null || !unread.TryGetValue(tool, out skipped))
+            {
+                skipped = new HashSet<string>(StringComparer.Ordinal);
+            }
+
+            IList<ToolMapRow> described = rows
+                .Where(r => !skipped.Contains(
+                    SdkShapeEvidence.MemberNameOf(Signature(r.SignatureKey, signatures).MemberName)))
+                .ToList();
             IList<string> made;
             string usage = Usage(
                 tool,
@@ -496,11 +511,11 @@ namespace PmxEditorMcp.SignatureDump
                 qualifier,
                 role.ElementNoun,
                 signature.DeclaringType,
-                Joined(rows.Select(r => Contract(r.SignatureKey, contractNotes))),
-                Joined(rows.Select(r => Note(
+                Joined(described.Select(r => Contract(r.SignatureKey, contractNotes))),
+                Joined(described.Select(r => Note(
                     Signature(r.SignatureKey, signatures), methodNotes, propertyNotes))),
                 usage,
-                IndexTerms(tool, map, japanese, signatures, madeTerms),
+                IndexTerms(tool, map, japanese, signatures, madeTerms, unread),
                 makers.TryGetValue(tool, out made) ? made : null);
         }
 
@@ -578,8 +593,15 @@ namespace PmxEditorMcp.SignatureDump
             ToolMap map,
             IDictionary<string, string> japanese,
             IDictionary<string, SignatureRecord> signatures,
-            IDictionary<string, IndexTerm> madeTerms)
+            IDictionary<string, IndexTerm> madeTerms,
+            IDictionary<string, ISet<string>> unread)
         {
+            ISet<string> skipped;
+            if (unread == null || !unread.TryGetValue(tool, out skipped))
+            {
+                skipped = new HashSet<string>(StringComparer.Ordinal);
+            }
+
             List<IndexTerm> terms = new List<IndexTerm>();
             IndexTerm made;
             if (madeTerms.TryGetValue(tool, out made))
@@ -592,6 +614,11 @@ namespace PmxEditorMcp.SignatureDump
                 .OrderBy(r => r.SignatureKey, StringComparer.Ordinal))
             {
                 SignatureRecord signature = Signature(row.SignatureKey, signatures);
+                if (skipped.Contains(SdkShapeEvidence.MemberNameOf(signature.MemberName)))
+                {
+                    continue;
+                }
+
                 string name;
                 if (!japanese.TryGetValue(row.SignatureKey, out name))
                 {

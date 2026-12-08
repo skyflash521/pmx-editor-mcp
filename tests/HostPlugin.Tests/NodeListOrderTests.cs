@@ -65,6 +65,44 @@ namespace PmxEditorMcp.Tests
             Assert.True(expression[0].ContainsKey("morph"), "表情の中身がモーフでない。");
         }
 
+        [Theory]
+        [InlineData("boneItem")]
+        [InlineData("isBone")]
+        [InlineData("isMorph")]
+        [InlineData("morphItem")]
+        public void AFieldNoNodeItemIsReadWithIsRefused(string unread)
+        {
+            FakeBone bone = new FakeBone("センター");
+            _fixture.Model.Bone.Add(bone);
+            _fixture.Model.RootNode.Items.Add(new FakeBoneNodeItem(bone));
+
+            IDictionary<string, object> envelope = _fixture.Call(
+                "model_list_node_items",
+                ComposedEditFixture.Given("parentIndices", new object[] { 0 }),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given("fields", new object[] { "itemType", unread }));
+
+            Assert.Equal(false, envelope["ok"]);
+            Assert.Equal("TOOL_INVALID_ARGUMENT", ComposedEditFixture.Code(envelope));
+        }
+
+        [Fact]
+        public void ANodeItemListedWithoutChosenFieldsCarriesWhatItsTypeIsReadWith()
+        {
+            FakeBone bone = new FakeBone("センター");
+            _fixture.Model.Bone.Add(bone);
+            _fixture.Model.RootNode.Items.Add(new FakeBoneNodeItem(bone));
+
+            IList<IDictionary<string, object>> items = Items(_fixture.Call(
+                "model_list_node_items",
+                ComposedEditFixture.Given("parentIndices", new object[] { 0 }),
+                ComposedEditFixture.Given("all", true)));
+
+            Assert.Equal(
+                new[] { "bone", "indexInParent", "itemType", "parentIndex" },
+                items.Single().Keys.OrderBy(k => k, System.StringComparer.Ordinal).ToArray());
+        }
+
         private static IList<IDictionary<string, object>> Items(IDictionary<string, object> envelope)
         {
             Assert.True(

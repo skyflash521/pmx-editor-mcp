@@ -154,7 +154,8 @@ namespace PmxEditorMcp.SignatureDump
             ISet<string> heldOnly,
             ISet<string> suppressing,
             ISet<string> drawing,
-            InputRules rules = null)
+            InputRules rules = null,
+            IDictionary<string, ISet<string>> unread = null)
         {
             if (schemas == null)
             {
@@ -210,7 +211,7 @@ namespace PmxEditorMcp.SignatureDump
                     ListingLimitRule.IsListing(schema)
                         ? ListingLimitRule.Derive(schema, lengths, valueChars)
                         : null,
-                    Readable(schema),
+                    Readable(schema, unread),
                     sdkShapes,
                     rules);
                 definitions.Add(new ToolDefinition(
@@ -1261,8 +1262,15 @@ namespace PmxEditorMcp.SignatureDump
             return JsonWriter.Number(Convert.ToDouble(value, CultureInfo.InvariantCulture));
         }
 
-        private static IList<string> Readable(ToolSchema schema)
+        private static IList<string> Readable(
+            ToolSchema schema, IDictionary<string, ISet<string>> unread)
         {
+            ISet<string> skipped;
+            if (unread == null || !unread.TryGetValue(schema.Tool, out skipped))
+            {
+                skipped = new HashSet<string>(StringComparer.Ordinal);
+            }
+
             SchemaItem answer = ListingLimitRule.Answer(schema.Output);
             if (ListingLimitRule.IsListing(schema))
             {
@@ -1273,7 +1281,10 @@ namespace PmxEditorMcp.SignatureDump
 
             return answer.Members == null
                 ? new string[0]
-                : answer.Members.Select(m => m.Name).Where(n => n != null).ToList();
+                : answer.Members
+                    .Select(m => m.Name)
+                    .Where(n => n != null && !skipped.Contains(n))
+                    .ToList();
         }
 
         private sealed class Bound

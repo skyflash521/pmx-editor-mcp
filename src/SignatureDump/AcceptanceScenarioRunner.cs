@@ -98,7 +98,8 @@ namespace PmxEditorMcp.SignatureDump
                     inputs.HeldOnlyResettingTools(inventory),
                     inputs.SuppressingTools(inventory),
                     inputs.DrawingTools(),
-                    inputs.InputRules(inventory, composedReads, composedTexts));
+                    inputs.InputRules(inventory, composedReads, composedTexts),
+                    inputs.Unread(inventory));
                 AcceptanceScenarioGate.Require(
                     scenarios,
                     definitions,

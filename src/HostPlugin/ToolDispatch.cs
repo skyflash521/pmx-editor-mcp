@@ -2971,7 +2971,7 @@ namespace PmxEditorMcp
                     tool.Receiver)
                 || !FieldSelection.TryResolve(
                     requested,
-                    tool.Fields.Select(f => f.Name).ToList(),
+                    Readable(tool, divided),
                     Composed(tool.Access, pointed),
                     out selected,
                     out code,
@@ -4913,6 +4913,16 @@ namespace PmxEditorMcp
         private static bool Divided(ToolFields tool)
         {
             return tool.Sets.Any(s => s.ItemType != null);
+        }
+
+        private static IList<string> Readable(ToolFields tool, bool divided)
+        {
+            return tool.Sets
+                .Where(s => !divided || s.ItemType != null)
+                .SelectMany(s => s.Fields)
+                .Select(f => f.Name)
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
         }
 
         /// <summary>その実行時の型の項目の組。持たない型では null。</summary>
