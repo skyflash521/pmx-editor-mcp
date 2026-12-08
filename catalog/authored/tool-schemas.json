@@ -48655,21 +48655,6 @@
       }
     },
     {
-      "tool": "session_import_x_file",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "path",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {}
-    },
-    {
       "tool": "session_initialize_pmd",
       "branches": [
         {
@@ -48712,6 +48697,21 @@
     },
     {
       "tool": "session_open_pmx_file",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "path",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "output": {}
+    },
+    {
+      "tool": "session_open_x_file",
       "branches": [
         {
           "branch": "only",

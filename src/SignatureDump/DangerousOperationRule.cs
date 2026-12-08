@@ -14,7 +14,7 @@ namespace PmxEditorMcp.SignatureDump
         /// <summary>ファイルへ書き込む。</summary>
         Overwrite,
 
-        /// <summary>いま開いているPMXの中身を一度に空にする。</summary>
+        /// <summary>いま開いているPMXの中身を一度に捨てる。</summary>
         Reset,
     }
 
@@ -33,7 +33,10 @@ namespace PmxEditorMcp.SignatureDump
         private const string ClearMemberName = "Clear";
 
         private static readonly ReadOnlyCollection<string> ResetFormMembers =
-            Array.AsReadOnly(new[] { "InitializePMD", "InitializePMX" });
+            Array.AsReadOnly(new[]
+            {
+                "InitializePMD", "InitializePMX", "OpenPMDFile", "OpenPMXFile", "ImportXFile",
+            });
 
         /// <summary>種別が決まれば真。決まらなければ偽で、<paramref name="kind"/> は既定のまま。</summary>
         public static bool TryClassify(SignatureRecord signature, out DangerKind kind)

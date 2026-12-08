@@ -301,6 +301,22 @@ namespace PmxEditorMcp.Bridge.Tests
             Assert.False(Takes(schema, "{\"pmxHandle\":1,\"confirm\":true}"));
         }
 
+        [Theory]
+        [InlineData("session_open_pmx_file")]
+        [InlineData("session_open_pmd_file")]
+        [InlineData("session_open_x_file")]
+        public void ReplacingTheOpenModelFromAFileTakesAConfirmation(string tool)
+        {
+            JsonSchema schema = SchemaOf(tool);
+
+            Assert.False(Takes(schema, "{\"path\":\"a\"}"));
+            Assert.True(Takes(schema, "{\"path\":\"a\",\"confirm\":true}"));
+            Assert.Contains(
+                "保存していない編集は元に戻せなくなる",
+                GeneratedToolDefinitions.Create().Single(d => d.Name == tool).Description,
+                StringComparison.Ordinal);
+        }
+
         [Fact]
         public void ListingNodeItemsOffersOnlyTheFieldsItsItemsAreReadWith()
         {
@@ -3082,14 +3098,18 @@ namespace PmxEditorMcp.Bridge.Tests
             Regex noted = new Regex("危険操作\\([^)]+\\)。該当は ([^(。]+)");
             Regex head = new Regex("^対象 \\S+ / 動作 (\\S+) / 出所 (\\S+)$");
             ILookup<string, string> toolsByTypeAndMember = GeneratedToolDefinitions.Create()
-                .Select(d => new KeyValuePair<string, Match>(d.Name, head.Match(FirstLine(d.Description))))
-                .Where(d => d.Value.Success)
-                .ToLookup(
-                    d => TypeAndMember(
-                        d.Value.Groups[2].Value.Substring(d.Value.Groups[2].Value.LastIndexOf('.') + 1),
-                        d.Value.Groups[1].Value),
-                    d => d.Key,
-                    StringComparer.Ordinal);
+                .Select(d => new { d.Name, d.Description, Head = head.Match(FirstLine(d.Description)) })
+                .Where(d => d.Head.Success)
+                .SelectMany(d =>
+                {
+                    string type = d.Head.Groups[2].Value.Substring(d.Head.Groups[2].Value.LastIndexOf('.') + 1);
+                    return new[] { d.Head.Groups[1].Value }
+                        .Concat(noted.Matches(d.Description).Cast<Match>().Select(m => m.Groups[1].Value))
+                        .Select(member => TypeAndMember(type, member))
+                        .Distinct(StringComparer.Ordinal)
+                        .Select(key => new KeyValuePair<string, string>(key, d.Name));
+                })
+                .ToLookup(d => d.Key, d => d.Value, StringComparer.Ordinal);
             HashSet<string> tools = new HashSet<string>(StringComparer.Ordinal);
             JsonArray capabilities =
                 JsonNode.Parse(File.ReadAllText(Observed("capability-ledger.json")))["capabilities"].AsArray();

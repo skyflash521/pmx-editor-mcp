@@ -52,7 +52,7 @@ namespace PmxEditorMcp.Tests
             ConfirmGate.TryPass(
                 DangerKind.Reset, confirm: false, code: out string _, message: out string message);
 
-            Assert.Contains("空にする", message);
+            Assert.Contains("中身を捨てる", message);
         }
 
         [Fact]

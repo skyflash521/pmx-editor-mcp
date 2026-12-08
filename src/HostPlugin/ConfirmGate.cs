@@ -12,7 +12,7 @@ namespace PmxEditorMcp
         /// <summary>ファイルへ書き込む。</summary>
         Overwrite,
 
-        /// <summary>開いているPMXの中身を一度に空にする。</summary>
+        /// <summary>開いているPMXの中身を一度に捨てる。</summary>
         Reset,
     }
 
@@ -66,7 +66,7 @@ namespace PmxEditorMcp
                     return "ファイルへ書き込む";
 
                 case DangerKind.Reset:
-                    return "開いているPMXの中身を空にする";
+                    return "開いているPMXの中身を捨てる";
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(kind), kind, "知らない種別。");

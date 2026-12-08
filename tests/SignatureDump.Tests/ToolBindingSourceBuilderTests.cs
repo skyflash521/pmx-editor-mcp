@@ -87,7 +87,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "GeneratedRows.Add(calls, unresolved, \"session_open_pmx_file\", () => new ToolCall[] { new ToolCall(\"" + Form
                     + ".OpenPMXFile(System.String)\", new ToolReceiver(ToolReceiverKind.Connection,"
                     + " \"" + Form + "\", EditKind.DirectChange), ToolAccess.Whole(),"
-                    + " DangerKind.None, new ToolArgument[] { new ToolArgument(\"path\","
+                    + " DangerKind.Reset, new ToolArgument[] { new ToolArgument(\"path\","
                     + " typeof(global::System.String)) }, new ToolArgument[] {  },"
                     + " typeof(global::System.Boolean)) });",
                 source.Text);

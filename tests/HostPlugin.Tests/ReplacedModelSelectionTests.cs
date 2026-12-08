@@ -18,7 +18,7 @@ namespace PmxEditorMcp.Tests
         [Theory]
         [InlineData("session_open_pmx_file", "OpenPMXFile", true)]
         [InlineData("session_open_pmd_file", "OpenPMDFile", true)]
-        [InlineData("session_import_x_file", "ImportXFile", true)]
+        [InlineData("session_open_x_file", "ImportXFile", true)]
         [InlineData("session_initialize_pmx", "InitializePMX", false)]
         [InlineData("session_initialize_pmd", "InitializePMD", false)]
         public void EverySelectionIsClearedAfterTheModelIsReplaced(string tool, string member, bool withPath)
@@ -130,13 +130,10 @@ namespace PmxEditorMcp.Tests
         private IDictionary<string, object> Call(string tool, bool withPath)
         {
             List<KeyValuePair<string, object>> given = new List<KeyValuePair<string, object>>();
+            given.Add(new KeyValuePair<string, object>(ToolDispatch.ConfirmName, true));
             if (withPath)
             {
                 given.Add(new KeyValuePair<string, object>("path", @"C:\models\a.pmx"));
-            }
-            else
-            {
-                given.Add(new KeyValuePair<string, object>(ToolDispatch.ConfirmName, true));
             }
 
             return _fixture.Call(tool, given.ToArray());

@@ -2211,7 +2211,8 @@
           "kind": "tool",
           "tool": "session_open_pmx_file",
           "arguments": {
-            "path": "%TEMP%\\pmx-editor-mcp-acceptance\\往復.pmx"
+            "path": "%TEMP%\\pmx-editor-mcp-acceptance\\往復.pmx",
+            "confirm": true
           },
           "expect": {
             "ok": true
@@ -2348,7 +2349,8 @@
           "kind": "tool",
           "tool": "session_open_pmx_file",
           "arguments": {
-            "path": "%TEMP%\\pmx-editor-mcp-acceptance\\題材.pmx"
+            "path": "%TEMP%\\pmx-editor-mcp-acceptance\\題材.pmx",
+            "confirm": true
           },
           "expect": {
             "ok": true

@@ -68,7 +68,7 @@
       "target": "IPEFormConnector.OpenPMDFile",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "契約注記: 置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
+      "remarks": "契約注記: 危険操作(モデル初期化)。該当は OpenPMDFile(System.String)。編集中のモデルを尋ねずに置き換え、保存していない編集は元に戻せなくなる。置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
     },
     {
       "id": "CAP-009",
@@ -76,7 +76,7 @@
       "target": "IPEFormConnector.ImportXFile",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "契約注記: 置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
+      "remarks": "契約注記: 危険操作(モデル初期化)。該当は ImportXFile(System.String)。編集中のモデルを尋ねずに置き換え、保存していない編集は元に戻せなくなる。置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
     },
     {
       "id": "CAP-010",
@@ -124,7 +124,7 @@
       "target": "IPEFormConnector.OpenPMXFile",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "PMXファイルパスを取り真偽値を返す。契約注記: 置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
+      "remarks": "PMXファイルパスを取り真偽値を返す。契約注記: 危険操作(モデル初期化)。該当は OpenPMXFile(System.String)。編集中のモデルを尋ねずに置き換え、保存していない編集は元に戻せなくなる。置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
     },
     {
       "id": "CAP-016",

@@ -376,6 +376,7 @@
     {
       "signatureKey": "PEPlugin.Form.IPEFormConnector.ImportXFile(System.String)",
       "editKind": "directChange",
+      "actionWord": "open_x_file",
       "basis": "読み込んだXファイルをいま開いているモデルへ取り込むので、直接変更型に当たる。実行器が書いた形状を読ませる。呼び先は取り込んだ結果をモデルごと置き換えるので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
       "postcondition": [
         {

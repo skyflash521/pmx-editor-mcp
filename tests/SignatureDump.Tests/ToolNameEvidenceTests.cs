@@ -26,6 +26,20 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void ARowsActionWordNamesTheToolInPlaceOfTheMemberName()
+        {
+            const string Form = "PEPlugin.Form.IPEFormConnector";
+            string key = Form + ".ImportXFile(System.String)";
+            IDictionary<string, string> names = Resolve(
+                @"{ ""rows"": [{ ""signatureKey"": """ + key + @""",
+                    ""editKind"": ""read"", ""basis"": ""根拠。"", ""actionWord"": ""open_x_file"" }] }",
+                Roles(TypeRole.Connector, Form, "form_connector"),
+                Inventory(Method(key, Form, "ImportXFile", "System.Boolean")));
+
+            Assert.Equal("model_open_x_file", names[key]);
+        }
+
+        [Fact]
         public void AConnectorMethodTakesNoQualifierWithoutACollision()
         {
             string key = Connector + ".Save()";
@@ -130,6 +144,17 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 Inventory(Method(key, Vertex, "Index", "System.Int32", MemberKind.Property)));
 
             Assert.Empty(names);
+        }
+
+        [Fact]
+        public void AnActionWordOnARowWhoseNameItDoesNotChangeIsRefused()
+        {
+            string key = Model + "..ctor()";
+            Assert.Throws<InvalidOperationException>(() => Resolve(
+                @"{ ""rows"": [{ ""signatureKey"": """ + key + @""",
+                    ""editKind"": ""read"", ""basis"": ""根拠。"", ""actionWord"": ""open_x_file"" }] }",
+                Roles(TypeRole.HandleTarget, Model, "ui_model"),
+                Inventory(Method(key, Model, ".ctor", Model, MemberKind.Constructor))));
         }
 
         [Fact]
