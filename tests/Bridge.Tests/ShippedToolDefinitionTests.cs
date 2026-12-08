@@ -506,6 +506,18 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Theory]
+        [InlineData("model_insert_elements", "写しは、写す元を指した順によらず、入る並びごとに写す元の位置の昇順に並ぶ。")]
+        [InlineData("model_edit_vertices", "mirrorCopy は鏡像の複製を指した順によらず元の位置の昇順に足し")]
+        [InlineData("model_edit_materials", "added は足した材質の位置で、指した順によらず元の材質の位置の昇順に並ぶ。")]
+        public void EachToolAddingCopiesTellsThatTheCopiesFollowTheOrderOfTheirSources(string tool, string sentence)
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(sentence, descriptions[tool], StringComparison.Ordinal);
+        }
+
+        [Theory]
         [InlineData("view_capture_image")]
         [InlineData("view_get_client_image_pmd_view_connector")]
         [InlineData("view_get_client_image_sub_view_connector")]
