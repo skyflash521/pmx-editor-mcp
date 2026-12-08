@@ -518,6 +518,37 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Fact]
+        public void TheVisibleMaterialsTellThatAnEmptyAnswerMayMeanTheListIsNotBuiltYet()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "PmxViewの絞込が持つ材質の一覧のうち、印の付いている項目の位置を返す。"
+                    + "モデルを開いた直後など一覧が組まれていない間は、材質が見えていても空を返す。"
+                    + "組むには view_update_parts_select_window に visible の真を渡す",
+                descriptions["view_get_visible_material_indices"],
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void ApplyingTheMaterialFilterTellsThatAnUnbuiltListLeavesNothing()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "selectObject を別の値へ切り替えるか、selectedPartsVisible を書くか、rangeBegin・rangeEnd の値を変えると、絞込がかけ直される。"
+                    + "かけ直した後に selectObject が Material で selectedPartsVisible が真なら、"
+                    + "ビューには絞込の材質の一覧で印の付いた材質だけが描かれる。"
+                    + "この条件で絞込をかけ直したとき、モデルを開いた直後など一覧が組まれていない間は印が無いので、どの材質も描かれない。"
+                    + "selectedMaterialIndex に0以上を渡すのも一覧が組まれてからにする。"
+                    + "組むには view_update_parts_select_window に visible の真を渡す",
+                descriptions["view_update_parts_select_connector"],
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void EveryToolMakingCopiesTellsThatItReturnsTheHandlesOfTheCopies()
         {
             List<KeyValuePair<string, string>> copying = ShippedDescriptions(false)

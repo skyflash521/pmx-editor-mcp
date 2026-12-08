@@ -13098,7 +13098,7 @@
     {
       "signatureKey": "PXCPlugin.IPXCPluginConnector.GetVisibleMaterialIndices()",
       "editKind": "read",
-      "basis": "いま画面へ見せている材質の位置を返すだけで、エディタの状態を動かさない。",
+      "basis": "PmxViewの絞込の材質の一覧で印の付いた項目の位置を返すだけで、エディタの状態を動かさない。",
       "postcondition": [
         {
           "effectType": "valueRead",
