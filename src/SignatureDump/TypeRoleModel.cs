@@ -87,7 +87,8 @@ namespace PmxEditorMcp.SignatureDump
             string basis,
             string elementNoun = "",
             string elementNounPlural = "",
-            CapabilityOwner group = CapabilityOwner.None)
+            CapabilityOwner group = CapabilityOwner.None,
+            string japaneseName = "")
         {
             PropertyRecord.RequireText(typeName, nameof(typeName));
             PropertyRecord.RequireText(basis, nameof(basis));
@@ -99,6 +100,11 @@ namespace PmxEditorMcp.SignatureDump
             if (elementNounPlural == null)
             {
                 throw new ArgumentNullException(nameof(elementNounPlural));
+            }
+
+            if (japaneseName == null)
+            {
+                throw new ArgumentNullException(nameof(japaneseName));
             }
 
             if (!HasIndependentTool(role) && group != CapabilityOwner.None)
@@ -113,6 +119,7 @@ namespace PmxEditorMcp.SignatureDump
             Group = group;
             ElementNoun = elementNoun;
             ElementNounPlural = elementNounPlural;
+            JapaneseName = japaneseName;
         }
 
         public string TypeName { get; }
@@ -126,6 +133,9 @@ namespace PmxEditorMcp.SignatureDump
 
         /// <summary>集合を扱うツール名が使う複数形。持たない役割では空。</summary>
         public string ElementNounPlural { get; }
+
+        /// <summary>要素の種類を指すエディタの項目名。持たなければ空。</summary>
+        public string JapaneseName { get; }
 
         /// <summary>
         /// その型のツールが属する担当群。持たない役割と、台帳が決める型では

@@ -178,6 +178,50 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void TheJapaneseNameOfAnElementIsRead()
+        {
+            IList<TypeRoleRecord> records = ReadTypes(
+                Noun("N.A", "operationTarget",
+                    "\"elementNoun\":\"alpha\",\"elementNounPlural\":\"alphas\",\"japaneseName\":\"材質モーフオフセット\""),
+                Noun("N.B", "handleTarget",
+                    "\"elementNoun\":\"beta\",\"elementNounPlural\":\"betas\",\"japaneseName\":\"ボーンキー\""),
+                Noun("N.C", "operationTarget",
+                    "\"elementNoun\":\"gamma\",\"elementNounPlural\":\"gammas\""));
+
+            Assert.Equal(
+                new[] { "材質モーフオフセット", "ボーンキー", string.Empty },
+                records.Select(r => r.JapaneseName));
+        }
+
+        [Fact]
+        public void AJapaneseNameOnAnotherRoleStops()
+        {
+            FormatException error = Assert.Throws<FormatException>(
+                () => ReadTypes(Noun(
+                    "N.A",
+                    "connector",
+                    "\"elementNoun\":\"alpha\",\"japaneseName\":\"名\"")));
+
+            Assert.Contains("japaneseName", error.Message);
+        }
+
+        [Fact]
+        public void AJapaneseNameThatIsBlankOrPaddedStops()
+        {
+            foreach (string name in new[] { "", " 名", "名 " })
+            {
+                FormatException error = Assert.Throws<FormatException>(
+                    () => ReadTypes(Noun(
+                        "N.A",
+                        "operationTarget",
+                        "\"elementNoun\":\"alpha\",\"elementNounPlural\":\"alphas\",\"japaneseName\":\""
+                            + name + "\"")));
+
+                Assert.Contains("japaneseName", error.Message);
+            }
+        }
+
+        [Fact]
         public void ARoleThatNeedsAnElementNounWithoutOneStops()
         {
             foreach (string role in new[] { "connector", "handleTarget", "operationTarget" })

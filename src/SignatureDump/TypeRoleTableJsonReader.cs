@@ -34,6 +34,8 @@ namespace PmxEditorMcp.SignatureDump
 
         private const string GroupName = "group";
 
+        private const string JapaneseNameName = "japaneseName";
+
         private static readonly Regex SnakeCase = new Regex(
             "^[a-z][a-z0-9]*(_[a-z0-9]+)*$", RegexOptions.CultureInvariant);
 
@@ -57,7 +59,8 @@ namespace PmxEditorMcp.SignatureDump
                         JsonForm.Member(BasisName, JsonForm.Text()),
                         JsonForm.Optional(ElementNounName, JsonForm.Text()),
                         JsonForm.Optional(ElementNounPluralName, JsonForm.Text()),
-                        JsonForm.Optional(GroupName, JsonForm.Text())),
+                        JsonForm.Optional(GroupName, JsonForm.Text()),
+                        JsonForm.Optional(JapaneseNameName, JsonForm.Text())),
                     TypeNameName,
                     allowEmpty: true)),
             JsonForm.Member(
@@ -176,6 +179,9 @@ namespace PmxEditorMcp.SignatureDump
             CapabilityOwner group = members.ContainsKey(GroupName)
                 ? ReadGroup((string)members[GroupName])
                 : CapabilityOwner.None;
+            string japanese = members.ContainsKey(JapaneseNameName)
+                ? JapaneseName((string)members[JapaneseNameName])
+                : string.Empty;
             try
             {
                 return new TypeRoleRecord(
@@ -184,7 +190,8 @@ namespace PmxEditorMcp.SignatureDump
                     (string)members[BasisName],
                     noun,
                     plural,
-                    group);
+                    group,
+                    japanese);
             }
             catch (ArgumentException exception)
             {
@@ -195,6 +202,11 @@ namespace PmxEditorMcp.SignatureDump
         /// <summary>役割ごとに、持つべき名前に加えて項目が持ってもよい名前。</summary>
         private static string[] OptionalNamesFor(TypeRole role)
         {
+            if (role == TypeRole.OperationTarget || role == TypeRole.HandleTarget)
+            {
+                return new[] { GroupName, JapaneseNameName };
+            }
+
             return TypeRoleRecord.HasIndependentTool(role)
                 ? new[] { GroupName }
                 : new string[0];
@@ -223,7 +235,7 @@ namespace PmxEditorMcp.SignatureDump
                 throw new FormatException("項目が無い: " + name);
             }
 
-            foreach (string name in new[] { ElementNounName, ElementNounPluralName, GroupName, OwnerPathName }
+            foreach (string name in new[] { ElementNounName, ElementNounPluralName, GroupName, JapaneseNameName, OwnerPathName }
                 .Where(n => members.ContainsKey(n) && !required.Contains(n) && !allowed.Contains(n)))
             {
                 throw new FormatException("知らない項目がある: " + name);
@@ -239,6 +251,18 @@ namespace PmxEditorMcp.SignatureDump
             }
 
             return group;
+        }
+
+        /// <summary>項目名は、空でも前後に空白を持つ語でもないものに限る。</summary>
+        private static string JapaneseName(string text)
+        {
+            if (text.Length == 0 || text.Trim().Length != text.Length)
+            {
+                throw new FormatException(
+                    JapaneseNameName + " は空でも前後に空白を持つ語でもいけない: " + text);
+            }
+
+            return text;
         }
 
         /// <summary>要素名詞は、小文字と数字と下線だけの語に限る。</summary>

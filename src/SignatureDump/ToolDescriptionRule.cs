@@ -49,7 +49,8 @@ namespace PmxEditorMcp.SignatureDump
             string contractNote,
             string sourceNote,
             string usageNote,
-            IList<IndexTerm> indexTerms)
+            IList<IndexTerm> indexTerms,
+            IList<string> handleMakers = null)
         {
             Tool = Required(tool, nameof(tool));
             Group = Required(group, nameof(group));
@@ -62,6 +63,8 @@ namespace PmxEditorMcp.SignatureDump
             UsageNote = usageNote;
             IndexTerms = new ReadOnlyCollection<IndexTerm>(
                 indexTerms == null ? new List<IndexTerm>() : new List<IndexTerm>(indexTerms));
+            HandleMakers = new ReadOnlyCollection<string>(
+                handleMakers == null ? new List<string>() : new List<string>(handleMakers));
         }
 
         public string Tool { get; }
@@ -91,6 +94,9 @@ namespace PmxEditorMcp.SignatureDump
 
         /// <summary>集約したツールが並べる索引語。集約していなければ空。</summary>
         public IList<IndexTerm> IndexTerms { get; }
+
+        /// <summary>handles へ渡すハンドルを返すツールの名前。要素を足すツールでなければ空。</summary>
+        public IList<string> HandleMakers { get; }
 
         private static string Required(string value, string name)
         {
@@ -150,6 +156,10 @@ namespace PmxEditorMcp.SignatureDump
 
         private const string TermSeparator = "・";
 
+        private const string MakersLead = "handles には ";
+
+        private const string MakersTail = " が返すハンドルを渡す。";
+
         /// <summary>
         /// 説明文を組み立てる。索引語まで載せて上限を超えるときは、まず名前を落として日本語名だけに
         /// し、それでも超えるときは先頭から入るところまで載せて残りを <see cref="ToolDescription.Dropped"/>
@@ -202,8 +212,15 @@ namespace PmxEditorMcp.SignatureDump
                 .Append(SourceLabel).Append(material.TypeName);
             Line(built, ContractNoteLabel, material.ContractNote);
             Line(built, SourceNoteLabel, material.SourceNote);
-            Line(built, UsageLabel, material.UsageNote);
+            Line(built, UsageLabel, Makers(material.HandleMakers) + material.UsageNote);
             return built.ToString();
+        }
+
+        private static string Makers(IList<string> makers)
+        {
+            return makers.Count == 0
+                ? string.Empty
+                : MakersLead + string.Join(TermSeparator, makers) + MakersTail;
         }
 
         private static void Line(StringBuilder built, string label, string note)

@@ -61,42 +61,48 @@
       "role": "operationTarget",
       "basis": "PMX剛体インターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "body",
-      "elementNounPlural": "bodies"
+      "elementNounPlural": "bodies",
+      "japaneseName": "剛体"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXBone",
       "role": "operationTarget",
       "basis": "PMXボーンインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "bone",
-      "elementNounPlural": "bones"
+      "elementNounPlural": "bones",
+      "japaneseName": "ボーン"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXBoneMorphOffset",
       "role": "operationTarget",
       "basis": "PMXボーンモーフオフセットインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "bone_morph_offset",
-      "elementNounPlural": "bone_morph_offsets"
+      "elementNounPlural": "bone_morph_offsets",
+      "japaneseName": "ボーンモーフオフセット"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXBoneNodeItem",
       "role": "operationTarget",
       "basis": "PMX表示枠ボーン要素で、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "bone_node_item",
-      "elementNounPlural": "bone_node_items"
+      "elementNounPlural": "bone_node_items",
+      "japaneseName": "表示枠ボーン要素"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXFace",
       "role": "operationTarget",
       "basis": "PMX面インターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "face",
-      "elementNounPlural": "faces"
+      "elementNounPlural": "faces",
+      "japaneseName": "面"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXGroupMorphOffset",
       "role": "operationTarget",
       "basis": "PMXグループ／フリップモーフオフセットインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "group_morph_offset",
-      "elementNounPlural": "group_morph_offsets"
+      "elementNounPlural": "group_morph_offsets",
+      "japaneseName": "グループ／フリップモーフオフセット"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXHeader",
@@ -117,35 +123,40 @@
       "role": "operationTarget",
       "basis": "PMX IKLinkインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "ik_link",
-      "elementNounPlural": "ik_links"
+      "elementNounPlural": "ik_links",
+      "japaneseName": "IKリンク"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXImpulseMorphOffset",
       "role": "operationTarget",
       "basis": "PMXインパルスモーフオフセットインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "impulse_morph_offset",
-      "elementNounPlural": "impulse_morph_offsets"
+      "elementNounPlural": "impulse_morph_offsets",
+      "japaneseName": "インパルスモーフオフセット"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXJoint",
       "role": "operationTarget",
       "basis": "PMXJointインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "joint",
-      "elementNounPlural": "joints"
+      "elementNounPlural": "joints",
+      "japaneseName": "Joint"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXMaterial",
       "role": "operationTarget",
       "basis": "PMX材質インターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "material",
-      "elementNounPlural": "materials"
+      "elementNounPlural": "materials",
+      "japaneseName": "材質"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXMaterialMorphOffset",
       "role": "operationTarget",
       "basis": "PMX材質モーフオフセットインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "material_morph_offset",
-      "elementNounPlural": "material_morph_offsets"
+      "elementNounPlural": "material_morph_offsets",
+      "japaneseName": "材質モーフオフセット"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXModelInfo",
@@ -159,35 +170,40 @@
       "role": "operationTarget",
       "basis": "PMXモーフインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "morph",
-      "elementNounPlural": "morphs"
+      "elementNounPlural": "morphs",
+      "japaneseName": "モーフ"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXMorphNodeItem",
       "role": "operationTarget",
       "basis": "PMX表示枠モーフ要素で、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "morph_node_item",
-      "elementNounPlural": "morph_node_items"
+      "elementNounPlural": "morph_node_items",
+      "japaneseName": "表示枠モーフ要素"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXMorphOffset",
       "role": "operationTarget",
       "basis": "PMXモーフオフセット基底インターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "morph_offset",
-      "elementNounPlural": "morph_offsets"
+      "elementNounPlural": "morph_offsets",
+      "japaneseName": "モーフオフセット"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXNode",
       "role": "operationTarget",
       "basis": "PMX表示枠インターフェイスで、PMXコネクタが返すのは現在のPMX状態の複製なので常駐する実体ではなく、その複製の構成要素として編集・取得する。",
       "elementNoun": "node",
-      "elementNounPlural": "nodes"
+      "elementNounPlural": "nodes",
+      "japaneseName": "表示枠"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXNodeItem",
       "role": "operationTarget",
       "basis": "PMX表示枠基底要素で、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "node_item",
-      "elementNounPlural": "node_items"
+      "elementNounPlural": "node_items",
+      "japaneseName": "表示枠要素"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXPmx",
@@ -215,35 +231,40 @@
       "role": "operationTarget",
       "basis": "PMX SoftBodyインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "soft_body",
-      "elementNounPlural": "soft_bodies"
+      "elementNounPlural": "soft_bodies",
+      "japaneseName": "SoftBody"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXSoftBodyAnchor",
       "role": "operationTarget",
       "basis": "PMX SoftBody剛体アンカーインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "soft_body_anchor",
-      "elementNounPlural": "soft_body_anchors"
+      "elementNounPlural": "soft_body_anchors",
+      "japaneseName": "剛体アンカー"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXUVMorphOffset",
       "role": "operationTarget",
       "basis": "PMXUVモーフオフセットインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "uv_morph_offset",
-      "elementNounPlural": "uv_morph_offsets"
+      "elementNounPlural": "uv_morph_offsets",
+      "japaneseName": "UVモーフオフセット"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXVertex",
       "role": "operationTarget",
       "basis": "PMX頂点インターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "vertex",
-      "elementNounPlural": "vertices"
+      "elementNounPlural": "vertices",
+      "japaneseName": "頂点"
     },
     {
       "typeName": "PEPlugin.Pmx.IPXVertexMorphOffset",
       "role": "operationTarget",
       "basis": "PMX頂点モーフオフセットインターフェイスで、PMXコネクタから得た現在のPMX状態の複製の構成要素として編集・取得する。",
       "elementNoun": "vertex_morph_offset",
-      "elementNounPlural": "vertex_morph_offsets"
+      "elementNounPlural": "vertex_morph_offsets",
+      "japaneseName": "頂点モーフオフセット"
     },
     {
       "typeName": "PEPlugin.View.IPEBaseWindowConnector",
@@ -351,7 +372,8 @@
       "role": "handleTarget",
       "basis": "VMDボーンキーで、VMDデータの構成要素として、ビルダが発行したハンドルを介して操作する。",
       "elementNoun": "vmd_bone_key",
-      "elementNounPlural": "vmd_bone_keys"
+      "elementNounPlural": "vmd_bone_keys",
+      "japaneseName": "ボーンキー"
     },
     {
       "typeName": "PEPlugin.Vmd.IPEVmdBonePoseState",
@@ -365,7 +387,8 @@
       "role": "handleTarget",
       "basis": "VMDカメラキーで、VMDデータの構成要素として、ビルダが発行したハンドルを介して操作する。",
       "elementNoun": "vmd_camera_key",
-      "elementNounPlural": "vmd_camera_keys"
+      "elementNounPlural": "vmd_camera_keys",
+      "japaneseName": "カメラキー"
     },
     {
       "typeName": "PEPlugin.Vmd.IPEVmdFrameKey",
@@ -393,28 +416,32 @@
       "role": "handleTarget",
       "basis": "VMD照明キーで、VMDデータの構成要素として、ビルダが発行したハンドルを介して操作する。",
       "elementNoun": "vmd_light_key",
-      "elementNounPlural": "vmd_light_keys"
+      "elementNounPlural": "vmd_light_keys",
+      "japaneseName": "照明キー"
     },
     {
       "typeName": "PEPlugin.Vmd.IPEVmdMorphKey",
       "role": "handleTarget",
       "basis": "VMDモーフで、VMDデータの構成要素として、ビルダが発行したハンドルを介して操作する。",
       "elementNoun": "vmd_morph_key",
-      "elementNounPlural": "vmd_morph_keys"
+      "elementNounPlural": "vmd_morph_keys",
+      "japaneseName": "モーフ(表情)キー"
     },
     {
       "typeName": "PEPlugin.Vmd.IPEVmdSelfShadowKey",
       "role": "handleTarget",
       "basis": "VMDセルフ影キーで、VMDデータの構成要素として、ビルダが発行したハンドルを介して操作する。",
       "elementNoun": "vmd_self_shadow_key",
-      "elementNounPlural": "vmd_self_shadow_keys"
+      "elementNounPlural": "vmd_self_shadow_keys",
+      "japaneseName": "セルフ影キー"
     },
     {
       "typeName": "PEPlugin.Vmd.IPEVmdVisibleIKKey",
       "role": "handleTarget",
       "basis": "VMD表示／IKキーで、VMDデータの構成要素として、ビルダが発行したハンドルを介して操作する。",
       "elementNoun": "vmd_visible_ik_key",
-      "elementNounPlural": "vmd_visible_ik_keys"
+      "elementNounPlural": "vmd_visible_ik_keys",
+      "japaneseName": "表示／IKキー"
     },
     {
       "typeName": "PEPlugin.Vmd.PEVmdBonePose",

@@ -443,6 +443,99 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Fact]
+        public void EachAddingToolOfAChildElementNamesTheToolsThatReturnItsHandles()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+            Dictionary<string, string[]> sources = new Dictionary<string, string[]>(StringComparer.Ordinal)
+            {
+                { "model_add_faces", new[] { "model_clone_face", "model_face" } },
+                { "model_add_ik_links", new[] { "model_clone_ik_link", "model_ik_link" } },
+                {
+                    "model_add_morph_offsets",
+                    new[]
+                    {
+                        "model_bone_morph_offset", "model_clone_bone_morph_offset",
+                        "model_clone_group_morph_offset", "model_clone_impulse_morph_offset",
+                        "model_clone_material_morph_offset", "model_clone_morph_offset",
+                        "model_clone_uv_morph_offset", "model_clone_vertex_morph_offset",
+                        "model_group_morph_offset", "model_impulse_morph_offset",
+                        "model_material_morph_offset", "model_uv_morph_offset",
+                        "model_vertex_morph_offset",
+                    }
+                },
+                {
+                    "model_add_node_items",
+                    new[]
+                    {
+                        "model_bone_node_item", "model_clone_bone_node_item",
+                        "model_clone_morph_node_item", "model_clone_node_item", "model_morph_node_item",
+                    }
+                },
+                {
+                    "model_add_soft_body_anchors",
+                    new[] { "model_clone_soft_body_anchor", "model_soft_body_anchor" }
+                },
+            };
+            List<string> mismatches = new List<string>();
+            foreach (KeyValuePair<string, string[]> adding in sources)
+            {
+                string sentence = "handles には " + string.Join("・", adding.Value) + " が返すハンドルを渡す。";
+                if (!descriptions[adding.Key].Contains(sentence, StringComparison.Ordinal))
+                {
+                    mismatches.Add(adding.Key + " が足す元を案内しない: " + descriptions[adding.Key]);
+                }
+            }
+
+            Assert.True(mismatches.Count == 0, string.Join("\n", mismatches));
+        }
+
+        [Fact]
+        public void OnlyTheAddingToolOfMorphOffsetsAsksForOffsetsThatSuitTheMorph()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+            const string Sentence = "handles には足す先のモーフの種類に合うオフセットのハンドルを渡す。";
+
+            Assert.Contains(Sentence, descriptions["model_add_morph_offsets"], StringComparison.Ordinal);
+            Assert.Equal(
+                new[] { "model_add_morph_offsets" },
+                descriptions.Where(d => d.Value.Contains(Sentence, StringComparison.Ordinal))
+                    .Select(d => d.Key)
+                    .ToArray());
+        }
+
+        [Fact]
+        public void EachSourceOfAChildElementCarriesTheNameOfItsKind()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+            Dictionary<string, string> kinds = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "model_face", "face(面)" },
+                { "model_clone_face", "face(面)" },
+                { "model_ik_link", "ik_link(IKリンク)" },
+                { "model_material_morph_offset", "material_morph_offset(材質モーフオフセット)" },
+                { "model_clone_material_morph_offset", "material_morph_offset(材質モーフオフセット)" },
+                { "model_group_morph_offset", "group_morph_offset(グループ／フリップモーフオフセット)" },
+                { "model_clone_morph_offset", "morph_offset(モーフオフセット)" },
+                { "model_morph_node_item", "morph_node_item(表示枠モーフ要素)" },
+                { "model_clone_node_item", "node_item(表示枠要素)" },
+                { "model_soft_body_anchor", "soft_body_anchor(剛体アンカー)" },
+            };
+            List<string> mismatches = new List<string>();
+            foreach (KeyValuePair<string, string> kind in kinds)
+            {
+                if (!descriptions[kind.Key].Contains("索引語: " + kind.Value, StringComparison.Ordinal))
+                {
+                    mismatches.Add(kind.Key + " が要素の種類を索引語に持たない: " + descriptions[kind.Key]);
+                }
+            }
+
+            Assert.True(mismatches.Count == 0, string.Join("\n", mismatches));
+        }
+
+        [Fact]
         public void NoToolIsDangerousOnlyForSomeTargets()
         {
             IDictionary<string, JsonObject> sources = Sources();

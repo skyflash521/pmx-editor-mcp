@@ -392,6 +392,75 @@
         "view_filter_display",
         "view_select_related"
       ]
+    },
+    {
+      "task": "材質モーフのオフセットを作る・写すツールを探す",
+      "searches": [
+        [
+          "材質モーフ"
+        ]
+      ],
+      "tools": [
+        "model_clone_material_morph_offset",
+        "model_find_referrers",
+        "model_list_morphs",
+        "model_material_morph_offset",
+        "model_validate_pmx"
+      ]
+    },
+    {
+      "task": "モーフオフセットを作り、モーフへ足す",
+      "searches": [
+        [
+          "モーフオフセット"
+        ]
+      ],
+      "tools": [
+        "model_add_morph_offsets",
+        "model_bone_morph_offset",
+        "model_clone_bone_morph_offset",
+        "model_clone_group_morph_offset",
+        "model_clone_impulse_morph_offset",
+        "model_clone_material_morph_offset",
+        "model_clone_morph_offset",
+        "model_clone_uv_morph_offset",
+        "model_clone_vertex_morph_offset",
+        "model_group_morph_offset",
+        "model_impulse_morph_offset",
+        "model_material_morph_offset",
+        "model_remove_morph_offsets",
+        "model_uv_morph_offset",
+        "model_validate_pmx",
+        "model_vertex_morph_offset"
+      ]
+    },
+    {
+      "task": "表示枠の要素を作り、表示枠へ足す",
+      "searches": [
+        [
+          "表示枠"
+        ]
+      ],
+      "tools": [
+        "model_add_node_items",
+        "model_add_nodes",
+        "model_add_semi_standard_bones",
+        "model_bone_node_item",
+        "model_clone_bone_node_item",
+        "model_clone_morph_node_item",
+        "model_clone_node",
+        "model_clone_node_item",
+        "model_edit_nodes",
+        "model_find_referrers",
+        "model_list_pmxes",
+        "model_morph_node_item",
+        "model_node",
+        "model_remove_node_items",
+        "model_remove_nodes",
+        "model_validate_pmx",
+        "session_get_form_connector",
+        "session_update_form_connector"
+      ]
     }
   ]
 }

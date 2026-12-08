@@ -117,6 +117,36 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void TheMakersOfTheHandlesOpenTheUsageLine()
+        {
+            string[] lines = ToolDescriptionRule
+                .Compose(MaterialWithMakers("端まで読む。", new[] { "model_face", "model_clone_face" }))
+                .Text.Split('\n');
+
+            Assert.Equal(2, lines.Length);
+            Assert.Equal("呼び方: handles には model_face・model_clone_face が返すハンドルを渡す。端まで読む。", lines[1]);
+        }
+
+        [Fact]
+        public void TheMakersOfTheHandlesMakeTheUsageLineEvenWithoutAUsageNote()
+        {
+            string[] lines = ToolDescriptionRule
+                .Compose(MaterialWithMakers(null, new[] { "model_face" })).Text.Split('\n');
+
+            Assert.Equal(2, lines.Length);
+            Assert.Equal("呼び方: handles には model_face が返すハンドルを渡す。", lines[1]);
+        }
+
+        [Fact]
+        public void NoMakersLeaveTheUsageLineAsItIs()
+        {
+            Assert.Equal(
+                "呼び方: 端まで読む。",
+                ToolDescriptionRule.Compose(MaterialWithMakers("端まで読む。", new string[0]))
+                    .Text.Split('\n')[1]);
+        }
+
+        [Fact]
         public void ADutyThatIsGivenAUsageNoteCarriesItOnItsOwnLine()
         {
             string[] lines = ToolDescriptionRule.WithUsage("受け持ち。", "端まで読む。").Split('\n');
@@ -160,6 +190,23 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 sourceNote,
                 usageNote,
                 null);
+        }
+
+        private static ToolDescriptionMaterial MaterialWithMakers(
+            string usageNote, IList<string> makers)
+        {
+            return new ToolDescriptionMaterial(
+                "model_add_faces",
+                "model",
+                "add",
+                null,
+                "face",
+                "PEPlugin.Pmx.IPXMaterial",
+                null,
+                null,
+                usageNote,
+                null,
+                makers);
         }
 
         private static ToolDescriptionMaterial Material(
