@@ -47,6 +47,8 @@ namespace PmxEditorMcp.Tests
 
         private const string CountKey = "Sdk.Form.Count()";
 
+        private const string RedoCountKey = "Sdk.Form.RedoCount()";
+
         private const string BumpKey = "Sdk.Form.Bump()";
 
         private const string PickedKey = "Sdk.Form.Picked()";
@@ -803,6 +805,26 @@ namespace PmxEditorMcp.Tests
 
             Assert.Equal(ToolEnvelope.NotApplicable, Code(envelope));
             Assert.Contains("選ばれていない", Message(envelope));
+        }
+
+        [Fact]
+        public void ClosingWithOnlyRedoableOperationsLeftIsRefusedWithBothCountsAndTheWayToClose()
+        {
+            _target.Count = 0;
+            _target.RedoCount = 2;
+
+            IDictionary<string, object> envelope = (IDictionary<string, object>)
+                Registered(
+                    new ToolPrecondition(
+                        PreconditionKind.SavedEdits, new string[0], new[] { CountKey, RedoCountKey }))(
+                    new McpMethodContext(Arguments(), new InlineInvoker(), 100000, Ledger(), Events()));
+
+            Assert.Equal(ToolEnvelope.NotApplicable, Code(envelope));
+            Assert.Contains("元に戻せる操作が 0 件、やり直せる操作が 2 件", Message(envelope));
+            Assert.Contains(
+                "保存してから閉じるなら、session_save_pmx_file で保存したあと、同じファイルを "
+                    + "session_open_pmx_file で開き直してから呼ぶ。",
+                Message(envelope));
         }
 
         [Fact]
@@ -2224,6 +2246,7 @@ namespace PmxEditorMcp.Tests
                         }
                     },
                     { CountKey, (target, arguments) => ((Target)target).Count },
+                    { RedoCountKey, (target, arguments) => ((Target)target).RedoCount },
                     {
                         SetNamesKey,
                         (target, arguments) =>
@@ -3220,6 +3243,8 @@ namespace PmxEditorMcp.Tests
             public bool Flag { get; set; }
 
             public int Count { get; set; }
+
+            public int RedoCount { get; set; }
 
             public string SizeText { get; set; } = "0";
 

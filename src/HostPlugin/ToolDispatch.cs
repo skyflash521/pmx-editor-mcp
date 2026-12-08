@@ -450,15 +450,17 @@ namespace PmxEditorMcp
                 return true;
             }
 
-            string code;
+            string code = ToolEnvelope.NotApplicable;
             string message;
-            if (PreconditionGate.TryAccept(
-                precondition.Kind,
-                Counted(context, precondition, receiver),
-                _modifiers.AnyHeld(),
-                Pointing(context),
-                out code,
-                out message))
+            if (precondition.Kind == PreconditionKind.SavedEdits
+                ? Closable(precondition, receiver, out message)
+                : PreconditionGate.TryAccept(
+                    precondition.Kind,
+                    Counted(context, precondition, receiver),
+                    _modifiers.AnyHeld(),
+                    Pointing(context),
+                    out code,
+                    out message))
             {
                 return true;
             }
@@ -510,7 +512,28 @@ namespace PmxEditorMcp
                 return null;
             }
 
-            int counted = picked.Value;
+            IList<int> counts = Counts(precondition, receiver);
+
+            return counts == null ? (int?)null : picked.Value + counts.Sum();
+        }
+
+        /// <summary>
+        /// 閉じる呼び出しの数える材料は、元に戻せる操作の数、やり直せる操作の数の順に並ぶ。
+        /// やり直せる操作の数を読む行が無いSDKでは、その数を0とする。
+        /// </summary>
+        private bool Closable(ResolvedPrecondition precondition, object receiver, out string message)
+        {
+            IList<int> counts = Counts(precondition, receiver);
+
+            return PreconditionGate.TryClosable(
+                counts == null ? (int?)null : counts[0],
+                counts == null ? (int?)null : counts.Count > 1 ? counts[1] : 0,
+                out message);
+        }
+
+        private IList<int> Counts(ResolvedPrecondition precondition, object receiver)
+        {
+            List<int> counts = new List<int>();
             foreach (string rowKey in precondition.Counting)
             {
                 object value;
@@ -521,10 +544,10 @@ namespace PmxEditorMcp
                     return null;
                 }
 
-                counted += (int)value;
+                counts.Add((int)value);
             }
 
-            return counted;
+            return counts;
         }
 
         /// <summary>いま選ばれているものの数。1つでも読めなければ null。</summary>
