@@ -11190,25 +11190,6 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_clone_vme_direction",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "direction17"
-              }
-            ]
-          },
-          "record": {
-            "name": "directionClone17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
           "tool": "motion_clone_vme_quaternion_value",
           "arguments": {
             "handles": [
@@ -11273,9 +11254,6 @@
                 "$from": "direction17"
               },
               {
-                "$from": "directionClone17"
-              },
-              {
                 "$from": "directionAlias17"
               }
             ]
@@ -11285,7 +11263,7 @@
             "values": [
               {
                 "path": "total",
-                "equals": 3
+                "equals": 2
               },
               {
                 "path": "items.0.d",
@@ -11298,15 +11276,6 @@
               },
               {
                 "path": "items.1.d",
-                "equals": [
-                  1,
-                  0,
-                  0,
-                  0
-                ]
-              },
-              {
-                "path": "items.2.d",
                 "equals": [
                   1,
                   0,
@@ -13054,6 +13023,133 @@
           },
           "expect": {
             "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_cs_vme_camera_position",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "cameraPosition17"
+              }
+            ]
+          },
+          "record": {
+            "name": "cameraState17",
+            "path": "0",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_clone_vme_event_state",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "cameraState17"
+              }
+            ]
+          },
+          "record": {
+            "name": "cameraStateClone17",
+            "path": "0",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_p_vme_camera_state",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "cameraState17"
+              }
+            ]
+          },
+          "record": {
+            "name": "cameraStatePosition17",
+            "path": "0",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_p_vme_camera_state",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "cameraStateClone17"
+              }
+            ]
+          },
+          "record": {
+            "name": "cameraStateClonePosition17",
+            "path": "0",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_update_vme_positions",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "cameraStateClonePosition17"
+              }
+            ],
+            "value": {
+              "p": [
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "updated",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_list_vme_positions",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "cameraStatePosition17"
+              }
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "items.0.p",
+                "equals": [
+                  4,
+                  5,
+                  6
+                ]
+              }
+            ]
           }
         },
         {

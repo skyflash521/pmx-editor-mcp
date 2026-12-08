@@ -9360,19 +9360,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraState.Clone()",
-      "editKind": "read",
-      "basis": "カメラ位置の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeCameraState.P()",
       "editKind": "read",
       "basis": "いまの位置を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -9437,19 +9424,6 @@
           "observerArgs": {
             "handles": "result:"
           }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeDirection.Clone()",
-      "editKind": "read",
-      "basis": "方向の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
         }
       ]
     },
@@ -10486,19 +10460,6 @@
       "postcondition": [
         {
           "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmePosition.Clone()",
-      "editKind": "read",
-      "basis": "位置の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"

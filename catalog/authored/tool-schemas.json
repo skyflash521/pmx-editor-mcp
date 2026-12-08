@@ -31086,52 +31086,6 @@
       }
     },
     {
-      "tool": "motion_clone_vme_camera_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vme_direction",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_clone_vme_event_state",
       "branches": [
         {
@@ -31156,29 +31110,6 @@
     },
     {
       "tool": "motion_clone_vme_light_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vme_position",
       "branches": [
         {
           "branch": "held",

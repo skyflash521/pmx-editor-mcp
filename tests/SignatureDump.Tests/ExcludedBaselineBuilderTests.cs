@@ -530,6 +530,27 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PEPlugin.Vme.IPEVmeCameraState.Clone()",
+                "PEPlugin.Vme.IPEVmeCameraState", "System.Object",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeDirection.Clone()",
+                "PEPlugin.Vme.IPEVmeDirection", "System.Object",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmePosition.Clone()",
+                "PEPlugin.Vme.IPEVmePosition", "System.Object",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
                 "PXCPlugin.IPXCPlugin.Description()",
                 "PXCPlugin.IPXCPlugin", "System.String",
                 MemberKind.Property, false, true, false, OperationDirection.Read,
@@ -679,6 +700,24 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "CAP-416", "VMEデータ型", "IPEVmePosition",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+            },
+            new object[]
+            {
+                "CAP-417", "VMEデータ型", "IPEVmeDirection",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+            },
+            new object[]
+            {
+                "CAP-434", "VMEデータ型", "IPEVmeCameraState",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+            },
+            new object[]
+            {
                 "CAP-445", "VMDデータ型", "IPEVmd",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
                 "全公開メンバー(型単位)。Stream入出力メンバーはファイルパス版で代替し対象外",
@@ -765,6 +804,21 @@ namespace PmxEditorMcp.SignatureDump.Tests
             {
                 "CAP-398",
                 "PEPlugin.IPEBuilder.CreateVme(PEPlugin.Pmd.IPEPmd)",
+            },
+            new[]
+            {
+                "CAP-416",
+                "PEPlugin.Vme.IPEVmePosition.Clone()",
+            },
+            new[]
+            {
+                "CAP-417",
+                "PEPlugin.Vme.IPEVmeDirection.Clone()",
+            },
+            new[]
+            {
+                "CAP-434",
+                "PEPlugin.Vme.IPEVmeCameraState.Clone()",
             },
             new[]
             {

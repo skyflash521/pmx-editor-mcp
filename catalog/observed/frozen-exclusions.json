@@ -83,6 +83,36 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-416",
+      "status": "提供",
+      "target": "IPEVmePosition",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmePosition.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-417",
+      "status": "提供",
+      "target": "IPEVmeDirection",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeDirection.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-434",
+      "status": "提供",
+      "target": "IPEVmeCameraState",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeCameraState.Clone()"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-459",
       "status": "非対応",
       "target": "IPEPlugin / PEPluginClass / PEPluginOption / IPERunArgs / PECheckResult",

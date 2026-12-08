@@ -653,6 +653,27 @@ namespace PmxEditorMcp.Bridge.Tests
             Assert.Contains(copies, descriptions[tool], StringComparison.Ordinal);
         }
 
+        [Theory]
+        [InlineData("motion_clone_vme_position")]
+        [InlineData("motion_clone_vme_direction")]
+        [InlineData("motion_clone_vme_camera_state")]
+        public void ACopySharingItsValuesWithItsSourceIsNotShipped(string tool)
+        {
+            Assert.DoesNotContain(tool, GeneratedToolDefinitions.Create().Select(d => d.Name));
+        }
+
+        [Fact]
+        public void CopyingAnEventStateTellsThatACopiedCameraStateSharesItsPosition()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "カメラ状態を写すと、写しの位置へ書いたとき写す元の位置も変わる",
+                descriptions["motion_clone_vme_event_state"],
+                StringComparison.Ordinal);
+        }
+
         [Fact]
         public void NoToolMakingCopiesSaysItsCopiesStandApartBeyondTheWholeModel()
         {
