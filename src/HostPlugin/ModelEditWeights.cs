@@ -240,6 +240,12 @@ namespace PmxEditorMcp
                 return ComposedEditResult.Refuse(code, message);
             }
 
+            int? maxBones;
+            if (!TryMaxBones(context, operation, out maxBones, out code, out message))
+            {
+                return ComposedEditResult.Refuse(code, message);
+            }
+
             float radius;
             int iterations;
             float threshold;
@@ -266,7 +272,7 @@ namespace PmxEditorMcp
             IList<IList<IPXBone>> chains;
             bool closed;
             bool smooth;
-            if (!TrySurface(context, model, operation, out surface, out code, out message)
+            if (!TrySurface(context, model, operation, maxBones, out surface, out code, out message)
                 || !TryChains(context, model, operation, out chains, out code, out message)
                 || !TryAcross(context, operation, out closed, out smooth, out code, out message))
             {
@@ -283,7 +289,7 @@ namespace PmxEditorMcp
                 }
 
                 picked = Holding(picked, moves).Where(vertex => share(vertex.Position) > 0f).ToList();
-                string crowded = Crowded(model, picked, moves, share);
+                string crowded = maxBones.HasValue ? null : Crowded(model, picked, moves, share);
                 if (crowded != null)
                 {
                     return ComposedEditResult.Refuse(ToolEnvelope.NotApplicable, crowded);
@@ -330,7 +336,7 @@ namespace PmxEditorMcp
                     break;
 
                 case ReplaceBone:
-                    Replaced(picked, moves, share);
+                    Replaced(model, picked, moves, share, maxBones);
                     break;
 
                 case SplitTowardTip:
@@ -550,6 +556,7 @@ namespace PmxEditorMcp
             McpMethodContext context,
             IPXPmx model,
             string operation,
+            int? maxBones,
             out SurfaceInput input,
             out string code,
             out string message)
@@ -563,7 +570,6 @@ namespace PmxEditorMcp
                 SurfacePmxHandleName,
                 ProjectionName,
                 ExcludeBonesName,
-                MaxBonesName,
                 MinWeightName,
                 FalloffName,
                 SourceSmoothRadiusName,
@@ -585,7 +591,6 @@ namespace PmxEditorMcp
 
             List<int> materials;
             string projection = ProjectionNearest;
-            int maxBones = DefaultMaxBones;
             float minWeight = 0f;
             float sourceSmooth = 0f;
             float falloffSmooth = 0f;
@@ -616,8 +621,6 @@ namespace PmxEditorMcp
                         out projection,
                         out code,
                         out message))
-                || (context.Params.ContainsKey(MaxBonesName)
-                    && !TryMaxBones(context, operation, out maxBones, out code, out message))
                 || (context.Params.ContainsKey(MinWeightName)
                     && !ComposedInput.TryFloat(
                         context,
@@ -673,7 +676,7 @@ namespace PmxEditorMcp
 
             input.Ray = string.Equals(projection, ProjectionRay, StringComparison.Ordinal);
             input.Excluded = excluded;
-            input.MaxBones = maxBones;
+            input.MaxBones = maxBones ?? DefaultMaxBones;
             input.MinWeight = minWeight;
             input.SourceSmooth = sourceSmooth;
             input.FalloffSmooth = falloffSmooth;
@@ -842,25 +845,36 @@ namespace PmxEditorMcp
         private static bool TryMaxBones(
             McpMethodContext context,
             string operation,
-            out int maxBones,
+            out int? maxBones,
             out string code,
             out string message)
         {
+            maxBones = null;
+            code = null;
+            message = null;
+            int given;
+            if (!context.Params.ContainsKey(MaxBonesName))
+            {
+                return true;
+            }
+
             if (!ComposedInput.TryCount(
                     context,
                     MaxBonesName,
                     operation,
-                    new[] { FromSurface },
+                    new[] { ReplaceBone, FromSurface },
                     1,
-                    out maxBones,
+                    out given,
                     out code,
                     out message))
             {
                 return false;
             }
 
-            if (maxBones <= VertexWeights.Slots)
+            if (given <= VertexWeights.Slots)
             {
+                maxBones = given;
+
                 return true;
             }
 
@@ -1160,11 +1174,16 @@ namespace PmxEditorMcp
         private static IList<KeyValuePair<IPXBone, float>> Limited(
             IEnumerable<KeyValuePair<IPXBone, float>> mixed, SurfaceInput input)
         {
-            IList<KeyValuePair<IPXBone, float>> settled = VertexWeights.Settled(mixed);
-            settled = VertexWeights.Settled(settled.Take(input.MaxBones).ToList());
+            IList<KeyValuePair<IPXBone, float>> settled = Capped(mixed, input.MaxBones);
 
             return VertexWeights.Settled(
                 settled.Where((share, at) => at == 0 || share.Value >= input.MinWeight).ToList());
+        }
+
+        private static IList<KeyValuePair<IPXBone, float>> Capped(
+            IEnumerable<KeyValuePair<IPXBone, float>> shares, int maxBones)
+        {
+            return VertexWeights.Settled(VertexWeights.Settled(shares).Take(maxBones).ToList());
         }
 
         private static SdefSource Sdefed(SurfaceGeometry.Hit hit, Func<IPXBone, IPXBone> here)
@@ -1285,8 +1304,14 @@ namespace PmxEditorMcp
         }
 
         private static void Replaced(
-            IEnumerable<IPXVertex> held, IDictionary<IPXBone, IPXBone> moves, Func<V3, float> shareOf)
+            IPXPmx model,
+            IEnumerable<IPXVertex> held,
+            IDictionary<IPXBone, IPXBone> moves,
+            Func<V3, float> shareOf,
+            int? maxBones)
         {
+            ISet<object> bones = ReferenceCleanup.Held(model.Bone.Cast<object>());
+            IPXBone fallback = model.Bone.Count == 0 ? null : model.Bone[0];
             foreach (IPXVertex vertex in held)
             {
                 float part = shareOf(vertex.Position);
@@ -1295,7 +1320,11 @@ namespace PmxEditorMcp
                     continue;
                 }
 
-                if (part >= 1f && vertex.SDEF)
+                if (part >= 1f
+                    && vertex.SDEF
+                    && VertexWeights.All(vertex).Skip(2).All(one => one.Key == null || !(one.Value > 0f))
+                    && (!maxBones.HasValue
+                        || VertexWeights.Read(vertex).Count(one => one.Value > 0f) <= maxBones.Value))
                 {
                     ReplacedInSlots(vertex, moves);
                     continue;
@@ -1318,8 +1347,71 @@ namespace PmxEditorMcp
                     }
                 }
 
-                VertexWeights.Write(vertex, VertexWeights.Settled(shares));
+                List<KeyValuePair<IPXBone, float>> landed = shares
+                    .Select(one => new KeyValuePair<IPXBone, float>(
+                        ReferenceCleanup.LandingBone(one.Key, bones, fallback), one.Value))
+                    .Where(one => one.Key != null)
+                    .ToList();
+                IList<KeyValuePair<IPXBone, float>> kept = Capped(landed, maxBones ?? VertexWeights.Slots);
+                if (!vertex.SDEF || kept.Count != 2)
+                {
+                    VertexWeights.Write(vertex, kept);
+                    continue;
+                }
+
+                IPXBone[] heirs = { vertex.Bone1, vertex.Bone2 };
+                if (part >= 1f)
+                {
+                    heirs = heirs.Select(bone => Moved(bone, moves)).ToArray();
+                }
+
+                VertexWeights.WriteInOrder(
+                    vertex,
+                    InSdefSlots(
+                        kept
+                            .OrderBy(one => landed.FindIndex(first => ReferenceEquals(first.Key, one.Key)))
+                            .ToList(),
+                        heirs,
+                        bone => ReferenceCleanup.LandingBone(bone, bones, fallback)));
             }
+        }
+
+        private static IList<KeyValuePair<IPXBone, float>> InSdefSlots(
+            IList<KeyValuePair<IPXBone, float>> kept, IPXBone[] heirs, Func<IPXBone, IPXBone> landing)
+        {
+            KeyValuePair<IPXBone, float>[] placed = new KeyValuePair<IPXBone, float>[heirs.Length];
+            bool[] filled = new bool[heirs.Length];
+            List<KeyValuePair<IPXBone, float>> rest = kept.ToList();
+            IPXBone[] landed = heirs.Select(landing).ToArray();
+            foreach (bool direct in new[] { true, false })
+            {
+                for (int at = 0; at < heirs.Length; at++)
+                {
+                    if (filled[at] || ReferenceEquals(landed[at], heirs[at]) != direct)
+                    {
+                        continue;
+                    }
+
+                    int found = rest.FindIndex(one => ReferenceEquals(one.Key, landed[at]));
+                    if (found < 0)
+                    {
+                        continue;
+                    }
+
+                    placed[at] = rest[found];
+                    filled[at] = true;
+                    rest.RemoveAt(found);
+                }
+            }
+
+            foreach (KeyValuePair<IPXBone, float> one in rest)
+            {
+                int at = Array.IndexOf(filled, false);
+                placed[at] = one;
+                filled[at] = true;
+            }
+
+            return placed;
         }
 
         /// <summary>一部だけを移すと持つボーンが枠の数を超える頂点があれば、それを述べた文を返す。</summary>
@@ -1347,7 +1439,8 @@ namespace PmxEditorMcp
                 if (bones.Count > VertexWeights.Slots)
                 {
                     return "頂点 " + model.Vertex.IndexOf(vertex) + " は " + FromBoneName + " を残したまま "
-                        + ToBoneName + " を足すと持つボーンが " + VertexWeights.Slots + " 本を超えるので、何も変えない。";
+                        + ToBoneName + " を足すと持つボーンが " + VertexWeights.Slots + " 本を超えるので、何も変えない。"
+                        + MaxBonesName + " を渡すと、重い順にその本数だけ残して移す。";
                 }
             }
 

@@ -57,6 +57,23 @@ namespace PmxEditorMcp
                 shares = new[] { shares[1], shares[0] };
             }
 
+            WriteInOrder(vertex, shares);
+        }
+
+        /// <summary>SDEFの頂点でも、渡された順のまま枠へ書く。5つめからは捨てる。</summary>
+        public static void WriteInOrder(
+            IPXVertex vertex, IList<KeyValuePair<IPXBone, float>> shares)
+        {
+            if (vertex == null)
+            {
+                throw new ArgumentNullException(nameof(vertex));
+            }
+
+            if (shares == null)
+            {
+                throw new ArgumentNullException(nameof(shares));
+            }
+
             vertex.Bone1 = BoneAt(shares, 0);
             vertex.Bone2 = BoneAt(shares, 1);
             vertex.Bone3 = BoneAt(shares, 2);
