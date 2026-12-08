@@ -312,6 +312,7 @@
     {"tool": "model_insert_elements", "input": "range.start", "reads": "integer", "least": -2147483648, "most": 2147483647, "basis": "TargetInput.cs が int の範囲の整数として読む。"},
     {"tool": "model_insert_elements", "input": "ranges[].count", "reads": "integer", "least": -2147483648, "most": 2147483647, "basis": "TargetInput.cs が int の範囲の整数として読む。"},
     {"tool": "model_insert_elements", "input": "ranges[].start", "reads": "integer", "least": -2147483648, "most": 2147483647, "basis": "TargetInput.cs が int の範囲の整数として読む。"},
+    {"tool": "model_insert_elements", "input": "sourcePmxHandle", "reads": "integer", "least": -9223372036854775808, "most": 9223372036854775807, "basis": "ModelInsertElements.cs の TrySource が long の範囲の整数として読む。"},
     {"tool": "model_mirror_elements", "input": "pmxHandle", "reads": "integer", "least": -9223372036854775808, "most": 9223372036854775807, "basis": "ComposedEdit.cs が long の範囲の整数として読む。"},
     {"tool": "model_mirror_elements", "input": "targets[].indices[]", "reads": "integer", "least": -2147483648, "most": 2147483647, "basis": "TargetInput.cs が int の範囲の整数として読む。"},
     {"tool": "model_mirror_elements", "input": "targets[].materialIndices[]", "reads": "integer", "least": -2147483648, "most": 2147483647, "basis": "ModelMirrorElements.cs が ModelFindVertexBounds.TryVertices で int の範囲の整数として読む。"},

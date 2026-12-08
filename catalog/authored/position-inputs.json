@@ -350,6 +350,7 @@
     {"tool": "model_find_vertex_bounds", "input": "pmxHandle"},
     {"tool": "model_insert_elements", "input": "count"},
     {"tool": "model_insert_elements", "input": "pmxHandle"},
+    {"tool": "model_insert_elements", "input": "sourcePmxHandle"},
     {"tool": "model_mirror_elements", "input": "pmxHandle"},
     {"tool": "model_morph_from_moved", "input": "basePmxHandle"},
     {"tool": "model_morph_from_moved", "input": "pmxHandle"},
