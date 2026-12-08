@@ -13,6 +13,8 @@ namespace PmxEditorMcp.SignatureDump
     {
         private const string HandlesName = "handles";
 
+        private const string CloneAction = "clone";
+
         /// <summary>ツールごとの材料を、ツール名の順に返す。</summary>
         public static IList<ToolDescriptionMaterial> Collect(
             ToolMap map,
@@ -470,25 +472,34 @@ namespace PmxEditorMcp.SignatureDump
             TypeRoleRecord role = named ?? Role(signature.DeclaringType, byType, tool);
             string group = ToolGroups.TokenOf(role.Group);
             string qualifier = Qualifier(tool, group, role);
+            string action = ActionWord(tool, group, qualifier);
             IList<string> made;
+            string usage = Usage(
+                tool,
+                schemasByTool,
+                listedTypes.Contains(
+                    TypeDefinitionName.OfElement(
+                        named == null ? signature.DeclaringType : named.TypeName)),
+                heldNotes);
+            ToolSchema schema;
+            if (string.Equals(action, CloneAction, StringComparison.Ordinal)
+                && schemasByTool.TryGetValue(tool, out schema))
+            {
+                usage = (usage ?? string.Empty) + ToolUsageNoteRule.Copies(
+                    schema, makers.Values.Any(m => m.Contains(tool)));
+            }
 
             return new ToolDescriptionMaterial(
                 tool,
                 group,
-                ActionWord(tool, group, qualifier),
+                action,
                 qualifier,
                 role.ElementNoun,
                 signature.DeclaringType,
                 Joined(rows.Select(r => Contract(r.SignatureKey, contractNotes))),
                 Joined(rows.Select(r => Note(
                     Signature(r.SignatureKey, signatures), methodNotes, propertyNotes))),
-                Usage(
-                    tool,
-                    schemasByTool,
-                    listedTypes.Contains(
-                        TypeDefinitionName.OfElement(
-                            named == null ? signature.DeclaringType : named.TypeName)),
-                    heldNotes),
+                usage,
                 IndexTerms(tool, map, japanese, signatures, madeTerms),
                 makers.TryGetValue(tool, out made) ? made : null);
         }

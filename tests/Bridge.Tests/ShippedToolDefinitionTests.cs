@@ -517,6 +517,66 @@ namespace PmxEditorMcp.Bridge.Tests
             Assert.Contains(sentence, descriptions[tool], StringComparison.Ordinal);
         }
 
+        [Fact]
+        public void EveryToolMakingCopiesTellsThatItReturnsTheHandlesOfTheCopies()
+        {
+            List<KeyValuePair<string, string>> copying = ShippedDescriptions(false)
+                .Where(d => d.Key.Contains("_clone_", StringComparison.Ordinal))
+                .ToList();
+
+            Assert.NotEmpty(copying);
+            Assert.All(
+                copying,
+                d => Assert.Contains(
+                    "返るのは写しのハンドルの番号", d.Value, StringComparison.Ordinal));
+            Assert.All(
+                copying,
+                d => Assert.Contains(
+                    "要らなくなったら session_release_handle へ渡す。", d.Value, StringComparison.Ordinal));
+        }
+
+        [Theory]
+        [InlineData(
+            "model_clone_pmx",
+            "写しへ書いても写す元は変わらない",
+            "呼び方: 返るのは写しのハンドルの番号。要らなくなったら session_release_handle へ渡す。")]
+        [InlineData(
+            "motion_clone_vmd",
+            null,
+            "呼び方: 返るのは写しのハンドルの番号で、指した対象の順に並ぶ。"
+                + "要らなくなったら session_release_handle へ渡す。"
+                + "handles で指して写すと、そのハンドルを手放したとき写しも手放される。")]
+        [InlineData(
+            "model_clone_vertex",
+            null,
+            "返るのは写しのハンドルの番号で、指した対象の順に並ぶ。"
+                + "要らなくなったら session_release_handle へ渡す。"
+                + "リストへ加えたハンドルは、加えた時点で手放される。"
+                + "handles で指して写すと、そのハンドルを手放したとき写しも手放される。")]
+        public void EachToolMakingCopiesTellsWhatComesBackAndHowLongItLives(
+            string tool, string source, string copies)
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            if (source != null)
+            {
+                Assert.Contains(source, descriptions[tool], StringComparison.Ordinal);
+            }
+
+            Assert.Contains(copies, descriptions[tool], StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void NoToolMakingCopiesSaysItsCopiesStandApartBeyondTheWholeModel()
+        {
+            Assert.All(
+                ShippedDescriptions(false).Where(
+                    d => d.Key.Contains("_clone_", StringComparison.Ordinal)
+                        && !string.Equals(d.Key, "model_clone_pmx", StringComparison.Ordinal)),
+                d => Assert.DoesNotContain("写す元は変わらない", d.Value, StringComparison.Ordinal));
+        }
+
         [Theory]
         [InlineData("view_capture_image")]
         [InlineData("view_get_client_image_pmd_view_connector")]

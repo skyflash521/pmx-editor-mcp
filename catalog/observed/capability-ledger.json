@@ -2751,6 +2751,14 @@
       "remarks": "契約注記: 危険操作(上書き保存)。該当は ToFile(System.String,System.Boolean)。呼び出しには確認が要る"
     },
     {
+      "id": "CAP-482",
+      "category": "モデルデータ型",
+      "target": "IPXPmx.Clone",
+      "status": "提供",
+      "owner": "モデル",
+      "remarks": "契約注記: 写しへ書いても写す元は変わらない"
+    },
+    {
       "id": "CAP-340",
       "category": "モデルデータ型",
       "target": "IPXHeader",

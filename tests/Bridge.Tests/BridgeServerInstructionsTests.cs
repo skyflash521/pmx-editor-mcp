@@ -51,6 +51,19 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Fact]
+        public async Task TheInstructionsTellWhichModelTheModelToolsUseWithoutAPmxHandle()
+        {
+            using CancellationTokenSource limit = new CancellationTokenSource(TestWait);
+            await using McpClient client = await BridgeToolsTests.StartBridgeAsync(null, null, limit.Token);
+
+            Assert.Contains(
+                "model_ のツールで pmxHandle を省けるとき、省くと編集中のモデルを相手にする。"
+                    + "ただし handles・parentHandles で指したときは、そのハンドルが預かるものを相手にする。",
+                client.ServerInstructions,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
         public async Task TheToolSearchRefusesASingleStringWhereTheTextsBelong()
         {
             using CancellationTokenSource limit = new CancellationTokenSource(TestWait);

@@ -125,6 +125,40 @@ namespace PmxEditorMcp.SignatureDump
             "呼ぶたびに新しく作る。返るのは作ったもののハンドルの番号で、要らなくなったら"
                 + " session_release_handle へ渡す。リストへ加えたハンドルは、加えた時点で手放される。";
 
+        private const string CopiesBack = "返るのは写しのハンドルの番号";
+
+        private const string CopiesInOrder = "で、指した対象の順に並ぶ。";
+
+        private const string CopiesReleased = "要らなくなったら session_release_handle へ渡す。";
+
+        private const string CopiesAdded = "リストへ加えたハンドルは、加えた時点で手放される。";
+
+        private const string CopiesHeld =
+            HandlesName + " で指して写すと、そのハンドルを手放したとき写しも手放される。";
+
+        /// <summary>
+        /// 写しを作るツールの、返る値と写しの扱い。<paramref name="added"/> は写しをリストへ加える
+        /// ツールがあるか。
+        /// </summary>
+        public static string Copies(ToolSchema schema, bool added)
+        {
+            if (schema == null)
+            {
+                throw new ArgumentNullException(nameof(schema));
+            }
+
+            bool many = Takes(schema, HandlesName)
+                || Takes(schema, IndicesName)
+                || Takes(schema, RangeName)
+                || Takes(schema, AllName);
+
+            return CopiesBack
+                + (many ? CopiesInOrder : "。")
+                + CopiesReleased
+                + (added ? CopiesAdded : string.Empty)
+                + (Takes(schema, HandlesName) ? CopiesHeld : string.Empty);
+        }
+
         /// <summary>
         /// そのツールの呼び方を、スキーマ正本から引いて組み立てる。対象の指し方は書かない。
         /// 正本に無いツールでは null。

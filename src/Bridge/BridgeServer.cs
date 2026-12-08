@@ -24,6 +24,8 @@ namespace PmxEditorMcp.Bridge
             FixedToolTable.HowToUpdateName + " を呼んでその手順に従う。" +
             "model_ はモデルの中身をどう読み書きするか——頂点と面・材質・ボーンとモーフ・剛体とJoint——を" +
             "受け持つ。" +
+            "model_ のツールで pmxHandle を省けるとき、省くと編集中のモデルを相手にする。" +
+            "ただし handles・parentHandles で指したときは、そのハンドルが預かるものを相手にする。" +
             "motion_ はモーションをどう組み立てるか——VMDのキー・ボーンとモーフの動き・カメラと照明——を" +
             "受け持つ。" +
             "view_ はPmxViewをどう見せて何を選ぶか——カメラ・表示・選択中の要素——を受け持つ。" +
