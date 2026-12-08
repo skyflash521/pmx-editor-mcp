@@ -102,6 +102,22 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void AVertexPositionIsNotClearedWithNull()
+        {
+            FakeVertex vertex = new FakeVertex(1f, 2f, 3f);
+            _fixture.Model.Vertex.Add(vertex);
+            V3 kept = vertex.Position;
+
+            IDictionary<string, object> envelope = _fixture.Call(
+                "model_update_vertices",
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given(ToolDispatch.ValueName, Value("position", null)));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Same(kept, vertex.Position);
+        }
+
+        [Fact]
         public void AnIkLinkBoneIsNotClearedWithNull()
         {
             FakeBone linked = new FakeBone("リンク");

@@ -97,6 +97,24 @@ namespace PmxEditorMcp.Tests
             Refused(typeof(int), null, "値が無い");
         }
 
+        [Theory]
+        [InlineData(typeof(V2))]
+        [InlineData(typeof(V3))]
+        [InlineData(typeof(V4))]
+        [InlineData(typeof(Q))]
+        [InlineData(typeof(M))]
+        public void NothingIsRefusedForAFieldWrittenAsComponents(Type declared)
+        {
+            object value;
+            string code;
+            string message;
+            Assert.False(ValueInput.TryFieldFromJson(declared, null, out value, out code, out message));
+            Assert.Equal(ToolEnvelope.InvalidArgument, code);
+            Assert.Contains("値が無い", message);
+            Assert.Null(value);
+        }
+
+
         [Fact]
         public void ATypeThatIsNotAValueIsNotRead()
         {

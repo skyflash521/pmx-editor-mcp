@@ -195,6 +195,31 @@ namespace PmxEditorMcp.Tests
             Assert.Equal(2, value[ModelEditFaces.ChangedName]);
         }
 
+        [Theory]
+        [InlineData(4, 4, 5, 4, 6, 7)]
+        [InlineData(4, 5, 6, 4, 4, 5)]
+        public void AFaceWithARepeatedCornerIsNotPairedWhenSwappingTheDiagonals(
+            int a1, int a2, int a3, int b1, int b2, int b3)
+        {
+            IList<IPXVertex> vertices = Vertices(8);
+            FakeMaterial material = Material(
+                "材質",
+                Face(vertices, 0, 1, 2),
+                Face(vertices, 1, 0, 3),
+                Face(vertices, a1, a2, a3),
+                Face(vertices, b1, b2, b3));
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(EditFaces(
+                Operation(ModelEditFaces.SwapDiagonal),
+                ComposedEditFixture.Given("parentAll", true),
+                ComposedEditFixture.Given("all", true)));
+
+            Assert.Equal(2, value[ModelEditFaces.ChangedName]);
+            Assert.Equal(
+                new[] { Corners(vertices, a1, a2, a3), Corners(vertices, b1, b2, b3) },
+                new[] { Corners(Now(material).Faces[2]), Corners(Now(material).Faces[3]) });
+        }
+
         [Fact]
         public void ARaisedCopyOfASdefVertexHasItsCentreOnTheBoneAxisAtItsNewHeight()
         {

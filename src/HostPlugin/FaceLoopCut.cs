@@ -58,11 +58,20 @@ namespace PmxEditorMcp
                 return false;
             }
 
+            foreach (Band band in bands)
+            {
+                Orient(band);
+            }
+
+            if (!TryOutsideCorners(model, picked, bands, numbers, out message))
+            {
+                return false;
+            }
+
             Dictionary<long, Cut> cuts = new Dictionary<long, Cut>();
             int first = model.Vertex.Count;
             foreach (Band band in bands)
             {
-                Orient(band);
                 foreach (Crossing crossing in band.Crossings)
                 {
                     long key = Key(crossing.Near, crossing.Far);
@@ -1009,6 +1018,48 @@ namespace PmxEditorMcp
                 (one.Y * stay) + (other.Y * ratio),
                 (one.Z * stay) + (other.Z * ratio),
                 (one.W * stay) + (other.W * ratio));
+        }
+
+        private static bool TryOutsideCorners(
+            IPXPmx model,
+            IList<KeyValuePair<IPXMaterial, IPXFace>> picked,
+            IList<Band> bands,
+            IDictionary<IPXVertex, int> numbers,
+            out string message)
+        {
+            message = null;
+            HashSet<long> crossed = new HashSet<long>(
+                bands.SelectMany(band => band.Crossings).Select(c => Key(c.Near, c.Far)));
+            HashSet<IPXFace> chosen = new HashSet<IPXFace>(
+                picked.Select(held => held.Value), ReferenceComparer<IPXFace>.Instance);
+            for (int place = 0; place < model.Material.Count; place++)
+            {
+                IPXMaterial material = model.Material[place];
+                for (int at = 0; at < material.Faces.Count; at++)
+                {
+                    IPXFace face = material.Faces[at];
+                    int[] corners = Corners(face, numbers);
+                    if (chosen.Contains(face) || !corners.Contains(-1))
+                    {
+                        continue;
+                    }
+
+                    for (int side = 0; side < 3; side++)
+                    {
+                        int from = corners[side];
+                        int to = corners[(side + 1) % 3];
+                        if (from >= 0 && to >= 0 && crossed.Contains(Key(from, to)))
+                        {
+                            message = "切る辺を使う、指していない面(位置 " + place + " の材質「" + material.Name
+                                + "」の面 " + at + ")が、モデルに無い頂点を指している。";
+
+                            return false;
+                        }
+                    }
+                }
+            }
+
+            return true;
         }
 
         private static int[] Corners(IPXFace face, IDictionary<IPXVertex, int> numbers)

@@ -2816,7 +2816,7 @@ namespace PmxEditorMcp
                 }
 
                 object typed;
-                if (!ValueInput.TryFromJson(member.Type, given, out typed, out code, out message))
+                if (!ValueInput.TryFieldFromJson(member.Type, given, out typed, out code, out message))
                 {
                     code = code ?? ToolEnvelope.NotApplicable;
                     message = message
@@ -5349,7 +5349,7 @@ namespace PmxEditorMcp
                     continue;
                 }
 
-                if (!ValueInput.TryFromJson(
+                if (!ValueInput.TryFieldFromJson(
                     field.Type, members[field.Name], out value, out code, out message))
                 {
                     code = code ?? ToolEnvelope.NotApplicable;

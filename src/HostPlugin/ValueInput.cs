@@ -28,6 +28,21 @@ namespace PmxEditorMcp
 
         private static readonly string[] FontNames = { FamilyName, SizeName, StyleName };
 
+        public static bool TryFieldFromJson(
+            Type declared, object json, out object value, out string code, out string message)
+        {
+            string[] components;
+            if (json == null && declared != null
+                && ValueComponents.TryNames(FullName(declared.IsByRef ? declared.GetElementType() : declared), out components))
+            {
+                value = null;
+
+                return Invalid("値が無い。この綴りは値が要る。", out code, out message);
+            }
+
+            return TryFromJson(declared, json, out value, out code, out message);
+        }
+
         /// <summary>
         /// JSONから値を組み立てる。値として写せない型なら偽を返して <paramref name="code"/> を
         /// 持たせず、形が合わない値なら偽を返して拒否の内容を渡す。組み立てたものが使い捨てを要るとき

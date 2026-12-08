@@ -191,6 +191,25 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void AFaceOutsideTheStripThatUsesACutEdgeAndAVertexMissingFromTheModelIsRefusedBeforeAnyChange()
+        {
+            Band band = Strip(2);
+            IPXFace before = new FakeFace(band.Top[0], band.Bottom[0], new FakeVertex(-1f, 0.5f, 0f));
+            Material("材質", band.Faces.Concat(new[] { before }).ToArray());
+            int vertices = _fixture.Model.Vertex.Count;
+
+            IDictionary<string, object> envelope = Cut(
+                ComposedEditFixture.Given("parentIndices", new object[] { 0 }),
+                ComposedEditFixture.Given("indices", new object[] { 0, 1, 2, 3 }),
+                RatiosOf(0.5),
+                _fixture.HoldModel());
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Contains("位置 0 の材質「材質」の面 4", ComposedEditFixture.Message(envelope));
+            Assert.Equal(vertices, _fixture.Model.Vertex.Count);
+        }
+
+        [Fact]
         public void TheCutPiecesTakeTheOriginalFacesPlacesInTheMaterial()
         {
             IPXVertex a = Vertex(10f, 0f, 0f);

@@ -239,22 +239,22 @@ namespace PmxEditorMcp
             IList<KeyValuePair<IPXMaterial, IPXFace>> picked)
         {
             HashSet<IPXFace> taken = new HashSet<IPXFace>(ReferenceComparer<IPXFace>.Instance);
-            Dictionary<object, List<int>> touching = Touching(picked);
             Dictionary<Pair, List<int>> sides = Sides(picked);
             int changed = 0;
             for (int at = 0; at < picked.Count; at++)
             {
                 IPXFace left = picked[at].Value;
-                if (taken.Contains(left))
+                if (taken.Contains(left) || !Distinct(left))
                 {
                     continue;
                 }
 
-                int partner = Candidates(left, touching, sides)
+                int partner = Candidates(left, sides)
                     .Where(other => other > at)
                     .Distinct()
                     .OrderBy(other => other)
                     .Where(other => !taken.Contains(picked[other].Value)
+                        && Distinct(picked[other].Value)
                         && ReferenceEquals(picked[at].Key, picked[other].Key)
                         && Shared(left, picked[other].Value).Count == SharedCorners)
                     .DefaultIfEmpty(-1)
@@ -274,22 +274,18 @@ namespace PmxEditorMcp
             return Answer(changed, 0, 0);
         }
 
-        /// <summary>
-        /// 角を2つ共有しうる面の位置。角がすべて異なる面では、自分の角の組を持つ面に限られる。
-        /// </summary>
-        private static IEnumerable<int> Candidates(
-            IPXFace face, Dictionary<object, List<int>> touching, Dictionary<Pair, List<int>> sides)
+        private static IEnumerable<int> Candidates(IPXFace face, Dictionary<Pair, List<int>> sides)
+        {
+            return Pairs(Corners(face).Select(Keyed).ToArray()).SelectMany(pair => sides[pair]);
+        }
+
+        private static bool Distinct(IPXFace face)
         {
             object[] corners = Corners(face).Select(Keyed).ToArray();
-            bool distinct = !ReferenceEquals(corners[0], corners[1])
+
+            return !ReferenceEquals(corners[0], corners[1])
                 && !ReferenceEquals(corners[1], corners[2])
                 && !ReferenceEquals(corners[0], corners[2]);
-            if (!distinct)
-            {
-                return corners.SelectMany(corner => touching[corner]);
-            }
-
-            return Pairs(corners).SelectMany(pair => sides[pair]);
         }
 
         /// <summary>角の組ごとの、その2つの頂点を角に持つ面の位置。位置は昇順に並ぶ。</summary>
@@ -358,30 +354,6 @@ namespace PmxEditorMcp
         private static object Keyed(IPXVertex corner)
         {
             return (object)corner ?? NoCorner;
-        }
-
-        /// <summary>頂点ごとの、その頂点を角に持つ面の位置。位置は昇順に並ぶ。</summary>
-        private static Dictionary<object, List<int>> Touching(
-            IList<KeyValuePair<IPXMaterial, IPXFace>> picked)
-        {
-            Dictionary<object, List<int>> touching =
-                new Dictionary<object, List<int>>(ReferenceComparer<object>.Instance);
-            for (int at = 0; at < picked.Count; at++)
-            {
-                foreach (IPXVertex corner in Corners(picked[at].Value))
-                {
-                    List<int> held;
-                    if (!touching.TryGetValue(Keyed(corner), out held))
-                    {
-                        held = new List<int>();
-                        touching.Add(Keyed(corner), held);
-                    }
-
-                    held.Add(at);
-                }
-            }
-
-            return touching;
         }
 
         private static void Redraw(IPXFace left, IPXFace right)
