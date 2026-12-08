@@ -94,8 +94,7 @@ namespace PmxEditorMcp
             string message;
             if (!TryTargetKind(context, out code, out message)
                 || !ElementScope.TryTake(context, pmx, out kind, out owners, out code, out message)
-                || !ElementScope.TryPositions(
-                    context, pmx, kind, owners[0], out targets, out code, out message)
+                || !TryTargets(context, pmx, kind, owners, out targets, out code, out message)
                 || !TryDetail(context, out detail, out code, out message)
                 || !TryReferrerKind(context, kind, detail, out referrerKind, out code, out message)
                 || !TryMinWeight(context, kind, out minWeight, out code, out message)
@@ -224,6 +223,28 @@ namespace PmxEditorMcp
                     { CountName, found.Of(kind).Count },
                 })
                 .ToArray();
+        }
+
+        private static bool TryTargets(
+            McpMethodContext context,
+            object pmx,
+            ElementKind kind,
+            IList<object> owners,
+            out IList<int> targets,
+            out string code,
+            out string message)
+        {
+            targets = null;
+            IList<IList<int>> pointed;
+            if (!ElementScope.TryPositions(
+                context, pmx, kind, new[] { owners[0] }, out pointed, out code, out message))
+            {
+                return false;
+            }
+
+            targets = pointed[0];
+
+            return true;
         }
 
         private static bool TryTargetKind(

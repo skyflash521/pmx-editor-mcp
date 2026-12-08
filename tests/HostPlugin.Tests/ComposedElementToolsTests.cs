@@ -1258,6 +1258,129 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void FacesAreDeletedByRunsOfTheirNumberCountedOverTheWholeModel()
+        {
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial second = new FakeMaterial("二");
+            Now(first).Faces.Add(Triangle());
+            Now(first).Faces.Add(Triangle());
+            Now(second).Faces.Add(Triangle());
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(second);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Delete(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(1, 2) })));
+
+            Assert.Equal(2, value[ModelDeleteElements.RemovedName]);
+            Assert.Single(Now(first).Faces);
+            Assert.Empty(Now(second).Faces);
+        }
+
+        [Fact]
+        public void RunsOfFaceNumbersSkipAMaterialWithoutFaces()
+        {
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial empty = new FakeMaterial("空");
+            FakeMaterial third = new FakeMaterial("三");
+            Now(first).Faces.Add(Triangle());
+            Now(first).Faces.Add(Triangle());
+            Now(third).Faces.Add(Triangle());
+            Now(third).Faces.Add(Triangle());
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(empty);
+            _fixture.Model.Material.Add(third);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Delete(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(1, 2) })));
+
+            Assert.Equal(2, value[ModelDeleteElements.RemovedName]);
+            Assert.Equal(
+                new[] { 1, 0, 1 }, new[] { Now(first), Now(empty), Now(third) }.Select(material => material.Faces.Count).ToArray());
+        }
+
+        [Fact]
+        public void FacesAreMovedByRunsOfTheirNumberCountedOverTheWholeModel()
+        {
+            FakeVertex one = new FakeVertex();
+            FakeVertex two = new FakeVertex(1f, 0f, 0f);
+            FakeVertex three = new FakeVertex(2f, 0f, 0f);
+            _fixture.Model.Vertex.Add(one);
+            _fixture.Model.Vertex.Add(two);
+            _fixture.Model.Vertex.Add(three);
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial second = new FakeMaterial("二");
+            Now(first).Faces.Add(new FakeFace(one, one, one));
+            Now(second).Faces.Add(new FakeFace(two, two, two));
+            Now(second).Faces.Add(new FakeFace(three, three, three));
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(second);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(2, 1) }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Up)));
+
+            Assert.Equal(
+                new IPXVertex[] { Now(three), Now(two) },
+                _fixture.Model.Material[1].Faces.Select(face => face.Vertex1).ToArray());
+            Assert.Equal(new[] { "1+1" }, Moved(value));
+        }
+
+        [Fact]
+        public void CopiesOfFacesPickedByRunsOfNumbersLandInTheMaterialsThatOwnThem()
+        {
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial second = new FakeMaterial("二");
+            Now(first).Faces.Add(Triangle());
+            Now(second).Faces.Add(Triangle());
+            Now(second).Faces.Add(Triangle());
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(second);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(
+                    "modelRanges", new object[] { Span(0, 1), Span(2, 1) })));
+
+            Assert.Equal(2, Now(first).Faces.Count);
+            Assert.Equal(3, Now(second).Faces.Count);
+            Assert.Equal(new[] { "1+1", "4+1" }, Landed(value));
+        }
+
+        [Fact]
+        public void RunsOfNumbersAreRefusedForAKindThatIsNotAFace()
+        {
+            Bones("一");
+
+            IDictionary<string, object> envelope = Delete(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(0, 1) }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.DoesNotContain("知らない引数", ComposedEditFixture.Message(envelope));
+            Assert.Single(_fixture.Model.Bone);
+        }
+
+        [Fact]
+        public void RunsOfNumbersPastTheWholeModelAreRefusedAndDeleteNothing()
+        {
+            FakeMaterial first = new FakeMaterial("一");
+            Now(first).Faces.Add(Triangle());
+            _fixture.Model.Material.Add(first);
+
+            IDictionary<string, object> envelope = Delete(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(0, 2) }));
+
+            Assert.Equal(ToolEnvelope.IndexOutOfRange, ComposedEditFixture.Code(envelope));
+            Assert.Single(Now(first).Faces);
+        }
+
+        [Fact]
         public void FacesAreMovedByTheirNumberCountedOverTheWholeModel()
         {
             FakeVertex one = new FakeVertex();

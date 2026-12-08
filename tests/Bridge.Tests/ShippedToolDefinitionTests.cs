@@ -2707,6 +2707,11 @@ namespace PmxEditorMcp.Bridge.Tests
                 Func<JsonObject, bool> common,
                 bool argumentsRequired)
             {
+                Choices = (branch["choices"] as JsonArray ?? new JsonArray())
+                    .Select(c => new HostChoice(
+                        c["names"].AsArray().Select(n => n.GetValue<string>()).ToList(),
+                        c["required"].GetValue<bool>()))
+                    .ToList();
                 List<string> names = new List<string>();
                 List<string> required = new List<string>();
                 foreach (JsonNode input in branch["inputs"].AsArray())
@@ -2716,11 +2721,14 @@ namespace PmxEditorMcp.Bridge.Tests
                         continue;
                     }
 
-                    names.Add(Text(input, "name"));
+                    string name = Text(input, "name");
+                    names.Add(name);
                     if ((input["required"] != null && input["required"].GetValue<bool>())
-                        || (argumentsRequired && Text(input, "origin") == null))
+                        || (argumentsRequired
+                            && Text(input, "origin") == null
+                            && !Choices.Any(c => c.Names.Contains(name))))
                     {
-                        required.Add(Text(input, "name"));
+                        required.Add(name);
                     }
                 }
 
@@ -2728,11 +2736,6 @@ namespace PmxEditorMcp.Bridge.Tests
                 Required = required;
                 Rules = rules;
                 Common = common;
-                Choices = (branch["choices"] as JsonArray ?? new JsonArray())
-                    .Select(c => new HostChoice(
-                        c["names"].AsArray().Select(n => n.GetValue<string>()).ToList(),
-                        c["required"].GetValue<bool>()))
-                    .ToList();
                 JsonNode selector = branch["selector"];
                 Selector = selector == null ? null : Text(selector, "name");
                 SelectorValue = selector == null ? null : Text(selector, "value");

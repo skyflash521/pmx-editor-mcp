@@ -3076,11 +3076,39 @@
               "element": {
                 "origin": "hostInput",
                 "shape": "number"
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         },
         {
           "branch": "heldParent",
@@ -6161,7 +6189,10 @@
               "name": "kind",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "face"
+              ]
             },
             {
               "name": "modelIndices",
@@ -6172,8 +6203,34 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             },
             {
               "name": "related",
@@ -6183,7 +6240,15 @@
               "default": "repair"
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -6945,8 +7010,34 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             },
             {
               "name": "distance",
@@ -6964,7 +7055,15 @@
               }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -7203,7 +7302,11 @@
               "name": "operation",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "extractFaces",
+                "extractFacesWithVertices"
+              ]
             },
             {
               "name": "faceModelIndices",
@@ -7214,11 +7317,45 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "faceModelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "faceModelIndices",
+                "faceModelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -11909,13 +12046,19 @@
               "name": "kind",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "face"
+              ]
             },
             {
               "name": "operation",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "clone"
+              ]
             },
             {
               "name": "modelIndices",
@@ -11926,8 +12069,34 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             },
             {
               "name": "at",
@@ -11939,7 +12108,15 @@
               }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -12667,8 +12844,28 @@
               "element": {
                 "origin": "hostInput",
                 "shape": "number"
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             },
             {
               "name": "fields",
@@ -12696,7 +12893,15 @@
               "required": false
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         },
         {
           "branch": "heldParent",
@@ -17496,11 +17701,39 @@
               "element": {
                 "origin": "hostInput",
                 "shape": "number"
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         },
         {
           "branch": "heldParent",
@@ -19078,7 +19311,10 @@
               "name": "kind",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "face"
+              ]
             },
             {
               "name": "modelIndices",
@@ -19089,8 +19325,34 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             },
             {
               "name": "move",
@@ -19108,7 +19370,15 @@
               }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -21147,8 +21417,28 @@
               "element": {
                 "origin": "hostInput",
                 "shape": "number"
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             },
             {
               "name": "value",
@@ -21191,6 +21481,13 @@
             }
           ],
           "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            },
             {
               "names": [
                 "value",
@@ -54131,9 +54428,38 @@
           "inputs": [
             {
               "name": "indices",
-              "required": true,
               "element": {},
               "emptyAllowed": true
+            },
+            {
+              "name": "ranges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
+            }
+          ],
+          "choices": [
+            {
+              "names": [
+                "indices",
+                "ranges"
+              ],
+              "required": true
             }
           ]
         }
@@ -54157,9 +54483,38 @@
           "inputs": [
             {
               "name": "indices",
-              "required": true,
               "element": {},
               "emptyAllowed": true
+            },
+            {
+              "name": "ranges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
+            }
+          ],
+          "choices": [
+            {
+              "names": [
+                "indices",
+                "ranges"
+              ],
+              "required": true
             }
           ]
         }

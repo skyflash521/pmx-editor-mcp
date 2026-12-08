@@ -19,6 +19,8 @@ namespace PmxEditorMcp.Tests
 
         private const string PartsSelectType = "PEPlugin.View.IPEPartsSelectConnector";
 
+        private const string PmdViewType = "PEPlugin.View.IPEPMDViewConnector";
+
         private const string StateReadKey = "PEPlugin.Pmx.IPXPmxConnector.GetCurrentState()";
 
         private const string CommitKey = "PEPlugin.Pmx.IPXPmxConnector.Update(PEPlugin.Pmx.IPXPmx)";
@@ -54,6 +56,7 @@ namespace PmxEditorMcp.Tests
             receivers["PEPlugin.IPEBuilder"] = connection => new FakeHostBuilder();
             Parts.Model = Model;
             receivers[PartsSelectType] = connection => Parts;
+            receivers[PmdViewType] = connection => View;
             ResidentConnection resident = ResidentConnection.Hold(
                 new StubRunArgs(
                     new StubPluginHost(

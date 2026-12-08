@@ -103,6 +103,15 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void AToolThatTakesModelRangesSaysTheyCountOverTheWholeModelToo()
+        {
+            string note = Note(false, "modelIndices", "modelRanges");
+
+            Assert.Contains("modelIndices・modelRanges は", note, StringComparison.Ordinal);
+            Assert.Contains("モデル全体で数えた通し番号", note, StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void AToolThatDoesNotTakeModelIndicesDoesNotCarryIt()
         {
             Assert.DoesNotContain(
@@ -117,6 +126,22 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.DoesNotContain(
                 "すべての親の下を並べ", Note(true, "indices", "range", "all", "offset", "limit"),
                 StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AToolThatTakesRunsSaysTheyAreNotClampedAndMayNotOverlap()
+        {
+            string note = Note(false, "indices", "range", "ranges");
+
+            Assert.Contains("range・ranges は範囲外や区間の重なりを拒否する。", note, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AToolThatTakesRunsOfFaceNumbersSaysTheyAreNotClampedAndMayNotOverlap()
+        {
+            string note = Note(false, "modelIndices", "modelRanges");
+
+            Assert.Contains("modelRanges は範囲外や区間の重なりを拒否する。", note, StringComparison.Ordinal);
         }
 
         [Fact]
@@ -361,6 +386,55 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 null);
 
             Assert.Contains("selected", ToolUsageNoteRule.Compose(schema), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AToolThatTakesRangeAloneSaysOnlyThatItRefusesOutOfRange()
+        {
+            string note = Note(false, "indices", "range", "all");
+
+            Assert.Contains("range は範囲外を拒否する。", note, StringComparison.Ordinal);
+            Assert.DoesNotContain("重なり", note, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AScreenSelectionThatTakesRunsSaysItPointsAtFacesByTheirNumberOverTheWholeModel()
+        {
+            ToolSchema schema = ScreenSelection(
+                "view_set_selected_face_indices_pmd_view_connector",
+                Item("ranges", null, null, Item(null, null, new List<SchemaItem>
+                {
+                    Item("start", "number", null, null),
+                    Item("count", "number", null, null),
+                }, null)));
+
+            Assert.Contains(
+                "indices・ranges はモデル全体で数えた面の通し番号で面を指す。",
+                ToolUsageNoteRule.Compose(schema),
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AScreenSelectionWithoutRunsSaysNothingAboutFaceNumbers()
+        {
+            ToolSchema schema = ScreenSelection("view_set_selected_bone_indices_pmd_view_connector");
+
+            Assert.DoesNotContain("通し番号", ToolUsageNoteRule.Compose(schema), StringComparison.Ordinal);
+        }
+
+        private static ToolSchema ScreenSelection(string tool, params SchemaItem[] more)
+        {
+            List<SchemaItem> inputs = new List<SchemaItem>
+            {
+                Item("indices", null, null, Item(null, "number", null, null)),
+            };
+            inputs.AddRange(more);
+
+            return new ToolSchema(
+                tool,
+                new[] { new SchemaBranch("only", null, null, inputs, new SchemaChoice[0]) },
+                Item(null, null, new List<SchemaItem> { Item("selected", "number", null, null) }, null),
+                null);
         }
 
         [Fact]

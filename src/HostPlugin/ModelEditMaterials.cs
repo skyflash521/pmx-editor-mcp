@@ -57,6 +57,8 @@ namespace PmxEditorMcp
 
         public const string FaceModelIndicesName = "faceModelIndices";
 
+        public const string FaceModelRangesName = "faceModelRanges";
+
         private const string FaceHandlesName = "faceHandles";
 
         private static readonly TargetNames FaceNames =
@@ -68,7 +70,9 @@ namespace PmxEditorMcp
             FaceAllName,
             FaceHandlesName,
             null,
-            FaceModelIndicesName);
+            FaceModelIndicesName,
+            null,
+            FaceModelRangesName);
 
         /// <summary>受け取れる操作。スキーマが並べる順。</summary>
         public static IList<string> Operations
@@ -126,6 +130,7 @@ namespace PmxEditorMcp
                 FaceRangeName,
                 FaceAllName,
                 FaceModelIndicesName,
+                FaceModelRangesName,
                 VertexIndicesName,
                 VertexSelectedName,
             };
@@ -146,7 +151,7 @@ namespace PmxEditorMcp
                 return ComposedEditResult.Refuse(code, message);
             }
 
-            bool numbered = context.Params.ContainsKey(FaceModelIndicesName);
+            bool numbered = TargetInput.Numbers(context.Params, NumberedFaceNames);
             if (numbered
                 ? !TryNumberedFaces(
                     context, model, operation, out chosen, out faceSets, out code, out message)
@@ -620,6 +625,11 @@ namespace PmxEditorMcp
             return made;
         }
 
+        private static string NumbersName
+        {
+            get { return FaceModelIndicesName + "・" + FaceModelRangesName; }
+        }
+
         private static bool TryNumberedFaces(
             McpMethodContext context,
             IPXPmx model,
@@ -635,7 +645,7 @@ namespace PmxEditorMcp
             message = null;
             if (!Extracting.Contains(operation, StringComparer.Ordinal))
             {
-                message = FaceModelIndicesName + " を渡せるのは "
+                message = NumbersName + " を渡せるのは "
                     + string.Join("・", Extracting.ToArray()) + " のときだけである。";
 
                 return false;
@@ -651,7 +661,7 @@ namespace PmxEditorMcp
             };
             if (pointing.Any(context.Params.ContainsKey))
             {
-                message = FaceModelIndicesName
+                message = NumbersName
                     + " は材質の指し方と一緒に渡せない。面を持つ材質は面の番号から決まる。";
 
                 return false;
@@ -675,25 +685,16 @@ namespace PmxEditorMcp
                 return false;
             }
 
+            IList<IList<int>> split = ElementScope.Split(resolved.Indices, counts);
             List<int> owning = new List<int>();
             List<IList<int>> sets = new List<IList<int>>();
-            int start = 0;
-            for (int at = 0; at < counts.Count; at++)
+            for (int at = 0; at < split.Count; at++)
             {
-                int first = start;
-                int end = start + counts[at];
-                List<int> inside = resolved.Indices
-                    .Where(number => number >= first && number < end)
-                    .Select(number => number - first)
-                    .OrderBy(number => number)
-                    .ToList();
-                if (inside.Count != 0)
+                if (split[at].Count != 0)
                 {
                     owning.Add(at);
-                    sets.Add(inside);
+                    sets.Add(split[at]);
                 }
-
-                start = end;
             }
 
             materials = owning;

@@ -63,6 +63,7 @@ namespace PmxEditorMcp
                 TargetNames.Element.All,
                 TargetNames.Element.Selected,
                 TargetNames.Element.Numbered,
+                TargetNames.Element.NumberedRanges,
                 DistanceName,
                 RatiosName,
             };
@@ -112,15 +113,16 @@ namespace PmxEditorMcp
             IList<int> counts = model.Material.Select(m => m.Faces.Count).ToList();
             List<KeyValuePair<IPXMaterial, IPXFace>> picked =
                 new List<KeyValuePair<IPXMaterial, IPXFace>>();
-            foreach (int at in parents)
+            IList<IList<int>> pointed;
+            if (!ElementScope.TryFacePositions(context, counts, parents, out pointed, out code, out message))
             {
-                IPXMaterial material = model.Material[at];
-                IList<int> chosen;
-                if (!ElementScope.TryFacePositions(
-                    context, counts, at, out chosen, out code, out message))
-                {
-                    return ComposedEditResult.Refuse(code, message);
-                }
+                return ComposedEditResult.Refuse(code, message);
+            }
+
+            for (int each = 0; each < parents.Count; each++)
+            {
+                IPXMaterial material = model.Material[parents[each]];
+                IList<int> chosen = pointed[each];
 
                 picked.AddRange(chosen.Select(
                     face => new KeyValuePair<IPXMaterial, IPXFace>(material, material.Faces[face])));

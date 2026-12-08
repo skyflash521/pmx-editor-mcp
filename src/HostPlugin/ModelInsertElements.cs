@@ -101,6 +101,7 @@ namespace PmxEditorMcp
                 TargetNames.Element.All,
                 TargetNames.Element.Selected,
                 TargetNames.Element.Numbered,
+                TargetNames.Element.NumberedRanges,
                 OperationName,
                 AtName,
                 CountName,
@@ -162,16 +163,26 @@ namespace PmxEditorMcp
                     OperationName + " が " + New + " のときは、写す元を指さない。");
             }
 
+            IList<object> holders = source == null
+                ? owners
+                : owners.Select(owner => ElementKinds.Owners(source, kind)[0]).ToList();
+            IList<IList<int>> pointed = null;
+            if (copying
+                && !ElementScope.TryPositions(
+                    context, source ?? pmx, kind, holders, out pointed, out code, out message))
+            {
+                return ComposedEditResult.Refuse(code, message);
+            }
+
             List<IList<object>> makes = new List<IList<object>>();
-            foreach (object owner in owners)
+            for (int each = 0; each < owners.Count; each++)
             {
                 IList<object> made;
                 if (!TryMade(
-                    context,
-                    pmx,
                     kind,
-                    owner,
-                    source,
+                    owners[each],
+                    holders[each],
+                    copying ? pointed[each] : null,
                     builder,
                     copying,
                     count,
@@ -186,7 +197,7 @@ namespace PmxEditorMcp
                 makes.Add(made);
             }
 
-            bool numbered = context.Params.ContainsKey(TargetNames.Element.Numbered);
+            bool numbered = TargetInput.Numbers(context.Params, TargetNames.Element);
             List<int> bases = new List<int>();
             List<int> numbers = new List<int>();
             if (numbered)
@@ -195,7 +206,7 @@ namespace PmxEditorMcp
                 for (int each = 0; each < owners.Count; each++)
                 {
                     bases.Add(before);
-                    before += kind.Items(owners[each]).Count + makes[each].Count;
+                    before += kind.Count(owners[each]) + makes[each].Count;
                 }
 
                 List<int> receiving = Enumerable.Range(0, owners.Count)
@@ -210,7 +221,7 @@ namespace PmxEditorMcp
             List<object> landed = new List<object>();
             for (int each = 0; each < owners.Count; each++)
             {
-                int length = kind.Items(owners[each]).Count;
+                int length = kind.Count(owners[each]);
                 int put = at ?? length;
                 if (!PositionInput.TryWithin(put, length + 1, AtName, out code, out message))
                 {
@@ -282,11 +293,10 @@ namespace PmxEditorMcp
         }
 
         private static bool TryMade(
-            McpMethodContext context,
-            object pmx,
             ElementKind kind,
             object owner,
-            object source,
+            object holder,
+            IList<int> chosen,
             Func<object> builder,
             bool copying,
             int count,
@@ -323,15 +333,6 @@ namespace PmxEditorMcp
                 made = built;
 
                 return true;
-            }
-
-            object from = source ?? pmx;
-            object holder = source == null ? owner : ElementKinds.Owners(source, kind)[0];
-            IList<int> chosen;
-            if (!ElementScope.TryPositions(
-                context, from, kind, holder, out chosen, out code, out message))
-            {
-                return false;
             }
 
             IList<object> items = kind.Items(holder);
@@ -490,7 +491,8 @@ namespace PmxEditorMcp
                 || string.Equals(name, TargetNames.Element.Ranges, StringComparison.Ordinal)
                 || string.Equals(name, TargetNames.Element.All, StringComparison.Ordinal)
                 || string.Equals(name, TargetNames.Element.Selected, StringComparison.Ordinal)
-                || string.Equals(name, TargetNames.Element.Numbered, StringComparison.Ordinal);
+                || string.Equals(name, TargetNames.Element.Numbered, StringComparison.Ordinal)
+                || string.Equals(name, TargetNames.Element.NumberedRanges, StringComparison.Ordinal);
         }
 
         private static bool TryOperation(

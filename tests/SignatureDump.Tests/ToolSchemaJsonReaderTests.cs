@@ -56,6 +56,42 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void ReadsTheValuesABranchNarrowsATextItemTo()
+        {
+            SchemaItem input = OnlyInput(Table(Branch(
+                @"[{ ""name"": ""kind"", ""origin"": ""hostInput"", ""shape"": ""text"",
+                     ""required"": true, ""allowed"": [""face""] }]")));
+
+            Assert.Equal(new[] { "face" }, input.Allowed);
+        }
+
+        [Fact]
+        public void RejectsNarrowedValuesOnAnItemThatIsNotText()
+        {
+            Rejects("allowed を書けるのは", Table(Branch(
+                @"[{ ""name"": ""index"", ""origin"": ""hostInput"", ""shape"": ""number"",
+                     ""required"": true, ""allowed"": [""1""] }]")));
+        }
+
+        [Fact]
+        public void RejectsNarrowedValuesOnAnInjectedItem()
+        {
+            Rejects("allowed を書けるのは", Table(Branch(
+                @"[{ ""name"": ""kind"", ""origin"": ""hostInput"", ""shape"": ""text"",
+                     ""injected"": true, ""allowed"": [""face""] }]")));
+        }
+
+        [Fact]
+        public void RejectsNarrowedValuesOnAnOutput()
+        {
+            Rejects("allowed を書けるのは", Table(
+                Branch(@"[]"),
+                @"{ ""origin"": ""hostOutput"", ""members"": [
+                    { ""name"": ""kind"", ""origin"": ""hostOutput"", ""shape"": ""text"",
+                      ""allowed"": [""face""] }] }"));
+        }
+
+        [Fact]
         public void ReadsAToolWithOneBranch()
         {
             ToolSchema schema = Single(Table(Branch(

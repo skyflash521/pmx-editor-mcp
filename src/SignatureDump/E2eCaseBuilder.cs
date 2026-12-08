@@ -146,7 +146,7 @@ namespace PmxEditorMcp.SignatureDump
         /// </summary>
         private static readonly string[] PointingNames =
         {
-            "indices", "modelIndices", "range", "ranges", "all", "handles",
+            "indices", "modelIndices", "modelRanges", "range", "ranges", "all", "handles",
             "parentIndices", "parentRange", "parentAll", "parentHandles",
         };
 

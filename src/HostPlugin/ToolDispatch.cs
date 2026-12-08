@@ -981,6 +981,13 @@ namespace PmxEditorMcp
             }
 
             known.AddRange(Choosing(call.Receiver));
+            bool faceRuns = ScreenFacePlaces.TakesRuns(call.RowKey);
+            if (faceRuns)
+            {
+                known.Add(ScreenFacePlaces.RunsName);
+            }
+
+            faceRuns = faceRuns && context.Params.ContainsKey(ScreenFacePlaces.RunsName);
             int count = 1;
             int offset = 0;
             int limit = int.MaxValue;
@@ -1010,6 +1017,13 @@ namespace PmxEditorMcp
             object[] arguments = new object[call.Arguments.Count];
             for (int at = 0; at < call.Arguments.Count; at++)
             {
+                if (faceRuns
+                    && string.Equals(call.Arguments[at].Name, ScreenFacePlaces.NumbersName, StringComparison.Ordinal)
+                    && !context.Params.ContainsKey(ScreenFacePlaces.NumbersName))
+                {
+                    continue;
+                }
+
                 object value;
                 if (!TryValue(context, call.Arguments[at], out value, out code, out message))
                 {
@@ -1036,7 +1050,9 @@ namespace PmxEditorMcp
             {
                 PmxTarget target;
                 IList<Spot> column;
-                if (!TryPositions(context, call, arguments, out refused)
+                PmxTarget current = null;
+                if ((faceRuns && !TryFaceRuns(context, call, arguments, ref current, out refused))
+                    || !TryPositions(context, call, arguments, ref current, out refused)
                     || !TryTake(context, call.Receiver, Targets(call), handle, false, out target, out refused, issues)
                     || !TryColumn(
                         context,
@@ -4068,8 +4084,34 @@ namespace PmxEditorMcp
                 PageValue(name, whole.Length, offset, page.Items), warnings.Concat(page.Warnings).ToList());
         }
 
+        /// <summary>組の並びで渡された面の通し番号を、いまのモデルで解いて通し番号の引数へ入れる。</summary>
+        private bool TryFaceRuns(
+            McpMethodContext context, ToolCall call, object[] arguments, ref PmxTarget current, out Refusal refused)
+        {
+            if (!TryCurrentOnce(context, ref current, out refused))
+            {
+                return false;
+            }
+
+            PEPlugin.Pmx.IPXPmx model = current.Pmx as PEPlugin.Pmx.IPXPmx;
+            int faces = model == null ? PositionInput.Unbounded : model.Material.Sum(m => m.Faces.Count);
+            int[] numbers;
+            string code;
+            string message;
+            if (!ScreenFacePlaces.TryRuns(context.Params, faces, out numbers, out code, out message))
+            {
+                refused = new Refusal(ToolEnvelope.Failure(code, message));
+
+                return false;
+            }
+
+            arguments[ArgumentNames(call).IndexOf(ScreenFacePlaces.NumbersName)] = numbers;
+
+            return true;
+        }
+
         private bool TryPositions(
-            McpMethodContext context, ToolCall call, object[] arguments, out Refusal refused)
+            McpMethodContext context, ToolCall call, object[] arguments, ref PmxTarget current, out Refusal refused)
         {
             refused = null;
             if (!PositionArguments.TracksCurrent(call.RowKey))
@@ -4077,8 +4119,7 @@ namespace PmxEditorMcp
                 return true;
             }
 
-            PmxTarget current;
-            if (!TryCurrent(context, out current, out refused))
+            if (!TryCurrentOnce(context, ref current, out refused))
             {
                 return false;
             }
@@ -4153,6 +4194,14 @@ namespace PmxEditorMcp
         private static IList<string> ArgumentNames(ToolCall call)
         {
             return call.Arguments.Select(a => a.Name).ToList();
+        }
+
+        /// <summary>編集中のモデルを、まだ複製していなければ複製する。</summary>
+        private bool TryCurrentOnce(McpMethodContext context, ref PmxTarget current, out Refusal refused)
+        {
+            refused = null;
+
+            return current != null || TryCurrent(context, out current, out refused);
         }
 
         private bool TryCurrent(McpMethodContext context, out PmxTarget current, out Refusal refused)
@@ -4258,6 +4307,7 @@ namespace PmxEditorMcp
             if (ScreenTargets.SelectsAcross(access))
             {
                 yield return TargetNames.Element.Numbered;
+                yield return TargetNames.Element.NumberedRanges;
             }
 
             if (handles)
@@ -4400,12 +4450,12 @@ namespace PmxEditorMcp
                 return false;
             }
 
-            if (elements.Numbered != null)
+            if (elements.Numbered != null || elements.NumberedRanges != null)
             {
                 if (elements.Handles != null || (parents != null && TargetSelection.Points(parents)))
                 {
                     code = ToolEnvelope.InvalidArgument;
-                    message = TargetNames.Element.Numbered
+                    message = TargetNames.Element.Numbered + "・" + TargetNames.Element.NumberedRanges
                         + " は親の指し方・ハンドルと一緒に渡せない。全部の親の下を材質の順につないだ列の"
                         + "位置で対象を指す。";
 

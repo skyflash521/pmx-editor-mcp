@@ -23,6 +23,12 @@ namespace PmxEditorMcp.SignatureDump
 
         private const string ModelIndicesName = "modelIndices";
 
+        private const string ModelRangesName = "modelRanges";
+
+        private const string RangesName = "ranges";
+
+        private const string FaceModelRangesName = "faceModelRanges";
+
         private const string SelectedName = "selected";
 
         private const string TotalName = "total";
@@ -59,8 +65,18 @@ namespace PmxEditorMcp.SignatureDump
         private const string NameNarrowsTheWholeList =
             "対象を指さずに " + NameContainsName + " を渡すと全件から絞り込む。";
 
-        private const string RangeIsNotClamped =
-            RangeName + " は端で詰めず、リストの件数を超えると拒否する。";
+        private const string RangeIsNotClamped = " は範囲外を拒否する。";
+
+        private const string RangeOrRunsAreRefused = " は範囲外や区間の重なりを拒否する。";
+
+        private const string PointsAtFacesOnScreen =
+            IndicesName + "・" + RangesName + " はモデル全体で数えた面の通し番号で面を指す。";
+
+        private static readonly string[] ClampedNames =
+            { RangeName, RangesName, ModelRangesName, FaceModelRangesName };
+
+        private static readonly string[] OverlappingNames =
+            { RangesName, ModelRangesName, FaceModelRangesName };
 
         private const string TakesTheScreenSelection =
             SelectedName + " に真を渡すと、画面がいま選んでいるものを対象にする。";
@@ -69,7 +85,7 @@ namespace PmxEditorMcp.SignatureDump
             IndicesName + "・" + RangeName + " の位置は、指した親のそれぞれの中で数える。";
 
         private const string CountsOverTheWholeModel =
-            ModelIndicesName + " は、すべての親の下を並べた列の中の位置で指し、面ではモデル全体で数えた通し番号になる。"
+            " は、すべての親の下を並べた列の中の位置で指し、面ではモデル全体で数えた通し番号になる。"
                 + "親の指し方とは一緒に渡さない。";
 
         private const string ValueName = "value";
@@ -166,6 +182,10 @@ namespace PmxEditorMcp.SignatureDump
             if (AnswersOnlySelected(schema))
             {
                 built.Append(ReadsBack);
+                if (Takes(schema, RangesName))
+                {
+                    built.Append(PointsAtFacesOnScreen);
+                }
             }
 
             if (Takes(schema, NameContainsName))
@@ -182,9 +202,11 @@ namespace PmxEditorMcp.SignatureDump
                 built.Append(NameNarrowsTheWholeList);
             }
 
-            if (Takes(schema, RangeName))
+            string[] clamped = ClampedNames.Where(n => Takes(schema, n)).ToArray();
+            if (clamped.Length != 0)
             {
-                built.Append(RangeIsNotClamped);
+                built.Append(string.Join("・", clamped)).Append(
+                    OverlappingNames.Any(n => Takes(schema, n)) ? RangeOrRunsAreRefused : RangeIsNotClamped);
             }
 
             if (pointing && Takes(schema, SelectedName))
@@ -204,6 +226,12 @@ namespace PmxEditorMcp.SignatureDump
 
             if (pointing && Takes(schema, ModelIndicesName))
             {
+                built.Append(ModelIndicesName);
+                if (Takes(schema, ModelRangesName))
+                {
+                    built.Append("・").Append(ModelRangesName);
+                }
+
                 built.Append(CountsOverTheWholeModel);
             }
 

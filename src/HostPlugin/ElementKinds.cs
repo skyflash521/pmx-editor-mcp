@@ -15,6 +15,8 @@ namespace PmxEditorMcp
     {
         private readonly Func<object, IList<object>> _items;
 
+        private readonly Func<object, int> _count;
+
         private readonly Action<object, IList<object>> _replace;
 
         private readonly Func<object, object> _create;
@@ -27,11 +29,13 @@ namespace PmxEditorMcp
             Func<object, IList<object>> items,
             Action<object, IList<object>> replace,
             Func<object, object> create,
-            Func<object, object> clone)
+            Func<object, object> clone,
+            Func<object, int> count = null)
         {
             Name = name;
             Owner = owner;
             _items = items;
+            _count = count ?? (held => items(held).Count);
             _replace = replace;
             _create = create;
             _clone = clone;
@@ -52,6 +56,17 @@ namespace PmxEditorMcp
             }
 
             return _items(owner);
+        }
+
+        /// <summary>その相手が並べている要素の数。</summary>
+        public int Count(object owner)
+        {
+            if (owner == null)
+            {
+                throw new ArgumentNullException(nameof(owner));
+            }
+
+            return _count(owner);
         }
 
         public void Replace(object owner, IList<object> items)
@@ -241,13 +256,14 @@ namespace PmxEditorMcp
                 Taken(list),
                 Put(list),
                 builder => create((IPXPmxBuilder)builder),
-                Copy);
+                Copy,
+                pmx => list(pmx).Count);
         }
 
         private static ElementKind Owned<T>(
             string name, ElementKind owner, Func<object, IList<T>> list)
         {
-            return new ElementKind(name, owner, Taken(list), Put(list), null, Copy);
+            return new ElementKind(name, owner, Taken(list), Put(list), null, Copy, held => list(held).Count);
         }
 
         private static Func<object, IList<object>> Taken<T>(Func<object, IList<T>> list)
@@ -375,24 +391,12 @@ namespace PmxEditorMcp
             }
 
             IList<object> all = ElementKinds.Owners(pmx, kind);
-            if (context.Params.ContainsKey(TargetNames.Element.Numbered))
+            if (TargetInput.Numbers(context.Params, TargetNames.Element))
             {
                 if (!TryNumberedKind(kind.Name, request, out message))
                 {
                     code = ToolEnvelope.InvalidArgument;
 
-                    return false;
-                }
-
-                ElementKind resolvedKind = kind;
-                ResolvedTargets numbered;
-                if (!TryResolveNumbers(
-                    context,
-                    all.Select(o => resolvedKind.Items(o).Count).ToList(),
-                    out numbered,
-                    out code,
-                    out message))
-                {
                     return false;
                 }
 
@@ -449,7 +453,7 @@ namespace PmxEditorMcp
 
             materials = null;
             TargetRequest request;
-            if (context.Params.ContainsKey(TargetNames.Element.Numbered))
+            if (TargetInput.Numbers(context.Params, TargetNames.Element))
             {
                 if (!TargetInput.TryTake(
                     context.Params, TargetNames.Parent, false, out request, out code, out message))
@@ -461,12 +465,6 @@ namespace PmxEditorMcp
                 {
                     code = ToolEnvelope.InvalidArgument;
 
-                    return false;
-                }
-
-                ResolvedTargets numbered;
-                if (!TryResolveNumbers(context, faceCounts, out numbered, out code, out message))
-                {
                     return false;
                 }
 
@@ -484,13 +482,18 @@ namespace PmxEditorMcp
                 out message);
         }
 
+        private static string NumbersName
+        {
+            get { return TargetNames.Element.Numbered + "・" + TargetNames.Element.NumberedRanges; }
+        }
+
         private static bool TryNumberedKind(
             string kind, TargetRequest parents, out string message)
         {
             message = null;
             if (!string.Equals(kind, ElementKinds.Face, StringComparison.Ordinal))
             {
-                message = TargetNames.Element.Numbered + " で指せる種類ではない: " + kind
+                message = NumbersName + " で指せる種類ではない: " + kind
                     + "。面だけを指せる。";
 
                 return false;
@@ -498,7 +501,7 @@ namespace PmxEditorMcp
 
             if (TargetSelection.Points(parents))
             {
-                message = TargetNames.Element.Numbered
+                message = NumbersName
                     + " は親の指し方と一緒に渡せない。全部の材質の面を材質の順につないだ列の位置で指す。";
 
                 return false;
@@ -508,16 +511,17 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// <paramref name="owner"/> 番目の材質の面の並びの中で、指した面の位置を解く。
-        /// <paramref name="counts"/> は材質ごとの面の数で、材質の並びの順に渡す。画面の選択で
-        /// 指すときは、モデル全体で数えた選択のうちその材質のものを採る。選択がほかの材質にだけ
-        /// あるときは、この材質からは1つも採らない。
+        /// 指した材質ごとに、その材質の面の並びの中で指した面の位置を解く。<paramref name="counts"/> は
+        /// 材質ごとの面の数で、材質の並びの順に渡す。<paramref name="owners"/> は解く材質の位置。
+        /// 面の通し番号で指したときは、番号を一度だけ解いて材質ごとに分ける。画面の選択で指すときは、
+        /// モデル全体で数えた選択のうちその材質のものを採る。選択がほかの材質にだけあるときは、
+        /// その材質からは1つも採らない。
         /// </summary>
         public static bool TryFacePositions(
             McpMethodContext context,
             IList<int> counts,
-            int owner,
-            out IList<int> positions,
+            IList<int> owners,
+            out IList<IList<int>> positions,
             out string code,
             out string message)
         {
@@ -531,11 +535,107 @@ namespace PmxEditorMcp
                 throw new ArgumentNullException(nameof(counts));
             }
 
-            if (context.Params.ContainsKey(TargetNames.Element.Numbered))
+            if (owners == null)
             {
-                return TryNumberedFaces(context, counts, owner, out positions, out code, out message);
+                throw new ArgumentNullException(nameof(owners));
             }
 
+            positions = null;
+            if (TargetInput.Numbers(context.Params, TargetNames.Element))
+            {
+                TargetRequest request;
+                ResolvedTargets resolved;
+                if (!TargetInput.TryTake(
+                        context.Params, TargetNames.Element, false, out request, out code, out message)
+                    || !TargetSelection.TryResolve(
+                        request,
+                        TargetForm.Numbered,
+                        counts.Sum(),
+                        id => false,
+                        out resolved,
+                        out code,
+                        out message,
+                        TargetNames.Element))
+                {
+                    return false;
+                }
+
+                IList<IList<int>> split = Split(resolved.Indices, counts);
+                positions = owners.Select(owner => split[owner]).ToList();
+
+                return true;
+            }
+
+            List<IList<int>> taken = new List<IList<int>>();
+            foreach (int owner in owners)
+            {
+                IList<int> chosen;
+                if (!TryFacePositionsOf(context, counts, owner, out chosen, out code, out message))
+                {
+                    return false;
+                }
+
+                taken.Add(chosen);
+            }
+
+            positions = taken;
+            code = null;
+            message = null;
+
+            return true;
+        }
+
+        /// <summary>
+        /// モデル全体で数えた面の通し番号を、材質ごとの面の並びの中の位置へ分ける。
+        /// <paramref name="counts"/> は材質ごとの面の数で、材質の並びの順に渡す。位置は材質ごとに昇順。
+        /// </summary>
+        public static IList<IList<int>> Split(IEnumerable<int> numbers, IList<int> counts)
+        {
+            if (numbers == null)
+            {
+                throw new ArgumentNullException(nameof(numbers));
+            }
+
+            if (counts == null)
+            {
+                throw new ArgumentNullException(nameof(counts));
+            }
+
+            int[] starts = new int[counts.Count];
+            for (int at = 1; at < starts.Length; at++)
+            {
+                starts[at] = starts[at - 1] + counts[at - 1];
+            }
+
+            List<int>[] split = counts.Select(count => new List<int>()).ToArray();
+            foreach (int number in numbers)
+            {
+                int at = Array.BinarySearch(starts, number);
+                at = at < 0 ? ~at - 1 : at;
+                while (at + 1 < starts.Length && starts[at + 1] <= number)
+                {
+                    at++;
+                }
+
+                split[at].Add(number - starts[at]);
+            }
+
+            foreach (List<int> positions in split)
+            {
+                positions.Sort();
+            }
+
+            return split;
+        }
+
+        private static bool TryFacePositionsOf(
+            McpMethodContext context,
+            IList<int> counts,
+            int owner,
+            out IList<int> positions,
+            out string code,
+            out string message)
+        {
             ScreenPick picked = context.Screen.PickFaces(counts, owner);
             if (TargetInput.TryPositions(
                 context.Params,
@@ -561,64 +661,16 @@ namespace PmxEditorMcp
             return false;
         }
 
-        private static bool TryResolveNumbers(
-            McpMethodContext context,
-            IList<int> counts,
-            out ResolvedTargets resolved,
-            out string code,
-            out string message)
-        {
-            resolved = null;
-            TargetRequest request;
-
-            return TargetInput.TryTake(
-                    context.Params, TargetNames.Element, false, out request, out code, out message)
-                && TargetSelection.TryResolve(
-                    request,
-                    TargetForm.Numbered,
-                    counts.Sum(),
-                    id => false,
-                    out resolved,
-                    out code,
-                    out message,
-                    TargetNames.Element);
-        }
-
-        private static bool TryNumberedFaces(
-            McpMethodContext context,
-            IList<int> counts,
-            int owner,
-            out IList<int> positions,
-            out string code,
-            out string message)
-        {
-            positions = null;
-            ResolvedTargets resolved;
-            if (!TryResolveNumbers(context, counts, out resolved, out code, out message))
-            {
-                return false;
-            }
-
-            int start = counts.Take(owner).Sum();
-            positions = resolved.Indices
-                .Where(at => at >= start && at < start + counts[owner])
-                .Select(at => at - start)
-                .OrderBy(at => at)
-                .ToList();
-
-            return true;
-        }
-
         /// <summary>
-        /// その相手の並びの中で、指した要素の位置を解く。位置は昇順で重なりを持たない。解けなければ
-        /// 偽で、拒否の内容を渡す。
+        /// 指した相手ごとに、その相手の並びの中で指した要素の位置を解く。位置は昇順で重なりを
+        /// 持たない。解けなければ偽で、拒否の内容を渡す。
         /// </summary>
         public static bool TryPositions(
             McpMethodContext context,
             object pmx,
             ElementKind kind,
-            object owner,
-            out IList<int> positions,
+            IList<object> owners,
+            out IList<IList<int>> positions,
             out string code,
             out string message)
         {
@@ -637,48 +689,73 @@ namespace PmxEditorMcp
                 throw new ArgumentNullException(nameof(kind));
             }
 
+            if (owners == null)
+            {
+                throw new ArgumentNullException(nameof(owners));
+            }
+
             positions = null;
-            int count = kind.Items(owner).Count;
             if (kind.Owner != null && string.Equals(kind.Name, ElementKinds.Face, StringComparison.Ordinal))
             {
-                IList<object> owners = kind.Owner.Items(pmx);
-                int at = Enumerable.Range(0, owners.Count)
-                    .FirstOrDefault(i => ReferenceEquals(owners[i], owner));
+                IList<object> all = kind.Owner.Items(pmx);
+                Dictionary<object, int> places = new Dictionary<object, int>(ReferenceComparer<object>.Instance);
+                for (int at = 0; at < all.Count; at++)
+                {
+                    places[all[at]] = at;
+                }
+
+                ElementKind faces = kind;
 
                 return TryFacePositions(
                     context,
-                    owners.Select(o => kind.Items(o).Count).ToList(),
-                    at,
+                    all.Select(material => faces.Count(material)).ToList(),
+                    owners.Select(owner => places[owner]).ToList(),
                     out positions,
                     out code,
                     out message);
             }
 
-            ScreenPick picked = kind.Owner == null ? context.Screen.Pick(kind.Name, count) : null;
-            if (picked == null && context.Params.ContainsKey(TargetNames.Element.Selected))
+            List<IList<int>> taken = new List<IList<int>>();
+            foreach (object owner in owners)
             {
-                code = ToolEnvelope.InvalidArgument;
-                message = kind.Owner == null
-                    ? TargetNames.Element.Selected + " で指せる種類ではない: " + kind.Name
-                        + "。画面が選べるのは "
-                        + string.Join("・", ScreenTargets.Kinds.ToArray()) + " である。"
-                    : TargetNames.Element.Selected + " が指す位置はモデル全体で数えるが、"
-                        + kind.Name + " は " + kind.Owner.Name + " ごとに数える並びである。"
-                        + TargetNames.Element.Indices + "・" + TargetNames.Element.Range + "・"
-                        + TargetNames.Element.Ranges + "・" + TargetNames.Element.All + " で指す。";
+                int count = kind.Count(owner);
+                ScreenPick picked = kind.Owner == null ? context.Screen.Pick(kind.Name, count) : null;
+                if (picked == null && context.Params.ContainsKey(TargetNames.Element.Selected))
+                {
+                    code = ToolEnvelope.InvalidArgument;
+                    message = kind.Owner == null
+                        ? TargetNames.Element.Selected + " で指せる種類ではない: " + kind.Name
+                            + "。画面が選べるのは "
+                            + string.Join("・", ScreenTargets.Kinds.ToArray()) + " である。"
+                        : TargetNames.Element.Selected + " が指す位置はモデル全体で数えるが、"
+                            + kind.Name + " は " + kind.Owner.Name + " ごとに数える並びである。"
+                            + TargetNames.Element.Indices + "・" + TargetNames.Element.Range + "・"
+                            + TargetNames.Element.Ranges + "・" + TargetNames.Element.All + " で指す。";
 
-                return false;
+                    return false;
+                }
+
+                IList<int> chosen;
+                if (!TargetInput.TryPositions(
+                    context.Params,
+                    TargetNames.Element,
+                    count,
+                    out chosen,
+                    out code,
+                    out message,
+                    picked))
+                {
+                    return false;
+                }
+
+                taken.Add(chosen);
             }
 
-            return TargetInput.TryPositions(
-                context.Params,
-                TargetNames.Element,
-                count,
-                out positions,
-                out code,
-                out message,
-                picked);
-        }
+            positions = taken;
+            code = null;
+            message = null;
 
+            return true;
+        }
     }
 }

@@ -107,7 +107,7 @@ namespace PmxEditorMcp.SignatureDump
 
         private static readonly string[] HandleListNames = { "handles", "parentHandles" };
 
-        private static readonly string[] RangeNames = { "range", "ranges", "parentRange" };
+        private static readonly string[] RangeNames = { "range", "ranges", "modelRanges", "parentRange" };
 
         private static readonly string[] WholeNames = { "all", "parentAll", "selected" };
 
@@ -935,7 +935,16 @@ namespace PmxEditorMcp.SignatureDump
             {
                 if (text.Choices != null)
                 {
-                    List<string> choices = text.Choices.Select(JsonText.Quote).ToList();
+                    IList<string> taken = item.Allowed ?? text.Choices;
+                    string outside = taken.FirstOrDefault(v => !text.Choices.Contains(v, StringComparer.Ordinal));
+                    if (outside != null)
+                    {
+                        throw new InvalidOperationException(
+                            "受け取る値に無い値をその呼び分けが受け取る: " + item.Name + " の " + outside
+                                + "(" + writing.Schema.Tool + ")");
+                    }
+
+                    List<string> choices = taken.Select(JsonText.Quote).ToList();
                     if (item.Nullable.HasValue && item.Nullable.Value)
                     {
                         choices.Add("null");
@@ -944,10 +953,17 @@ namespace PmxEditorMcp.SignatureDump
                     return written.Add("enum", JsonWriter.Array(choices));
                 }
 
-                if (text.MinLength.HasValue)
+                if (text.MinLength.HasValue && item.Allowed == null)
                 {
                     return written.AddNumber("minLength", text.MinLength.Value);
                 }
+            }
+
+            if (item.Allowed != null)
+            {
+                throw new InvalidOperationException(
+                    "受け取る値を狭められるのは、受け取る値が決まっている項目だけである: " + item.Name
+                        + "(" + writing.Schema.Tool + ")");
             }
 
             if (place.InArray

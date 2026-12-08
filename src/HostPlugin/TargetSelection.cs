@@ -28,6 +28,8 @@ namespace PmxEditorMcp
         Numbered = 32,
 
         Ranges = 64,
+
+        NumberedRanges = 128,
     }
 
     public sealed class TargetRun
@@ -53,7 +55,8 @@ namespace PmxEditorMcp
             string handles,
             string selected = null,
             string numbered = null,
-            string ranges = null)
+            string ranges = null,
+            string numberedRanges = null)
         {
             if (string.IsNullOrWhiteSpace(indices))
             {
@@ -82,10 +85,11 @@ namespace PmxEditorMcp
             Selected = selected;
             Numbered = numbered;
             Ranges = ranges;
+            NumberedRanges = numberedRanges;
         }
 
-        public static TargetNames Element { get; } =
-            new TargetNames("indices", "range", "all", "handles", "selected", "modelIndices", "ranges");
+        public static TargetNames Element { get; } = new TargetNames(
+            "indices", "range", "all", "handles", "selected", "modelIndices", "ranges", "modelRanges");
 
         public static TargetNames Parent { get; } =
             new TargetNames("parentIndices", "parentRange", "parentAll", "parentHandles");
@@ -105,6 +109,9 @@ namespace PmxEditorMcp
 
         /// <summary>組の並びを指す名前。その組が組の並びを受け付けないなら null。</summary>
         public string Ranges { get; }
+
+        /// <summary>通し番号の組の並びを指す名前。その組が通し番号の組を受け付けないなら null。</summary>
+        public string NumberedRanges { get; }
     }
 
     /// <summary>要求が持ってきた集合の指定。持たない形は null を渡す。</summary>
@@ -118,7 +125,8 @@ namespace PmxEditorMcp
             IList<long> handles = null,
             bool? selected = null,
             IList<int> numbered = null,
-            IList<TargetRun> ranges = null)
+            IList<TargetRun> ranges = null,
+            IList<TargetRun> numberedRanges = null)
         {
             Indices = indices;
             RangeStart = rangeStart;
@@ -128,6 +136,7 @@ namespace PmxEditorMcp
             Selected = selected;
             Numbered = numbered;
             Ranges = ranges;
+            NumberedRanges = numberedRanges;
         }
 
         /// <summary>位置の配列。指定が無ければ null。</summary>
@@ -152,6 +161,9 @@ namespace PmxEditorMcp
 
         /// <summary>始まりの位置と件数の組の並び。指定が無ければ null。</summary>
         public IList<TargetRun> Ranges { get; }
+
+        /// <summary>通し番号の始まりと件数の組の並び。指定が無ければ null。</summary>
+        public IList<TargetRun> NumberedRanges { get; }
     }
 
     public sealed class ResolvedTargets
@@ -236,6 +248,9 @@ namespace PmxEditorMcp
             allowed = (allowed & TargetForm.Range) == TargetForm.Range && names.Ranges != null
                 ? allowed | TargetForm.Ranges
                 : allowed & ~TargetForm.Ranges;
+            allowed = (allowed & TargetForm.Numbered) == TargetForm.Numbered && names.NumberedRanges != null
+                ? allowed | TargetForm.NumberedRanges
+                : allowed & ~TargetForm.NumberedRanges;
 
             if ((allowed & TargetForm.Selected) == TargetForm.Selected && selected == null)
             {
@@ -271,7 +286,13 @@ namespace PmxEditorMcp
 
                 case TargetForm.Ranges:
                     return TryResolveRanges(
-                        request.Ranges, listCount, names, out resolved, out code, out message);
+                        request.Ranges, listCount, names.Ranges, TargetForm.Ranges,
+                        out resolved, out code, out message);
+
+                case TargetForm.NumberedRanges:
+                    return TryResolveRanges(
+                        request.NumberedRanges, listCount, names.NumberedRanges, TargetForm.NumberedRanges,
+                        out resolved, out code, out message);
 
                 case TargetForm.All:
                     return TryResolveAll(
@@ -335,6 +356,11 @@ namespace PmxEditorMcp
             if (request.Ranges != null)
             {
                 given |= TargetForm.Ranges;
+            }
+
+            if (request.NumberedRanges != null)
+            {
+                given |= TargetForm.NumberedRanges;
             }
 
             return given;
@@ -466,7 +492,8 @@ namespace PmxEditorMcp
         private static bool TryResolveRanges(
             IList<TargetRun> runs,
             int listCount,
-            TargetNames names,
+            string name,
+            TargetForm form,
             out ResolvedTargets resolved,
             out string code,
             out string message)
@@ -478,13 +505,13 @@ namespace PmxEditorMcp
             if (runs.Count == 0)
             {
                 code = ToolEnvelope.InvalidArgument;
-                message = names.Ranges + " が空である。空だと対象が決まらない。";
+                message = name + " が空である。空だと対象が決まらない。";
                 return false;
             }
 
             foreach (TargetRun run in runs)
             {
-                if (!PositionInput.TryRange(run.Start, run.Count, listCount, names.Ranges, out code, out message))
+                if (!PositionInput.TryRange(run.Start, run.Count, listCount, name, out code, out message))
                 {
                     return false;
                 }
@@ -499,14 +526,14 @@ namespace PmxEditorMcp
                     message = string.Format(
                         CultureInfo.InvariantCulture,
                         "{0} が同じ位置を二度指している: {1}",
-                        names.Ranges,
+                        name,
                         sorted[at].Start);
                     return false;
                 }
             }
 
             resolved = new ResolvedTargets(
-                TargetForm.Ranges,
+                form,
                 runs.SelectMany(run => Enumerable.Range(run.Start, run.Count)).ToArray(),
                 null);
 
@@ -633,6 +660,7 @@ namespace PmxEditorMcp
             yield return TargetForm.Selected;
             yield return TargetForm.Numbered;
             yield return TargetForm.Ranges;
+            yield return TargetForm.NumberedRanges;
         }
 
         private static string AllowedText(TargetForm allowed, TargetNames names)
@@ -668,6 +696,9 @@ namespace PmxEditorMcp
 
                 case TargetForm.Ranges:
                     return names.Ranges;
+
+                case TargetForm.NumberedRanges:
+                    return names.NumberedRanges;
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(form), form, "知らない指し方。");

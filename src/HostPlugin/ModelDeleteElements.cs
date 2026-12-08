@@ -36,6 +36,7 @@ namespace PmxEditorMcp
                 TargetNames.Element.All,
                 TargetNames.Element.Selected,
                 TargetNames.Element.Numbered,
+                TargetNames.Element.NumberedRanges,
                 ReferenceCleanup.RelatedName,
             };
             methods.Add(ToolName, edit.Method(known, Run));
@@ -60,17 +61,18 @@ namespace PmxEditorMcp
                 return ComposedEditResult.Refuse(ToolEnvelope.InvalidArgument, message);
             }
 
+            IList<IList<int>> pointed;
+            if (!ElementScope.TryPositions(context, pmx, kind, owners, out pointed, out code, out message))
+            {
+                return ComposedEditResult.Refuse(code, message);
+            }
+
             Dictionary<object, IList<int>> chosen = new Dictionary<object, IList<int>>();
             List<object> going = new List<object>();
-            foreach (object owner in owners)
+            for (int each = 0; each < owners.Count; each++)
             {
-                IList<int> positions;
-                if (!ElementScope.TryPositions(
-                    context, pmx, kind, owner, out positions, out code, out message))
-                {
-                    return ComposedEditResult.Refuse(code, message);
-                }
-
+                object owner = owners[each];
+                IList<int> positions = pointed[each];
                 chosen.Add(owner, positions);
                 IList<object> items = kind.Items(owner);
                 going.AddRange(positions.Select(at => items[at]));
@@ -154,7 +156,7 @@ namespace PmxEditorMcp
                     throw new InvalidOperationException(message);
                 }
 
-                sizes.Add(name, ElementKinds.Owners(pmx, kind).Sum(owner => kind.Items(owner).Count));
+                sizes.Add(name, ElementKinds.Owners(pmx, kind).Sum(owner => kind.Count(owner)));
             }
 
             return sizes;

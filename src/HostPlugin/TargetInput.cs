@@ -37,7 +37,10 @@ namespace PmxEditorMcp
 
             code = null;
             message = null;
-            string[] held = { names.Indices, names.Range, names.All, names.Selected, names.Numbered, names.Ranges };
+            string[] held =
+            {
+                names.Indices, names.Range, names.All, names.Selected, names.Numbered, names.Ranges, names.NumberedRanges,
+            };
             foreach (string name in held.Where(n => n != null && given.ContainsKey(n)))
             {
                 code = ToolEnvelope.InvalidArgument;
@@ -80,11 +83,13 @@ namespace PmxEditorMcp
             bool? all;
             bool? selected;
             IList<TargetRun> runs;
+            IList<TargetRun> numberedRuns;
             IList<long> held = null;
             if (!TryIndices(parameters, names.Indices, out indices, out code, out message)
                 || !TryIndices(parameters, names.Numbered, out numbered, out code, out message)
                 || !TryRange(parameters, names, out start, out count, out code, out message)
-                || !TryRanges(parameters, names, out runs, out code, out message)
+                || !TryRanges(parameters, names.Ranges, out runs, out code, out message)
+                || !TryRanges(parameters, names.NumberedRanges, out numberedRuns, out code, out message)
                 || !TryAll(parameters, names, out all, out code, out message)
                 || !TryFlag(parameters, names.Selected, out selected, out code, out message)
                 || (handles && !TryHandles(parameters, names, out held, out code, out message)))
@@ -92,9 +97,26 @@ namespace PmxEditorMcp
                 return false;
             }
 
-            request = new TargetRequest(indices, start, count, all, held, selected, numbered, runs);
+            request = new TargetRequest(indices, start, count, all, held, selected, numbered, runs, numberedRuns);
 
             return true;
+        }
+
+        /// <summary>モデル全体で数えた通し番号で対象を指しているか。</summary>
+        public static bool Numbers(IDictionary<string, object> parameters, TargetNames names)
+        {
+            if (parameters == null)
+            {
+                throw new ArgumentNullException(nameof(parameters));
+            }
+
+            if (names == null)
+            {
+                throw new ArgumentNullException(nameof(names));
+            }
+
+            return (names.Numbered != null && parameters.ContainsKey(names.Numbered))
+                || (names.NumberedRanges != null && parameters.ContainsKey(names.NumberedRanges));
         }
 
         /// <summary>
@@ -260,7 +282,7 @@ namespace PmxEditorMcp
 
         private static bool TryRanges(
             IDictionary<string, object> parameters,
-            TargetNames names,
+            string name,
             out IList<TargetRun> runs,
             out string code,
             out string message)
@@ -269,13 +291,13 @@ namespace PmxEditorMcp
             message = null;
             runs = null;
             object value;
-            if (names.Ranges == null || !parameters.TryGetValue(names.Ranges, out value))
+            if (name == null || !parameters.TryGetValue(name, out value))
             {
                 return true;
             }
 
             code = ToolEnvelope.InvalidArgument;
-            message = names.Ranges + " は " + Pair + "の配列でなければならない。";
+            message = name + " は " + Pair + "の配列でなければならない。";
             object[] items = value as object[];
             if (items == null)
             {
@@ -309,6 +331,9 @@ namespace PmxEditorMcp
             int start;
             int count;
             if (members == null
+                || members.Keys.Any(
+                    key => !string.Equals(key, StartName, StringComparison.Ordinal)
+                        && !string.Equals(key, CountName, StringComparison.Ordinal))
                 || !members.TryGetValue(StartName, out given)
                 || !ValueInput.TryIndex(given, out start)
                 || !members.TryGetValue(CountName, out given)
@@ -324,7 +349,7 @@ namespace PmxEditorMcp
 
         private static string Pair
         {
-            get { return StartName + " と " + CountName + " の組"; }
+            get { return StartName + " と " + CountName + " だけを持つ組"; }
         }
 
         private static bool TryAll(

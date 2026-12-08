@@ -61,6 +61,8 @@ namespace PmxEditorMcp.SignatureDump
 
         private const string NullMeaningName = "nullMeaning";
 
+        private const string AllowedName = "allowed";
+
         private const string MinimumName = "minimum";
 
         private const string MaximumName = "maximum";
@@ -170,6 +172,7 @@ namespace PmxEditorMcp.SignatureDump
                 JsonForm.Optional(EmptyAllowedName, JsonForm.Flag()),
                 JsonForm.Optional(UniqueItemsName, JsonForm.Flag()),
                 JsonForm.Optional(NullMeaningName, JsonForm.Text()),
+                JsonForm.Optional(AllowedName, JsonForm.Array(JsonForm.Text())),
             });
 
             return JsonForm.Object(members.ToArray());
@@ -408,6 +411,17 @@ namespace PmxEditorMcp.SignatureDump
                         + Written(members, NameName));
             }
 
+            if (members.ContainsKey(AllowedName)
+                && (!namedInput || Flag(members, InjectedName) || fromSdk || !string.Equals(
+                    members.ContainsKey(ShapeName) ? (string)members[ShapeName] : null,
+                    "text",
+                    StringComparison.Ordinal)))
+            {
+                throw new FormatException(
+                    AllowedName + " を書けるのは、呼び出す側が渡す、ホストが決める文字列の項目だけである: "
+                        + Written(members, NameName));
+            }
+
             if (fromSdk && hasValue && !hasSource)
             {
                 throw new FormatException(
@@ -470,7 +484,10 @@ namespace PmxEditorMcp.SignatureDump
                 members.ContainsKey(MaxItemsName) ? (int)members[MaxItemsName] : (int?)null,
                 Flag(members, EmptyAllowedName),
                 Flag(members, UniqueItemsName),
-                members.ContainsKey(NullMeaningName) ? (string)members[NullMeaningName] : null);
+                members.ContainsKey(NullMeaningName) ? (string)members[NullMeaningName] : null,
+                members.ContainsKey(AllowedName)
+                    ? ((object[])members[AllowedName]).Cast<string>().ToList()
+                    : null);
         }
 
         private static ValueBounds ReadBounds(IDictionary<string, object> members)

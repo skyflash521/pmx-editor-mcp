@@ -51,6 +51,7 @@ namespace PmxEditorMcp
                 TargetNames.Element.All,
                 TargetNames.Element.Selected,
                 TargetNames.Element.Numbered,
+                TargetNames.Element.NumberedRanges,
                 MoveName,
                 ToIndexName,
             };
@@ -75,18 +76,20 @@ namespace PmxEditorMcp
             List<IList<int>> lands = new List<IList<int>>();
             List<object> moved = new List<object>();
             List<int> movedNumbers = new List<int>();
-            bool numbered = context.Params.ContainsKey(TargetNames.Element.Numbered);
+            bool numbered = TargetInput.Numbers(context.Params, TargetNames.Element);
             int before = 0;
-            foreach (object owner in owners)
+            IList<IList<int>> pointed;
+            if (!ElementScope.TryPositions(context, pmx, kind, owners, out pointed, out code, out message))
             {
-                IList<int> chosen;
-                if (!ElementScope.TryPositions(
-                    context, pmx, kind, owner, out chosen, out code, out message))
-                {
-                    return ComposedEditResult.Refuse(code, message);
-                }
+                return ComposedEditResult.Refuse(code, message);
+            }
 
-                int length = kind.Items(owner).Count;
+            for (int each = 0; each < owners.Count; each++)
+            {
+                object owner = owners[each];
+                IList<int> chosen = pointed[each];
+
+                int length = kind.Count(owner);
                 if (chosen.Count != 0
                     && to.HasValue
                     && !PositionInput.TryWithin(to.Value, length, ToIndexName, out code, out message))

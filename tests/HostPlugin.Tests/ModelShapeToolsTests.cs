@@ -136,6 +136,23 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void FlippingFacesByRunsOfTheirNumberReachesEveryMaterial()
+        {
+            IList<IPXVertex> vertices = Vertices(3);
+            FakeMaterial first = Material("一", Face(vertices, 0, 1, 2), Face(vertices, 0, 1, 2));
+            FakeMaterial second = Material("二", Face(vertices, 0, 1, 2));
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(EditFaces(
+                Operation(ModelEditFaces.Flip),
+                ComposedEditFixture.Given("modelRanges", new object[] { Run(1, 2) })));
+
+            Assert.Equal(2, value[ModelEditFaces.ChangedName]);
+            Assert.Same(NowAll(vertices)[1], Now(first).Faces[0].Vertex2);
+            Assert.Same(NowAll(vertices)[2], Now(first).Faces[1].Vertex2);
+            Assert.Same(NowAll(vertices)[2], Now(second).Faces[0].Vertex2);
+        }
+
+        [Fact]
         public void FlippingFacesByNumberInAModelWithNoMaterialIsRefused()
         {
             IDictionary<string, object> envelope = EditFaces(
@@ -519,6 +536,42 @@ namespace PmxEditorMcp.Tests
             Assert.Equal(new[] { new[] { 0, 2, 3 } }, Places(_fixture.Model.Material[2]));
             Assert.Equal(new[] { new[] { 1, 2, 3 } }, Places(_fixture.Model.Material[3]));
             Assert.Equal(new object[] { 2, 3 }, (object[])value[ModelEditMaterials.AddedName]);
+        }
+
+        [Fact]
+        public void FacesTakenOutByRunsOfTheirNumberGoIntoAMaterialPerOwningMaterial()
+        {
+            IList<IPXVertex> vertices = Vertices(4);
+            FakeMaterial first = Material("一", Face(vertices, 0, 1, 2), Face(vertices, 0, 2, 3));
+            FakeMaterial second = Material("二", Face(vertices, 1, 2, 3));
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(EditMaterials(
+                Operation(ModelEditMaterials.ExtractFaces),
+                ComposedEditFixture.Given("faceModelRanges", new object[] { Run(1, 2) })));
+
+            Assert.Equal(4, _fixture.Model.Material.Count);
+            Assert.Equal(new[] { new[] { 0, 1, 2 } }, Places(first));
+            Assert.Empty(Now(second).Faces);
+            Assert.Equal(new[] { new[] { 0, 2, 3 } }, Places(_fixture.Model.Material[2]));
+            Assert.Equal(new[] { new[] { 1, 2, 3 } }, Places(_fixture.Model.Material[3]));
+            Assert.Equal(new object[] { 2, 3 }, (object[])value[ModelEditMaterials.AddedName]);
+        }
+
+        [Fact]
+        public void FacesTakenOutByRunsOfTheirNumberTogetherWithNumbersIsRefused()
+        {
+            IList<IPXVertex> vertices = Vertices(3);
+            Material("材質", Face(vertices, 0, 1, 2));
+
+            IDictionary<string, object> envelope = EditMaterials(
+                Operation(ModelEditMaterials.ExtractFaces),
+                ComposedEditFixture.Given(
+                    ModelEditMaterials.FaceModelIndicesName, new object[] { 0 }),
+                ComposedEditFixture.Given("faceModelRanges", new object[] { Run(0, 1) }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.DoesNotContain("知らない引数", ComposedEditFixture.Message(envelope));
+            Assert.Single(_fixture.Model.Material);
         }
 
         [Fact]
@@ -1394,5 +1447,13 @@ namespace PmxEditorMcp.Tests
             return held.Select(_fixture.Now).ToList();
         }
 
+        private static IDictionary<string, object> Run(int start, int count)
+        {
+            return new Dictionary<string, object>
+            {
+                { TargetInput.StartName, start },
+                { TargetInput.CountName, count },
+            };
+        }
     }
 }

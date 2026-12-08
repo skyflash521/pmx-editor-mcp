@@ -299,6 +299,70 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void FacesAreListedByRunsOfTheirNumberCountedOverTheWholeModel()
+        {
+            Materials(3, 2);
+
+            IDictionary<string, object> value = Value(Call(
+                "model_list_faces",
+                Arguments(
+                    "modelRanges",
+                    new object[]
+                    {
+                        Arguments("start", 4, "count", 1),
+                        Arguments("start", 1, "count", 3),
+                    })));
+
+            Assert.Equal(
+                new[] { "1:1", "0:1", "0:2", "1:0" },
+                PlacesOf((object[])value[ToolDispatch.ItemsName]));
+            Assert.Equal(4, value[ToolDispatch.TotalName]);
+        }
+
+        [Fact]
+        public void ARunPastTheWholeModelIsRefused()
+        {
+            Materials(3, 2);
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_faces",
+                Arguments("modelRanges", new object[] { Arguments("start", 4, "count", 2) }));
+
+            Assert.Equal(ToolEnvelope.IndexOutOfRange, Code(envelope));
+            Assert.DoesNotContain("知らない引数", Message(envelope));
+        }
+
+        [Fact]
+        public void RunsOfNumbersAreRefusedTogetherWithAParent()
+        {
+            Materials(3, 2);
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_faces",
+                Arguments(
+                    "parentIndices", new object[] { 0 },
+                    "modelRanges", new object[] { Arguments("start", 0, "count", 1) }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.DoesNotContain("知らない引数", Message(envelope));
+        }
+
+        [Fact]
+        public void RunsOfNumbersAreRefusedTogetherWithNumbers()
+        {
+            Materials(3, 2);
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_faces",
+                Arguments(
+                    "modelIndices", new object[] { 4 },
+                    "modelRanges", new object[] { Arguments("start", 0, "count", 1) }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.DoesNotContain("知らない引数", Message(envelope));
+        }
+
+        [Fact]
         public void SettingASelectionAnswersHowManyAreSelectedAfterward()
         {
             IDictionary<string, object> value = Value(Call(
