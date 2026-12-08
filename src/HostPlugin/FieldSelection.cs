@@ -8,7 +8,8 @@ namespace PmxEditorMcp
         /// <summary>
         /// 指定された項目名を、返す項目の並びへ直す。指定されていなければ読み取り可能な項目すべてと
         /// する。常に返す項目 <paramref name="always"/> は選び方の外に置き、先頭へ並べる。
-        /// 指定のしかたが正しくなければ偽を返し、拒否の内容を渡す。
+        /// 指定のしかたが正しくなければ偽を返し、拒否の内容を渡す。<paramref name="identifying"/> は、
+        /// 指し方によっては返る識別の項目の名前から、それが返る指し方を述べる文への対応とする。
         /// </summary>
         public static bool TryResolve(
             IList<string> requested,
@@ -17,7 +18,7 @@ namespace PmxEditorMcp
             out IList<string> selected,
             out string code,
             out string message,
-            IList<string> identifying = null)
+            IDictionary<string, string> identifying = null)
         {
             if (readable == null)
             {
@@ -64,13 +65,23 @@ namespace PmxEditorMcp
             }
 
             HashSet<string> constant = new HashSet<string>(always, StringComparer.Ordinal);
-            constant.UnionWith(identifying ?? new string[0]);
             foreach (string name in requested)
             {
-                if (!known.Contains(name) && !constant.Contains(name))
+                if (known.Contains(name) || constant.Contains(name))
                 {
-                    return Invalid("fields が選んだ " + name + " は読み取れる項目に無い。", out code, out message);
+                    continue;
                 }
+
+                string returned;
+                if (identifying != null && identifying.TryGetValue(name, out returned))
+                {
+                    return Invalid(
+                        "fields が選んだ " + name + " は、この指し方では返らない。" + returned,
+                        out code,
+                        out message);
+                }
+
+                return Invalid("fields が選んだ " + name + " は読み取れる項目に無い。", out code, out message);
             }
 
             List<string> chosen = new List<string>(asked.Count);

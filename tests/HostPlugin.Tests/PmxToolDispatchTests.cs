@@ -433,6 +433,17 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void AHandleTheListingOfTheModelDoesNotCarryIsRefused()
+        {
+            IDictionary<string, object> envelope = Call(
+                "model_list_pmxes",
+                Arguments(ToolDispatch.FieldsName, new object[] { "filePath", ToolDispatch.HandleName }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains("handle は読み取れる項目に無い", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void APositionPastTheEndReturnsAnEmptyListing()
         {
             IDictionary<string, object> value = Value(

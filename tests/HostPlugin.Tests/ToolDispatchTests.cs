@@ -1620,6 +1620,17 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void AHandleTheGettingToolDoesNotCarryIsRefused()
+        {
+            IDictionary<string, object> envelope = Call(
+                "session_get_form",
+                Arguments("fields", new object[] { "count", ToolDispatch.HandleName }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains("handle は読み取れる項目に無い", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void TheUpdatingToolWritesTheItemsItIsGiven()
         {
             IDictionary<string, object> envelope = Call(

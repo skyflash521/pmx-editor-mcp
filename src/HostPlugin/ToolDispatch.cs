@@ -102,11 +102,6 @@ namespace PmxEditorMcp
         /// <summary>ハンドル1件が応答で使う文字数。IDの十進表記の最大の桁数と区切りの1文字。</summary>
         private const int HandleChars = 11;
 
-        private static readonly string[] Identifiers =
-        {
-            ItemTypeName, HandleName, IndexName, ParentIndexName, ParentHandleName, IndexInParentName,
-        };
-
         private readonly SdkRelayTable _relay;
 
         private readonly EventBindingTable _events;
@@ -2960,7 +2955,8 @@ namespace PmxEditorMcp
                 }
             }
 
-            known.AddRange(Pointing(tool.Access, true, tool.Receiver));
+            List<string> pointing = Pointing(tool.Access, true, tool.Receiver).ToList();
+            known.AddRange(pointing);
             known.AddRange(Choosing(tool.Receiver));
             bool divided = Divided(tool);
             if (!TryOnlyKnown(context, Known(known, tool.Receiver.Kind == ToolReceiverKind.Pmx), out code, out message)
@@ -2980,7 +2976,7 @@ namespace PmxEditorMcp
                     out selected,
                     out code,
                     out message,
-                    Identifiers))
+                    Identifying(tool.Access, pointing)))
             {
                 return ToolEnvelope.Failure(code, message);
             }
@@ -4416,6 +4412,58 @@ namespace PmxEditorMcp
                 pointed.Parents,
                 pointed.ByHandle,
                 pointed.ParentByHandle);
+        }
+
+        /// <summary>
+        /// 指し方によっては返る識別の項目の名前から、それが返る指し方を述べる文への対応。
+        /// <paramref name="pointing"/> はそのツールが受け取る指し方の名前とする。
+        /// </summary>
+        private static IDictionary<string, string> Identifying(
+            ToolAccess access, ICollection<string> pointing)
+        {
+            Dictionary<string, string> identifying = new Dictionary<string, string>(StringComparer.Ordinal);
+            string handles = TargetNames.Element.Handles;
+            string parentHandles = TargetNames.Parent.Handles;
+            bool onlyUnderHeldParents = access.Kind == ToolAccessKind.Element
+                && access.Parents.Count == 0
+                && access.Owner != null;
+            if (pointing.Contains(handles) && !onlyUnderHeldParents)
+            {
+                identifying.Add(HandleName, HandleName + " は " + handles + " で指したときだけ返る。");
+            }
+
+            if (access.Kind != ToolAccessKind.Element || !pointing.Contains(TargetNames.Element.All))
+            {
+                return identifying;
+            }
+
+            string notByHandle = " は " + handles + " 以外で指したときだけ返る。";
+            if (access.Parents.Count == 0 && access.Owner == null)
+            {
+                identifying.Add(IndexName, IndexName + notByHandle);
+
+                return identifying;
+            }
+
+            identifying.Add(IndexInParentName, IndexInParentName + notByHandle);
+            if (access.Parents.Count != 0)
+            {
+                identifying.Add(
+                    ParentIndexName,
+                    access.Owner == null
+                        ? ParentIndexName + notByHandle
+                        : ParentIndexName + " は " + handles + " と " + parentHandles
+                            + " のどちらも使わないときだけ返る。");
+            }
+
+            if (access.Owner != null)
+            {
+                identifying.Add(
+                    ParentHandleName,
+                    ParentHandleName + " は " + parentHandles + " で親を指したときだけ返る。");
+            }
+
+            return identifying;
         }
 
         private static IList<string> Composed(ToolAccess access, Pointed pointed)

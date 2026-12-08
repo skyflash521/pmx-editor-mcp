@@ -76,19 +76,39 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void AskingForAnIdentifierThisPointingDoesNotReturnTakesNothingMore()
+        public void AskingForAnIdentifierThisPointingDoesNotReturnIsRefusedWithWhereItIsReturned()
         {
             IList<string> selected;
             string code;
             string message;
-            Assert.True(FieldSelection.TryResolve(
+            Assert.False(FieldSelection.TryResolve(
                 new[] { "handle", "name" },
                 Readable,
                 Always,
                 out selected,
                 out code,
                 out message,
-                new[] { "handle", "parentIndex", "indexInParent" }));
+                Identifying()));
+            Assert.Equal(ToolEnvelope.InvalidArgument, code);
+            Assert.Contains("fields が選んだ handle は、この指し方では返らない。", message);
+            Assert.Contains("handle は handles で指したときだけ返る。", message);
+            Assert.Null(selected);
+        }
+
+        [Fact]
+        public void AskingForAnIdentifierThisPointingReturnsLeavesTheAnswerAsItWouldHaveBeen()
+        {
+            IList<string> selected;
+            string code;
+            string message;
+            Assert.True(FieldSelection.TryResolve(
+                new[] { "indexInParent", "name" },
+                Readable,
+                Always,
+                out selected,
+                out code,
+                out message,
+                Identifying()));
             Assert.Equal(new[] { "parentIndex", "indexInParent", "name" }, selected);
             Assert.Null(code);
         }
@@ -169,6 +189,15 @@ namespace PmxEditorMcp.Tests
         {
             Assert.Throws<ArgumentNullException>(() => FieldSelection.Take(null, Readable));
             Assert.Throws<ArgumentNullException>(() => FieldSelection.Take(Element(), null));
+        }
+
+        private static IDictionary<string, string> Identifying()
+        {
+            return new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "handle", "handle は handles で指したときだけ返る。" },
+                { "indexInParent", "indexInParent は handles 以外で指したときだけ返る。" },
+            };
         }
 
         private static IDictionary<string, object> Element()

@@ -234,6 +234,82 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void AReadingThatPointsByPositionOrByHandleSaysHowEachOfItsIdentifiersComesBack()
+        {
+            string note = ToolUsageNoteRule.Compose(Reading(
+                new[] { "indices", "range", "all", "handles", "fields", "offset", "limit" },
+                "index",
+                "handle",
+                "label"));
+
+            Assert.Contains(
+                "fields は handles ありなら handle、なしなら index を選べる。",
+                note,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AReadingUnderParentsSaysHowEachOfItsIdentifiersComesBackInOneSentence()
+        {
+            string note = ToolUsageNoteRule.Compose(Reading(
+                new[]
+                {
+                    "parentIndices", "parentRange", "parentAll", "parentHandles", "indices", "range", "all",
+                    "handles", "fields", "offset", "limit",
+                },
+                "handle",
+                "parentIndex",
+                "parentHandle",
+                "indexInParent",
+                "label"));
+
+            Assert.Contains(
+                "fields は handles ありなら handle、なしなら indexInParent と、"
+                    + "parentHandles の有無で parentHandle か parentIndex を選べる。",
+                note,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AReadingUnderParentsTakenOnlyByPositionPutsTheParentIndexWithTheIndexInTheParent()
+        {
+            string note = ToolUsageNoteRule.Compose(Reading(
+                new[]
+                {
+                    "parentIndices", "parentRange", "parentAll", "indices", "range", "all", "handles", "fields",
+                    "offset", "limit",
+                },
+                "handle",
+                "parentIndex",
+                "indexInParent"));
+
+            Assert.Contains(
+                "fields は handles ありなら handle、なしなら indexInParent と parentIndex を選べる。",
+                note,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AReadingThatPointsOnlyByHandleDoesNotSayWhenTheIdentifiersComeBack()
+        {
+            Assert.DoesNotContain(
+                "を選べる。",
+                ToolUsageNoteRule.Compose(Reading(new[] { "handles", "fields", "offset", "limit" }, "handle"))
+                    ?? string.Empty,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AToolThatPointsByPositionOrByHandleWithoutFieldsDoesNotSayWhenTheIdentifiersComeBack()
+        {
+            Assert.DoesNotContain(
+                "を選べる。",
+                ToolUsageNoteRule.Compose(Reading(new[] { "indices", "range", "all", "handles" }, "index", "handle"))
+                    ?? string.Empty,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void AListingWithoutNameContainsDoesNotCarryIt()
         {
             Assert.DoesNotContain(
@@ -476,6 +552,35 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "model_list_vertices",
                 new[] { new SchemaBranch("only", null, null, taken, new SchemaChoice[0]) },
                 listing ? Listed() : Item(null, "boolean", null, null),
+                null);
+        }
+
+        private static ToolSchema Reading(string[] inputs, params string[] returned)
+        {
+            List<SchemaItem> taken = new List<SchemaItem>();
+            foreach (string name in inputs)
+            {
+                taken.Add(Item(name, "number", null, null));
+            }
+
+            List<SchemaItem> members = new List<SchemaItem>();
+            foreach (string name in returned)
+            {
+                members.Add(Item(name, "number", null, null));
+            }
+
+            return new ToolSchema(
+                "model_list_vertices",
+                new[] { new SchemaBranch("only", null, null, taken, new SchemaChoice[0]) },
+                Item(
+                    null,
+                    null,
+                    new List<SchemaItem>
+                    {
+                        Item("total", "number", null, null),
+                        Item("items", null, null, Item(null, null, members, null)),
+                    },
+                    null),
                 null);
         }
 

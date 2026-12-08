@@ -116,6 +116,8 @@ namespace PmxEditorMcp.SignatureDump
 
         private const string PmxName = "pmx";
 
+        private const string FieldsName = "fields";
+
         private const string ChoosesTheModel =
             PmxHandleName + " にPMXのハンドルを渡すと、そのPMXを使う。渡さなければ編集中のモデルを使う。";
 
@@ -230,6 +232,14 @@ namespace PmxEditorMcp.SignatureDump
                 built.Append(CountsInEachParent);
             }
 
+            if (pointing
+                && Takes(schema, FieldsName)
+                && Takes(schema, HandlesName)
+                && Takes(schema, AllName))
+            {
+                built.Append(IdentifiersComeBack(schema));
+            }
+
             if (pointing && Takes(schema, ModelIndicesName))
             {
                 built.Append(ModelIndicesName);
@@ -275,6 +285,74 @@ namespace PmxEditorMcp.SignatureDump
             }
 
             return built.Length == 0 ? null : built.ToString();
+        }
+
+        /// <summary>
+        /// そのツールの返す識別の項目それぞれが、どの指し方で返るかを1文で述べる。返す識別の項目が
+        /// 無ければ空。
+        /// </summary>
+        private static string IdentifiersComeBack(ToolSchema schema)
+        {
+            SchemaItem answer = schema.Output;
+            if (IsListing(schema))
+            {
+                answer = answer.Members.First(
+                    m => string.Equals(m.Name, ItemsName, StringComparison.Ordinal)).Element;
+            }
+
+            HashSet<string> returned = new HashSet<string>(
+                answer == null || answer.Members == null
+                    ? new string[0]
+                    : answer.Members.Select(m => m.Name).Where(n => n != null),
+                StringComparer.Ordinal);
+            bool parentsByHandle = Takes(schema, ParentHandlesName);
+            List<string> unheld = new[] { "index", "indexInParent" }.Where(returned.Contains).ToList();
+            if (!parentsByHandle && returned.Contains("parentIndex"))
+            {
+                unheld.Add("parentIndex");
+            }
+
+            string body = string.Join(" と ", unheld);
+            string underParents = null;
+            if (parentsByHandle && returned.Contains("parentHandle") && returned.Contains("parentIndex"))
+            {
+                underParents = ParentHandlesName + " の有無で parentHandle か parentIndex";
+            }
+            else if (parentsByHandle && returned.Contains("parentHandle"))
+            {
+                underParents = ParentHandlesName + " ありなら parentHandle";
+            }
+            else if (parentsByHandle && returned.Contains("parentIndex"))
+            {
+                underParents = ParentHandlesName + " なしなら parentIndex";
+            }
+
+            if (underParents != null)
+            {
+                body = body.Length == 0 ? underParents : body + " と、" + underParents;
+            }
+
+            bool handle = returned.Contains("handle");
+            if (!handle && body.Length == 0)
+            {
+                return string.Empty;
+            }
+
+            string sentence = FieldsName + " は " + HandlesName;
+            if (handle)
+            {
+                sentence += " ありなら handle";
+                if (body.Length != 0)
+                {
+                    sentence += "、なしなら " + body;
+                }
+            }
+            else
+            {
+                sentence += " なしなら " + body;
+            }
+
+            return sentence + " を選べる。";
         }
 
         private static bool Takes(ToolSchema schema, string name)
