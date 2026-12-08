@@ -145,10 +145,16 @@ namespace PmxEditorMcp.SignatureDump
             return schema == null ? null : ComposeNote(schema, false, true);
         }
 
-        /// <summary>そのツールの呼び方。対象の指し方も書く。書くことが無ければ null。</summary>
-        public static string Compose(ToolSchema schema, bool listedUnderParents = true)
+        /// <summary>
+        /// そのツールの呼び方。対象の指し方も書き、<paramref name="addition"/> を末尾へ継ぎ足す。
+        /// 書くことが無ければ null。
+        /// </summary>
+        public static string Compose(
+            ToolSchema schema, bool listedUnderParents = true, string addition = null)
         {
-            return ComposeNote(schema, true, listedUnderParents);
+            string note = ComposeNote(schema, true, listedUnderParents);
+
+            return addition == null ? note : (note ?? string.Empty) + addition;
         }
 
         private static string ComposeNote(ToolSchema schema, bool pointing, bool listedUnderParents)

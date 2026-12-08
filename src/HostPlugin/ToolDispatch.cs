@@ -2215,6 +2215,25 @@ namespace PmxEditorMcp
             _keeperOf.Add(pending.Target, keeper);
         }
 
+        /// <summary>
+        /// 書き込む対象の預かり手。まだ預かり手を持たない対象をハンドルの親の下で指したときは、
+        /// 親の預かり手が預かる。
+        /// </summary>
+        private object KeeperOf(Spot spot)
+        {
+            object keeper = KeeperOf(spot.Item);
+            DeferredWrites held;
+            if (!ReferenceEquals(keeper, spot.Item)
+                || _deferred.TryGetValue(keeper, out held)
+                || spot.ParentHandle == null
+                || spot.Owner == null)
+            {
+                return keeper;
+            }
+
+            return KeeperOf(spot.Owner);
+        }
+
         private object KeeperOf(object item)
         {
             object keeper;
@@ -2513,6 +2532,26 @@ namespace PmxEditorMcp
             }
 
             return true;
+        }
+
+        /// <summary>並びから外した実体への預かりを、預かり手からも外す。</summary>
+        private void Drop(IEnumerable<object> items)
+        {
+            List<object> gone = items.ToList();
+            foreach (IGrouping<object, object> byKeeper in gone.GroupBy(KeeperOf, ReferenceComparer<object>.Instance))
+            {
+                DeferredWrites held;
+                if (_deferred.TryGetValue(byKeeper.Key, out held))
+                {
+                    held.Forget(byKeeper);
+                }
+            }
+
+            foreach (object item in gone)
+            {
+                _deferred.Remove(item);
+                _keeperOf.Remove(item);
+            }
         }
 
         /// <summary>反映まで済んだ実体の預かりを外す。捨てられた複製へ解いたものは残す。</summary>
@@ -3481,7 +3520,7 @@ namespace PmxEditorMcp
                         if (waiting != null)
                         {
                             Defer(
-                                KeeperOf(column[at].Item),
+                                KeeperOf(column[at]),
                                 new DeferredWrite(column[at].Item, waiting.Field, waiting.Position));
 
                             continue;
@@ -3956,16 +3995,30 @@ namespace PmxEditorMcp
                 }
 
                 stage = Changing(tool.Receiver, target);
-                foreach (Spot spot in column
-                    .OrderByDescending(s => s.IndexInParent)
-                    .ToList())
+                List<object> taken = new List<object>();
+                try
                 {
-                    list.RemoveAt(spot.Owner, spot.IndexInParent);
+                    foreach (Spot spot in column
+                        .OrderByDescending(s => s.IndexInParent)
+                        .ToList())
+                    {
+                        list.RemoveAt(spot.Owner, spot.IndexInParent);
+                        taken.Add(spot.Item);
+                    }
+                }
+                catch
+                {
+                    Drop(taken);
+                    throw;
                 }
 
                 removed = column.Count;
                 stage = Reflecting(tool.Receiver, target, stage);
                 refused = Commit(context, tool.Receiver, target);
+                if (refused == null)
+                {
+                    Drop(taken);
+                }
             }, out failure, out unavailable))
             {
                 return ToolFailure.Unavailable(unavailable);

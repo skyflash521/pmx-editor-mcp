@@ -141,6 +141,8 @@ namespace PmxEditorMcp.Tests
 
         private bool _resumeFails;
 
+        private int _leafRemovalsBeforeFailure = int.MaxValue;
+
         private UndoSuppression _undo;
 
         private PmxSession _session;
@@ -1827,6 +1829,123 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void APositionWrittenToTheChildOfAHeldParentIsWrittenWhenThatParentIsAdded()
+        {
+            _model.Items.Add(new Item { Label = "一" });
+            HandleLedger handles = Ledger();
+            Group parent = new Group { Mark = new Mark() };
+            int under = handles.Issue(typeof(Group).FullName, parent, () => { });
+
+            Call(
+                "model_update_mark_refs",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.All, true,
+                    ToolDispatch.ValueName, Value("ref", 0)),
+                handles);
+            IDictionary<string, object> envelope = Call(
+                "model_add_groups",
+                Arguments(TargetNames.Element.Handles, new object[] { under }),
+                handles);
+
+            Assert.True((bool)envelope["ok"], "包みが成功でない。");
+            Assert.Same(_model.Items[0], _model.Groups[0].Mark.Ref);
+        }
+
+        [Fact]
+        public void APositionWrittenToAChildThatIsThenRemovedDoesNotStopItsHeldParentFromBeingAdded()
+        {
+            _model.Items.Add(new Item { Label = "一" });
+            HandleLedger handles = Ledger();
+            Group parent = new Group();
+            parent.Leaves.Add(new Item { Label = "葉一" });
+            parent.Leaves.Add(new Item { Label = "葉二" });
+            int under = handles.Issue(typeof(Group).FullName, parent, () => { });
+
+            Call(
+                "model_update_leaf_mates",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 0 },
+                    ToolDispatch.ItemTypeName, "item",
+                    ToolDispatch.ValueName, Value("mate", 5)),
+                handles);
+            Call(
+                "model_update_leaf_mates",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 1 },
+                    ToolDispatch.ItemTypeName, "item",
+                    ToolDispatch.ValueName, Value("mate", 0)),
+                handles);
+            Call(
+                "model_remove_leaves",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 0 }),
+                handles);
+            IDictionary<string, object> envelope = Call(
+                "model_add_groups",
+                Arguments(TargetNames.Element.Handles, new object[] { under }),
+                handles);
+
+            Assert.True((bool)envelope["ok"], "包みが成功でない。");
+            Assert.Equal(
+                new[] { "葉二" },
+                _model.Groups[0].Leaves.Cast<Item>().Select(i => i.Label).ToArray());
+            Assert.Same(_model.Items[0], ((Item)_model.Groups[0].Leaves[0]).Mate);
+        }
+
+        [Fact]
+        public void APositionWrittenToAChildTakenOutBeforeARemovalFailsDoesNotStopItsHeldParentFromBeingAdded()
+        {
+            _model.Items.Add(new Item { Label = "一" });
+            HandleLedger handles = Ledger();
+            Group parent = new Group();
+            parent.Leaves.Add(new Item { Label = "葉一" });
+            parent.Leaves.Add(new Item { Label = "葉二" });
+            int under = handles.Issue(typeof(Group).FullName, parent, () => { });
+
+            Call(
+                "model_update_leaf_mates",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 1 },
+                    ToolDispatch.ItemTypeName, "item",
+                    ToolDispatch.ValueName, Value("mate", 5)),
+                handles);
+            Call(
+                "model_update_leaf_mates",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 0 },
+                    ToolDispatch.ItemTypeName, "item",
+                    ToolDispatch.ValueName, Value("mate", 0)),
+                handles);
+            _leafRemovalsBeforeFailure = 1;
+            IDictionary<string, object> failed = Call(
+                "model_remove_leaves",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 0, 1 }),
+                handles);
+            _leafRemovalsBeforeFailure = int.MaxValue;
+
+            Assert.False((bool)failed["ok"], "外す途中の失敗が包みに出ていない。");
+            Assert.Equal(
+                new[] { "葉一" },
+                parent.Leaves.Cast<Item>().Select(i => i.Label).ToArray());
+
+            IDictionary<string, object> envelope = Call(
+                "model_add_groups",
+                Arguments(TargetNames.Element.Handles, new object[] { under }),
+                handles);
+
+            Assert.True((bool)envelope["ok"], "包みが成功でない。");
+            Assert.Same(_model.Items[0], ((Item)_model.Groups[0].Leaves[0]).Mate);
+        }
+
+        [Fact]
         public void APositionSurvivesBeingPutUnderAHeldParentAndIsWrittenWhenThatParentIsAdded()
         {
             _model.Items.Add(new Item { Label = "一" });
@@ -3433,7 +3552,15 @@ namespace PmxEditorMcp.Tests
                         owner => ((Group)owner).Leaves.Count,
                         (owner, index) => ((Group)owner).Leaves[index],
                         (owner, item) => Join((Group)owner, (Leaf)item),
-                        (owner, index) => ((Group)owner).Leaves.RemoveAt(index))
+                        (owner, index) =>
+                        {
+                            if (_leafRemovalsBeforeFailure-- <= 0)
+                            {
+                                throw new InvalidOperationException("葉を外せない。");
+                            }
+
+                            ((Group)owner).Leaves.RemoveAt(index);
+                        })
                 },
                 {
                     VeinsKey,

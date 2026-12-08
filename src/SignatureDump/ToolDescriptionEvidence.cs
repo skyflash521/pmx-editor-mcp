@@ -21,7 +21,8 @@ namespace PmxEditorMcp.SignatureDump
             IDictionary<string, string> contractNotes,
             IDictionary<string, string> methodNotes,
             IDictionary<string, string> propertyNotes,
-            ToolSchemaTable schemas)
+            ToolSchemaTable schemas,
+            IDictionary<SchemaItem, string> sdkTypes = null)
         {
             if (map == null)
             {
@@ -80,6 +81,23 @@ namespace PmxEditorMcp.SignatureDump
                     .Where(p => p.Value.Kind == AccessPathKind.Element && p.Value.Listed)
                     .Select(p => p.Key),
                 StringComparer.Ordinal);
+            IList<Aggregated> aggregations =
+                Aggregations(map, byType, toolNames, inventory, roles).ToList();
+            IDictionary<string, string> heldNotes = sdkTypes == null
+                ? new Dictionary<string, string>(StringComparer.Ordinal)
+                : HeldPositionRule.Notes(
+                    map,
+                    roles,
+                    inventory,
+                    toolNames,
+                    aggregations
+                        .Where(a => string.Equals(
+                            a.Tool,
+                            ToolNameRule.OfRole(a.Holder, ToolVerb.Update),
+                            StringComparison.Ordinal))
+                        .ToDictionary(a => a.Tool, a => a.Holder, StringComparer.Ordinal),
+                    schemasByTool,
+                    sdkTypes);
 
             List<ToolDescriptionMaterial> materials = new List<ToolDescriptionMaterial>();
             foreach (IGrouping<string, ToolMapRow> tool in map.Rows
@@ -99,10 +117,11 @@ namespace PmxEditorMcp.SignatureDump
                     propertyNotes,
                     null,
                     schemasByTool,
-                    listedTypes));
+                    listedTypes,
+                    heldNotes));
             }
 
-            foreach (Aggregated tool in Aggregations(map, byType, toolNames, inventory, roles))
+            foreach (Aggregated tool in aggregations)
             {
                 materials.Add(Material(
                     tool.Tool,
@@ -116,7 +135,8 @@ namespace PmxEditorMcp.SignatureDump
                     propertyNotes,
                     tool.Holder,
                     schemasByTool,
-                    listedTypes));
+                    listedTypes,
+                    heldNotes));
             }
 
             foreach (KeyValuePair<string, TypeRoleRecord> element in ElementTools(
@@ -134,7 +154,8 @@ namespace PmxEditorMcp.SignatureDump
                     propertyNotes,
                     element.Value,
                     schemasByTool,
-                    listedTypes));
+                    listedTypes,
+                    heldNotes));
             }
 
             materials.Sort(
@@ -309,7 +330,8 @@ namespace PmxEditorMcp.SignatureDump
             IDictionary<string, string> propertyNotes,
             TypeRoleRecord named,
             IDictionary<string, ToolSchema> schemasByTool,
-            ISet<string> listedTypes)
+            ISet<string> listedTypes,
+            IDictionary<string, string> heldNotes)
         {
             SignatureRecord signature = named == null
                 ? OneType(tool, rows, signatures)
@@ -333,18 +355,26 @@ namespace PmxEditorMcp.SignatureDump
                     schemasByTool,
                     listedTypes.Contains(
                         TypeDefinitionName.OfElement(
-                            named == null ? signature.DeclaringType : named.TypeName))),
+                            named == null ? signature.DeclaringType : named.TypeName)),
+                    heldNotes),
                 IndexTerms(tool, map, japanese, signatures));
         }
 
         /// <summary>そのツールの呼び方。スキーマ正本に無いツールでは null。</summary>
         private static string Usage(
-            string tool, IDictionary<string, ToolSchema> schemasByTool, bool listedUnderParents)
+            string tool,
+            IDictionary<string, ToolSchema> schemasByTool,
+            bool listedUnderParents,
+            IDictionary<string, string> heldNotes)
         {
             ToolSchema schema;
+            string held;
 
             return schemasByTool.TryGetValue(tool, out schema)
-                ? ToolUsageNoteRule.Compose(schema, listedUnderParents)
+                ? ToolUsageNoteRule.Compose(
+                    schema,
+                    listedUnderParents,
+                    heldNotes.TryGetValue(tool, out held) ? held : null)
                 : null;
         }
 

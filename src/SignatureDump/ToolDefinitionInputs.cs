@@ -793,7 +793,8 @@ namespace PmxEditorMcp.SignatureDump
                     ToolMapEvidence.ContractNotes(_ledger)),
                 _methodNotes,
                 _propertyNotes,
-                Schemas);
+                Schemas,
+                SdkTypes(inventory));
         }
 
         /// <summary>素材から組み立てた説明文に、合成ツールの説明文を足したもの。</summary>
