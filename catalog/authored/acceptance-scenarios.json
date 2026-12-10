@@ -15834,6 +15834,142 @@
         },
         {
           "kind": "tool",
+          "tool": "model_update_weight_edit_connector",
+          "arguments": {
+            "drawing": true
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "updated",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_get_weight_edit_connector",
+          "arguments": {
+            "fields": [
+              "drawing"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "drawing",
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_update_weight_edit_connector",
+          "arguments": {
+            "drawing": false
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "updated",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_get_weight_edit_connector",
+          "arguments": {
+            "fields": [
+              "drawing"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "drawing",
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_update_weight_edit_connector",
+          "arguments": {
+            "spray": true
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "updated",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_get_weight_edit_connector",
+          "arguments": {
+            "fields": [
+              "spray"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "spray",
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_update_weight_edit_connector",
+          "arguments": {
+            "spray": false
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "updated",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_get_weight_edit_connector",
+          "arguments": {
+            "fields": [
+              "spray"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "spray",
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
           "tool": "session_update_form_connector",
           "arguments": {
             "selectedTabPage": 2

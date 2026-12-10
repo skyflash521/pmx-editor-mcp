@@ -1616,19 +1616,6 @@
       }
     },
     {
-      "tool": "model_begin_draw",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
       "tool": "model_body",
       "branches": [
         {
@@ -7634,19 +7621,6 @@
             "shape": "number"
           }
         ]
-      }
-    },
-    {
-      "tool": "model_end_draw",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
       }
     },
     {
@@ -19118,32 +19092,6 @@
       "output": {
         "origin": "hostOutput",
         "element": {}
-      }
-    },
-    {
-      "tool": "model_spray_off",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "model_spray_on",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
       }
     },
     {

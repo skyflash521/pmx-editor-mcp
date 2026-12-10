@@ -6434,19 +6434,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.View.IPEWeightEditConnector.BeginDraw()",
-      "editKind": "viewSession",
-      "basis": "ウェイトを塗っている状態にするだけで、モデルのデータにもファイルにも作用しない。実際に塗るのは画面での操作である。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.View.IPEWeightEditConnector.DrawSize()",
       "editKind": "viewSession",
       "basis": "塗る筆の大きさという描画の設定を持つだけで、モデルのデータにもファイルにも作用しない。",
@@ -6462,19 +6449,6 @@
       "embeddedIn": [
         "model_get_weight_edit_connector",
         "model_update_weight_edit_connector"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.View.IPEWeightEditConnector.EndDraw()",
-      "editKind": "viewSession",
-      "basis": "ウェイトを塗っている状態を解くだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -6505,38 +6479,12 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.View.IPEWeightEditConnector.SprayOff()",
-      "editKind": "viewSession",
-      "basis": "スプレーで塗る状態を解くだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.View.IPEWeightEditConnector.SprayOffset()",
       "editKind": "viewSession",
       "basis": "スプレーで塗る量を足すか引くかという描画の設定を持つだけで、モデルのデータにもファイルにも作用しない。",
       "embeddedIn": [
         "model_get_weight_edit_connector",
         "model_update_weight_edit_connector"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.View.IPEWeightEditConnector.SprayOn()",
-      "editKind": "viewSession",
-      "basis": "スプレーで塗る状態にするだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {

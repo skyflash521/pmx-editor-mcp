@@ -1650,17 +1650,17 @@
       "id": "CAP-206",
       "category": "ウェイト編集補助",
       "target": "IPEWeightEditConnector.BeginDraw",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_update_weight_edit_connector の drawing に true を渡すのと同じ"
     },
     {
       "id": "CAP-207",
       "category": "ウェイト編集補助",
       "target": "IPEWeightEditConnector.EndDraw",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_update_weight_edit_connector の drawing に false を渡すのと同じ"
     },
     {
       "id": "CAP-208",
@@ -1698,17 +1698,17 @@
       "id": "CAP-212",
       "category": "ウェイト編集補助",
       "target": "IPEWeightEditConnector.SprayOn",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_update_weight_edit_connector の spray に true を渡すのと同じ"
     },
     {
       "id": "CAP-213",
       "category": "ウェイト編集補助",
       "target": "IPEWeightEditConnector.SprayOff",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_update_weight_edit_connector の spray に false を渡すのと同じ"
     },
     {
       "id": "CAP-214",

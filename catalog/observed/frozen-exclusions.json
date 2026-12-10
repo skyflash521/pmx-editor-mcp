@@ -61,6 +61,46 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-206",
+      "status": "非対応",
+      "target": "IPEWeightEditConnector.BeginDraw",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.View.IPEWeightEditConnector.BeginDraw()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-207",
+      "status": "非対応",
+      "target": "IPEWeightEditConnector.EndDraw",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.View.IPEWeightEditConnector.EndDraw()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-212",
+      "status": "非対応",
+      "target": "IPEWeightEditConnector.SprayOn",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.View.IPEWeightEditConnector.SprayOn()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-213",
+      "status": "非対応",
+      "target": "IPEWeightEditConnector.SprayOff",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.View.IPEWeightEditConnector.SprayOff()"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-246",
       "status": "非対応",
       "target": "PXCBridge.GetViewAxis",
