@@ -9722,8 +9722,10 @@
         },
         {
           "kind": "tool",
-          "tool": "session_update_all_lists",
-          "arguments": {},
+          "tool": "session_update_list",
+          "arguments": {
+            "page": "All"
+          },
           "expect": {
             "ok": true
           }

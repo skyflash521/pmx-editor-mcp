@@ -71,7 +71,6 @@ namespace PmxEditorMcp
             ViewClearVmdView.AddTo(methods, screen, builder);
             ViewGetVmdViewState.AddTo(methods, screen, forms);
             ViewSetVmdViewState.AddTo(methods, screen, forms);
-            SessionUpdateAllLists.AddTo(methods, screen);
             SessionSelectListsFromView.AddTo(methods, screen);
             MotionSetCameraView.AddTo(methods, screen, forms);
             MotionApplyCurrentPose.AddTo(methods, screen, forms);

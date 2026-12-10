@@ -1,16 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using PEPlugin.Pmd;
 using PEPlugin.Pmx;
 using PEPlugin.SDX;
 using Xunit;
 
 namespace PmxEditorMcp.Tests
 {
-    /// <summary>
-    /// 画面の選択と表示、リストの作り直し。どれも1回の呼び出しで済み、モデルの中身は変えない。
-    /// </summary>
     public sealed class ScreenToolsTests : IDisposable
     {
         /// <summary>小数の突き合わせで見る桁。</summary>
@@ -1605,17 +1601,6 @@ namespace PmxEditorMcp.Tests
             Assert.Equal(1, _fixture.View.Stops);
             Assert.NotNull(_fixture.View.Loaded);
             Assert.Null(((FakeVmd)_fixture.View.Motion).Path);
-        }
-
-        [Fact]
-        public void EveryListIsBuiltAgainInOneCall()
-        {
-            IDictionary<string, object> value = ComposedScreenFixture.Value(
-                _fixture.Call(
-                    SessionUpdateAllLists.ToolName, ComposedScreenFixture.Arguments()));
-
-            Assert.Equal(new[] { UpdateObject.All }, _fixture.Form.Updated);
-            Assert.Equal(1, value[SessionUpdateAllLists.UpdatedName]);
         }
 
         [Fact]

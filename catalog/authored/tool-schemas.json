@@ -46242,25 +46242,6 @@
       }
     },
     {
-      "tool": "session_update_all_lists",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "updated",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "session_update_form_connector",
       "branches": [
         {
