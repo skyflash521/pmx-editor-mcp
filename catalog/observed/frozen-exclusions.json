@@ -353,6 +353,86 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-350",
+      "status": "提供",
+      "target": "IPXVertexMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXVertexMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-351",
+      "status": "提供",
+      "target": "IPXUVMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXUVMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-352",
+      "status": "提供",
+      "target": "IPXBoneMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXBoneMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-353",
+      "status": "提供",
+      "target": "IPXImpulseMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXImpulseMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-354",
+      "status": "提供",
+      "target": "IPXMaterialMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXMaterialMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-355",
+      "status": "提供",
+      "target": "IPXGroupMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXGroupMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-358",
+      "status": "提供",
+      "target": "IPXBoneNodeItem",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXBoneNodeItem.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-359",
+      "status": "提供",
+      "target": "IPXMorphNodeItem",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXMorphNodeItem.Clone()"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-390",
       "status": "提供",
       "target": "IPEBuilder.CreateVmd",

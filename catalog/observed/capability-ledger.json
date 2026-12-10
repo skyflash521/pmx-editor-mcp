@@ -2852,7 +2852,7 @@
       "target": "IPXMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "全公開メンバーへのアクセス(型単位)。契約注記: 頂点モーフオフセット・UVモーフオフセット・ボーンモーフオフセット・材質モーフオフセット・グループ／フリップモーフオフセット・インパルスモーフオフセットのどれも受け付ける"
     },
     {
       "id": "CAP-350",
@@ -2860,7 +2860,7 @@
       "target": "IPXVertexMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-351",
@@ -2868,7 +2868,7 @@
       "target": "IPXUVMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-352",
@@ -2876,7 +2876,7 @@
       "target": "IPXBoneMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-353",
@@ -2884,7 +2884,7 @@
       "target": "IPXImpulseMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-354",
@@ -2892,7 +2892,7 @@
       "target": "IPXMaterialMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-355",
@@ -2900,7 +2900,7 @@
       "target": "IPXGroupMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-356",
@@ -2916,7 +2916,7 @@
       "target": "IPXNodeItem",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "全公開メンバーへのアクセス(型単位)。契約注記: 表示枠ボーン要素・表示枠モーフ要素のどちらも受け付ける"
     },
     {
       "id": "CAP-358",
@@ -2924,7 +2924,7 @@
       "target": "IPXBoneNodeItem",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-359",
@@ -2932,7 +2932,7 @@
       "target": "IPXMorphNodeItem",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-360",

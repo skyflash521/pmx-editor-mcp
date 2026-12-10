@@ -401,7 +401,7 @@
         ]
       ],
       "tools": [
-        "model_clone_material_morph_offset",
+        "model_clone_morph_offset",
         "model_find_referrers",
         "model_list_morphs",
         "model_material_morph_offset",
@@ -418,13 +418,7 @@
       "tools": [
         "model_add_morph_offsets",
         "model_bone_morph_offset",
-        "model_clone_bone_morph_offset",
-        "model_clone_group_morph_offset",
-        "model_clone_impulse_morph_offset",
-        "model_clone_material_morph_offset",
         "model_clone_morph_offset",
-        "model_clone_uv_morph_offset",
-        "model_clone_vertex_morph_offset",
         "model_group_morph_offset",
         "model_impulse_morph_offset",
         "model_material_morph_offset",
@@ -446,8 +440,6 @@
         "model_add_nodes",
         "model_add_semi_standard_bones",
         "model_bone_node_item",
-        "model_clone_bone_node_item",
-        "model_clone_morph_node_item",
         "model_clone_node",
         "model_clone_node_item",
         "model_edit_nodes",

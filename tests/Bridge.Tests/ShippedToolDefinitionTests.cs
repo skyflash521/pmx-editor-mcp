@@ -497,10 +497,7 @@ namespace PmxEditorMcp.Bridge.Tests
                     "model_add_morph_offsets",
                     new[]
                     {
-                        "model_bone_morph_offset", "model_clone_bone_morph_offset",
-                        "model_clone_group_morph_offset", "model_clone_impulse_morph_offset",
-                        "model_clone_material_morph_offset", "model_clone_morph_offset",
-                        "model_clone_uv_morph_offset", "model_clone_vertex_morph_offset",
+                        "model_bone_morph_offset", "model_clone_morph_offset",
                         "model_group_morph_offset", "model_impulse_morph_offset",
                         "model_material_morph_offset", "model_uv_morph_offset",
                         "model_vertex_morph_offset",
@@ -510,8 +507,7 @@ namespace PmxEditorMcp.Bridge.Tests
                     "model_add_node_items",
                     new[]
                     {
-                        "model_bone_node_item", "model_clone_bone_node_item",
-                        "model_clone_morph_node_item", "model_clone_node_item", "model_morph_node_item",
+                        "model_bone_node_item", "model_clone_node_item", "model_morph_node_item",
                     }
                 },
                 {
@@ -732,7 +728,6 @@ namespace PmxEditorMcp.Bridge.Tests
                 { "model_clone_face", "face(面)" },
                 { "model_ik_link", "ik_link(IKリンク)" },
                 { "model_material_morph_offset", "material_morph_offset(材質モーフオフセット)" },
-                { "model_clone_material_morph_offset", "material_morph_offset(材質モーフオフセット)" },
                 { "model_group_morph_offset", "group_morph_offset(グループ／フリップモーフオフセット)" },
                 { "model_clone_morph_offset", "morph_offset(モーフオフセット)" },
                 { "model_morph_node_item", "morph_node_item(表示枠モーフ要素)" },

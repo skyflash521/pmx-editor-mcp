@@ -2330,19 +2330,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Pmx.IPXBoneMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMXボーンモーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Pmx.IPXBoneMorphOffset.Rotation()",
       "editKind": "duplicateEdit",
       "updateSpec": {
@@ -2373,19 +2360,6 @@
       "embeddedIn": [
         "model_list_node_items",
         "model_update_node_items"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXBoneNodeItem.Clone()",
-      "editKind": "read",
-      "basis": "PMX表示枠ボーン要素の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -2426,19 +2400,6 @@
       "embeddedIn": [
         "model_list_faces",
         "model_update_faces"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXGroupMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMXグループ／フリップモーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -2614,19 +2575,6 @@
       "embeddedIn": [
         "model_list_morph_offsets",
         "model_update_morph_offsets"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXImpulseMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMXインパルスモーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -3125,19 +3073,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Pmx.IPXMaterialMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMX材質モーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Pmx.IPXMaterialMorphOffset.Diffuse()",
       "editKind": "duplicateEdit",
       "updateSpec": {
@@ -3422,19 +3357,6 @@
       "embeddedIn": [
         "model_list_morphs",
         "model_update_morphs"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXMorphNodeItem.Clone()",
-      "editKind": "read",
-      "basis": "PMX表示枠モーフ要素の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -4463,19 +4385,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Pmx.IPXUVMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMXUVモーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Pmx.IPXUVMorphOffset.Offset()",
       "editKind": "duplicateEdit",
       "updateSpec": {
@@ -4747,19 +4656,6 @@
       "embeddedIn": [
         "model_list_vertices",
         "model_update_vertices"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXVertexMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMX頂点モーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {

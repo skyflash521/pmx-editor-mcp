@@ -77,8 +77,8 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Equal(
                 new[]
                 {
-                    "model_clone_material_morph_offset",
                     "model_clone_morph_offset",
+                    "model_copy_material_morph_offset",
                     "model_material_morph_offset",
                     "model_vertex_morph_offset",
                 },
@@ -271,8 +271,8 @@ namespace PmxEditorMcp.SignatureDump.Tests
             return new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 { "model_material_morph_offset", MaterialOffset },
+                { "model_copy_material_morph_offset", MaterialOffset },
                 { "model_vertex_morph_offset", VertexOffset },
-                { "model_clone_material_morph_offset", MaterialOffset },
                 { "model_clone_morph_offset", Offset },
                 { "model_face", Face },
             };

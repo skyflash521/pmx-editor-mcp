@@ -63,7 +63,6 @@ namespace PmxEditorMcp.Bridge.Tests
         [InlineData("model_clone_soft_body", "material、soft_body_anchor の body・vertex", false)]
         [InlineData("model_clone_ik_link", "bone", false)]
         [InlineData("model_clone_face", "vertex1・vertex2・vertex3", true)]
-        [InlineData("model_clone_vertex_morph_offset", "vertex", true)]
         [InlineData("model_clone_morph_offset", "bone・morph・body・material・vertex", true)]
         public void ACloneOfAListedElementSaysWhatItHoldsAndWhichCallResolvesIt(
             string tool, string members, bool throughParent)
