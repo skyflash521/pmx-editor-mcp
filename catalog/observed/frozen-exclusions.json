@@ -1,6 +1,36 @@
 {
   "capabilities": [
     {
+      "capabilityId": "CAP-007",
+      "status": "非対応",
+      "target": "IPEFormConnector.InitializePMD",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.Form.IPEFormConnector.InitializePMD()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-008",
+      "status": "非対応",
+      "target": "IPEFormConnector.OpenPMDFile",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.Form.IPEFormConnector.OpenPMDFile(System.String)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-011",
+      "status": "非対応",
+      "target": "IPEFormConnector.AppendXFile",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.Form.IPEFormConnector.AppendXFile(System.String)"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-069",
       "status": "非対応",
       "target": "IPESystemConnector.FindRegisteredPluginsFromMenuText",

@@ -45004,21 +45004,6 @@
       "output": {}
     },
     {
-      "tool": "session_append_x_file",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "path",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {}
-    },
-    {
       "tool": "session_close",
       "branches": [
         {
@@ -45853,19 +45838,6 @@
       }
     },
     {
-      "tool": "session_initialize_pmd",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
       "tool": "session_initialize_pmx",
       "branches": [
         {
@@ -45877,21 +45849,6 @@
         "origin": "hostOutput",
         "shape": "null_value"
       }
-    },
-    {
-      "tool": "session_open_pmd_file",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "path",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {}
     },
     {
       "tool": "session_open_pmx_file",

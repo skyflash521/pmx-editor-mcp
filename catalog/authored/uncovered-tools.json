@@ -153,10 +153,6 @@
       "reason": "noCase"
     },
     {
-      "tool": "session_initialize_pmd",
-      "reason": "noEffectCheck"
-    },
-    {
       "tool": "session_initialize_pmx",
       "reason": "noEffectCheck"
     },

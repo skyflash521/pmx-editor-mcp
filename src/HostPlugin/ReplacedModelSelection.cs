@@ -9,10 +9,8 @@ namespace PmxEditorMcp
             new HashSet<string>(StringComparer.Ordinal)
             {
                 "PEPlugin.Form.IPEFormConnector.OpenPMXFile(System.String)",
-                "PEPlugin.Form.IPEFormConnector.OpenPMDFile(System.String)",
                 "PEPlugin.Form.IPEFormConnector.ImportXFile(System.String)",
                 "PEPlugin.Form.IPEFormConnector.InitializePMX()",
-                "PEPlugin.Form.IPEFormConnector.InitializePMD()",
             };
 
         private static readonly HashSet<string> CurrentRows =

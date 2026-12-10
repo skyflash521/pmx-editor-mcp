@@ -303,7 +303,6 @@ namespace PmxEditorMcp.Bridge.Tests
 
         [Theory]
         [InlineData("session_open_pmx_file")]
-        [InlineData("session_open_pmd_file")]
         [InlineData("session_open_x_file")]
         public void ReplacingTheOpenModelFromAFileTakesAConfirmation(string tool)
         {

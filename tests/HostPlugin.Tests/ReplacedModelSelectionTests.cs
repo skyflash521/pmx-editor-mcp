@@ -17,10 +17,8 @@ namespace PmxEditorMcp.Tests
 
         [Theory]
         [InlineData("session_open_pmx_file", "OpenPMXFile", true)]
-        [InlineData("session_open_pmd_file", "OpenPMDFile", true)]
         [InlineData("session_open_x_file", "ImportXFile", true)]
         [InlineData("session_initialize_pmx", "InitializePMX", false)]
-        [InlineData("session_initialize_pmd", "InitializePMD", false)]
         public void EverySelectionIsClearedAfterTheModelIsReplaced(string tool, string member, bool withPath)
         {
             Select();

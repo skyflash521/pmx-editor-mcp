@@ -2320,6 +2320,130 @@
           }
         },
         {
+          "kind": "file",
+          "action": "ensureMissing",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance\\往復.pmd"
+        },
+        {
+          "kind": "tool",
+          "tool": "session_save_pmd_file",
+          "arguments": {
+            "path": "%TEMP%\\pmx-editor-mcp-acceptance\\往復.pmd",
+            "confirm": true
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "file",
+          "action": "expectPresent",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance\\往復.pmd"
+        },
+        {
+          "kind": "tool",
+          "tool": "session_initialize_pmx",
+          "arguments": {
+            "confirm": true
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_vertices",
+          "arguments": {
+            "all": true
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "total",
+                "equals": 0
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "session_open_pmx_file",
+          "arguments": {
+            "path": "%TEMP%\\pmx-editor-mcp-acceptance\\往復.pmd",
+            "confirm": true
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_model_infos",
+          "arguments": {
+            "fields": [
+              "modelName"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "items.0.modelName",
+                "equals": "保存したモデル"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_vertices",
+          "arguments": {
+            "all": true
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "total",
+                "equals": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "file",
+          "action": "writeText",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance\\足す形.x",
+          "text": "xof 0303txt 0032\r\n\r\nMesh {\r\n 3;\r\n 0.000000;0.000000;0.000000;,\r\n 1.000000;0.000000;0.000000;,\r\n 0.000000;1.000000;0.000000;;\r\n 1;\r\n 3;0,1,2;;\r\n\r\n MeshMaterialList {\r\n  1;\r\n  1;\r\n  0;\r\n  Material {\r\n   1.000000;1.000000;1.000000;1.000000;;\r\n   0.000000;\r\n   0.000000;0.000000;0.000000;;\r\n   0.000000;0.000000;0.000000;;\r\n  }\r\n }\r\n}\r\n"
+        },
+        {
+          "kind": "tool",
+          "tool": "session_append_pmd_file",
+          "arguments": {
+            "path": "%TEMP%\\pmx-editor-mcp-acceptance\\足す形.x"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_vertices",
+          "arguments": {
+            "all": true
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "total",
+                "equals": 6
+              }
+            ]
+          }
+        },
+        {
           "kind": "tool",
           "tool": "session_initialize_pmx",
           "arguments": {
@@ -2338,6 +2462,16 @@
           "kind": "file",
           "action": "ensureMissing",
           "path": "%TEMP%\\pmx-editor-mcp-acceptance\\往復.pmx"
+        },
+        {
+          "kind": "file",
+          "action": "ensureMissing",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance\\往復.pmd"
+        },
+        {
+          "kind": "file",
+          "action": "ensureMissing",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance\\足す形.x"
         }
       ]
     },
@@ -15910,16 +16044,6 @@
                 "equals": true
               }
             ]
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "session_initialize_pmd",
-          "arguments": {
-            "confirm": true
-          },
-          "expect": {
-            "ok": true
           }
         },
         {

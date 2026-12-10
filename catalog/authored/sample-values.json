@@ -428,25 +428,11 @@
       "basis": "段取りが書き出したPMDを足す。読み込めるPMDを作れるのはエディタだけなので、検査の中で書き出したものを読ませる。"
     },
     {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.AppendXFile(System.String)",
-      "arguments": {
-        "path": "%PMX_EDITOR_MCP_E2E_TEMP%\\読み込み元.x"
-      },
-      "basis": "実行器が書いた形状を足す。呼び先は読み込みの成否を戻り値で分けないので、呼び出しが届くところまでを見る。"
-    },
-    {
       "signatureKey": "PEPlugin.Form.IPEFormConnector.ImportXFile(System.String)",
       "arguments": {
         "path": "%PMX_EDITOR_MCP_E2E_TEMP%\\読み込み元.x"
       },
       "basis": "実行器が書いた形状を取り込む。頂点3つと面1つと材質1つだけの中身で、読み込みが成り立つことを見る。"
-    },
-    {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.OpenPMDFile(System.String)",
-      "arguments": {
-        "path": "%PMX_EDITOR_MCP_E2E_TEMP%\\読み込み元.pmd"
-      },
-      "basis": "段取りが書き出したPMDで置き換える。読み込めるPMDを作れるのはエディタだけなので、検査の中で書き出したものを読ませる。"
     },
     {
       "signatureKey": "PEPlugin.Form.IPEFormConnector.OpenPMXFile(System.String)",

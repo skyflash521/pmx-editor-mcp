@@ -17,7 +17,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         // それに分類が提供の能力の備考で、そのいずれかが違えば実物では止まる。
         private static readonly string[][] LedgerRows =
         {
-            new[] { "CAP-069", "システム", "IPESystemConnector.FindRegisteredPluginsFromMenuText", "非対応", "" },
+            new[] { "CAP-007", "本体フォーム", "IPEFormConnector.InitializePMD", "非対応", "" },
             new[] { "CAP-114", "PmxView", "IPXPmxViewConnector.BootupVmdView", "提供", "変形・モーション" },
             new[] { "CAP-269", "Cプラグイン連携", "IPXSystemControl.GetCPluginInfo", "非対応", "" },
             new[] { "CAP-304", "Cプラグイン連携", "IPXUIModel.SetAutoRelease", "非対応", "" },
@@ -36,7 +36,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         private static readonly Dictionary<string, string> LedgerRemarks =
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
-            { "CAP-069", "session_find_pe_plugins が同じ検索を行う。contains の真偽は逆に渡し、menuText が空文字か null なら呼ばずに0件とする" },
+            { "CAP-007", "session_initialize_pmx が同じ初期化を行う" },
             { "CAP-114", "非対応件数: 1。PMX+VMD版と引数なし版を対象。契約注記: PMDを引数に取る版はレガシーのため対象外" },
             { "CAP-269", "session_get_c_plugin_info が同じ項目を返す" },
             { "CAP-304", "引数のIPXCPlugin(実装拡張点・非対応)を取得経路から得られないため" },

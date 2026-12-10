@@ -157,24 +157,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.AppendXFile(System.String)",
-      "editKind": "directChange",
-      "basis": "読み込んだXファイルをいま開いているモデルへ足すので、直接変更型に当たる。実行器が書いた形状を読ませる。呼び先は読み込みの成否を戻り値で分けないので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Form.IPEFormConnector.BodyItemsCount()",
       "editKind": "read",
       "basis": "一覧に並ぶ剛体の件数を返すだけで、エディタの状態を動かさない。",
@@ -395,29 +377,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.InitializePMD()",
-      "editKind": "directChange",
-      "basis": "いま開いているモデルの中身を空にするので、直接変更型に当たる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "readback",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "addElement",
-              "elementType": "vertex"
-            }
-          ],
-          "observerTool": "model_list_vertices"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Form.IPEFormConnector.InitializePMX()",
       "editKind": "directChange",
       "basis": "いま開いているモデルの中身を空にするので、直接変更型に当たる。",
@@ -487,24 +446,6 @@
       "basis": "一覧に並ぶ表示枠の件数を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_form_connector"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.OpenPMDFile(System.String)",
-      "editKind": "directChange",
-      "basis": "読み込んだPMDでいま開いているモデルを置き換えるので、直接変更型に当たる。段取りが書き出したPMDを読ませる。置き換えたあとのモデルは読み込む元と同じ中身なので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
       ]
     },
     {
