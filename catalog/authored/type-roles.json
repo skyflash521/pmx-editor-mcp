@@ -989,26 +989,6 @@
       "basis": "配布物が「イベント実行 - 登録したイベントによりフレームの各状態を生成／出力」と記す操作で、実行のたびに結果の実体を作って返す。"
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.ToBS(PEPlugin.Vme.IPEVmeEventState)",
-      "issues": false,
-      "basis": "配布物が「イベント状態からボーン状態を取得(ToBoneState短絡) - 取得できない場合はnull」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.ToBoneState(PEPlugin.Vme.IPEVmeEventState)",
-      "issues": false,
-      "basis": "配布物が「イベント状態からボーン状態を取得 - 取得できない場合はnull」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.ToCS(PEPlugin.Vme.IPEVmeEventState)",
-      "issues": false,
-      "basis": "配布物が「イベント状態からカメラ位置状態を取得(短絡) - 取得できない場合はnull」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.ToCameraState(PEPlugin.Vme.IPEVmeEventState)",
-      "issues": false,
-      "basis": "配布物が「イベント状態からカメラ位置状態を取得 - 取得できない場合はnull」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeGroup.GetElement(System.Int32)",
       "issues": false,
       "basis": "配布物が「グループ要素の取得」と記す操作で、既にある実体を返すだけである。"
@@ -1017,16 +997,6 @@
       "signatureKey": "PEPlugin.Vme.IPEVmeGroup.GetGroupElements()",
       "issues": false,
       "basis": "配布物が「グループ要素の列取得」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLight.ToLS(PEPlugin.Vme.IPEVmeEventState)",
-      "issues": false,
-      "basis": "配布物が「イベント状態から状態変数を取得(ToLightState短絡) - 取得できない場合はnull」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLight.ToLightState(PEPlugin.Vme.IPEVmeEventState)",
-      "issues": false,
-      "basis": "配布物が「イベント状態から状態変数を取得 - 取得できない場合はnull」と記す操作で、既にある実体を返すだけである。"
     },
     {
       "signatureKey": "PEPlugin.Vme.IPEVmeResult.GetBoneResult(System.Int32,System.Int32)",
@@ -1062,16 +1032,6 @@
       "signatureKey": "PEPlugin.Vme.IPEVmeResult.ToMotionVmd(System.Boolean)",
       "issues": true,
       "basis": "配布物が「ボーン／モーフ出力結果をVMDへ変換」と記す操作で、新しい実体を作って返す。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueElement.ToVS(PEPlugin.Vme.IPEVmeEventState)",
-      "issues": false,
-      "basis": "配布物が「イベント状態から値状態を取得(ToValueState短絡) - 取得できない場合はnull」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueElement.ToValueState(PEPlugin.Vme.IPEVmeEventState)",
-      "issues": false,
-      "basis": "配布物が「イベント状態から値状態を取得 - 取得できない場合はnull」と記す操作で、既にある実体を返すだけである。"
     },
     {
       "signatureKey": "PXCPlugin.Event.IPXEventConnector.CreateViewEventListener()",

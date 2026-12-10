@@ -129,14 +129,6 @@
       "reason": "noCase"
     },
     {
-      "tool": "motion_to_bone_state_vme_bone",
-      "reason": "noEffectCheck"
-    },
-    {
-      "tool": "motion_to_bs_vme_bone",
-      "reason": "noEffectCheck"
-    },
-    {
       "tool": "motion_translation_vme_bone_state",
       "reason": "noEffectCheck"
     },

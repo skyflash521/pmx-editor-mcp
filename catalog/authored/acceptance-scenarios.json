@@ -10928,59 +10928,11 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_to_bone_state_vme_bone",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "vmeBone17"
-              }
-            ],
-            "args": {
-              "state": {
-                "$from": "boneState17"
-              }
-            }
-          },
-          "record": {
-            "name": "toBoneState17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_to_bs_vme_bone",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "vmeBone17"
-              }
-            ],
-            "args": {
-              "state": {
-                "$from": "boneState17"
-              }
-            }
-          },
-          "record": {
-            "name": "toBs17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
           "tool": "motion_direction_vme_bone_state",
           "arguments": {
             "handles": [
               {
-                "$from": "toBoneState17"
+                "$from": "boneState17"
               }
             ]
           },
@@ -11037,7 +10989,7 @@
           "arguments": {
             "handles": [
               {
-                "$from": "toBs17"
+                "$from": "boneState17"
               }
             ]
           },

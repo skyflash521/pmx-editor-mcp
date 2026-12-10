@@ -558,8 +558,10 @@
       "capabilityId": "CAP-408",
       "status": "提供",
       "target": "IPEVmeSingleValueElement",
-      "remarks": "非対応件数: 7。V を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "remarks": "非対応件数: 9。V・ToVS・ToValueState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
       "signatures": [
+        "PEPlugin.Vme.IPEVmeSingleValueElement.ToVS(PEPlugin.Vme.IPEVmeEventState)",
+        "PEPlugin.Vme.IPEVmeSingleValueElement.ToValueState(PEPlugin.Vme.IPEVmeEventState)",
         "PEPlugin.Vme.IPEVmeSingleValueElement.V()"
       ],
       "types": []
@@ -764,13 +766,15 @@
       "capabilityId": "CAP-433",
       "status": "提供",
       "target": "IPEVmeBone",
-      "remarks": "非対応件数: 11。P・T・R・S・D を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "remarks": "非対応件数: 13。P・T・R・S・D・ToBS・ToBoneState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
       "signatures": [
         "PEPlugin.Vme.IPEVmeBone.D()",
         "PEPlugin.Vme.IPEVmeBone.P()",
         "PEPlugin.Vme.IPEVmeBone.R()",
         "PEPlugin.Vme.IPEVmeBone.S()",
-        "PEPlugin.Vme.IPEVmeBone.T()"
+        "PEPlugin.Vme.IPEVmeBone.T()",
+        "PEPlugin.Vme.IPEVmeBone.ToBS(PEPlugin.Vme.IPEVmeEventState)",
+        "PEPlugin.Vme.IPEVmeBone.ToBoneState(PEPlugin.Vme.IPEVmeEventState)"
       ],
       "types": []
     },
@@ -790,10 +794,12 @@
       "capabilityId": "CAP-435",
       "status": "提供",
       "target": "IPEVmeCameraPosition",
-      "remarks": "非対応件数: 8。P・T を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "remarks": "非対応件数: 10。P・T・ToCS・ToCameraState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
       "signatures": [
         "PEPlugin.Vme.IPEVmeCameraPosition.P()",
-        "PEPlugin.Vme.IPEVmeCameraPosition.T()"
+        "PEPlugin.Vme.IPEVmeCameraPosition.T()",
+        "PEPlugin.Vme.IPEVmeCameraPosition.ToCS(PEPlugin.Vme.IPEVmeEventState)",
+        "PEPlugin.Vme.IPEVmeCameraPosition.ToCameraState(PEPlugin.Vme.IPEVmeEventState)"
       ],
       "types": []
     },
@@ -837,10 +843,12 @@
       "capabilityId": "CAP-443",
       "status": "提供",
       "target": "IPEVmeLight",
-      "remarks": "非対応件数: 8。C・D を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "remarks": "非対応件数: 10。C・D・ToLS・ToLightState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
       "signatures": [
         "PEPlugin.Vme.IPEVmeLight.C()",
-        "PEPlugin.Vme.IPEVmeLight.D()"
+        "PEPlugin.Vme.IPEVmeLight.D()",
+        "PEPlugin.Vme.IPEVmeLight.ToLS(PEPlugin.Vme.IPEVmeEventState)",
+        "PEPlugin.Vme.IPEVmeLight.ToLightState(PEPlugin.Vme.IPEVmeEventState)"
       ],
       "types": []
     },
