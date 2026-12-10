@@ -3636,7 +3636,7 @@
       "target": "IPEVmdFrameKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-447",
@@ -3652,7 +3652,7 @@
       "target": "IPEVmdBoneKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-449",
@@ -3660,7 +3660,7 @@
       "target": "IPEVmdMorphKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-450",
@@ -3668,7 +3668,7 @@
       "target": "IPEVmdCameraKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-451",
@@ -3676,7 +3676,7 @@
       "target": "IPEVmdLightKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-452",
@@ -3684,7 +3684,7 @@
       "target": "IPEVmdSelfShadowKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-453",
@@ -3692,7 +3692,7 @@
       "target": "IPEVmdVisibleIKKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-454",

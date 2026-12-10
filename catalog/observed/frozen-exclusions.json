@@ -591,6 +591,76 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-446",
+      "status": "提供",
+      "target": "IPEVmdFrameKey",
+      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdFrameKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-448",
+      "status": "提供",
+      "target": "IPEVmdBoneKey",
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdBoneKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-449",
+      "status": "提供",
+      "target": "IPEVmdMorphKey",
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdMorphKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-450",
+      "status": "提供",
+      "target": "IPEVmdCameraKey",
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdCameraKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-451",
+      "status": "提供",
+      "target": "IPEVmdLightKey",
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdLightKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-452",
+      "status": "提供",
+      "target": "IPEVmdSelfShadowKey",
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdSelfShadowKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-453",
+      "status": "提供",
+      "target": "IPEVmdVisibleIKKey",
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdVisibleIKKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-455",
       "status": "非対応",
       "target": "PXPluginInfo",

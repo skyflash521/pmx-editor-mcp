@@ -49,10 +49,6 @@
       "reason": "noCase"
     },
     {
-      "tool": "motion_compare_to_vmd_visible_ik_key",
-      "reason": "noCase"
-    },
-    {
       "tool": "motion_create_group_bone_vme",
       "reason": "noEffectCheck"
     },

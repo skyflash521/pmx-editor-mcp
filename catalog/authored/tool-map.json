@@ -7135,24 +7135,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdBoneKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDボーンキーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdBoneKey.IplR()",
       "editKind": "read",
       "basis": "回転の補間を返すだけで、エディタの状態を動かさない。モーションのデータは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -7368,24 +7350,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdCameraKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDカメラキーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdCameraKey.Distance()",
       "editKind": "directChange",
       "basis": "注視点までの距離を持つ。モーションのデータは長寿命の持ち物なので、それへ直に作用する。",
@@ -7537,24 +7501,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdFrameKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDキー管理基底インターフェイスと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdFrameKey.FrameIndex()",
       "editKind": "directChange",
       "basis": "何コマめのキーかを持つ。モーションのデータは長寿命の持ち物なので、それへ直に作用する。",
@@ -7679,24 +7625,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdLightKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMD照明キーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdLightKey.Direction()",
       "editKind": "directChange",
       "basis": "照明の向きを持つ。モーションのデータは長寿命の持ち物なので、それへ直に作用する。",
@@ -7715,24 +7643,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdMorphKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDモーフと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
         }
       ]
     },
@@ -7768,24 +7678,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdSelfShadowKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDセルフ影キーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdSelfShadowKey.Distance()",
       "editKind": "directChange",
       "basis": "影を落とす距離を持つ。モーションのデータは長寿命の持ち物なので、それへ直に作用する。",
@@ -7813,24 +7705,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdVisibleIKKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMD表示／IKキーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
         }
       ]
     },
