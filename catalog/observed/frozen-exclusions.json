@@ -11,12 +11,172 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-246",
+      "status": "非対応",
+      "target": "PXCBridge.GetViewAxis",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.PXCBridge.GetViewAxis(PXCPlugin.IPXCPluginConnector)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-252",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetSelectedVertexIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetSelectedVertexIndices()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-253",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.SetSelectedVertexIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.SetSelectedVertexIndices(System.Int32[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-256",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetSelectedBoneIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-257",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.SetSelectedBoneIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.SetSelectedBoneIndices(System.Int32[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-258",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetSelectedBodyIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetSelectedBodyIndices()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-259",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.SetSelectedBodyIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.SetSelectedBodyIndices(System.Int32[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-260",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetSelectedJointIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetSelectedJointIndices()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-261",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.SetSelectedJointIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.SetSelectedJointIndices(System.Int32[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-262",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetVisibleMaterialIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetVisibleMaterialIndices()"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-269",
       "status": "提供",
       "target": "IPXSystemControl.GetCPluginInfo",
       "remarks": "非対応件数: 1。Int32版を提供。契約注記: IPXCPluginを引数に取る版は対象外。取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨",
       "signatures": [
         "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-276",
+      "status": "非対応",
+      "target": "IPXViewControl.UpdateView",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.UpdateView()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-286",
+      "status": "非対応",
+      "target": "IPXViewControl.SetCameraParameter",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.SetCameraParameter(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-293",
+      "status": "非対応",
+      "target": "IPXViewControl.GetBodyVisibles",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.GetBodyVisibles()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-294",
+      "status": "非対応",
+      "target": "IPXViewControl.SetBodyVisibles",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.SetBodyVisibles(System.Boolean[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-295",
+      "status": "非対応",
+      "target": "IPXViewControl.GetJointVisibles",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.GetJointVisibles()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-296",
+      "status": "非対応",
+      "target": "IPXViewControl.SetJointVisibles",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.SetJointVisibles(System.Boolean[])"
       ],
       "types": []
     },

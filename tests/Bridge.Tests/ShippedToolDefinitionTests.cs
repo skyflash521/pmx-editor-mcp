@@ -560,16 +560,16 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Fact]
-        public void TheVisibleMaterialsTellThatAnEmptyAnswerMayMeanTheListIsNotBuiltYet()
+        public void TheCheckedMaterialsTellThatTheyRefuseUntilTheListIsBuilt()
         {
             IDictionary<string, string> descriptions = ShippedDescriptions(false)
                 .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
 
             Assert.Contains(
                 "PmxViewの絞込が持つ材質の一覧のうち、印の付いている項目の位置を返す。"
-                    + "モデルを開いた直後など一覧が組まれていない間は、材質が見えていても空を返す。"
-                    + "組むには view_update_parts_select_window に visible の真を渡す",
-                descriptions["view_get_visible_material_indices"],
+                    + "この一覧は絞込のウィンドウを一度表示するまで組まれず、"
+                    + "組まれていない間と、一覧に項目が1つも無いときは TOOL_NOT_APPLICABLE で拒否する。",
+                descriptions["view_get_checked_material_indices"],
                 StringComparison.Ordinal);
         }
 

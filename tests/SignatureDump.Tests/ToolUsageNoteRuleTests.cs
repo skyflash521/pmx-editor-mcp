@@ -448,7 +448,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         public void AToolAnsweringOnlyTheSelectedCountSaysWhatItCounts()
         {
             ToolSchema schema = new ToolSchema(
-                "view_set_selected_bone_indices_pmd_view_connector",
+                "view_set_selected_bone_indices",
                 new[]
                 {
                     new SchemaBranch(
@@ -493,7 +493,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         [Fact]
         public void AScreenSelectionWithoutRunsSaysNothingAboutFaceNumbers()
         {
-            ToolSchema schema = ScreenSelection("view_set_selected_bone_indices_pmd_view_connector");
+            ToolSchema schema = ScreenSelection("view_set_selected_bone_indices");
 
             Assert.DoesNotContain("通し番号", ToolUsageNoteRule.Compose(schema), StringComparison.Ordinal);
         }

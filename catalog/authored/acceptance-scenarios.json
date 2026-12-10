@@ -3633,7 +3633,7 @@
         },
         {
           "kind": "tool",
-          "tool": "view_set_selected_bone_indices_pmd_view_connector",
+          "tool": "view_set_selected_bone_indices",
           "arguments": {
             "indices": [
               0
@@ -7806,7 +7806,7 @@
         },
         {
           "kind": "tool",
-          "tool": "view_get_selected_vertex_indices_pmd_view_connector",
+          "tool": "view_get_selected_vertex_indices",
           "arguments": {
             "runs": true
           },
@@ -10127,7 +10127,7 @@
         },
         {
           "kind": "tool",
-          "tool": "view_set_selected_vertex_indices_pmd_view_connector",
+          "tool": "view_set_selected_vertex_indices",
           "arguments": {
             "indices": []
           },
@@ -10137,7 +10137,7 @@
         },
         {
           "kind": "tool",
-          "tool": "view_set_selected_bone_indices_pmd_view_connector",
+          "tool": "view_set_selected_bone_indices",
           "arguments": {
             "indices": []
           },
@@ -10147,7 +10147,7 @@
         },
         {
           "kind": "tool",
-          "tool": "view_get_selected_bone_indices_pmd_view_connector",
+          "tool": "view_get_selected_bone_indices",
           "arguments": {},
           "expect": {
             "ok": true,
@@ -10450,7 +10450,7 @@
         },
         {
           "kind": "tool",
-          "tool": "view_set_selected_vertex_indices_pmd_view_connector",
+          "tool": "view_set_selected_vertex_indices",
           "arguments": {
             "indices": [
               1

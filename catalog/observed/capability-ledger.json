@@ -1812,7 +1812,7 @@
       "target": "IPEPartsSelectConnector.GetCheckedMaterialIndices",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: PmxViewの絞込が持つ材質の一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は空を返す。組まれているかは MaterialItemsCount が返す数で分かる"
+      "remarks": "契約注記: PmxViewの絞込が持つ材質の一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間と、一覧に項目が1つも無いときは TOOL_NOT_APPLICABLE で拒否する。並んでいる項目の数は MaterialItemsCount が返す"
     },
     {
       "id": "CAP-227",
@@ -1828,7 +1828,7 @@
       "target": "IPEPartsSelectConnector.GetCheckedBoneIndices",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: PmxViewの絞込が持つボーンの一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は空を返す。組まれているかは BoneItemsCount が返す数で分かる"
+      "remarks": "契約注記: PmxViewの絞込が持つボーンの一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間と、一覧に項目が1つも無いときは TOOL_NOT_APPLICABLE で拒否する。並んでいる項目の数は BoneItemsCount が返す"
     },
     {
       "id": "CAP-229",
@@ -1844,7 +1844,7 @@
       "target": "IPEPartsSelectConnector.GetCheckedExpressionIndices",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: PmxViewの絞込が持つ表情の一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は空を返す。組まれているかは ExpressionItemsCount が返す数で分かる"
+      "remarks": "契約注記: PmxViewの絞込が持つ表情の一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間と、一覧に項目が1つも無いときは TOOL_NOT_APPLICABLE で拒否する。並んでいる項目の数は ExpressionItemsCount が返す"
     },
     {
       "id": "CAP-231",
@@ -1970,9 +1970,9 @@
       "id": "CAP-246",
       "category": "Cプラグイン連携",
       "target": "PXCBridge.GetViewAxis",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_view_control の viewAxis が同じ値を返す"
     },
     {
       "id": "CAP-247",
@@ -2018,17 +2018,17 @@
       "id": "CAP-252",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetSelectedVertexIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_selected_vertex_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-253",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.SetSelectedVertexIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_selected_vertex_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-254",
@@ -2050,57 +2050,57 @@
       "id": "CAP-256",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetSelectedBoneIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_selected_bone_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-257",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.SetSelectedBoneIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_selected_bone_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-258",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetSelectedBodyIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_selected_body_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-259",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.SetSelectedBodyIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_selected_body_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-260",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetSelectedJointIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_selected_joint_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-261",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.SetSelectedJointIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_selected_joint_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-262",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetVisibleMaterialIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨。PmxViewの絞込が持つ材質の一覧のうち、印の付いている項目の位置を返す。モデルを開いた直後など一覧が組まれていない間は、材質が見えていても空を返す。組むには view_update_parts_select_window に visible の真を渡す"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_checked_material_indices が同じ印を読む。一覧に項目が1つも無いときは、空を返す代わりに TOOL_NOT_APPLICABLE で拒否する"
     },
     {
       "id": "CAP-263",
@@ -2210,9 +2210,9 @@
       "id": "CAP-276",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.UpdateView",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_update_view_pmd_view_connector が同じ描き直しを行う"
     },
     {
       "id": "CAP-277",
@@ -2290,9 +2290,9 @@
       "id": "CAP-286",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.SetCameraParameter",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_camera_view が同じ視点を入れて描き直す"
     },
     {
       "id": "CAP-287",
@@ -2346,33 +2346,33 @@
       "id": "CAP-293",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.GetBodyVisibles",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_body_visibles が同じ表示状態を扱う"
     },
     {
       "id": "CAP-294",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.SetBodyVisibles",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_body_visibles が同じ表示状態を扱う"
     },
     {
       "id": "CAP-295",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.GetJointVisibles",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_joint_visibles が同じ表示状態を扱う"
     },
     {
       "id": "CAP-296",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.SetJointVisibles",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_joint_visibles が同じ表示状態を扱う"
     },
     {
       "id": "CAP-297",

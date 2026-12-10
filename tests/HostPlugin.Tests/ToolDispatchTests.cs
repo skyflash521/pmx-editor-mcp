@@ -903,7 +903,7 @@ namespace PmxEditorMcp.Tests
                     new McpMethodContext(Arguments(), new InlineInvoker(), 100000, Ledger(), Events()));
 
             Assert.Equal(ToolEnvelope.NotApplicable, Code(envelope));
-            Assert.Contains("絞込のウィンドウを一度表示するまで組まれず", Message(envelope));
+            Assert.Contains("絞込のウィンドウを一度表示するまで組まれない", Message(envelope));
         }
 
         [Fact]

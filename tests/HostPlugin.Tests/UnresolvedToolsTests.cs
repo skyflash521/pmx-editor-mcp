@@ -10,7 +10,7 @@ namespace PmxEditorMcp.Tests
     {
         private const string ModulePath = @"C:\plugins\PmxEditorMcp.HostPlugin.dll";
 
-        private const string ReadTool = "view_get_selected_body_indices_pmd_view_connector";
+        private const string ReadTool = "view_get_selected_body_indices";
 
         private const string ReadingTool = "view_get_selected_current_vertex";
 

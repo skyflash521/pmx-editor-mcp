@@ -144,7 +144,7 @@ namespace PmxEditorMcp.Tests
 
             Assert.False(
                 PreconditionGate.TryAccept(PreconditionKind.ListedParts, 0, false, out message));
-            Assert.Contains("絞込のウィンドウを一度表示するまで組まれず", message);
+            Assert.Contains("絞込のウィンドウを一度表示するまで組まれない", message);
             Assert.DoesNotContain("窓", message);
             Assert.Contains(ViewPartsSelectWindow.ToolName, message);
         }

@@ -6214,7 +6214,7 @@
         },
         {
           "tag": "callTool",
-          "tool": "view_set_selected_vertex_indices_pmd_view_connector",
+          "tool": "view_set_selected_vertex_indices",
           "args": {
             "indices": [
               0
@@ -12540,42 +12540,6 @@
       ]
     },
     {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedBodyIndices()",
-      "editKind": "read",
-      "basis": "剛体について、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()",
-      "editKind": "read",
-      "basis": "ボーンについて、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedFaceIndices()",
       "editKind": "read",
       "basis": "面について、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
@@ -12594,115 +12558,9 @@
       ]
     },
     {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedJointIndices()",
-      "editKind": "read",
-      "basis": "Jointについて、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedVertexIndices()",
-      "editKind": "read",
-      "basis": "頂点について、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetVisibleMaterialIndices()",
-      "editKind": "read",
-      "basis": "PmxViewの絞込の材質の一覧で印の付いた項目の位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedBodyIndices(System.Int32[])",
-      "editKind": "viewSession",
-      "basis": "剛体の選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedBoneIndices(System.Int32[])",
-      "editKind": "viewSession",
-      "basis": "ボーンの選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedFaceIndices(System.Int32[])",
       "editKind": "viewSession",
       "basis": "面の選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedJointIndices(System.Int32[])",
-      "editKind": "viewSession",
-      "basis": "Jointの選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedVertexIndices(System.Int32[])",
-      "editKind": "viewSession",
-      "basis": "頂点の選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -13153,42 +13011,6 @@
       ]
     },
     {
-      "signatureKey": "PXCPlugin.IPXViewControl.GetBodyVisibles()",
-      "editKind": "read",
-      "basis": "剛体ひとつずつの表示の状態を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.GetJointVisibles()",
-      "editKind": "read",
-      "basis": "Jointひとつずつの表示の状態を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.IPXViewControl.GetVAxis(out PEPlugin.SDX.V3,out PEPlugin.SDX.V3,out PEPlugin.SDX.V3)",
       "editKind": "read",
       "basis": "仮想の軸のX・Y・Zを取り出すだけで、エディタの状態を動かさない。",
@@ -13223,61 +13045,9 @@
       ]
     },
     {
-      "signatureKey": "PXCPlugin.IPXViewControl.SetBodyVisibles(System.Boolean[])",
-      "editKind": "viewSession",
-      "basis": "剛体ひとつずつの表示を画面の側で決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.SetCameraParameter(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",
-      "editKind": "viewSession",
-      "basis": "視点の向く先と位置と上の向きをまとめて決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.SetJointVisibles(System.Boolean[])",
-      "editKind": "viewSession",
-      "basis": "Jointひとつずつの表示を画面の側で決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.IPXViewControl.SetVAxis(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",
       "editKind": "viewSession",
       "basis": "仮想の軸のX・Y・Zをまとめて決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.UpdateView()",
-      "editKind": "viewSession",
-      "basis": "画面を描き直すだけで、モデルのデータにもファイルにも作用しない。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -13356,24 +13126,6 @@
       "signatureKey": "PXCPlugin.PXCBridge.GetCurrentPmx(PXCPlugin.IPXCPluginConnector)",
       "editKind": "read",
       "basis": "現在のPMXの複製を返すだけで、エディタの状態を動かさない。"
-    },
-    {
-      "signatureKey": "PXCPlugin.PXCBridge.GetViewAxis(PXCPlugin.IPXCPluginConnector)",
-      "editKind": "read",
-      "basis": "いまの視点が向いている軸を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
     },
     {
       "signatureKey": "PXCPlugin.PXCBridge.PrimitiveBuilder()",

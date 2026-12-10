@@ -47844,58 +47844,6 @@
       }
     },
     {
-      "tool": "session_get_view_axis",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "c",
-              "origin": "hostInput",
-              "shape": "number",
-              "injected": true
-            },
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "session_initialize_pmd",
       "branches": [
         {
@@ -49125,53 +49073,7 @@
       }
     },
     {
-      "tool": "view_get_body_visibles_body_joint_visibility",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_body_visibles_view_control",
+      "tool": "view_get_body_visibles",
       "branches": [
         {
           "branch": "only",
@@ -49485,53 +49387,7 @@
       "output": {}
     },
     {
-      "tool": "view_get_joint_visibles_body_joint_visibility",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_joint_visibles_view_control",
+      "tool": "view_get_joint_visibles",
       "branches": [
         {
           "branch": "only",
@@ -49710,7 +49566,7 @@
       "output": {}
     },
     {
-      "tool": "view_get_selected_body_indices_c_plugin_connector",
+      "tool": "view_get_selected_body_indices",
       "branches": [
         {
           "branch": "only",
@@ -49781,149 +49637,7 @@
       }
     },
     {
-      "tool": "view_get_selected_body_indices_pmd_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_selected_bone_indices_c_plugin_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_selected_bone_indices_pmd_view_connector",
+      "tool": "view_get_selected_bone_indices",
       "branches": [
         {
           "branch": "only",
@@ -50149,7 +49863,7 @@
       }
     },
     {
-      "tool": "view_get_selected_joint_indices_c_plugin_connector",
+      "tool": "view_get_selected_joint_indices",
       "branches": [
         {
           "branch": "only",
@@ -50220,149 +49934,7 @@
       }
     },
     {
-      "tool": "view_get_selected_joint_indices_pmd_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_selected_vertex_indices_c_plugin_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_selected_vertex_indices_pmd_view_connector",
+      "tool": "view_get_selected_vertex_indices",
       "branches": [
         {
           "branch": "only",
@@ -51097,77 +50669,6 @@
           },
           {
             "name": "visibleWeightMap"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_visible_material_indices",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
           }
         ]
       }
@@ -52816,26 +52317,7 @@
       }
     },
     {
-      "tool": "view_set_body_visibles_body_joint_visibility",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "v",
-              "required": true,
-              "element": {}
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "view_set_body_visibles_view_control",
+      "tool": "view_set_body_visibles",
       "branches": [
         {
           "branch": "only",
@@ -53206,32 +52688,6 @@
       }
     },
     {
-      "tool": "view_set_camera_parameter",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "target",
-              "required": true
-            },
-            {
-              "name": "pos",
-              "required": true
-            },
-            {
-              "name": "up",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
       "tool": "view_set_camera_rotate_center",
       "branches": [
         {
@@ -53365,26 +52821,7 @@
       }
     },
     {
-      "tool": "view_set_joint_visibles_body_joint_visibility",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "v",
-              "required": true,
-              "element": {}
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "view_set_joint_visibles_view_control",
+      "tool": "view_set_joint_visibles",
       "branches": [
         {
           "branch": "only",
@@ -53570,7 +53007,7 @@
       }
     },
     {
-      "tool": "view_set_selected_body_indices_c_plugin_connector",
+      "tool": "view_set_selected_body_indices",
       "branches": [
         {
           "branch": "only",
@@ -53596,59 +53033,7 @@
       }
     },
     {
-      "tool": "view_set_selected_body_indices_pmd_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "indices",
-              "required": true,
-              "element": {},
-              "emptyAllowed": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "selected",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_set_selected_bone_indices_c_plugin_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "indices",
-              "required": true,
-              "element": {},
-              "emptyAllowed": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "selected",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_set_selected_bone_indices_pmd_view_connector",
+      "tool": "view_set_selected_bone_indices",
       "branches": [
         {
           "branch": "only",
@@ -53784,7 +53169,7 @@
       }
     },
     {
-      "tool": "view_set_selected_joint_indices_c_plugin_connector",
+      "tool": "view_set_selected_joint_indices",
       "branches": [
         {
           "branch": "only",
@@ -53810,59 +53195,7 @@
       }
     },
     {
-      "tool": "view_set_selected_joint_indices_pmd_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "indices",
-              "required": true,
-              "element": {},
-              "emptyAllowed": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "selected",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_set_selected_vertex_indices_c_plugin_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "indices",
-              "required": true,
-              "element": {},
-              "emptyAllowed": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "selected",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_set_selected_vertex_indices_pmd_view_connector",
+      "tool": "view_set_selected_vertex_indices",
       "branches": [
         {
           "branch": "only",
@@ -55313,19 +54646,6 @@
     },
     {
       "tool": "view_update_view_sub_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "view_update_view_view_control",
       "branches": [
         {
           "branch": "only",

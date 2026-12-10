@@ -754,6 +754,69 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PXCPlugin.IPXCPluginConnector.GetSelectedBodyIndices()",
+                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()",
+                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXCPluginConnector.GetSelectedJointIndices()",
+                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXCPluginConnector.GetSelectedVertexIndices()",
+                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXCPluginConnector.GetVisibleMaterialIndices()",
+                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXCPluginConnector.SetSelectedBodyIndices(System.Int32[])",
+                "PXCPlugin.IPXCPluginConnector", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "indices|System.Int32[]|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXCPluginConnector.SetSelectedBoneIndices(System.Int32[])",
+                "PXCPlugin.IPXCPluginConnector", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "indices|System.Int32[]|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXCPluginConnector.SetSelectedJointIndices(System.Int32[])",
+                "PXCPlugin.IPXCPluginConnector", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "indices|System.Int32[]|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXCPluginConnector.SetSelectedVertexIndices(System.Int32[])",
+                "PXCPlugin.IPXCPluginConnector", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "indices|System.Int32[]|In|false" },
+            },
+            new object[]
+            {
                 "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)",
                 "PXCPlugin.IPXSystemControl", "PXCPlugin.PXPluginInfo",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
@@ -765,6 +828,55 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "PXCPlugin.IPXSystemControl", "PXCPlugin.PXPluginInfo",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
                 new[] { "n|System.Int32|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXViewControl.GetBodyVisibles()",
+                "PXCPlugin.IPXViewControl", "System.Boolean[]",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXViewControl.GetJointVisibles()",
+                "PXCPlugin.IPXViewControl", "System.Boolean[]",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXViewControl.SetBodyVisibles(System.Boolean[])",
+                "PXCPlugin.IPXViewControl", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "v|System.Boolean[]|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXViewControl.SetCameraParameter(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",
+                "PXCPlugin.IPXViewControl", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "target|PEPlugin.SDX.V3|In|false", "pos|PEPlugin.SDX.V3|In|false", "up|PEPlugin.SDX.V3|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXViewControl.SetJointVisibles(System.Boolean[])",
+                "PXCPlugin.IPXViewControl", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "v|System.Boolean[]|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXViewControl.UpdateView()",
+                "PXCPlugin.IPXViewControl", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.PXCBridge.GetViewAxis(PXCPlugin.IPXCPluginConnector)",
+                "PXCPlugin.PXCBridge", "PEPlugin.SDX.V3[]",
+                MemberKind.Method, true, false, false, OperationDirection.Read,
+                new[] { "c|PXCPlugin.IPXCPluginConnector|In|false" },
             },
             new object[]
             {
@@ -840,9 +952,105 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "CAP-246", "Cプラグイン連携", "PXCBridge.GetViewAxis",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_get_view_control の viewAxis が同じ値を返す",
+            },
+            new object[]
+            {
+                "CAP-252", "Cプラグイン連携", "IPXCPluginConnector.GetSelectedVertexIndices",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_get_selected_vertex_indices が同じ選択を扱う",
+            },
+            new object[]
+            {
+                "CAP-253", "Cプラグイン連携", "IPXCPluginConnector.SetSelectedVertexIndices",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_set_selected_vertex_indices が同じ選択を扱う",
+            },
+            new object[]
+            {
+                "CAP-256", "Cプラグイン連携", "IPXCPluginConnector.GetSelectedBoneIndices",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_get_selected_bone_indices が同じ選択を扱う",
+            },
+            new object[]
+            {
+                "CAP-257", "Cプラグイン連携", "IPXCPluginConnector.SetSelectedBoneIndices",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_set_selected_bone_indices が同じ選択を扱う",
+            },
+            new object[]
+            {
+                "CAP-258", "Cプラグイン連携", "IPXCPluginConnector.GetSelectedBodyIndices",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_get_selected_body_indices が同じ選択を扱う",
+            },
+            new object[]
+            {
+                "CAP-259", "Cプラグイン連携", "IPXCPluginConnector.SetSelectedBodyIndices",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_set_selected_body_indices が同じ選択を扱う",
+            },
+            new object[]
+            {
+                "CAP-260", "Cプラグイン連携", "IPXCPluginConnector.GetSelectedJointIndices",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_get_selected_joint_indices が同じ選択を扱う",
+            },
+            new object[]
+            {
+                "CAP-261", "Cプラグイン連携", "IPXCPluginConnector.SetSelectedJointIndices",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_set_selected_joint_indices が同じ選択を扱う",
+            },
+            new object[]
+            {
+                "CAP-262", "Cプラグイン連携", "IPXCPluginConnector.GetVisibleMaterialIndices",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_get_checked_material_indices が同じ印を読む。一覧に項目が1つも無いときは、空を返す代わりに TOOL_NOT_APPLICABLE で拒否する",
+            },
+            new object[]
+            {
                 "CAP-269", "Cプラグイン連携", "IPXSystemControl.GetCPluginInfo",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.Session,
                 "非対応件数: 1。Int32版を提供。契約注記: IPXCPluginを引数に取る版は対象外。取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨",
+            },
+            new object[]
+            {
+                "CAP-276", "Cプラグイン連携", "IPXViewControl.UpdateView",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_update_view_pmd_view_connector が同じ描き直しを行う",
+            },
+            new object[]
+            {
+                "CAP-286", "Cプラグイン連携", "IPXViewControl.SetCameraParameter",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_set_camera_view が同じ視点を入れて描き直す",
+            },
+            new object[]
+            {
+                "CAP-293", "Cプラグイン連携", "IPXViewControl.GetBodyVisibles",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_get_body_visibles が同じ表示状態を扱う",
+            },
+            new object[]
+            {
+                "CAP-294", "Cプラグイン連携", "IPXViewControl.SetBodyVisibles",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_set_body_visibles が同じ表示状態を扱う",
+            },
+            new object[]
+            {
+                "CAP-295", "Cプラグイン連携", "IPXViewControl.GetJointVisibles",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_get_joint_visibles が同じ表示状態を扱う",
+            },
+            new object[]
+            {
+                "CAP-296", "Cプラグイン連携", "IPXViewControl.SetJointVisibles",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "view_set_joint_visibles が同じ表示状態を扱う",
             },
             new object[]
             {
@@ -1006,8 +1214,88 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new[]
             {
+                "CAP-246",
+                "PXCPlugin.PXCBridge.GetViewAxis(PXCPlugin.IPXCPluginConnector)",
+            },
+            new[]
+            {
+                "CAP-252",
+                "PXCPlugin.IPXCPluginConnector.GetSelectedVertexIndices()",
+            },
+            new[]
+            {
+                "CAP-253",
+                "PXCPlugin.IPXCPluginConnector.SetSelectedVertexIndices(System.Int32[])",
+            },
+            new[]
+            {
+                "CAP-256",
+                "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()",
+            },
+            new[]
+            {
+                "CAP-257",
+                "PXCPlugin.IPXCPluginConnector.SetSelectedBoneIndices(System.Int32[])",
+            },
+            new[]
+            {
+                "CAP-258",
+                "PXCPlugin.IPXCPluginConnector.GetSelectedBodyIndices()",
+            },
+            new[]
+            {
+                "CAP-259",
+                "PXCPlugin.IPXCPluginConnector.SetSelectedBodyIndices(System.Int32[])",
+            },
+            new[]
+            {
+                "CAP-260",
+                "PXCPlugin.IPXCPluginConnector.GetSelectedJointIndices()",
+            },
+            new[]
+            {
+                "CAP-261",
+                "PXCPlugin.IPXCPluginConnector.SetSelectedJointIndices(System.Int32[])",
+            },
+            new[]
+            {
+                "CAP-262",
+                "PXCPlugin.IPXCPluginConnector.GetVisibleMaterialIndices()",
+            },
+            new[]
+            {
                 "CAP-269",
                 "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)",
+            },
+            new[]
+            {
+                "CAP-276",
+                "PXCPlugin.IPXViewControl.UpdateView()",
+            },
+            new[]
+            {
+                "CAP-286",
+                "PXCPlugin.IPXViewControl.SetCameraParameter(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",
+            },
+            new[]
+            {
+                "CAP-293",
+                "PXCPlugin.IPXViewControl.GetBodyVisibles()",
+            },
+            new[]
+            {
+                "CAP-294",
+                "PXCPlugin.IPXViewControl.SetBodyVisibles(System.Boolean[])",
+            },
+            new[]
+            {
+                "CAP-295",
+                "PXCPlugin.IPXViewControl.GetJointVisibles()",
+            },
+            new[]
+            {
+                "CAP-296",
+                "PXCPlugin.IPXViewControl.SetJointVisibles(System.Boolean[])",
             },
             new[]
             {

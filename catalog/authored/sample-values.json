@@ -1033,37 +1033,7 @@
       "basis": "先頭のコマの先頭のモーフを引く。実行の範囲はイベントを持たないVMEでは先頭のコマだけで、モーフはPMXから写した並びの先頭である。"
     },
     {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedBodyIndices(System.Int32[])",
-      "arguments": {
-        "indices": []
-      },
-      "basis": "空の選択はどの状態でも通る。"
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedBoneIndices(System.Int32[])",
-      "arguments": {
-        "indices": [
-          0
-        ]
-      },
-      "basis": "段取りが入れた先頭の要素を指す。位置0はどの並びにも在る。"
-    },
-    {
       "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedFaceIndices(System.Int32[])",
-      "arguments": {
-        "indices": []
-      },
-      "basis": "空の選択はどの状態でも通る。"
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedJointIndices(System.Int32[])",
-      "arguments": {
-        "indices": []
-      },
-      "basis": "空の選択はどの状態でも通る。"
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedVertexIndices(System.Int32[])",
       "arguments": {
         "indices": []
       },
@@ -1254,45 +1224,6 @@
         "data": "値"
       },
       "basis": "受け渡し用の名前へ文字列を1つ置く。"
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.SetBodyVisibles(System.Boolean[])",
-      "arguments": {
-        "v": [
-          true
-        ]
-      },
-      "basis": "先頭の1件を見えるようにする。空の並びでは、見え方が1件も変わらない。"
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.SetCameraParameter(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",
-      "arguments": {
-        "target": [
-          0,
-          0,
-          0
-        ],
-        "pos": [
-          0,
-          0,
-          10
-        ],
-        "up": [
-          0,
-          1,
-          0
-        ]
-      },
-      "basis": "原点を正面から見る向きを渡す。上を指す向きは長さのある値でなければ向きが決まらない。"
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.SetJointVisibles(System.Boolean[])",
-      "arguments": {
-        "v": [
-          true
-        ]
-      },
-      "basis": "先頭の1件を見えるようにする。空の並びでは、見え方が1件も変わらない。"
     },
     {
       "signatureKey": "PXCPlugin.IPXViewControl.SetVAxis(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",

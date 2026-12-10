@@ -77,7 +77,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         private const string CPluginArgumentOverload =
             "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)";
 
-        private const string CPluginConnectorMember = "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()";
+        private const string CPluginConnectorMember = "PXCPlugin.IPXCPluginConnector.GetSelectedFaceIndices()";
 
         private const string CPluginConnectorArgument =
             "PXCPlugin.IPXSystemControl.Attach(PXCPlugin.IPXCPluginConnector)";
@@ -460,7 +460,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
                     "GetCPluginInfo",
                     "PXCPlugin.PXPluginInfo",
                     Arg("plugin", "PXCPlugin.IPXCPlugin")),
-                Method("PXCPlugin.IPXCPluginConnector", "GetSelectedBoneIndices", "System.Int32[]"),
+                Method("PXCPlugin.IPXCPluginConnector", "GetSelectedFaceIndices", "System.Int32[]"),
                 Method(
                     "PXCPlugin.IPXSystemControl",
                     "Attach",
