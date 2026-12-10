@@ -9196,27 +9196,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmePath.CreateFrontDirections(SlimDX.Vector3[],System.Int32,System.Boolean)",
-      "editKind": "read",
-      "basis": "渡された点の並びから進む向きを計算して返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "path",
-              "tool": "motion_create_vme_path"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmePath.GetDistanceAtPoint(System.Int32)",
       "editKind": "read",
       "basis": "その点までの道のりを返すだけで、エディタの状態を動かさない。",

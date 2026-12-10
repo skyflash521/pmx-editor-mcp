@@ -374,7 +374,6 @@
     {"tool": "model_add_torus_primitive_builder", "input": "sides"},
     {"tool": "model_get_vertex_memory", "input": "num"},
     {"tool": "model_set_vertex_memory", "input": "num"},
-    {"tool": "motion_create_front_directions_vme_path", "input": "interval"},
     {"tool": "motion_get_bone_result_vme_result", "input": "frame"},
     {"tool": "motion_get_camera_result_vme_result", "input": "frame"},
     {"tool": "motion_get_light_result_vme_result", "input": "frame"},

@@ -3516,7 +3516,7 @@
       "target": "IPEVmePath",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。Clear を除く全公開メンバー(型単位)。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応"
+      "remarks": "非対応件数: 7。Clear・CreateFrontDirections を除く全公開メンバー(型単位)。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応"
     },
     {
       "id": "CAP-485",
@@ -3525,6 +3525,22 @@
       "status": "提供",
       "owner": "変形・モーション",
       "remarks": "契約注記: 空の pos を渡すとパスの初期化になる"
+    },
+    {
+      "id": "CAP-487",
+      "category": "VMEデータ型",
+      "target": "IPEVmePath.RegisterDirectionEvent",
+      "status": "提供",
+      "owner": "変形・モーション",
+      "remarks": "契約注記: dir の要素を、frame から1フレームに1つずつ並びの順に登録する"
+    },
+    {
+      "id": "CAP-488",
+      "category": "VMEデータ型",
+      "target": "IPEVmePath.RegisterPositionEvent",
+      "status": "提供",
+      "owner": "変形・モーション",
+      "remarks": "契約注記: pos の要素を、frame から1フレームに1つずつ並びの順に登録する"
     },
     {
       "id": "CAP-432",

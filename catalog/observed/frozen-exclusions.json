@@ -741,9 +741,10 @@
       "capabilityId": "CAP-431",
       "status": "提供",
       "target": "IPEVmePath",
-      "remarks": "非対応件数: 6。Clear を除く全公開メンバー(型単位)。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応",
+      "remarks": "非対応件数: 7。Clear・CreateFrontDirections を除く全公開メンバー(型単位)。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応",
       "signatures": [
-        "PEPlugin.Vme.IPEVmePath.Clear()"
+        "PEPlugin.Vme.IPEVmePath.Clear()",
+        "PEPlugin.Vme.IPEVmePath.CreateFrontDirections(SlimDX.Vector3[],System.Int32,System.Boolean)"
       ],
       "types": []
     },
