@@ -14026,6 +14026,108 @@
         },
         {
           "kind": "tool",
+          "tool": "model_pmx",
+          "arguments": {},
+          "record": {
+            "name": "builtPmx17",
+            "path": "0",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_insert_elements",
+          "arguments": {
+            "pmxHandle": {
+              "$from": "builtPmx17"
+            },
+            "kind": "material",
+            "operation": "new",
+            "count": 1
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "ranges.0.count",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_add_box_primitive_builder",
+          "arguments": {
+            "pmxHandle": {
+              "$from": "builtPmx17"
+            },
+            "material": 0,
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "width": 2,
+            "height": 2,
+            "depth": 2,
+            "bone": null
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_vertices",
+          "arguments": {
+            "pmxHandle": {
+              "$from": "builtPmx17"
+            },
+            "all": true,
+            "fields": [
+              "position"
+            ],
+            "limit": 1
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "total",
+                "equals": 24
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_faces",
+          "arguments": {
+            "pmxHandle": {
+              "$from": "builtPmx17"
+            },
+            "parentIndices": [
+              0
+            ],
+            "all": true,
+            "limit": 1
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "total",
+                "equals": 12
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
           "tool": "model_clone_pmx",
           "arguments": {},
           "record": {

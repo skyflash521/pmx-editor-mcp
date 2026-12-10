@@ -208,7 +208,6 @@ namespace PmxEditorMcp
             foreach (string builder in builders)
             {
                 rules["PEPlugin.Pmx.IPXPrimitiveBuilder." + builder] = One("material", "材質の数", Source.Material);
-                rules["PXCPlugin.IPXCPrimitiveBuilder." + builder] = One("material", "材質の数", Source.Material);
             }
 
             foreach (string member in new[] { "GetPluginInfo", "RunPlugin" })

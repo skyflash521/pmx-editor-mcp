@@ -15,8 +15,6 @@ namespace PmxEditorMcp.Tests
 
         private const string FormType = "PEPlugin.Form.IPEFormConnector";
 
-        private const string CPrimitiveType = "PXCPlugin.IPXCPrimitiveBuilder";
-
         private const string PartsSelectType = "PEPlugin.View.IPEPartsSelectConnector";
 
         private const string PmdViewType = "PEPlugin.View.IPEPMDViewConnector";
@@ -51,7 +49,7 @@ namespace PmxEditorMcp.Tests
             receivers[ConnectorType] = connection => _connector;
             receivers[BuilderType] = connection => Builder;
             receivers[FormType] = connection => Form;
-            receivers[CPrimitiveType] = connection => new FakePrimitiveBuilder();
+            receivers[PmxPrimitives.BuilderType] = connection => Primitives;
             receivers["PXCPlugin.IPXSystemControl"] = connection => new FakeSystemControl();
             receivers["PEPlugin.IPEBuilder"] = connection => new FakeHostBuilder();
             Parts.Model = Model;
@@ -106,6 +104,8 @@ namespace PmxEditorMcp.Tests
         public FakePmx Model { get; } = new FakePmx();
 
         public FakeBuilder Builder { get; } = new FakeBuilder();
+
+        public RecordingPrimitiveBuilder Primitives { get; } = new RecordingPrimitiveBuilder();
 
         public FakePmxView View { get; } = new FakePmxView();
 

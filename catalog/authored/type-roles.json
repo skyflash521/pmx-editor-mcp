@@ -811,7 +811,8 @@
       "typeName": "PXCPlugin.IPXCPrimitiveBuilder",
       "role": "connector",
       "basis": "Cプラグイン用プリミティブ作成で、接続の起点から辿り着き、呼び出し側が実体を用意せずに呼べる。",
-      "elementNoun": "c_primitive_builder"
+      "elementNoun": "c_primitive_builder",
+      "group": "model"
     },
     {
       "typeName": "PXCPlugin.IPXConnector",

@@ -76,13 +76,13 @@
       "signatureKey": "PXCPlugin.PXCBridge.PrimitiveBuilder()",
       "assignment": "internalFlow",
       "target": "connect",
-      "basis": "コネクタ型の実体を返すので、ホストが起動時に一度得て常駐保持し、そのメンバーは型ごとのツールが受け持つ。"
+      "basis": "コネクタ型の実体を返すので、プリミティブ作成を持たないPMXへ足すときに、ホストが得て内部で使う。"
     },
     {
       "signatureKey": "PXCPlugin.PXCBridge.PrimitiveBuilderInitialize(PXCPlugin.IPXCPluginConnector)",
       "assignment": "internalFlow",
       "target": "connect",
-      "basis": "ビルダを使う前に一次資料が求める初期化で、ホストが起動時に内部実行する。"
+      "basis": "プリミティブ作成を使う前に一次資料が求める初期化で、ホストがその都度内部実行する。"
     },
     {
       "signatureKey": "PXCPlugin.PXCBridge.ReleaseEventConnector(PXCPlugin.Event.IPXEventConnector)",

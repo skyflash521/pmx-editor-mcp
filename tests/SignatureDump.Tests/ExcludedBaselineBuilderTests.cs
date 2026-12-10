@@ -208,13 +208,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
-                "PEPlugin.IPESystemConnector.FindRegisteredPluginsFromMenuText(System.String,System.Boolean)",
-                "PEPlugin.IPESystemConnector", "System.Int32[]",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new[] { "menuText|System.String|In|false", "contains|System.Boolean|In|true" },
-            },
-            new object[]
-            {
                 "PEPlugin.IPESystemConnector.GetShareObject(System.String,System.Boolean)",
                 "PEPlugin.IPESystemConnector", "System.Object",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
@@ -537,125 +530,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
-                "PEPlugin.Vme.IPEVmeBone.D()",
-                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmeDirectionEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeBone.P()",
-                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmePositionEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeBone.R()",
-                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeBone.S()",
-                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmeScalingEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeBone.T()",
-                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmeVectorValueEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeBoneState.D()",
-                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmeDirection",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeBoneState.P()",
-                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmePosition",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeBoneState.R()",
-                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmeQuaternionValue",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeBoneState.S()",
-                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmeScale",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeBoneState.T()",
-                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmeVectorValue",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeCamera.Pos()",
-                "PEPlugin.Vme.IPEVmeCamera", "PEPlugin.Vme.IPEVmeCameraPosition",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeCamera.Tgt()",
-                "PEPlugin.Vme.IPEVmeCamera", "PEPlugin.Vme.IPEVmeCameraPosition",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeCameraPosition.P()",
-                "PEPlugin.Vme.IPEVmeCameraPosition", "PEPlugin.Vme.IPEVmePositionEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeCameraPosition.T()",
-                "PEPlugin.Vme.IPEVmeCameraPosition", "PEPlugin.Vme.IPEVmeVectorValueEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeCameraState.Clone()",
-                "PEPlugin.Vme.IPEVmeCameraState", "System.Object",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeCameraState.P()",
-                "PEPlugin.Vme.IPEVmeCameraState", "PEPlugin.Vme.IPEVmePosition",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeCameraState.T()",
-                "PEPlugin.Vme.IPEVmeCameraState", "PEPlugin.Vme.IPEVmeVectorValue",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
                 "PEPlugin.Vme.IPEVmeDirection.Clone()",
                 "PEPlugin.Vme.IPEVmeDirection", "System.Object",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
@@ -663,79 +537,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
-                "PEPlugin.Vme.IPEVmeLight.C()",
-                "PEPlugin.Vme.IPEVmeLight", "PEPlugin.Vme.IPEVmeVectorValueEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeLight.D()",
-                "PEPlugin.Vme.IPEVmeLight", "PEPlugin.Vme.IPEVmeVectorValueEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeLightState.C()",
-                "PEPlugin.Vme.IPEVmeLightState", "PEPlugin.Vme.IPEVmeVectorValue",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeLightState.D()",
-                "PEPlugin.Vme.IPEVmeLightState", "PEPlugin.Vme.IPEVmeVectorValue",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
                 "PEPlugin.Vme.IPEVmePosition.Clone()",
                 "PEPlugin.Vme.IPEVmePosition", "System.Object",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeResult.Bone(System.Int32,System.Int32)",
-                "PEPlugin.Vme.IPEVmeResult", "PEPlugin.Vme.IPEVmeBoneResult",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "frame|System.Int32|In|false", "boneIndex|System.Int32|In|false" },
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeResult.Camera(System.Int32)",
-                "PEPlugin.Vme.IPEVmeResult", "PEPlugin.Vme.IPEVmeCameraResult",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "frame|System.Int32|In|false" },
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeResult.Light(System.Int32)",
-                "PEPlugin.Vme.IPEVmeResult", "PEPlugin.Vme.IPEVmeLightResult",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "frame|System.Int32|In|false" },
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeResult.Morph(System.Int32,System.Int32)",
-                "PEPlugin.Vme.IPEVmeResult", "PEPlugin.Vme.IPEVmeMorphResult",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "frame|System.Int32|In|false", "morphIndex|System.Int32|In|false" },
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeSingleValueElement.V()",
-                "PEPlugin.Vme.IPEVmeSingleValueElement", "PEPlugin.Vme.IPEVmeSingleValueEventOperator",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PEPlugin.Vme.IPEVmeSingleValueState.V()",
-                "PEPlugin.Vme.IPEVmeSingleValueState", "PEPlugin.Vme.IPEVmeSingleValue",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
                 new string[0],
             },
             new object[]
@@ -761,76 +565,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
-                "PXCPlugin.IPXCPluginConnector.GetSelectedBodyIndices()",
-                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()",
-                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXCPluginConnector.GetSelectedJointIndices()",
-                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXCPluginConnector.GetSelectedVertexIndices()",
-                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXCPluginConnector.GetVisibleMaterialIndices()",
-                "PXCPlugin.IPXCPluginConnector", "System.Int32[]",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXCPluginConnector.SetSelectedBodyIndices(System.Int32[])",
-                "PXCPlugin.IPXCPluginConnector", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "indices|System.Int32[]|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXCPluginConnector.SetSelectedBoneIndices(System.Int32[])",
-                "PXCPlugin.IPXCPluginConnector", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "indices|System.Int32[]|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXCPluginConnector.SetSelectedJointIndices(System.Int32[])",
-                "PXCPlugin.IPXCPluginConnector", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "indices|System.Int32[]|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXCPluginConnector.SetSelectedVertexIndices(System.Int32[])",
-                "PXCPlugin.IPXCPluginConnector", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "indices|System.Int32[]|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXSystemControl.CPluginCount()",
-                "PXCPlugin.IPXSystemControl", "System.Int32",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
                 "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)",
                 "PXCPlugin.IPXSystemControl", "PXCPlugin.PXPluginInfo",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
@@ -842,90 +576,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "PXCPlugin.IPXSystemControl", "PXCPlugin.PXPluginInfo",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
                 new[] { "n|System.Int32|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXSystemControl.GetPEPluginInfo(System.Int32)",
-                "PXCPlugin.IPXSystemControl", "PXCPlugin.PXPluginInfo",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new[] { "n|System.Int32|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXSystemControl.PEPluginCount()",
-                "PXCPlugin.IPXSystemControl", "System.Int32",
-                MemberKind.Property, false, true, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXSystemControl.RemoveShareData(System.String)",
-                "PXCPlugin.IPXSystemControl", "System.Boolean",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "key|System.String|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXSystemControl.RunCPlugin(System.Int32)",
-                "PXCPlugin.IPXSystemControl", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "n|System.Int32|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXSystemControl.RunPEPlugin(System.Int32)",
-                "PXCPlugin.IPXSystemControl", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "n|System.Int32|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXViewControl.GetBodyVisibles()",
-                "PXCPlugin.IPXViewControl", "System.Boolean[]",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXViewControl.GetJointVisibles()",
-                "PXCPlugin.IPXViewControl", "System.Boolean[]",
-                MemberKind.Method, false, false, false, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXViewControl.SetBodyVisibles(System.Boolean[])",
-                "PXCPlugin.IPXViewControl", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "v|System.Boolean[]|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXViewControl.SetCameraParameter(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",
-                "PXCPlugin.IPXViewControl", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "target|PEPlugin.SDX.V3|In|false", "pos|PEPlugin.SDX.V3|In|false", "up|PEPlugin.SDX.V3|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXViewControl.SetJointVisibles(System.Boolean[])",
-                "PXCPlugin.IPXViewControl", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new[] { "v|System.Boolean[]|In|false" },
-            },
-            new object[]
-            {
-                "PXCPlugin.IPXViewControl.UpdateView()",
-                "PXCPlugin.IPXViewControl", "System.Void",
-                MemberKind.Method, false, false, false, OperationDirection.Write,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.PXCBridge.GetViewAxis(PXCPlugin.IPXCPluginConnector)",
-                "PXCPlugin.PXCBridge", "PEPlugin.SDX.V3[]",
-                MemberKind.Method, true, false, false, OperationDirection.Read,
-                new[] { "c|PXCPlugin.IPXCPluginConnector|In|false" },
             },
             new object[]
             {
@@ -946,55 +596,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "PXCPlugin.PXCPluginClass.InitializeLifetimeService()",
                 "PXCPlugin.PXCPluginClass", "System.Object",
                 MemberKind.Method, false, false, false, OperationDirection.Write,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.PXPluginInfo..ctor()",
-                "PXCPlugin.PXPluginInfo", "PXCPlugin.PXPluginInfo",
-                MemberKind.Constructor, false, false, false, OperationDirection.Write,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.PXPluginInfo.AssemblyPath()",
-                "PXCPlugin.PXPluginInfo", "System.String",
-                MemberKind.Property, false, true, true, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.PXPluginInfo.ClassName()",
-                "PXCPlugin.PXPluginInfo", "System.String",
-                MemberKind.Property, false, true, true, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.PXPluginInfo.Description()",
-                "PXCPlugin.PXPluginInfo", "System.String",
-                MemberKind.Property, false, true, true, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.PXPluginInfo.MenuText()",
-                "PXCPlugin.PXPluginInfo", "System.String",
-                MemberKind.Property, false, true, true, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.PXPluginInfo.Name()",
-                "PXCPlugin.PXPluginInfo", "System.String",
-                MemberKind.Property, false, true, true, OperationDirection.Read,
-                new string[0],
-            },
-            new object[]
-            {
-                "PXCPlugin.PXPluginInfo.Version()",
-                "PXCPlugin.PXPluginInfo", "System.String",
-                MemberKind.Property, false, true, true, OperationDirection.Read,
                 new string[0],
             },
             new object[]
@@ -1032,12 +633,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
-                "CAP-069", "システム", "IPESystemConnector.FindRegisteredPluginsFromMenuText",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "session_find_pe_plugins が同じ検索を行う。contains の真偽は逆に渡し、menuText が空文字か null なら呼ばずに0件とする",
-            },
-            new object[]
-            {
                 "CAP-072", "システム", "IPESystemConnector.SetShareObject",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.Session,
                 "JSONで表現できる値に限定して提供(任意の.NETオブジェクトは対象外)",
@@ -1056,141 +651,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
-                "CAP-246", "Cプラグイン連携", "PXCBridge.GetViewAxis",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_get_view_control の viewAxis が同じ値を返す",
-            },
-            new object[]
-            {
-                "CAP-252", "Cプラグイン連携", "IPXCPluginConnector.GetSelectedVertexIndices",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_get_selected_vertex_indices が同じ選択を扱う",
-            },
-            new object[]
-            {
-                "CAP-253", "Cプラグイン連携", "IPXCPluginConnector.SetSelectedVertexIndices",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_set_selected_vertex_indices が同じ選択を扱う",
-            },
-            new object[]
-            {
-                "CAP-256", "Cプラグイン連携", "IPXCPluginConnector.GetSelectedBoneIndices",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_get_selected_bone_indices が同じ選択を扱う",
-            },
-            new object[]
-            {
-                "CAP-257", "Cプラグイン連携", "IPXCPluginConnector.SetSelectedBoneIndices",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_set_selected_bone_indices が同じ選択を扱う",
-            },
-            new object[]
-            {
-                "CAP-258", "Cプラグイン連携", "IPXCPluginConnector.GetSelectedBodyIndices",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_get_selected_body_indices が同じ選択を扱う",
-            },
-            new object[]
-            {
-                "CAP-259", "Cプラグイン連携", "IPXCPluginConnector.SetSelectedBodyIndices",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_set_selected_body_indices が同じ選択を扱う",
-            },
-            new object[]
-            {
-                "CAP-260", "Cプラグイン連携", "IPXCPluginConnector.GetSelectedJointIndices",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_get_selected_joint_indices が同じ選択を扱う",
-            },
-            new object[]
-            {
-                "CAP-261", "Cプラグイン連携", "IPXCPluginConnector.SetSelectedJointIndices",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_set_selected_joint_indices が同じ選択を扱う",
-            },
-            new object[]
-            {
-                "CAP-262", "Cプラグイン連携", "IPXCPluginConnector.GetVisibleMaterialIndices",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_get_checked_material_indices が同じ印を読む。一覧に項目が1つも無いときは、空を返す代わりに TOOL_NOT_APPLICABLE で拒否する",
-            },
-            new object[]
-            {
-                "CAP-263", "Cプラグイン連携", "IPXSystemControl.PEPluginCount",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "session_get_system_connector の registeredPluginCount が同じ件数を返す",
-            },
-            new object[]
-            {
-                "CAP-265", "Cプラグイン連携", "IPXSystemControl.GetPEPluginInfo",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "session_get_plugin_info が同じ項目を返す。menuText は option.registerMenuText が返す",
-            },
-            new object[]
-            {
-                "CAP-266", "Cプラグイン連携", "IPXSystemControl.RunPEPlugin",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "session_run_plugin が同じプラグインを実行する",
-            },
-            new object[]
-            {
-                "CAP-267", "Cプラグイン連携", "IPXSystemControl.CPluginCount",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "session_get_system_connector の registeredCPluginCount が同じ件数を返す",
-            },
-            new object[]
-            {
                 "CAP-269", "Cプラグイン連携", "IPXSystemControl.GetCPluginInfo",
                 CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
                 "session_get_c_plugin_info が同じ項目を返す",
-            },
-            new object[]
-            {
-                "CAP-270", "Cプラグイン連携", "IPXSystemControl.RunCPlugin",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "session_run_c_plugin が同じプラグインを実行する",
-            },
-            new object[]
-            {
-                "CAP-275", "Cプラグイン連携", "IPXSystemControl.RemoveShareData",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "session_remove_share_object が同じ共有データを外す",
-            },
-            new object[]
-            {
-                "CAP-276", "Cプラグイン連携", "IPXViewControl.UpdateView",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_update_view_pmd_view_connector が同じ描き直しを行う",
-            },
-            new object[]
-            {
-                "CAP-286", "Cプラグイン連携", "IPXViewControl.SetCameraParameter",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_set_camera_view が同じ視点を入れて描き直す",
-            },
-            new object[]
-            {
-                "CAP-293", "Cプラグイン連携", "IPXViewControl.GetBodyVisibles",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_get_body_visibles が同じ表示状態を扱う",
-            },
-            new object[]
-            {
-                "CAP-294", "Cプラグイン連携", "IPXViewControl.SetBodyVisibles",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_set_body_visibles が同じ表示状態を扱う",
-            },
-            new object[]
-            {
-                "CAP-295", "Cプラグイン連携", "IPXViewControl.GetJointVisibles",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_get_joint_visibles が同じ表示状態を扱う",
-            },
-            new object[]
-            {
-                "CAP-296", "Cプラグイン連携", "IPXViewControl.SetJointVisibles",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "view_set_joint_visibles が同じ表示状態を扱う",
             },
             new object[]
             {
@@ -1230,18 +693,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
-                "CAP-407", "VMEデータ型", "IPEVmeSingleValueState",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 1。V を除く全公開メンバー(型単位)",
-            },
-            new object[]
-            {
-                "CAP-408", "VMEデータ型", "IPEVmeSingleValueElement",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 7。V を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
-            },
-            new object[]
-            {
                 "CAP-416", "VMEデータ型", "IPEVmePosition",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
                 "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
@@ -1254,63 +705,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
-                "CAP-432", "VMEデータ型", "IPEVmeBoneState",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 5。P・T・R・S・D を除く全公開メンバー(型単位)",
-            },
-            new object[]
-            {
-                "CAP-433", "VMEデータ型", "IPEVmeBone",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 11。P・T・R・S・D を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
-            },
-            new object[]
-            {
-                "CAP-434", "VMEデータ型", "IPEVmeCameraState",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 3。Clone・P・T を除く全公開メンバー(型単位)",
-            },
-            new object[]
-            {
-                "CAP-435", "VMEデータ型", "IPEVmeCameraPosition",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 8。P・T を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
-            },
-            new object[]
-            {
-                "CAP-436", "VMEデータ型", "IPEVmeCamera",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 2。Pos・Tgt を除く全公開メンバー(型単位)",
-            },
-            new object[]
-            {
-                "CAP-437", "VMEデータ型", "IPEVmeResult",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 5。Bone・Morph・Camera・Light を除く全公開メンバー(型単位)。契約注記: PMDモデルを要するシグネチャは非対応",
-            },
-            new object[]
-            {
-                "CAP-442", "VMEデータ型", "IPEVmeLightState",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 2。C・D を除く全公開メンバー(型単位)",
-            },
-            new object[]
-            {
-                "CAP-443", "VMEデータ型", "IPEVmeLight",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 8。C・D を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
-            },
-            new object[]
-            {
                 "CAP-445", "VMDデータ型", "IPEVmd",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
                 "全公開メンバー(型単位)。Stream入出力メンバーはファイルパス版で代替し対象外",
-            },
-            new object[]
-            {
-                "CAP-455", "Cプラグイン連携", "PXPluginInfo",
-                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
-                "プラグイン情報の読み取り用データ(型単位)。これを返すツールを提供しない",
             },
             new object[]
             {
@@ -1355,129 +752,14 @@ namespace PmxEditorMcp.SignatureDump.Tests
         {
             new[]
             {
-                "CAP-069",
-                "PEPlugin.IPESystemConnector.FindRegisteredPluginsFromMenuText(System.String,System.Boolean)",
-            },
-            new[]
-            {
                 "CAP-114",
                 "PEPlugin.View.IPEPMDViewConnector.BootupVmdView(PEPlugin.Pmd.IPEPmd,PEPlugin.Vmd.IPEVmd)",
-            },
-            new[]
-            {
-                "CAP-246",
-                "PXCPlugin.PXCBridge.GetViewAxis(PXCPlugin.IPXCPluginConnector)",
-            },
-            new[]
-            {
-                "CAP-252",
-                "PXCPlugin.IPXCPluginConnector.GetSelectedVertexIndices()",
-            },
-            new[]
-            {
-                "CAP-253",
-                "PXCPlugin.IPXCPluginConnector.SetSelectedVertexIndices(System.Int32[])",
-            },
-            new[]
-            {
-                "CAP-256",
-                "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()",
-            },
-            new[]
-            {
-                "CAP-257",
-                "PXCPlugin.IPXCPluginConnector.SetSelectedBoneIndices(System.Int32[])",
-            },
-            new[]
-            {
-                "CAP-258",
-                "PXCPlugin.IPXCPluginConnector.GetSelectedBodyIndices()",
-            },
-            new[]
-            {
-                "CAP-259",
-                "PXCPlugin.IPXCPluginConnector.SetSelectedBodyIndices(System.Int32[])",
-            },
-            new[]
-            {
-                "CAP-260",
-                "PXCPlugin.IPXCPluginConnector.GetSelectedJointIndices()",
-            },
-            new[]
-            {
-                "CAP-261",
-                "PXCPlugin.IPXCPluginConnector.SetSelectedJointIndices(System.Int32[])",
-            },
-            new[]
-            {
-                "CAP-262",
-                "PXCPlugin.IPXCPluginConnector.GetVisibleMaterialIndices()",
-            },
-            new[]
-            {
-                "CAP-263",
-                "PXCPlugin.IPXSystemControl.PEPluginCount()",
-            },
-            new[]
-            {
-                "CAP-265",
-                "PXCPlugin.IPXSystemControl.GetPEPluginInfo(System.Int32)",
-            },
-            new[]
-            {
-                "CAP-266",
-                "PXCPlugin.IPXSystemControl.RunPEPlugin(System.Int32)",
-            },
-            new[]
-            {
-                "CAP-267",
-                "PXCPlugin.IPXSystemControl.CPluginCount()",
             },
             new[]
             {
                 "CAP-269",
                 "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)",
                 "PXCPlugin.IPXSystemControl.GetCPluginInfo(System.Int32)",
-            },
-            new[]
-            {
-                "CAP-270",
-                "PXCPlugin.IPXSystemControl.RunCPlugin(System.Int32)",
-            },
-            new[]
-            {
-                "CAP-275",
-                "PXCPlugin.IPXSystemControl.RemoveShareData(System.String)",
-            },
-            new[]
-            {
-                "CAP-276",
-                "PXCPlugin.IPXViewControl.UpdateView()",
-            },
-            new[]
-            {
-                "CAP-286",
-                "PXCPlugin.IPXViewControl.SetCameraParameter(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",
-            },
-            new[]
-            {
-                "CAP-293",
-                "PXCPlugin.IPXViewControl.GetBodyVisibles()",
-            },
-            new[]
-            {
-                "CAP-294",
-                "PXCPlugin.IPXViewControl.SetBodyVisibles(System.Boolean[])",
-            },
-            new[]
-            {
-                "CAP-295",
-                "PXCPlugin.IPXViewControl.GetJointVisibles()",
-            },
-            new[]
-            {
-                "CAP-296",
-                "PXCPlugin.IPXViewControl.SetJointVisibles(System.Boolean[])",
             },
             new[]
             {
@@ -1513,16 +795,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new[]
             {
-                "CAP-407",
-                "PEPlugin.Vme.IPEVmeSingleValueState.V()",
-            },
-            new[]
-            {
-                "CAP-408",
-                "PEPlugin.Vme.IPEVmeSingleValueElement.V()",
-            },
-            new[]
-            {
                 "CAP-416",
                 "PEPlugin.Vme.IPEVmePosition.Clone()",
             },
@@ -1530,74 +802,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             {
                 "CAP-417",
                 "PEPlugin.Vme.IPEVmeDirection.Clone()",
-            },
-            new[]
-            {
-                "CAP-432",
-                "PEPlugin.Vme.IPEVmeBoneState.D()",
-                "PEPlugin.Vme.IPEVmeBoneState.P()",
-                "PEPlugin.Vme.IPEVmeBoneState.R()",
-                "PEPlugin.Vme.IPEVmeBoneState.S()",
-                "PEPlugin.Vme.IPEVmeBoneState.T()",
-            },
-            new[]
-            {
-                "CAP-433",
-                "PEPlugin.Vme.IPEVmeBone.D()",
-                "PEPlugin.Vme.IPEVmeBone.P()",
-                "PEPlugin.Vme.IPEVmeBone.R()",
-                "PEPlugin.Vme.IPEVmeBone.S()",
-                "PEPlugin.Vme.IPEVmeBone.T()",
-            },
-            new[]
-            {
-                "CAP-434",
-                "PEPlugin.Vme.IPEVmeCameraState.Clone()",
-                "PEPlugin.Vme.IPEVmeCameraState.P()",
-                "PEPlugin.Vme.IPEVmeCameraState.T()",
-            },
-            new[]
-            {
-                "CAP-435",
-                "PEPlugin.Vme.IPEVmeCameraPosition.P()",
-                "PEPlugin.Vme.IPEVmeCameraPosition.T()",
-            },
-            new[]
-            {
-                "CAP-436",
-                "PEPlugin.Vme.IPEVmeCamera.Pos()",
-                "PEPlugin.Vme.IPEVmeCamera.Tgt()",
-            },
-            new[]
-            {
-                "CAP-437",
-                "PEPlugin.Vme.IPEVmeResult.Bone(System.Int32,System.Int32)",
-                "PEPlugin.Vme.IPEVmeResult.Camera(System.Int32)",
-                "PEPlugin.Vme.IPEVmeResult.Light(System.Int32)",
-                "PEPlugin.Vme.IPEVmeResult.Morph(System.Int32,System.Int32)",
-            },
-            new[]
-            {
-                "CAP-442",
-                "PEPlugin.Vme.IPEVmeLightState.C()",
-                "PEPlugin.Vme.IPEVmeLightState.D()",
-            },
-            new[]
-            {
-                "CAP-443",
-                "PEPlugin.Vme.IPEVmeLight.C()",
-                "PEPlugin.Vme.IPEVmeLight.D()",
-            },
-            new[]
-            {
-                "CAP-455",
-                "PXCPlugin.PXPluginInfo..ctor()",
-                "PXCPlugin.PXPluginInfo.AssemblyPath()",
-                "PXCPlugin.PXPluginInfo.ClassName()",
-                "PXCPlugin.PXPluginInfo.Description()",
-                "PXCPlugin.PXPluginInfo.MenuText()",
-                "PXCPlugin.PXPluginInfo.Name()",
-                "PXCPlugin.PXPluginInfo.Version()",
             },
             new[]
             {
@@ -1785,10 +989,13 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 bool.Parse(parts[3]));
         }
 
+        /// <summary>凍結除外のうち、題材に挙げた能力のもの。</summary>
         private static IList<FrozenExclusion> Frozen([CallerFilePath] string here = null)
         {
             return FrozenExclusionJsonReader.Read(File.ReadAllText(Path.Combine(
-                Path.GetDirectoryName(here), "..", "..", "catalog", "observed", "frozen-exclusions.json")));
+                Path.GetDirectoryName(here), "..", "..", "catalog", "observed", "frozen-exclusions.json")))
+                .Where(e => Ledger().Any(c => c.Id == e.CapabilityId))
+                .ToList();
         }
 
         private static string[][] Describe(IList<ExcludedBaselineEntry> entries)

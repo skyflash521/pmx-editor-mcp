@@ -204,6 +204,8 @@ namespace PmxEditorMcp
                     connection => connection.RunArgs.Host.Connector.View.TransformViewSetting;
                 receivers[ToolDispatch.ReceiverKey(ToolDispatch.ViewSettingType, ToolDispatch.Views[2])] =
                     connection => connection.RunArgs.Host.Connector.View.PMDViewHelper.SubViewSetting;
+                receivers[PmxPrimitives.BuilderType] =
+                    connection => PmxPrimitives.Builder(connection.Use());
                 ScreenRefresh refresh = new ScreenRefresh(
                     () => Receiver(receivers, ViewType),
                     () => Receiver(receivers, FormType),

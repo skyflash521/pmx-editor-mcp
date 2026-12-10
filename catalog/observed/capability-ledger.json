@@ -2378,49 +2378,49 @@
       "id": "CAP-297",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddPlane",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_plane_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-298",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddBox",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_box_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-299",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddSphere",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_sphere_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-300",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddCylinder",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_cylinder_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-301",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddTorus",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_torus_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-302",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddText",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_text_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-303",

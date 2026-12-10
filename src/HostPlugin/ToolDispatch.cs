@@ -5317,12 +5317,22 @@ namespace PmxEditorMcp
                 return false;
             }
 
+            child = child ?? PmxPrimitives.Missing(hop.RowKey, owner, PrimitiveBuilder);
             if (child != null)
             {
                 next.Add(child);
             }
 
             return true;
+        }
+
+        private object PrimitiveBuilder()
+        {
+            SdkReceiver found;
+
+            return _receivers.TryGetValue(PmxPrimitives.BuilderType, out found)
+                ? found(_connection)
+                : null;
         }
 
         /// <summary>

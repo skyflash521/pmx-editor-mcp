@@ -252,6 +252,66 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-297",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddPlane",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddPlane(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Int32,System.Int32,System.Int32,System.Boolean,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-298",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddBox",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddBox(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Single,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-299",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddSphere",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddSphere(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Int32,System.Int32,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-300",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddCylinder",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddCylinder(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Single,System.Int32,System.Int32,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-301",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddTorus",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddTorus(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Int32,System.Int32,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-302",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddText",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddText(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Drawing.Font,System.String,System.Single,System.Single,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-304",
       "status": "非対応",
       "target": "IPXUIModel.SetAutoRelease",
