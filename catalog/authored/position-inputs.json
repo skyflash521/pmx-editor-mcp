@@ -235,8 +235,6 @@
     {"tool": "motion_create_group_morph_vme", "input": "args.index[]", "of": "vme.morph", "with": {"handles": ["@vme"]}},
     {"tool": "motion_get_bone_result_vme_result", "input": "args.boneIndex", "of": "vmeResult.bone", "with": {"handles": ["@vmeResult"], "args": {"frame": 0}}},
     {"tool": "motion_get_morph_result_vme_result", "input": "args.morphIndex", "of": "vmeResult.morph", "with": {"handles": ["@vmeResult"], "args": {"frame": 0}}},
-    {"tool": "motion_get_bone_vme_group_bone", "input": "args.boneIndex", "of": "vmeGroup.element", "with": {"handles": ["@groupBone"]}},
-    {"tool": "motion_get_morph_vme_group_morph", "input": "args.boneIndex", "of": "vmeGroup.element", "with": {"handles": ["@groupMorph"]}},
     {"tool": "motion_get_element_vme_group", "input": "args.index", "of": "vmeGroup.element", "with": {"handles": ["@group"]}},
     {"tool": "motion_create_vmd_bone_pose_state", "input": "boneIndex", "of": "vmd.boneName", "with": {"vmd": "@vmd"}},
     {"tool": "motion_create_vmd_bone_pose_state", "input": "boneIndices[]", "of": "vmd.boneName", "with": {"vmd": "@vmd"}},

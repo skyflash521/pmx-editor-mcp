@@ -226,10 +226,6 @@ namespace PmxEditorMcp
                 Row("index", "VMDのボーン名の数", "PEPlugin.Vmd.IPEVmd.GetBoneNames()");
             rules["PEPlugin.Vmd.IPEVmd.GetMorphName"] =
                 Row("index", "VMDのモーフ名の数", "PEPlugin.Vmd.IPEVmd.GetMorphNames()");
-            rules["PEPlugin.Vme.IPEVmeGroupBone.GetBone"] =
-                Row("boneIndex", "グループの要素の数", "PEPlugin.Vme.IPEVmeGroup.GroupCount()");
-            rules["PEPlugin.Vme.IPEVmeGroupMorph.GetMorph"] =
-                Row("boneIndex", "グループの要素の数", "PEPlugin.Vme.IPEVmeGroup.GroupCount()");
             rules["PEPlugin.Vme.IPEVmeGroup.GetElement"] =
                 Row("index", "グループの要素の数", "PEPlugin.Vme.IPEVmeGroup.GroupCount()");
             rules["PEPlugin.Vme.IPEVme.CreateGroupBone"] =

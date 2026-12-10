@@ -12309,7 +12309,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_add_bone_vme_group_bone",
+          "tool": "motion_add_bones_vme_group_bone",
           "arguments": {
             "handles": [
               {
@@ -12317,9 +12317,11 @@
               }
             ],
             "args": {
-              "el": {
-                "$from": "vmeBoneGone17"
-              }
+              "elArr": [
+                {
+                  "$from": "vmeBoneGone17"
+                }
+              ]
             }
           },
           "expect": {
@@ -12395,6 +12397,28 @@
         },
         {
           "kind": "tool",
+          "tool": "motion_get_element_vme_group",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "boneGroup17"
+              }
+            ],
+            "args": {
+              "index": 1
+            }
+          },
+          "record": {
+            "name": "groupedBone17",
+            "path": "0",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
           "tool": "motion_remove_bone_vme_group_bone",
           "arguments": {
             "handles": [
@@ -12404,7 +12428,7 @@
             ],
             "args": {
               "el": {
-                "$from": "vmeBoneGone17"
+                "$from": "groupedBone17"
               }
             }
           },
@@ -12738,6 +12762,86 @@
           },
           "expect": {
             "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_group_morph_vme",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "vme17"
+              }
+            ]
+          },
+          "record": {
+            "name": "morphGroup17",
+            "path": "0",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_get_group_elements_vme_group",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "morphGroup17"
+              }
+            ]
+          },
+          "record": {
+            "name": "groupedMorph17",
+            "path": "0.0",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_remove_morph_vme_group_morph",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "morphGroup17"
+              }
+            ],
+            "args": {
+              "el": {
+                "$from": "groupedMorph17"
+              }
+            }
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_list_vme_groups",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "morphGroup17"
+              }
+            ],
+            "fields": [
+              "groupCount"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "items.0.groupCount",
+                "equals": 0
+              }
+            ]
           }
         },
         {

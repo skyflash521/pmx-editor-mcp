@@ -28012,67 +28012,6 @@
       }
     },
     {
-      "tool": "motion_add_bone_vme_group_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "el",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "el",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "motion_add_bones_vme_group_bone",
       "branches": [
         {
@@ -28108,67 +28047,6 @@
                     "name": "elArr",
                     "required": true,
                     "element": {}
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_add_element_vme_group",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "el",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "el",
-                    "required": true
                   }
                 ]
               }
@@ -28291,67 +28169,6 @@
       "output": {
         "origin": "hostOutput",
         "element": {}
-      }
-    },
-    {
-      "tool": "motion_add_morph_vme_group_morph",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "el",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "el",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
       }
     },
     {
@@ -31332,40 +31149,6 @@
       }
     },
     {
-      "tool": "motion_get_bone_vme_group_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "boneIndex",
-                  "required": true
-                }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_get_camera_pos_vme_camera",
       "branches": [
         {
@@ -31568,59 +31351,7 @@
       }
     },
     {
-      "tool": "motion_get_group_bones_vme_group_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "element": {}
-        }
-      }
-    },
-    {
       "tool": "motion_get_group_elements_vme_group",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "element": {}
-        }
-      }
-    },
-    {
-      "tool": "motion_get_group_morphs_vme_group_morph",
       "branches": [
         {
           "branch": "held",
@@ -31976,40 +31707,6 @@
                 },
                 {
                   "name": "morphIndex",
-                  "required": true
-                }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_get_morph_vme_group_morph",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "boneIndex",
                   "required": true
                 }
               ],

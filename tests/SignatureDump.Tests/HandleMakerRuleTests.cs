@@ -45,8 +45,8 @@ namespace PmxEditorMcp.SignatureDump.Tests
         public void ARowThatReturnsAnExistingElementIsNotASource()
         {
             Assert.Empty(Sources(new HandleSource(
-                "motion_get_bone_vme_group_bone", "G.GetBone(System.Int32)", VmeBone,
-                "PEPlugin.Vme.IPEVmeGroupBone", true)));
+                "motion_get_element_vme_group", "G.GetElement(System.Int32)", VmeBone,
+                "PEPlugin.Vme.IPEVmeGroup", true)));
         }
 
         [Fact]
@@ -241,7 +241,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         {
             return HandleMakerRule.Sources(
                 issuing,
-                new HashSet<string>(StringComparer.Ordinal) { "G.GetBone(System.Int32)" },
+                new HashSet<string>(StringComparer.Ordinal) { "G.GetElement(System.Int32)" },
                 new Dictionary<string, ICollection<string>>(StringComparer.Ordinal)
                 {
                     { VmeBone, new[] { VmeObject } },

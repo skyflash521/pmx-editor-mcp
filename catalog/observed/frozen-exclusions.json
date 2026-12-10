@@ -474,6 +474,40 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-409",
+      "status": "提供",
+      "target": "IPEVmeGroup",
+      "remarks": "非対応件数: 9。AddElement は非対応。契約注記: デリゲートを要するシグネチャは非対応。ボーングループとモーフグループのハンドルも受け付ける",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeGroup.AddElement(PEPlugin.Vme.IPEVmeEventElement)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-410",
+      "status": "提供",
+      "target": "IPEVmeGroupBone",
+      "remarks": "非対応件数: 12。AddBone・GetBone・GetGroupBones は非対応。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeGroupBone.AddBone(PEPlugin.Vme.IPEVmeBone)",
+        "PEPlugin.Vme.IPEVmeGroupBone.GetBone(System.Int32)",
+        "PEPlugin.Vme.IPEVmeGroupBone.GetGroupBones()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-411",
+      "status": "提供",
+      "target": "IPEVmeGroupMorph",
+      "remarks": "非対応件数: 12。AddMorph・GetMorph・GetGroupMorphs は非対応。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeGroupMorph.AddMorph(PEPlugin.Vme.IPEVmeSingleValueElement)",
+        "PEPlugin.Vme.IPEVmeGroupMorph.GetGroupMorphs()",
+        "PEPlugin.Vme.IPEVmeGroupMorph.GetMorph(System.Int32)"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-416",
       "status": "提供",
       "target": "IPEVmePosition",
