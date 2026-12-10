@@ -413,9 +413,14 @@ namespace PmxEditorMcp.SignatureDump
             ToolSetups = new ReadOnlyDictionary<string, IList<SetupOperation>>(
                 toolSetups ?? new Dictionary<string, IList<SetupOperation>>(
                     StringComparer.Ordinal));
+            SignatureKeys = new HashSet<string>(
+                rows.Select(r => r.SignatureKey), StringComparer.Ordinal);
         }
 
         public IList<ToolMapRow> Rows { get; }
+
+        /// <summary>行キーの集合。</summary>
+        public ISet<string> SignatureKeys { get; }
 
         /// <summary>
         /// ツールの名前から、そのツールを呼ぶ前の段取りへ。行から名前を引けないツールの段取りを

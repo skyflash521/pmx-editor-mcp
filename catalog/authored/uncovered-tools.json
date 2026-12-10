@@ -65,10 +65,6 @@
       "reason": "noEffectCheck"
     },
     {
-      "tool": "motion_d_vme_bone_state",
-      "reason": "noEffectCheck"
-    },
-    {
       "tool": "motion_direction_vme_bone_state",
       "reason": "noEffectCheck"
     },
@@ -113,15 +109,7 @@
       "reason": "noCase"
     },
     {
-      "tool": "motion_p_vme_bone_state",
-      "reason": "noEffectCheck"
-    },
-    {
       "tool": "motion_position_vme_bone_state",
-      "reason": "noEffectCheck"
-    },
-    {
-      "tool": "motion_r_vme_bone_state",
       "reason": "noEffectCheck"
     },
     {
@@ -137,20 +125,12 @@
       "reason": "noEffectCheck"
     },
     {
-      "tool": "motion_s_vme_bone_state",
-      "reason": "noEffectCheck"
-    },
-    {
       "tool": "motion_scale_vme_bone_state",
       "reason": "noEffectCheck"
     },
     {
       "tool": "motion_set_ik_vmd_visible_ik_key",
       "reason": "noCase"
-    },
-    {
-      "tool": "motion_t_vme_bone_state",
-      "reason": "noEffectCheck"
     },
     {
       "tool": "motion_to_bone_state_vme_bone",

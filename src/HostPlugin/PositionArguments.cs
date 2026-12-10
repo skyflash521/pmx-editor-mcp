@@ -245,12 +245,8 @@ namespace PmxEditorMcp
                 Row("index", "VMEのボーンの数", "PEPlugin.Vme.IPEVmeObject.Bone()");
             rules["PEPlugin.Vme.IPEVme.CreateGroupMorph"] =
                 Row("index", "VMEのモーフの数", "PEPlugin.Vme.IPEVmeObject.Morph()");
-            rules["PEPlugin.Vme.IPEVmeResult.Bone"] =
-                Row("boneIndex", "結果のボーンの数", "PEPlugin.Vme.IPEVmeResult.BoneCount()");
             rules["PEPlugin.Vme.IPEVmeResult.GetBoneResult"] =
                 Row("boneIndex", "結果のボーンの数", "PEPlugin.Vme.IPEVmeResult.BoneCount()");
-            rules["PEPlugin.Vme.IPEVmeResult.Morph"] =
-                Row("morphIndex", "結果のモーフの数", "PEPlugin.Vme.IPEVmeResult.MorphCount()");
             rules["PEPlugin.Vme.IPEVmeResult.GetMorphResult"] =
                 Row("morphIndex", "結果のモーフの数", "PEPlugin.Vme.IPEVmeResult.MorphCount()");
             string ui = "PXCPlugin.UIModel.IPXUIModel.";

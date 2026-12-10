@@ -8326,7 +8326,7 @@
         },
         {
           "tag": "callTool",
-          "tool": "motion_pos_vme_camera",
+          "tool": "motion_position_vme_camera",
           "args": {
             "handles": [
               "setupOut:camera"
@@ -8336,7 +8336,7 @@
         },
         {
           "tag": "callTool",
-          "tool": "motion_p_vme_camera_position",
+          "tool": "motion_position_vme_camera_position",
           "args": {
             "handles": [
               "setupOut:cameraPos"
@@ -8375,7 +8375,7 @@
         },
         {
           "tag": "callTool",
-          "tool": "motion_c_vme_light",
+          "tool": "motion_color_vme_light",
           "args": {
             "handles": [
               "setupOut:light"
@@ -8478,19 +8478,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.D()",
-      "editKind": "read",
-      "basis": "方向のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBone.Direction()",
       "editKind": "read",
       "basis": "方向のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
@@ -8521,35 +8508,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.P()",
-      "editKind": "read",
-      "basis": "位置のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBone.Position()",
       "editKind": "read",
       "basis": "位置のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.R()",
-      "editKind": "read",
-      "basis": "回転量のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
       "postcondition": [
         {
           "effectType": "handleCreated",
@@ -8573,35 +8534,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.S()",
-      "editKind": "read",
-      "basis": "大きさのイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBone.Scale()",
       "editKind": "read",
       "basis": "大きさのイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.T()",
-      "editKind": "read",
-      "basis": "移動量のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
       "postcondition": [
         {
           "effectType": "handleCreated",
@@ -8733,23 +8668,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.D()",
-      "editKind": "read",
-      "basis": "いまの向きを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_directions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.Direction()",
       "editKind": "read",
       "basis": "いまの向きを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -8760,23 +8678,6 @@
           "kind": "handle",
           "comparison": "exists",
           "observerTool": "motion_list_vme_directions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.P()",
-      "editKind": "read",
-      "basis": "いまの位置を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_positions",
           "observerArgs": {
             "handles": "result:"
           }
@@ -8801,23 +8702,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.R()",
-      "editKind": "read",
-      "basis": "いまの回転量を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_quaternion_values",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.Rotation()",
       "editKind": "read",
       "basis": "いまの回転量を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -8835,23 +8719,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.S()",
-      "editKind": "read",
-      "basis": "いまの大きさを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_scales",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.Scale()",
       "editKind": "read",
       "basis": "いまの大きさを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -8862,23 +8729,6 @@
           "kind": "handle",
           "comparison": "exists",
           "observerTool": "motion_list_vme_scales",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.T()",
-      "editKind": "read",
-      "basis": "いまの移動量を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_vector_values",
           "observerArgs": {
             "handles": "result:"
           }
@@ -9096,23 +8946,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCamera.Pos()",
-      "editKind": "read",
-      "basis": "カメラの位置を返すだけで、エディタの状態を動かさない。カメラは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_camera_positions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeCamera.Position()",
       "editKind": "read",
       "basis": "カメラの位置を返すだけで、エディタの状態を動かさない。カメラは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -9131,23 +8964,6 @@
     },
     {
       "signatureKey": "PEPlugin.Vme.IPEVmeCamera.Target()",
-      "editKind": "read",
-      "basis": "カメラの注視点を返すだけで、エディタの状態を動かさない。カメラは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_camera_positions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCamera.Tgt()",
       "editKind": "read",
       "basis": "カメラの注視点を返すだけで、エディタの状態を動かさない。カメラは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
       "postcondition": [
@@ -9207,35 +9023,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.P()",
-      "editKind": "read",
-      "basis": "長寿命の持ち物であるカメラ位置の中のものを指すハンドルとして位置のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.Position()",
       "editKind": "read",
       "basis": "長寿命の持ち物であるカメラ位置の中のものを指すハンドルとして位置のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.T()",
-      "editKind": "read",
-      "basis": "長寿命の持ち物であるカメラ位置の中のものを指すハンドルとして移動量のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
       "postcondition": [
         {
           "effectType": "handleCreated",
@@ -9360,23 +9150,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraState.P()",
-      "editKind": "read",
-      "basis": "いまの位置を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_positions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeCameraState.Position()",
       "editKind": "read",
       "basis": "いまの位置を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -9387,23 +9160,6 @@
           "kind": "handle",
           "comparison": "exists",
           "observerTool": "motion_list_vme_positions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraState.T()",
-      "editKind": "read",
-      "basis": "いまの移動量を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_vector_values",
           "observerArgs": {
             "handles": "result:"
           }
@@ -9520,7 +9276,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_d_vme_bone_state"
+              "tool": "motion_direction_vme_bone_state"
             }
           ]
         }
@@ -9904,35 +9660,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLight.C()",
-      "editKind": "read",
-      "basis": "長寿命の持ち物である照明の中のものを指すハンドルとして色のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeLight.Color()",
       "editKind": "read",
       "basis": "長寿命の持ち物である照明の中のものを指すハンドルとして色のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLight.D()",
-      "editKind": "read",
-      "basis": "長寿命の持ち物である照明の中のものを指すハンドルとして方向のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
       "postcondition": [
         {
           "effectType": "handleCreated",
@@ -10058,23 +9788,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLightState.C()",
-      "editKind": "read",
-      "basis": "いまの色を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_vector_values",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeLightState.Clone()",
       "editKind": "read",
       "basis": "照明の状態変数の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
@@ -10091,23 +9804,6 @@
       "signatureKey": "PEPlugin.Vme.IPEVmeLightState.Color()",
       "editKind": "read",
       "basis": "いまの色を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_vector_values",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLightState.D()",
-      "editKind": "read",
-      "basis": "いまの向きを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
       "postcondition": [
         {
           "effectType": "handleCreated",
@@ -10627,7 +10323,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_p_vme_bone_state"
+              "tool": "motion_position_vme_bone_state"
             }
           ]
         }
@@ -10669,7 +10365,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_p_vme_bone_state"
+              "tool": "motion_position_vme_bone_state"
             }
           ]
         }
@@ -10929,7 +10625,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_r_vme_bone_state"
+              "tool": "motion_rotation_vme_bone_state"
             }
           ]
         }
@@ -10971,7 +10667,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_r_vme_bone_state"
+              "tool": "motion_rotation_vme_bone_state"
             }
           ]
         }
@@ -11013,7 +10709,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_r_vme_bone_state"
+              "tool": "motion_rotation_vme_bone_state"
             }
           ]
         }
@@ -11072,45 +10768,11 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Bone(System.Int32,System.Int32)",
-      "editKind": "read",
-      "basis": "そのコマのボーンの結果を返すだけで、エディタの状態を動かさない。走らせた結果は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_bone_results",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeResult.BoneCount()",
       "editKind": "read",
       "basis": "結果が持つボーンの本数を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "motion_list_vme_results"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Camera(System.Int32)",
-      "editKind": "read",
-      "basis": "そのコマのカメラの結果を返すだけで、エディタの状態を動かさない。走らせた結果は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_camera_results",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
       ]
     },
     {
@@ -11266,40 +10928,6 @@
     },
     {
       "signatureKey": "PEPlugin.Vme.IPEVmeResult.GetMorphResult(System.Int32,System.Int32)",
-      "editKind": "read",
-      "basis": "そのコマのモーフの結果を返すだけで、エディタの状態を動かさない。走らせた結果は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_morph_results",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Light(System.Int32)",
-      "editKind": "read",
-      "basis": "そのコマの照明の結果を返すだけで、エディタの状態を動かさない。走らせた結果は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_light_results",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Morph(System.Int32,System.Int32)",
       "editKind": "read",
       "basis": "そのコマのモーフの結果を返すだけで、エディタの状態を動かさない。走らせた結果は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
       "postcondition": [
@@ -11475,7 +11103,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_s_vme_bone_state"
+              "tool": "motion_scale_vme_bone_state"
             }
           ]
         }
@@ -11580,19 +11208,6 @@
           "observerArgs": {
             "handles": "result:"
           }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueElement.V()",
-      "editKind": "read",
-      "basis": "単値を動かす演算を返すだけで、エディタの状態を動かさない。要素は長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
         }
       ]
     },
@@ -11818,7 +11433,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_v_vme_single_value_state"
+              "tool": "motion_value_vme_single_value_state"
             }
           ]
         }
@@ -11860,7 +11475,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_v_vme_single_value_state"
+              "tool": "motion_value_vme_single_value_state"
             }
           ]
         }
@@ -11902,7 +11517,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_v_vme_single_value_state"
+              "tool": "motion_value_vme_single_value_state"
             }
           ]
         }
@@ -11970,23 +11585,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueState.V()",
-      "editKind": "read",
-      "basis": "いまの単値を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_single_values",
-          "observerArgs": {
-            "handles": "result:"
-          }
         }
       ]
     },
@@ -12300,7 +11898,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_t_vme_bone_state"
+              "tool": "motion_translation_vme_bone_state"
             }
           ]
         }
@@ -12342,7 +11940,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_t_vme_bone_state"
+              "tool": "motion_translation_vme_bone_state"
             }
           ]
         }
@@ -12384,7 +11982,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_t_vme_bone_state"
+              "tool": "motion_translation_vme_bone_state"
             }
           ]
         }

@@ -3324,7 +3324,7 @@
       "target": "IPEVmeSingleValueState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 1。V を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-408",
@@ -3332,7 +3332,7 @@
       "target": "IPEVmeSingleValueElement",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 7。V を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-409",
@@ -3524,7 +3524,7 @@
       "target": "IPEVmeBoneState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 5。P・T・R・S・D を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-433",
@@ -3532,7 +3532,7 @@
       "target": "IPEVmeBone",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 11。P・T・R・S・D を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-434",
@@ -3540,7 +3540,7 @@
       "target": "IPEVmeCameraState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 3。Clone・P・T を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-435",
@@ -3548,7 +3548,7 @@
       "target": "IPEVmeCameraPosition",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 8。P・T を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-436",
@@ -3556,7 +3556,7 @@
       "target": "IPEVmeCamera",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。Pos・Tgt を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-437",
@@ -3564,7 +3564,7 @@
       "target": "IPEVmeResult",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 1。契約注記: PMDモデルを要するシグネチャは非対応"
+      "remarks": "非対応件数: 5。Bone・Morph・Camera・Light を除く全公開メンバー(型単位)。契約注記: PMDモデルを要するシグネチャは非対応"
     },
     {
       "id": "CAP-438",
@@ -3604,7 +3604,7 @@
       "target": "IPEVmeLightState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。C・D を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-443",
@@ -3612,7 +3612,7 @@
       "target": "IPEVmeLight",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 8。C・D を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-444",

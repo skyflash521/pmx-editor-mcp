@@ -130,7 +130,8 @@ namespace PmxEditorMcp.SignatureDump
                 inventory, byType.ToDictionary(t => t.Key, t => t.Value.Role, StringComparer.Ordinal));
             ISet<string> leaves = new HashSet<string>(
                 concrete.Values.SelectMany(v => v), StringComparer.Ordinal);
-            IDictionary<string, AccessPath> paths = ElementPathEvidence.Resolve(inventory, roles);
+            IDictionary<string, AccessPath> paths =
+                ElementPathEvidence.Resolve(inventory, roles, map.SignatureKeys);
             IDictionary<string, IList<Member>> declared = Declared(
                 map, signatures, new HashSet<string>(updateTools.Keys, StringComparer.Ordinal), positioned);
             Dictionary<string, TypeRoleRecord> elements = new Dictionary<string, TypeRoleRecord>(

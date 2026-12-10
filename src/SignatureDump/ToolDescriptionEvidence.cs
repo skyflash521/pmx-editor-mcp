@@ -82,7 +82,7 @@ namespace PmxEditorMcp.SignatureDump
                 .ToDictionary(t => TypeDefinitionName.OfElement(t.TypeName), StringComparer.Ordinal);
             IDictionary<string, string> japanese = JapaneseNames(names, signatures, propertyNotes);
             ISet<string> listedTypes = new HashSet<string>(
-                ElementPathEvidence.Resolve(inventory, roles)
+                ElementPathEvidence.Resolve(inventory, roles, map.SignatureKeys)
                     .Where(p => p.Value.Kind == AccessPathKind.Element && p.Value.Listed)
                     .Select(p => p.Key),
                 StringComparer.Ordinal);

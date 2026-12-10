@@ -228,7 +228,8 @@ namespace PmxEditorMcp.SignatureDump
             }
 
             TypeRoleTable owned = OwnedRoles(inventory);
-            IDictionary<string, AccessPath> paths = ElementPathEvidence.Resolve(inventory, owned);
+            IDictionary<string, AccessPath> paths =
+                ElementPathEvidence.Resolve(inventory, owned, Map.SignatureKeys);
             IDictionary<string, string> adders = ElementAdders(inventory);
             IDictionary<string, TypeRoleRecord> byType = owned.Types
                 .GroupBy(t => t.TypeName, StringComparer.Ordinal)

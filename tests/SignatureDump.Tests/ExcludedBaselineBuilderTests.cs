@@ -530,9 +530,121 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PEPlugin.Vme.IPEVmeBone.D()",
+                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmeDirectionEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeBone.P()",
+                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmePositionEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeBone.R()",
+                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeBone.S()",
+                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmeScalingEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeBone.T()",
+                "PEPlugin.Vme.IPEVmeBone", "PEPlugin.Vme.IPEVmeVectorValueEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeBoneState.D()",
+                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmeDirection",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeBoneState.P()",
+                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmePosition",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeBoneState.R()",
+                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmeQuaternionValue",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeBoneState.S()",
+                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmeScale",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeBoneState.T()",
+                "PEPlugin.Vme.IPEVmeBoneState", "PEPlugin.Vme.IPEVmeVectorValue",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeCamera.Pos()",
+                "PEPlugin.Vme.IPEVmeCamera", "PEPlugin.Vme.IPEVmeCameraPosition",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeCamera.Tgt()",
+                "PEPlugin.Vme.IPEVmeCamera", "PEPlugin.Vme.IPEVmeCameraPosition",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeCameraPosition.P()",
+                "PEPlugin.Vme.IPEVmeCameraPosition", "PEPlugin.Vme.IPEVmePositionEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeCameraPosition.T()",
+                "PEPlugin.Vme.IPEVmeCameraPosition", "PEPlugin.Vme.IPEVmeVectorValueEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
                 "PEPlugin.Vme.IPEVmeCameraState.Clone()",
                 "PEPlugin.Vme.IPEVmeCameraState", "System.Object",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeCameraState.P()",
+                "PEPlugin.Vme.IPEVmeCameraState", "PEPlugin.Vme.IPEVmePosition",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeCameraState.T()",
+                "PEPlugin.Vme.IPEVmeCameraState", "PEPlugin.Vme.IPEVmeVectorValue",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
                 new string[0],
             },
             new object[]
@@ -544,9 +656,79 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PEPlugin.Vme.IPEVmeLight.C()",
+                "PEPlugin.Vme.IPEVmeLight", "PEPlugin.Vme.IPEVmeVectorValueEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeLight.D()",
+                "PEPlugin.Vme.IPEVmeLight", "PEPlugin.Vme.IPEVmeVectorValueEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeLightState.C()",
+                "PEPlugin.Vme.IPEVmeLightState", "PEPlugin.Vme.IPEVmeVectorValue",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeLightState.D()",
+                "PEPlugin.Vme.IPEVmeLightState", "PEPlugin.Vme.IPEVmeVectorValue",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
                 "PEPlugin.Vme.IPEVmePosition.Clone()",
                 "PEPlugin.Vme.IPEVmePosition", "System.Object",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeResult.Bone(System.Int32,System.Int32)",
+                "PEPlugin.Vme.IPEVmeResult", "PEPlugin.Vme.IPEVmeBoneResult",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "frame|System.Int32|In|false", "boneIndex|System.Int32|In|false" },
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeResult.Camera(System.Int32)",
+                "PEPlugin.Vme.IPEVmeResult", "PEPlugin.Vme.IPEVmeCameraResult",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "frame|System.Int32|In|false" },
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeResult.Light(System.Int32)",
+                "PEPlugin.Vme.IPEVmeResult", "PEPlugin.Vme.IPEVmeLightResult",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "frame|System.Int32|In|false" },
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeResult.Morph(System.Int32,System.Int32)",
+                "PEPlugin.Vme.IPEVmeResult", "PEPlugin.Vme.IPEVmeMorphResult",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "frame|System.Int32|In|false", "morphIndex|System.Int32|In|false" },
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeSingleValueElement.V()",
+                "PEPlugin.Vme.IPEVmeSingleValueElement", "PEPlugin.Vme.IPEVmeSingleValueEventOperator",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmeSingleValueState.V()",
+                "PEPlugin.Vme.IPEVmeSingleValueState", "PEPlugin.Vme.IPEVmeSingleValue",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
                 new string[0],
             },
             new object[]
@@ -700,6 +882,18 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "CAP-407", "VMEデータ型", "IPEVmeSingleValueState",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 1。V を除く全公開メンバー(型単位)",
+            },
+            new object[]
+            {
+                "CAP-408", "VMEデータ型", "IPEVmeSingleValueElement",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 7。V を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+            },
+            new object[]
+            {
                 "CAP-416", "VMEデータ型", "IPEVmePosition",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
                 "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
@@ -712,9 +906,51 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "CAP-432", "VMEデータ型", "IPEVmeBoneState",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 5。P・T・R・S・D を除く全公開メンバー(型単位)",
+            },
+            new object[]
+            {
+                "CAP-433", "VMEデータ型", "IPEVmeBone",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 11。P・T・R・S・D を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+            },
+            new object[]
+            {
                 "CAP-434", "VMEデータ型", "IPEVmeCameraState",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+                "非対応件数: 3。Clone・P・T を除く全公開メンバー(型単位)",
+            },
+            new object[]
+            {
+                "CAP-435", "VMEデータ型", "IPEVmeCameraPosition",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 8。P・T を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+            },
+            new object[]
+            {
+                "CAP-436", "VMEデータ型", "IPEVmeCamera",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 2。Pos・Tgt を除く全公開メンバー(型単位)",
+            },
+            new object[]
+            {
+                "CAP-437", "VMEデータ型", "IPEVmeResult",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 5。Bone・Morph・Camera・Light を除く全公開メンバー(型単位)。契約注記: PMDモデルを要するシグネチャは非対応",
+            },
+            new object[]
+            {
+                "CAP-442", "VMEデータ型", "IPEVmeLightState",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 2。C・D を除く全公開メンバー(型単位)",
+            },
+            new object[]
+            {
+                "CAP-443", "VMEデータ型", "IPEVmeLight",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 8。C・D を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
             },
             new object[]
             {
@@ -807,6 +1043,16 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new[]
             {
+                "CAP-407",
+                "PEPlugin.Vme.IPEVmeSingleValueState.V()",
+            },
+            new[]
+            {
+                "CAP-408",
+                "PEPlugin.Vme.IPEVmeSingleValueElement.V()",
+            },
+            new[]
+            {
                 "CAP-416",
                 "PEPlugin.Vme.IPEVmePosition.Clone()",
             },
@@ -817,8 +1063,60 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new[]
             {
+                "CAP-432",
+                "PEPlugin.Vme.IPEVmeBoneState.D()",
+                "PEPlugin.Vme.IPEVmeBoneState.P()",
+                "PEPlugin.Vme.IPEVmeBoneState.R()",
+                "PEPlugin.Vme.IPEVmeBoneState.S()",
+                "PEPlugin.Vme.IPEVmeBoneState.T()",
+            },
+            new[]
+            {
+                "CAP-433",
+                "PEPlugin.Vme.IPEVmeBone.D()",
+                "PEPlugin.Vme.IPEVmeBone.P()",
+                "PEPlugin.Vme.IPEVmeBone.R()",
+                "PEPlugin.Vme.IPEVmeBone.S()",
+                "PEPlugin.Vme.IPEVmeBone.T()",
+            },
+            new[]
+            {
                 "CAP-434",
                 "PEPlugin.Vme.IPEVmeCameraState.Clone()",
+                "PEPlugin.Vme.IPEVmeCameraState.P()",
+                "PEPlugin.Vme.IPEVmeCameraState.T()",
+            },
+            new[]
+            {
+                "CAP-435",
+                "PEPlugin.Vme.IPEVmeCameraPosition.P()",
+                "PEPlugin.Vme.IPEVmeCameraPosition.T()",
+            },
+            new[]
+            {
+                "CAP-436",
+                "PEPlugin.Vme.IPEVmeCamera.Pos()",
+                "PEPlugin.Vme.IPEVmeCamera.Tgt()",
+            },
+            new[]
+            {
+                "CAP-437",
+                "PEPlugin.Vme.IPEVmeResult.Bone(System.Int32,System.Int32)",
+                "PEPlugin.Vme.IPEVmeResult.Camera(System.Int32)",
+                "PEPlugin.Vme.IPEVmeResult.Light(System.Int32)",
+                "PEPlugin.Vme.IPEVmeResult.Morph(System.Int32,System.Int32)",
+            },
+            new[]
+            {
+                "CAP-442",
+                "PEPlugin.Vme.IPEVmeLightState.C()",
+                "PEPlugin.Vme.IPEVmeLightState.D()",
+            },
+            new[]
+            {
+                "CAP-443",
+                "PEPlugin.Vme.IPEVmeLight.C()",
+                "PEPlugin.Vme.IPEVmeLight.D()",
             },
             new[]
             {

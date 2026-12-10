@@ -125,7 +125,8 @@ namespace PmxEditorMcp.SignatureDump
                 signatures.Values);
             IDictionary<string, TypeRoleRecord> owned = ElementToolRule.Elements(
                 map, signatures, roles);
-            IDictionary<string, AccessPath> paths = ElementPathEvidence.Resolve(inventory, roles);
+            IDictionary<string, AccessPath> paths =
+                ElementPathEvidence.Resolve(inventory, roles, map.SignatureKeys);
             IDictionary<string, IList<string>> aside = ElementCollectionEvidence.Aside(
                 signatures,
                 new HashSet<string>(

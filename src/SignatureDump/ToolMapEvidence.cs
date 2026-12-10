@@ -170,7 +170,7 @@ namespace PmxEditorMcp.SignatureDump
                 CarriedTypes(inventory, provided),
                 HandleTypeNames(roles),
                 ElementCollectionKeys(roles),
-                ElementPathEvidence.Traversed(inventory, roles));
+                ElementPathEvidence.Traversed(inventory, roles, provided));
         }
 
         /// <summary>

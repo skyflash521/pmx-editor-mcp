@@ -143,6 +143,16 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void AWayThroughAMemberThatIsNotProvidedIsNotTaken()
+        {
+            AccessPath path = Resolve(Provided(LabelOfPmx))[Label];
+
+            Assert.Equal(LabelOfBone, path.RowKey);
+            Assert.Equal(new[] { BoneList }, path.Parents.ToArray());
+            Assert.False(Resolve(Provided(HeaderKey)).ContainsKey(Header));
+        }
+
+        [Fact]
         public void ATypeThatTheModelDoesNotReachHasNoPath()
         {
             Assert.False(Resolve().ContainsKey("PEPlugin.Form.IPEFormConnector"));
@@ -213,7 +223,8 @@ namespace PmxEditorMcp.SignatureDump.Tests
         [Fact]
         public void TheRowsOnTheWayAreTraversedAndTheOnesThatOnlyPointAreNot()
         {
-            ISet<string> traversed = ElementPathEvidence.Traversed(Inventory(), Roles());
+            ISet<string> traversed = ElementPathEvidence.Traversed(
+                Inventory(), Roles(), Provided());
 
             Assert.Contains(MorphList, traversed);
             Assert.Contains(OffsetList, traversed);
@@ -226,13 +237,17 @@ namespace PmxEditorMcp.SignatureDump.Tests
         public void EveryArgumentIsRequired()
         {
             Assert.Throws<ArgumentNullException>(
-                () => ElementPathEvidence.Traversed(null, Roles()));
+                () => ElementPathEvidence.Traversed(null, Roles(), Provided()));
             Assert.Throws<ArgumentNullException>(
-                () => ElementPathEvidence.Traversed(Inventory(), null));
+                () => ElementPathEvidence.Traversed(Inventory(), null, Provided()));
             Assert.Throws<ArgumentNullException>(
-                () => ElementPathEvidence.Resolve(null, Roles()));
+                () => ElementPathEvidence.Traversed(Inventory(), Roles(), null));
             Assert.Throws<ArgumentNullException>(
-                () => ElementPathEvidence.Resolve(Inventory(), null));
+                () => ElementPathEvidence.Resolve(null, Roles(), Provided()));
+            Assert.Throws<ArgumentNullException>(
+                () => ElementPathEvidence.Resolve(Inventory(), null, Provided()));
+            Assert.Throws<ArgumentNullException>(
+                () => ElementPathEvidence.Resolve(Inventory(), Roles(), null));
             Assert.Throws<ArgumentNullException>(
                 () => ElementPathEvidence.Issued(null, Roles()));
             Assert.Throws<ArgumentNullException>(
@@ -248,7 +263,19 @@ namespace PmxEditorMcp.SignatureDump.Tests
 
         private static IDictionary<string, AccessPath> Resolve()
         {
-            return ElementPathEvidence.Resolve(Inventory(), Roles());
+            return Resolve(Provided());
+        }
+
+        private static IDictionary<string, AccessPath> Resolve(ISet<string> provided)
+        {
+            return ElementPathEvidence.Resolve(Inventory(), Roles(), provided);
+        }
+
+        /// <summary>題材の行キーから、<paramref name="without"/> を除いた集合。</summary>
+        private static ISet<string> Provided(params string[] without)
+        {
+            return new HashSet<string>(
+                Inventory().Signatures.Select(s => s.Key).Except(without), StringComparer.Ordinal);
         }
 
         private static InventoryRecord Inventory()

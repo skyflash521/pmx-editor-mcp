@@ -10654,7 +10654,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_d_vme_bone",
+          "tool": "motion_direction_vme_bone",
           "arguments": {
             "handles": [
               {
@@ -10673,26 +10673,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_direction_vme_bone",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "vmeBone17"
-              }
-            ]
-          },
-          "record": {
-            "name": "directionEventsAlias17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_p_vme_bone",
+          "tool": "motion_position_vme_bone",
           "arguments": {
             "handles": [
               {
@@ -10711,26 +10692,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_position_vme_bone",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "vmeBone17"
-              }
-            ]
-          },
-          "record": {
-            "name": "positionEventsAlias17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_r_vme_bone",
+          "tool": "motion_rotate_vme_bone",
           "arguments": {
             "handles": [
               {
@@ -10749,26 +10711,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_rotate_vme_bone",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "vmeBone17"
-              }
-            ]
-          },
-          "record": {
-            "name": "rotationEventsAlias17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_s_vme_bone",
+          "tool": "motion_scale_vme_bone",
           "arguments": {
             "handles": [
               {
@@ -10787,44 +10730,6 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_scale_vme_bone",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "vmeBone17"
-              }
-            ]
-          },
-          "record": {
-            "name": "scalingEventsAlias17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_t_vme_bone",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "vmeBone17"
-              }
-            ]
-          },
-          "record": {
-            "name": "translationEvents17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
           "tool": "motion_translate_vme_bone",
           "arguments": {
             "handles": [
@@ -10834,7 +10739,7 @@
             ]
           },
           "record": {
-            "name": "translationEventsAlias17",
+            "name": "translationEvents17",
             "path": "0",
             "shape": "number"
           },
@@ -10892,7 +10797,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_d_vme_bone_state",
+          "tool": "motion_direction_vme_bone_state",
           "arguments": {
             "handles": [
               {
@@ -10930,7 +10835,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_p_vme_bone_state",
+          "tool": "motion_position_vme_bone_state",
           "arguments": {
             "handles": [
               {
@@ -10949,26 +10854,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_position_vme_bone_state",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "boneState17"
-              }
-            ]
-          },
-          "record": {
-            "name": "positionStateAlias17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_r_vme_bone_state",
+          "tool": "motion_rotation_vme_bone_state",
           "arguments": {
             "handles": [
               {
@@ -11006,7 +10892,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_s_vme_bone_state",
+          "tool": "motion_scale_vme_bone_state",
           "arguments": {
             "handles": [
               {
@@ -11025,44 +10911,6 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_scale_vme_bone_state",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "boneState17"
-              }
-            ]
-          },
-          "record": {
-            "name": "scaleAlias17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_t_vme_bone_state",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "boneState17"
-              }
-            ]
-          },
-          "record": {
-            "name": "translation17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
           "tool": "motion_translation_vme_bone_state",
           "arguments": {
             "handles": [
@@ -11072,7 +10920,7 @@
             ]
           },
           "record": {
-            "name": "translationAlias17",
+            "name": "translation17",
             "path": "0",
             "shape": "number"
           },
@@ -11228,7 +11076,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_r_vme_bone_state",
+          "tool": "motion_rotation_vme_bone_state",
           "arguments": {
             "handles": [
               {
@@ -11808,7 +11656,7 @@
           "arguments": {
             "handles": [
               {
-                "$from": "positionEventsAlias17"
+                "$from": "positionEvents17"
               }
             ],
             "args": {
@@ -11880,7 +11728,7 @@
           "arguments": {
             "handles": [
               {
-                "$from": "translationEventsAlias17"
+                "$from": "translationEvents17"
               }
             ],
             "args": {
@@ -11928,7 +11776,7 @@
           "arguments": {
             "handles": [
               {
-                "$from": "scalingEventsAlias17"
+                "$from": "scalingEvents17"
               }
             ],
             "args": {
@@ -12002,7 +11850,7 @@
           "arguments": {
             "handles": [
               {
-                "$from": "rotationEventsAlias17"
+                "$from": "rotationEvents17"
               }
             ],
             "args": {
@@ -12052,7 +11900,7 @@
           "arguments": {
             "handles": [
               {
-                "$from": "rotationEventsAlias17"
+                "$from": "rotationEvents17"
               }
             ],
             "args": {
@@ -12088,7 +11936,7 @@
           "arguments": {
             "handles": [
               {
-                "$from": "rotationEventsAlias17"
+                "$from": "rotationEvents17"
               }
             ],
             "args": {
@@ -12124,7 +11972,7 @@
             ],
             "args": {
               "op": {
-                "$from": "directionEventsAlias17"
+                "$from": "directionEvents17"
               },
               "frame": 5,
               "dir": [
@@ -12249,12 +12097,6 @@
               },
               {
                 "$from": "scale17"
-              },
-              {
-                "$from": "translationAlias17"
-              },
-              {
-                "$from": "scaleAlias17"
               }
             ]
           },
@@ -12271,22 +12113,6 @@
               },
               {
                 "path": "1",
-                "equals": [
-                  3,
-                  4,
-                  5
-                ]
-              },
-              {
-                "path": "2",
-                "equals": [
-                  27,
-                  24,
-                  22
-                ]
-              },
-              {
-                "path": "3",
                 "equals": [
                   3,
                   4,
@@ -12303,9 +12129,6 @@
             "handles": [
               {
                 "$from": "positionState17"
-              },
-              {
-                "$from": "positionStateAlias17"
               }
             ]
           },
@@ -12314,14 +12137,6 @@
             "values": [
               {
                 "path": "0",
-                "equals": [
-                  28,
-                  26,
-                  25
-                ]
-              },
-              {
-                "path": "1",
                 "equals": [
                   28,
                   26,
@@ -12946,7 +12761,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_c_vme_light",
+          "tool": "motion_color_vme_light",
           "arguments": {
             "handles": [
               {
@@ -13008,7 +12823,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_pos_vme_camera",
+          "tool": "motion_position_vme_camera",
           "arguments": {
             "handles": [
               {
@@ -13065,7 +12880,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_p_vme_camera_state",
+          "tool": "motion_position_vme_camera_state",
           "arguments": {
             "handles": [
               {
@@ -13084,7 +12899,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_p_vme_camera_state",
+          "tool": "motion_position_vme_camera_state",
           "arguments": {
             "handles": [
               {
@@ -13154,7 +12969,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_p_vme_camera_position",
+          "tool": "motion_position_vme_camera_position",
           "arguments": {
             "handles": [
               {
@@ -13197,7 +13012,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_v_vme_single_value_element",
+          "tool": "motion_value_vme_single_value_element",
           "arguments": {
             "handles": [
               {
@@ -13303,7 +13118,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_bone_vme_result",
+          "tool": "motion_get_bone_result_vme_result",
           "arguments": {
             "handles": [
               {
@@ -13326,7 +13141,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_bone_vme_result",
+          "tool": "motion_get_bone_result_vme_result",
           "arguments": {
             "handles": [
               {
@@ -13422,7 +13237,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_morph_vme_result",
+          "tool": "motion_get_morph_result_vme_result",
           "arguments": {
             "handles": [
               {
@@ -13445,7 +13260,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_morph_vme_result",
+          "tool": "motion_get_morph_result_vme_result",
           "arguments": {
             "handles": [
               {
@@ -13512,7 +13327,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_camera_vme_result",
+          "tool": "motion_get_camera_result_vme_result",
           "arguments": {
             "handles": [
               {
@@ -13534,7 +13349,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_camera_vme_result",
+          "tool": "motion_get_camera_result_vme_result",
           "arguments": {
             "handles": [
               {
@@ -13612,7 +13427,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_light_vme_result",
+          "tool": "motion_get_light_result_vme_result",
           "arguments": {
             "handles": [
               {
@@ -13634,7 +13449,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_light_vme_result",
+          "tool": "motion_get_light_result_vme_result",
           "arguments": {
             "handles": [
               {

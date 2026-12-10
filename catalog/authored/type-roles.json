@@ -1052,16 +1052,6 @@
       "basis": "配布物が「イベント状態から状態変数を取得 - 取得できない場合はnull」と記す操作で、既にある実体を返すだけである。"
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Bone(System.Int32,System.Int32)",
-      "issues": false,
-      "basis": "配布物が「ボーン結果の取得(GetBoneResult()短絡) - 取得できない場合null」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Camera(System.Int32)",
-      "issues": false,
-      "basis": "配布物が「カメラ結果の取得(GetCameraResult()短絡) - 取得できない場合null」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeResult.GetBoneResult(System.Int32,System.Int32)",
       "issues": false,
       "basis": "配布物が「ボーン結果の取得 - 取得できない場合null」と記す操作で、既にある実体を返すだけである。"
@@ -1080,16 +1070,6 @@
       "signatureKey": "PEPlugin.Vme.IPEVmeResult.GetMorphResult(System.Int32,System.Int32)",
       "issues": false,
       "basis": "配布物が「モーフ結果の取得 - 取得できない場合null」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Light(System.Int32)",
-      "issues": false,
-      "basis": "配布物が「照明結果の取得(GetLightResult()短絡) - 取得できない場合null」と記す操作で、既にある実体を返すだけである。"
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Morph(System.Int32,System.Int32)",
-      "issues": false,
-      "basis": "配布物が「モーフ結果の取得(GetMorphResult()短絡) - 取得できない場合null」と記す操作で、既にある実体を返すだけである。"
     },
     {
       "signatureKey": "PEPlugin.Vme.IPEVmeResult.ToCameraVmd(System.Boolean,System.Boolean)",

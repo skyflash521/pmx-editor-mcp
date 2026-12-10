@@ -21,6 +21,11 @@ namespace PmxEditorMcp.SignatureDump
             CommonAssignmentTable assignments,
             InventoryRecord inventory)
         {
+            if (map == null)
+            {
+                throw new ArgumentNullException(nameof(map));
+            }
+
             if (roles == null)
             {
                 throw new ArgumentNullException(nameof(roles));
@@ -47,7 +52,7 @@ namespace PmxEditorMcp.SignatureDump
                 ToolMapEvidence.IndependentToolTypeNames(roles),
                 ToolMapEvidence.HandleTypeNames(roles),
                 ToolMapEvidence.ElementCollectionKeys(roles),
-                ElementPathEvidence.Traversed(inventory, roles));
+                ElementPathEvidence.Traversed(inventory, roles, map.SignatureKeys));
             IDictionary<string, TypeRoleRecord> byType = roles.Types.ToDictionary(
                 t => TypeDefinitionName.OfElement(t.TypeName), t => t, StringComparer.Ordinal);
             IList<string> dispatched = kinds
