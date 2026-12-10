@@ -95,9 +95,9 @@ namespace PmxEditorMcp.Tests
             string message;
 
             Assert.True(VmePathPoints.TryCall(
-                "PEPlugin.Vme.IPEVmePath.Clear()",
+                "PEPlugin.Vme.IPEVmePath.GetDistanceAtPoint(System.Int32)",
                 new FakeVmePath(PEVmePathType.Spline, 1),
-                new object[0],
+                new object[] { 0 },
                 out code,
                 out message));
             Assert.True(VmePathPoints.TryCall(

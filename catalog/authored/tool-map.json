@@ -7095,19 +7095,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdBonePoseState.Clear()",
-      "editKind": "directChange",
-      "basis": "持っている変形状態をすべて消す。ボーンの変形状態は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdBonePoseState.FromPoseArray(PEPlugin.Vmd.PEVmdBonePose[])",
       "editKind": "directChange",
       "basis": "渡された変形状態の並びで中身を置き換える。ボーンの変形状態は長寿命の持ち物なので、それへ直に作用する。",
@@ -8767,19 +8754,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeDirectionOperator.Clear()",
-      "editKind": "directChange",
-      "basis": "持っている方向を初期化する。方向は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeDirectionOperator.Set(SlimDX.Quaternion,PEPlugin.Vme.OpType)",
       "editKind": "directChange",
       "basis": "いまの方向を、渡した回転で置くか、足すか、掛ける。方向は長寿命の持ち物なので、それへ直に作用する。",
@@ -9336,19 +9310,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmePath.Clear()",
-      "editKind": "directChange",
-      "basis": "通る点をすべて取り除く。空間パスは長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmePath.CreateFrontDirections(SlimDX.Vector3[],System.Int32,System.Boolean)",
       "editKind": "read",
       "basis": "渡された点の並びから進む向きを計算して返すだけで、エディタの状態を動かさない。",
@@ -9813,74 +9774,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZero(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの回転量を初期化するイベントを積む。回転量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZeroA(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの回転の加速度を初期化するイベントを積む。回転量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZeroV(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの回転の速度を初期化するイベントを積む。回転量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueOperator.Clear()",
       "editKind": "directChange",
       "basis": "持っている量をすべて初期化する。回転量は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueOperator.ClearA()",
-      "editKind": "directChange",
-      "basis": "回転の加速度を単位の量で初期化する。回転量は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueOperator.ClearV()",
-      "editKind": "directChange",
-      "basis": "回転の速度を単位の量で初期化する。回転量は長寿命の持ち物なので、それへ直に作用する。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -10482,74 +10378,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZero(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの値を初期化するイベントを積む。単値のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZeroA(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの加速度を初期化するイベントを積む。単値のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZeroV(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの速度を初期化するイベントを積む。単値のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueOperator.Clear()",
       "editKind": "directChange",
       "basis": "持っている量をすべて初期化する。単値は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueOperator.ClearA()",
-      "editKind": "directChange",
-      "basis": "加速度を初期化する。単値は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueOperator.ClearV()",
-      "editKind": "directChange",
-      "basis": "速度を初期化する。単値は長寿命の持ち物なので、それへ直に作用する。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -10850,74 +10681,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZero(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマのベクトル量を初期化するイベントを積む。ベクトル量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZeroA(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの加速度を初期化するイベントを積む。ベクトル量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZeroV(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの速度を初期化するイベントを積む。ベクトル量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueOperator.Clear()",
       "editKind": "directChange",
       "basis": "持っている量をすべて初期化する。ベクトル量は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueOperator.ClearA()",
-      "editKind": "directChange",
-      "basis": "加速度を単位行列で初期化する。ベクトル量は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueOperator.ClearV()",
-      "editKind": "directChange",
-      "basis": "速度を単位行列で初期化する。ベクトル量は長寿命の持ち物なので、それへ直に作用する。",
       "postcondition": [
         {
           "effectType": "stateWritten",

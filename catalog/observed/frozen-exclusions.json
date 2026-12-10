@@ -612,7 +612,7 @@
       "capabilityId": "CAP-417",
       "status": "提供",
       "target": "IPEVmeDirection",
-      "remarks": "非対応件数: 2。Clone・Get を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 3。Clone・Get・Clear を除く全公開メンバー(型単位)",
       "signatures": [
         "PEPlugin.Vme.IPEVmeDirection.Clone()"
       ],
@@ -622,7 +622,7 @@
       "capabilityId": "CAP-418",
       "status": "提供",
       "target": "IPEVmeScale",
-      "remarks": "非対応件数: 4。Clone・GetGS・GetA・GetV を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 6。Clone・GetGS・GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)",
       "signatures": [
         "PEPlugin.Vme.IPEVmeScale.Clone()"
       ],
@@ -632,8 +632,10 @@
       "capabilityId": "CAP-419",
       "status": "提供",
       "target": "IPEVmeSingleValueOperator",
-      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)",
       "signatures": [
+        "PEPlugin.Vme.IPEVmeSingleValueOperator.ClearA()",
+        "PEPlugin.Vme.IPEVmeSingleValueOperator.ClearV()",
         "PEPlugin.Vme.IPEVmeSingleValueOperator.GetA()",
         "PEPlugin.Vme.IPEVmeSingleValueOperator.GetV()"
       ],
@@ -643,8 +645,10 @@
       "capabilityId": "CAP-420",
       "status": "提供",
       "target": "IPEVmeVectorValueOperator",
-      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)",
       "signatures": [
+        "PEPlugin.Vme.IPEVmeVectorValueOperator.ClearA()",
+        "PEPlugin.Vme.IPEVmeVectorValueOperator.ClearV()",
         "PEPlugin.Vme.IPEVmeVectorValueOperator.GetA()",
         "PEPlugin.Vme.IPEVmeVectorValueOperator.GetV()"
       ],
@@ -654,8 +658,10 @@
       "capabilityId": "CAP-421",
       "status": "提供",
       "target": "IPEVmeQuaternionValueOperator",
-      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)",
       "signatures": [
+        "PEPlugin.Vme.IPEVmeQuaternionValueOperator.ClearA()",
+        "PEPlugin.Vme.IPEVmeQuaternionValueOperator.ClearV()",
         "PEPlugin.Vme.IPEVmeQuaternionValueOperator.GetA()",
         "PEPlugin.Vme.IPEVmeQuaternionValueOperator.GetV()"
       ],
@@ -676,8 +682,9 @@
       "capabilityId": "CAP-423",
       "status": "提供",
       "target": "IPEVmeDirectionOperator",
-      "remarks": "非対応件数: 1。Get を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 2。Get・Clear を除く全公開メンバー(型単位)",
       "signatures": [
+        "PEPlugin.Vme.IPEVmeDirectionOperator.Clear()",
         "PEPlugin.Vme.IPEVmeDirectionOperator.Get()"
       ],
       "types": []
@@ -689,6 +696,52 @@
       "remarks": "非対応件数: 1。GetGS を除く全公開メンバー(型単位)",
       "signatures": [
         "PEPlugin.Vme.IPEVmeScalingOperator.GetGS()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-425",
+      "status": "提供",
+      "target": "IPEVmeSingleValueEventOperator",
+      "remarks": "非対応件数: 9。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZero(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZeroA(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZeroV(System.Int32,System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-426",
+      "status": "提供",
+      "target": "IPEVmeVectorValueEventOperator",
+      "remarks": "非対応件数: 13。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZero(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZeroA(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZeroV(System.Int32,System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-427",
+      "status": "提供",
+      "target": "IPEVmeQuaternionValueEventOperator",
+      "remarks": "非対応件数: 9。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZero(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZeroA(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZeroV(System.Int32,System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-431",
+      "status": "提供",
+      "target": "IPEVmePath",
+      "remarks": "非対応件数: 6。Clear を除く全公開メンバー(型単位)。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmePath.Clear()"
       ],
       "types": []
     },
@@ -788,6 +841,16 @@
       "signatures": [
         "PEPlugin.Vme.IPEVmeLight.C()",
         "PEPlugin.Vme.IPEVmeLight.D()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-444",
+      "status": "提供",
+      "target": "IPEVmdBonePoseState",
+      "remarks": "非対応件数: 1。Clear を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdBonePoseState.Clear()"
       ],
       "types": []
     },

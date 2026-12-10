@@ -3372,7 +3372,7 @@
       "target": "IPEVmeSingleValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-414",
@@ -3380,7 +3380,7 @@
       "target": "IPEVmeVectorValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)。契約注記: スケール(vme_scale)のハンドルも受け付ける"
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)。契約注記: スケール(vme_scale)のハンドルも受け付ける"
     },
     {
       "id": "CAP-415",
@@ -3388,7 +3388,7 @@
       "target": "IPEVmeQuaternionValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-416",
@@ -3404,7 +3404,7 @@
       "target": "IPEVmeDirection",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。Clone・Get を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 3。Clone・Get・Clear を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-418",
@@ -3412,7 +3412,7 @@
       "target": "IPEVmeScale",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 4。Clone・GetGS・GetA・GetV を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 6。Clone・GetGS・GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-419",
@@ -3420,7 +3420,7 @@
       "target": "IPEVmeSingleValueOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-420",
@@ -3428,7 +3428,7 @@
       "target": "IPEVmeVectorValueOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-421",
@@ -3436,7 +3436,7 @@
       "target": "IPEVmeQuaternionValueOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-422",
@@ -3452,7 +3452,7 @@
       "target": "IPEVmeDirectionOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 1。Get を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 2。Get・Clear を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-424",
@@ -3468,7 +3468,7 @@
       "target": "IPEVmeSingleValueEventOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 9。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-426",
@@ -3476,7 +3476,7 @@
       "target": "IPEVmeVectorValueEventOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 10。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 13。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-427",
@@ -3484,7 +3484,7 @@
       "target": "IPEVmeQuaternionValueEventOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 9。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-428",
@@ -3508,7 +3508,7 @@
       "target": "IPEVmeScalingEventOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 12。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 15。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-431",
@@ -3516,7 +3516,15 @@
       "target": "IPEVmePath",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 5。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応"
+      "remarks": "非対応件数: 6。Clear を除く全公開メンバー(型単位)。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応"
+    },
+    {
+      "id": "CAP-485",
+      "category": "VMEデータ型",
+      "target": "IPEVmePath.SetPoint",
+      "status": "提供",
+      "owner": "変形・モーション",
+      "remarks": "契約注記: 空の pos を渡すとパスの初期化になる"
     },
     {
       "id": "CAP-432",
@@ -3620,7 +3628,15 @@
       "target": "IPEVmdBonePoseState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clear を除く全公開メンバー(型単位)"
+    },
+    {
+      "id": "CAP-486",
+      "category": "VMDデータ型",
+      "target": "IPEVmdBonePoseState.FromPoseArray",
+      "status": "提供",
+      "owner": "変形・モーション",
+      "remarks": "契約注記: 空の arr を渡すとポーズ状態の初期化になる"
     },
     {
       "id": "CAP-445",

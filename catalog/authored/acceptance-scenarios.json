@@ -11418,16 +11418,58 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_clear_vme_direction_operator",
+          "tool": "motion_update_vme_directions",
           "arguments": {
             "handles": [
               {
                 "$from": "direction17"
               }
+            ],
+            "value": {
+              "direction": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "updated",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_list_vme_directions",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "direction17"
+              }
+            ],
+            "fields": [
+              "direction"
             ]
           },
           "expect": {
-            "ok": true
+            "ok": true,
+            "values": [
+              {
+                "path": "items.0.direction",
+                "equals": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            ]
           }
         },
         {
@@ -11603,30 +11645,36 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_clear_a_vme_quaternion_value_operator",
+          "tool": "motion_update_vme_quaternion_values",
           "arguments": {
             "handles": [
               {
                 "$from": "rotation17"
               }
-            ]
+            ],
+            "value": {
+              "acceleration": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "velocity": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
           },
           "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_clear_v_vme_quaternion_value_operator",
-          "arguments": {
-            "handles": [
+            "ok": true,
+            "values": [
               {
-                "$from": "rotation17"
+                "path": "updated",
+                "equals": 1
               }
             ]
-          },
-          "expect": {
-            "ok": true
           }
         },
         {
@@ -12069,7 +12117,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_set_zero_vme_quaternion_value_event_operator",
+          "tool": "motion_set_vme_quaternion_value_event_operator",
           "arguments": {
             "handles": [
               {
@@ -12078,6 +12126,13 @@
             ],
             "args": {
               "frame": 0,
+              "q": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "op": "Set",
               "id": 2
             }
           },
@@ -12087,7 +12142,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_set_zero_a_vme_quaternion_value_event_operator",
+          "tool": "motion_set_a_vme_quaternion_value_event_operator",
           "arguments": {
             "handles": [
               {
@@ -12096,6 +12151,13 @@
             ],
             "args": {
               "frame": 0,
+              "q": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "op": "Set",
               "id": 2
             }
           },
@@ -12105,7 +12167,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_set_zero_v_vme_quaternion_value_event_operator",
+          "tool": "motion_set_v_vme_quaternion_value_event_operator",
           "arguments": {
             "handles": [
               {
@@ -12114,6 +12176,13 @@
             ],
             "args": {
               "frame": 0,
+              "q": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "op": "Set",
               "id": 2
             }
           },
