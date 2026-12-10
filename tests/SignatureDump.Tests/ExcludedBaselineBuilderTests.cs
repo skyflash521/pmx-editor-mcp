@@ -208,6 +208,13 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PEPlugin.IPESystemConnector.FindRegisteredPluginsFromMenuText(System.String,System.Boolean)",
+                "PEPlugin.IPESystemConnector", "System.Int32[]",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new[] { "menuText|System.String|In|false", "contains|System.Boolean|In|true" },
+            },
+            new object[]
+            {
                 "PEPlugin.IPESystemConnector.GetShareObject(System.String,System.Boolean)",
                 "PEPlugin.IPESystemConnector", "System.Object",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
@@ -817,6 +824,13 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PXCPlugin.IPXSystemControl.CPluginCount()",
+                "PXCPlugin.IPXSystemControl", "System.Int32",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
                 "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)",
                 "PXCPlugin.IPXSystemControl", "PXCPlugin.PXPluginInfo",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
@@ -827,6 +841,41 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "PXCPlugin.IPXSystemControl.GetCPluginInfo(System.Int32)",
                 "PXCPlugin.IPXSystemControl", "PXCPlugin.PXPluginInfo",
                 MemberKind.Method, false, false, false, OperationDirection.Read,
+                new[] { "n|System.Int32|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXSystemControl.GetPEPluginInfo(System.Int32)",
+                "PXCPlugin.IPXSystemControl", "PXCPlugin.PXPluginInfo",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new[] { "n|System.Int32|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXSystemControl.PEPluginCount()",
+                "PXCPlugin.IPXSystemControl", "System.Int32",
+                MemberKind.Property, false, true, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXSystemControl.RemoveShareData(System.String)",
+                "PXCPlugin.IPXSystemControl", "System.Boolean",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "key|System.String|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXSystemControl.RunCPlugin(System.Int32)",
+                "PXCPlugin.IPXSystemControl", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
+                new[] { "n|System.Int32|In|false" },
+            },
+            new object[]
+            {
+                "PXCPlugin.IPXSystemControl.RunPEPlugin(System.Int32)",
+                "PXCPlugin.IPXSystemControl", "System.Void",
+                MemberKind.Method, false, false, false, OperationDirection.Write,
                 new[] { "n|System.Int32|In|false" },
             },
             new object[]
@@ -901,6 +950,55 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PXCPlugin.PXPluginInfo..ctor()",
+                "PXCPlugin.PXPluginInfo", "PXCPlugin.PXPluginInfo",
+                MemberKind.Constructor, false, false, false, OperationDirection.Write,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.PXPluginInfo.AssemblyPath()",
+                "PXCPlugin.PXPluginInfo", "System.String",
+                MemberKind.Property, false, true, true, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.PXPluginInfo.ClassName()",
+                "PXCPlugin.PXPluginInfo", "System.String",
+                MemberKind.Property, false, true, true, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.PXPluginInfo.Description()",
+                "PXCPlugin.PXPluginInfo", "System.String",
+                MemberKind.Property, false, true, true, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.PXPluginInfo.MenuText()",
+                "PXCPlugin.PXPluginInfo", "System.String",
+                MemberKind.Property, false, true, true, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.PXPluginInfo.Name()",
+                "PXCPlugin.PXPluginInfo", "System.String",
+                MemberKind.Property, false, true, true, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PXCPlugin.PXPluginInfo.Version()",
+                "PXCPlugin.PXPluginInfo", "System.String",
+                MemberKind.Property, false, true, true, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
                 "PXCPlugin.RegisterBase.ClassNames()",
                 "PXCPlugin.RegisterBase", "System.String[]",
                 MemberKind.Property, false, true, false, OperationDirection.Read,
@@ -931,6 +1029,12 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "CAP-001", "PMXデータ", "IPXPmxConnector.GetCurrentState",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.Model,
                 "",
+            },
+            new object[]
+            {
+                "CAP-069", "システム", "IPESystemConnector.FindRegisteredPluginsFromMenuText",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "session_find_pe_plugins が同じ検索を行う。contains の真偽は逆に渡し、menuText が空文字か null なら呼ばずに0件とする",
             },
             new object[]
             {
@@ -1012,9 +1116,45 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "CAP-263", "Cプラグイン連携", "IPXSystemControl.PEPluginCount",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "session_get_system_connector の registeredPluginCount が同じ件数を返す",
+            },
+            new object[]
+            {
+                "CAP-265", "Cプラグイン連携", "IPXSystemControl.GetPEPluginInfo",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "session_get_plugin_info が同じ項目を返す。menuText は option.registerMenuText が返す",
+            },
+            new object[]
+            {
+                "CAP-266", "Cプラグイン連携", "IPXSystemControl.RunPEPlugin",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "session_run_plugin が同じプラグインを実行する",
+            },
+            new object[]
+            {
+                "CAP-267", "Cプラグイン連携", "IPXSystemControl.CPluginCount",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "session_get_system_connector の registeredCPluginCount が同じ件数を返す",
+            },
+            new object[]
+            {
                 "CAP-269", "Cプラグイン連携", "IPXSystemControl.GetCPluginInfo",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.Session,
-                "非対応件数: 1。Int32版を提供。契約注記: IPXCPluginを引数に取る版は対象外。取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "session_get_c_plugin_info が同じ項目を返す",
+            },
+            new object[]
+            {
+                "CAP-270", "Cプラグイン連携", "IPXSystemControl.RunCPlugin",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "session_run_c_plugin が同じプラグインを実行する",
+            },
+            new object[]
+            {
+                "CAP-275", "Cプラグイン連携", "IPXSystemControl.RemoveShareData",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "session_remove_share_object が同じ共有データを外す",
             },
             new object[]
             {
@@ -1168,6 +1308,12 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "CAP-455", "Cプラグイン連携", "PXPluginInfo",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "プラグイン情報の読み取り用データ(型単位)。これを返すツールを提供しない",
+            },
+            new object[]
+            {
                 "CAP-459", "プラグイン機構", "IPEPlugin / PEPluginClass / PEPluginOption / IPERunArgs / PECheckResult",
                 CapabilityTargetKind.Group, CapabilityStatus.NotSupported, CapabilityOwner.None,
                 "プラグイン自身がホストに登録されるための実装専用API",
@@ -1207,6 +1353,11 @@ namespace PmxEditorMcp.SignatureDump.Tests
         // 凍結する組の全体。能力IDの昇順、その中は行キーの昇順。
         private static readonly string[][] Expected =
         {
+            new[]
+            {
+                "CAP-069",
+                "PEPlugin.IPESystemConnector.FindRegisteredPluginsFromMenuText(System.String,System.Boolean)",
+            },
             new[]
             {
                 "CAP-114",
@@ -1264,8 +1415,39 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new[]
             {
+                "CAP-263",
+                "PXCPlugin.IPXSystemControl.PEPluginCount()",
+            },
+            new[]
+            {
+                "CAP-265",
+                "PXCPlugin.IPXSystemControl.GetPEPluginInfo(System.Int32)",
+            },
+            new[]
+            {
+                "CAP-266",
+                "PXCPlugin.IPXSystemControl.RunPEPlugin(System.Int32)",
+            },
+            new[]
+            {
+                "CAP-267",
+                "PXCPlugin.IPXSystemControl.CPluginCount()",
+            },
+            new[]
+            {
                 "CAP-269",
                 "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)",
+                "PXCPlugin.IPXSystemControl.GetCPluginInfo(System.Int32)",
+            },
+            new[]
+            {
+                "CAP-270",
+                "PXCPlugin.IPXSystemControl.RunCPlugin(System.Int32)",
+            },
+            new[]
+            {
+                "CAP-275",
+                "PXCPlugin.IPXSystemControl.RemoveShareData(System.String)",
             },
             new[]
             {
@@ -1405,6 +1587,17 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "CAP-443",
                 "PEPlugin.Vme.IPEVmeLight.C()",
                 "PEPlugin.Vme.IPEVmeLight.D()",
+            },
+            new[]
+            {
+                "CAP-455",
+                "PXCPlugin.PXPluginInfo..ctor()",
+                "PXCPlugin.PXPluginInfo.AssemblyPath()",
+                "PXCPlugin.PXPluginInfo.ClassName()",
+                "PXCPlugin.PXPluginInfo.Description()",
+                "PXCPlugin.PXPluginInfo.MenuText()",
+                "PXCPlugin.PXPluginInfo.Name()",
+                "PXCPlugin.PXPluginInfo.Version()",
             },
             new[]
             {

@@ -221,14 +221,6 @@ namespace PmxEditorMcp
             {
                 rules["PEPlugin.IPESystemConnector." + member] =
                     Row("n", "登録されているCプラグインの数", "PEPlugin.IPESystemConnector.RegisteredCPluginCount()");
-                rules["PXCPlugin.IPXSystemControl." + member] =
-                    Row("n", "Cプラグインの数", "PXCPlugin.IPXSystemControl.CPluginCount()");
-            }
-
-            foreach (string member in new[] { "GetPEPluginInfo", "RunPEPlugin" })
-            {
-                rules["PXCPlugin.IPXSystemControl." + member] =
-                    Row("n", "PEプラグインの数", "PXCPlugin.IPXSystemControl.PEPluginCount()");
             }
 
             rules["PEPlugin.Vmd.IPEVmd.GetBoneName"] =

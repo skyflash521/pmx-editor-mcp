@@ -1171,31 +1171,6 @@
       "basis": "受け渡し用の名前を1つ決めて引く。消さずに引く。"
     },
     {
-      "signatureKey": "PXCPlugin.IPXSystemControl.RemoveShareData(System.String)",
-      "arguments": {
-        "key": "検査"
-      },
-      "basis": "受け渡し用の名前を1つ決めて外す。"
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.RunCPlugin(System.Int32)",
-      "arguments": {
-        "n": 2147483647
-      },
-      "basis": "ほかのプラグインを実際に走らせると、そのプラグインが何をするかで検査の続きが決まってしまうので、並びに無い番号を渡して拒否される側で確かめる。",
-      "refused": "TOOL_INDEX_OUT_OF_RANGE",
-      "says": "範囲の外"
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.RunPEPlugin(System.Int32)",
-      "arguments": {
-        "n": 2147483647
-      },
-      "basis": "ほかのプラグインを実際に走らせると、そのプラグインが何をするかで検査の続きが決まってしまうので、並びに無い番号を渡して拒否される側で確かめる。",
-      "refused": "TOOL_INDEX_OUT_OF_RANGE",
-      "says": "範囲の外"
-    },
-    {
       "signatureKey": "PXCPlugin.IPXSystemControl.SetShareData(System.String,System.Byte[])",
       "arguments": {
         "dataShape": "buffer",

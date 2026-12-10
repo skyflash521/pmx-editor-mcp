@@ -47026,86 +47026,6 @@
       }
     },
     {
-      "tool": "session_find_registered_plugins_from_menu_text",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "menuText",
-              "required": true,
-              "nullable": true
-            },
-            {
-              "name": "contains",
-              "required": true
-            },
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "session_get_body_group_colors",
       "branches": [
         {
@@ -47244,7 +47164,7 @@
       }
     },
     {
-      "tool": "session_get_c_plugin_info_system_connector",
+      "tool": "session_get_c_plugin_info",
       "branches": [
         {
           "branch": "only",
@@ -47284,43 +47204,6 @@
                 "name": "registerMenuText"
               }
             ]
-          },
-          {
-            "name": "version"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "session_get_c_plugin_info_system_control",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "assemblyPath"
-          },
-          {
-            "name": "className"
-          },
-          {
-            "name": "description"
-          },
-          {
-            "name": "menuText"
-          },
-          {
-            "name": "name"
           },
           {
             "name": "version"
@@ -47532,43 +47415,6 @@
           },
           {
             "name": "vertexItemsCount"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "session_get_pe_plugin_info",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "assemblyPath"
-          },
-          {
-            "name": "className"
-          },
-          {
-            "name": "description"
-          },
-          {
-            "name": "menuText"
-          },
-          {
-            "name": "name"
-          },
-          {
-            "name": "version"
           }
         ]
       }
@@ -47814,36 +47660,6 @@
       }
     },
     {
-      "tool": "session_get_system_control",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "fields",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "text"
-              },
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "cPluginCount"
-          },
-          {
-            "name": "pePluginCount"
-          }
-        ]
-      }
-    },
-    {
       "tool": "session_initialize_pmd",
       "branches": [
         {
@@ -48038,21 +47854,6 @@
       }
     },
     {
-      "tool": "session_remove_share_data",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "key",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {}
-    },
-    {
       "tool": "session_remove_share_object",
       "branches": [
         {
@@ -48068,43 +47869,7 @@
       "output": {}
     },
     {
-      "tool": "session_run_c_plugin_system_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "session_run_c_plugin_system_control",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "session_run_pe_plugin",
+      "tool": "session_run_c_plugin",
       "branches": [
         {
           "branch": "only",

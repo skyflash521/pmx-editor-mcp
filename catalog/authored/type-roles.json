@@ -840,11 +840,6 @@
       "group": "session"
     },
     {
-      "typeName": "PXCPlugin.PXPluginInfo",
-      "role": "dto",
-      "basis": "プラグイン情報で、System制御の GetPEPluginInfo と GetCPluginInfo の結果にだけ現れる。"
-    },
-    {
       "typeName": "PXCPlugin.UIModel.IPXUIModel",
       "role": "handleTarget",
       "basis": "UIモデルインターフェイスで、橋渡しの RegisterUIModel が発行したハンドルを介して操作する。",

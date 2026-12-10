@@ -1035,7 +1035,7 @@
       "basis": "起動のときに走らせるかどうかを返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1044,7 +1044,7 @@
       "basis": "メニューへ登録するかどうかを返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1053,7 +1053,7 @@
       "basis": "メニューへ登録する文字列を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1062,7 +1062,7 @@
       "basis": "登録プラグインのアセンブリの場所を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1071,7 +1071,7 @@
       "basis": "登録プラグインのクラスの名前を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1080,7 +1080,7 @@
       "basis": "登録プラグインの説明を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1089,7 +1089,7 @@
       "basis": "登録プラグインの名前を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1098,7 +1098,7 @@
       "basis": "登録プラグインの起動のしかたの設定を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1107,7 +1107,7 @@
       "basis": "登録プラグインのバージョンを返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1116,24 +1116,6 @@
       "basis": "プラグインのDLLを置く標準の場所を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_system_connector"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.IPESystemConnector.FindRegisteredPluginsFromMenuText(System.String,System.Boolean)",
-      "editKind": "read",
-      "basis": "メニューへの登録の文字列で登録済みのプラグインを探し、見つかった序数を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
       ]
     },
     {
@@ -12746,14 +12728,6 @@
       ]
     },
     {
-      "signatureKey": "PXCPlugin.IPXSystemControl.CPluginCount()",
-      "editKind": "read",
-      "basis": "登録されているCプラグインの数を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_system_control"
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.IPXSystemControl.FindCPlugins(System.String,System.Boolean)",
       "editKind": "read",
       "basis": "メニューの文字列で登録済みのCプラグインを探し、見つかった序数を返すだけで、エディタの状態を動かさない。",
@@ -12775,42 +12749,6 @@
       "signatureKey": "PXCPlugin.IPXSystemControl.FindPEPlugins(System.String,System.Boolean)",
       "editKind": "read",
       "basis": "メニューの文字列で登録済みのPEプラグインを探し、見つかった序数を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.GetCPluginInfo(System.Int32)",
-      "editKind": "read",
-      "basis": "序数で指した登録Cプラグインの情報を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.GetPEPluginInfo(System.Int32)",
-      "editKind": "read",
-      "basis": "序数で指した登録PEプラグインの情報を返すだけで、エディタの状態を動かさない。",
       "postcondition": [
         {
           "effectType": "valueRead",
@@ -12861,63 +12799,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.PEPluginCount()",
-      "editKind": "read",
-      "basis": "登録されているPEプラグインの数を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_system_control"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.RemoveShareData(System.String)",
-      "editKind": "viewSession",
-      "basis": "プラグインどうしが受け渡す共有データからキーの項目を消すだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.RunCPlugin(System.Int32)",
-      "editKind": "directChange",
-      "basis": "登録済みのCプラグインを、メニューから呼んだのと同じように走らせる。走らせたものがモデルのデータへ直に作用しうるので、直接変更型に当たる。何が起きるかは走らせた先が決めるので、効果は呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.RunPEPlugin(System.Int32)",
-      "editKind": "directChange",
-      "basis": "登録済みのPEプラグインを、メニューから呼んだのと同じように走らせる。走らせたものがモデルのデータへ直に作用しうるので、直接変更型に当たる。何が起きるかは走らせた先が決めるので、効果は呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
         }
       ]
     },
@@ -13176,60 +13057,6 @@
       "signatureKey": "PXCPlugin.PXCBridge.ViewCtrl(PXCPlugin.IPXCPluginConnector)",
       "editKind": "read",
       "basis": "コネクタの実体を返すだけで、エディタの状態を動かさない。"
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.AssemblyPath()",
-      "editKind": "read",
-      "basis": "プラグインのアセンブリの場所を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.ClassName()",
-      "editKind": "read",
-      "basis": "プラグインのクラスの名前を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.Description()",
-      "editKind": "read",
-      "basis": "プラグインの説明を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.MenuText()",
-      "editKind": "read",
-      "basis": "プラグインのメニューへの登録の文字列を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.Name()",
-      "editKind": "read",
-      "basis": "プラグインの名前を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.Version()",
-      "editKind": "read",
-      "basis": "プラグインのバージョンを返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
     },
     {
       "signatureKey": "PXCPlugin.UIModel.IPXUIModel.CreateEventListener(PXCPlugin.Event.IPXEventConnector,System.Int32[])",

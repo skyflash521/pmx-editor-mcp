@@ -554,9 +554,9 @@
       "id": "CAP-069",
       "category": "システム",
       "target": "IPESystemConnector.FindRegisteredPluginsFromMenuText",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_find_pe_plugins が同じ検索を行う。contains の真偽は逆に渡し、menuText が空文字か null なら呼ばずに0件とする"
     },
     {
       "id": "CAP-070",
@@ -2106,9 +2106,9 @@
       "id": "CAP-263",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.PEPluginCount",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_get_system_connector の registeredPluginCount が同じ件数を返す"
     },
     {
       "id": "CAP-264",
@@ -2116,31 +2116,31 @@
       "target": "IPXSystemControl.FindPEPlugins",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨。プラグインが登録したメニュー文字列を探す。登録していないプラグインの文字列は空で、代わりにメニューへ出る名前では見つからない。contains が真なら menuText を含むもの(menuText が空文字か null なら全部)、偽なら menuText と一致するものを返す"
     },
     {
       "id": "CAP-265",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.GetPEPluginInfo",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_get_plugin_info が同じ項目を返す。menuText は option.registerMenuText が返す"
     },
     {
       "id": "CAP-266",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.RunPEPlugin",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_run_plugin が同じプラグインを実行する"
     },
     {
       "id": "CAP-267",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.CPluginCount",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_get_system_connector の registeredCPluginCount が同じ件数を返す"
     },
     {
       "id": "CAP-268",
@@ -2148,23 +2148,23 @@
       "target": "IPXSystemControl.FindCPlugins",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨。プラグインが登録したメニュー文字列を探す。登録していないプラグインの文字列は空で、代わりにメニューへ出る名前では見つからない。contains が真なら menuText を含むもの(menuText が空文字か null なら全部)、偽なら menuText と一致するものを返す"
     },
     {
       "id": "CAP-269",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.GetCPluginInfo",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "非対応件数: 1。Int32版を提供。契約注記: IPXCPluginを引数に取る版は対象外。取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_get_c_plugin_info が同じ項目を返す"
     },
     {
       "id": "CAP-270",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.RunCPlugin",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_run_c_plugin が同じプラグインを実行する"
     },
     {
       "id": "CAP-271",
@@ -2202,9 +2202,9 @@
       "id": "CAP-275",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.RemoveShareData",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_remove_share_object が同じ共有データを外す"
     },
     {
       "id": "CAP-276",
@@ -3706,9 +3706,9 @@
       "id": "CAP-455",
       "category": "Cプラグイン連携",
       "target": "PXPluginInfo",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "非対応件数: 1。プラグイン情報の読み取り用データ(型単位)。契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "プラグイン情報の読み取り用データ(型単位)。これを返すツールを提供しない"
     },
     {
       "id": "CAP-456",

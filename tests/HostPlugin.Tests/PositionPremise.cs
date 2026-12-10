@@ -36,8 +36,6 @@ namespace PmxEditorMcp.Tests
             { "ui.material", 33 },
             { "plugin.registered", StubSystemConnector.RegisteredPlugins },
             { "plugin.registeredC", StubSystemConnector.RegisteredCPlugins },
-            { "plugin.pe", 25 },
-            { "plugin.c", 26 },
         };
 
         private const int ImplicitNodes = 2;

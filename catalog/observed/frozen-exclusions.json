@@ -1,6 +1,16 @@
 {
   "capabilities": [
     {
+      "capabilityId": "CAP-069",
+      "status": "非対応",
+      "target": "IPESystemConnector.FindRegisteredPluginsFromMenuText",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.IPESystemConnector.FindRegisteredPluginsFromMenuText(System.String,System.Boolean)"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-114",
       "status": "提供",
       "target": "IPXPmxViewConnector.BootupVmdView",
@@ -111,12 +121,73 @@
       "types": []
     },
     {
-      "capabilityId": "CAP-269",
-      "status": "提供",
-      "target": "IPXSystemControl.GetCPluginInfo",
-      "remarks": "非対応件数: 1。Int32版を提供。契約注記: IPXCPluginを引数に取る版は対象外。取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨",
+      "capabilityId": "CAP-263",
+      "status": "非対応",
+      "target": "IPXSystemControl.PEPluginCount",
+      "remarks": null,
       "signatures": [
-        "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)"
+        "PXCPlugin.IPXSystemControl.PEPluginCount()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-265",
+      "status": "非対応",
+      "target": "IPXSystemControl.GetPEPluginInfo",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.GetPEPluginInfo(System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-266",
+      "status": "非対応",
+      "target": "IPXSystemControl.RunPEPlugin",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.RunPEPlugin(System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-267",
+      "status": "非対応",
+      "target": "IPXSystemControl.CPluginCount",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.CPluginCount()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-269",
+      "status": "非対応",
+      "target": "IPXSystemControl.GetCPluginInfo",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)",
+        "PXCPlugin.IPXSystemControl.GetCPluginInfo(System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-270",
+      "status": "非対応",
+      "target": "IPXSystemControl.RunCPlugin",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.RunCPlugin(System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-275",
+      "status": "非対応",
+      "target": "IPXSystemControl.RemoveShareData",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.RemoveShareData(System.String)"
       ],
       "types": []
     },
@@ -376,6 +447,22 @@
       "signatures": [
         "PEPlugin.Vme.IPEVmeLight.C()",
         "PEPlugin.Vme.IPEVmeLight.D()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-455",
+      "status": "非対応",
+      "target": "PXPluginInfo",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.PXPluginInfo..ctor()",
+        "PXCPlugin.PXPluginInfo.AssemblyPath()",
+        "PXCPlugin.PXPluginInfo.ClassName()",
+        "PXCPlugin.PXPluginInfo.Description()",
+        "PXCPlugin.PXPluginInfo.MenuText()",
+        "PXCPlugin.PXPluginInfo.Name()",
+        "PXCPlugin.PXPluginInfo.Version()"
       ],
       "types": []
     },
