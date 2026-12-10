@@ -37575,44 +37575,6 @@
       }
     },
     {
-      "tool": "motion_rotate_bone_about_axis",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "axis",
-              "origin": "hostInput",
-              "required": true,
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "angle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "rotateXyz",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "shape": "number"
-            }
-          }
-        ]
-      }
-    },
-    {
       "tool": "motion_rotate_vme_bone",
       "branches": [
         {
@@ -46884,41 +46846,6 @@
       }
     },
     {
-      "tool": "view_get_camera_angles",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "center",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "shape": "number"
-            }
-          },
-          {
-            "name": "rotation",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "shape": "number"
-            }
-          },
-          {
-            "name": "distance",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "view_get_checked_bone_indices",
       "branches": [
         {
@@ -50386,66 +50313,6 @@
         "members": [
           {
             "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_set_camera_angles",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "center",
-              "origin": "hostInput",
-              "required": false,
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "rotation",
-              "origin": "hostInput",
-              "required": false,
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "distance",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "center",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "shape": "number"
-            }
-          },
-          {
-            "name": "rotation",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "shape": "number"
-            }
-          },
-          {
-            "name": "distance",
             "origin": "hostOutput",
             "shape": "number"
           }

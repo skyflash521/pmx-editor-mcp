@@ -64,8 +64,6 @@ namespace PmxEditorMcp.Tests
             get { return _edit.Handles; }
         }
 
-        public SwitchedModifierKeys Keys { get; } = new SwitchedModifierKeys();
-
         /// <summary>開いているウィンドウとしてツールへ渡す一覧。</summary>
         public List<System.Windows.Forms.Form> Forms { get; } = new List<System.Windows.Forms.Form>();
 
@@ -121,7 +119,6 @@ namespace PmxEditorMcp.Tests
                     () => SubView,
                     () => new List<System.Windows.Forms.Form>(Forms),
                     () => TransformView,
-                    Keys,
                     Poses);
             }
 

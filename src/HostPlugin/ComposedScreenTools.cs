@@ -17,10 +17,9 @@ namespace PmxEditorMcp
             Func<object> builder,
             Func<object> subView,
             Func<IEnumerable<Form>> forms,
-            Func<object> transformView,
-            IModifierKeys keys)
+            Func<object> transformView)
         {
-            AddTo(methods, screen, builder, subView, forms, transformView, keys, new SdkVmdPoseSource());
+            AddTo(methods, screen, builder, subView, forms, transformView, new SdkVmdPoseSource());
         }
 
         internal static void AddTo(
@@ -30,7 +29,6 @@ namespace PmxEditorMcp
             Func<object> subView,
             Func<IEnumerable<Form>> forms,
             Func<object> transformView,
-            IModifierKeys keys,
             IVmdPoseSource poses)
         {
             if (methods == null)
@@ -63,7 +61,6 @@ namespace PmxEditorMcp
             ViewFilterDisplay.AddTo(methods, screen);
             ViewPartsSelectWindow.AddTo(methods, screen);
             ViewSetCameraRotateCenter.AddTo(methods, screen);
-            ViewCameraAngles.AddTo(methods, screen);
             ViewCaptureImage.AddTo(methods, screen);
             ViewPickScreenPoint.AddTo(methods, screen);
             ViewReloadModel.AddTo(methods, screen, subView);
@@ -77,7 +74,6 @@ namespace PmxEditorMcp
             MotionSetTransformViewIk.AddTo(methods, screen, forms);
             MotionSetTransformViewFrame.AddTo(methods, screen, forms);
             EditorPressSavingItem.AddTo(methods, screen, forms);
-            MotionRotateBoneAboutAxis.AddTo(methods, screen, transformView, keys);
             MotionSetTransformViewVmdFrame.AddTo(methods, screen, transformView, poses);
         }
     }

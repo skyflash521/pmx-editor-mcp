@@ -263,8 +263,7 @@ namespace PmxEditorMcp
                     () => Receiver(receivers, BuilderType),
                     () => Receiver(receivers, SubViewType),
                     OpenForms,
-                    () => Receiver(receivers, TransformViewType),
-                    new PressedModifierKeys());
+                    () => Receiver(receivers, TransformViewType));
                 HandleRelease.AddTo(methods);
                 MotionGetVmdCameraView.AddTo(methods, () => Receiver(receivers, BuilderType));
                 EventPoll.AddTo(methods);

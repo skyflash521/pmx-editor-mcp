@@ -3953,25 +3953,56 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_rotate_bone_about_axis",
+          "tool": "motion_update_transform_view_connector",
           "arguments": {
-            "axis": [
-              2,
+            "boneRotateXyz": [
+              30,
               0,
               0
+            ]
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_bone_rotate",
+          "arguments": {},
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_apply_current_pose",
+          "arguments": {},
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "model_list_vertices",
+          "arguments": {
+            "indices": [
+              0
             ],
-            "angle": 30
+            "fields": [
+              "position"
+            ]
           },
           "expect": {
             "ok": true,
             "values": [
               {
-                "path": "rotateXyz",
+                "path": "items.0.position",
                 "equals": [
-                  30,
-                  0,
-                  0
-                ]
+                  0.7071068,
+                  5.2177538,
+                  6.4765736
+                ],
+                "within": 0.001
               }
             ]
           }
@@ -7601,59 +7632,6 @@
           },
           "expect": {
             "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "view_set_camera_angles",
-          "arguments": {
-            "center": [
-              0,
-              1,
-              2
-            ],
-            "rotation": [
-              10,
-              20,
-              30
-            ],
-            "distance": 30
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "view_get_camera_angles",
-          "arguments": {},
-          "expect": {
-            "ok": true,
-            "values": [
-              {
-                "path": "center",
-                "equals": [
-                  0,
-                  1,
-                  2
-                ],
-                "within": 0.001
-              },
-              {
-                "path": "rotation",
-                "equals": [
-                  10,
-                  20,
-                  30
-                ],
-                "within": 0.01
-              },
-              {
-                "path": "distance",
-                "equals": 30,
-                "within": 0.001
-              }
-            ]
           }
         },
         {

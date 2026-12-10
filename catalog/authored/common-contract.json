@@ -540,11 +540,6 @@
       "duty": "VMD のカメラを、フレームごとに読む。vmd に VMD のハンドルを、frames にフレームの番号を渡す。frames の並びのまま、cameras に、フレーム frame・視点位置 position・注視点 target・上の向き upVector・視野角 fov(度)を返す。position・target・upVector は3つの数の並びで、PMXエディタの VME がカメラの結果として返すのと同じ値である。キーとキーの間のフレームは、キーの補間曲線で補間した値になる。vmd に使えないハンドルを渡したとき、VMD でないハンドルを渡したときは TOOL_INVALID_HANDLE を、VMD にカメラのキーが無いときは TOOL_NOT_APPLICABLE を、frames が多くて返す値が応答の枠に収まらないときは TOOL_RESPONSE_TOO_LARGE を返す。最後のキーより後のフレームは、最後のキーの値になる。"
     },
     {
-      "tool": "motion_rotate_bone_about_axis",
-      "branching": false,
-      "duty": "TransformView のビューで選んでいるボーンを、axis の向きの軸まわりに angle 度だけ回す。axis は長さを問わず、長さ0は受け付けない。軸と回る向きは motion_bone_rotate と同じく親ボーンの回転を受けたモデルの X・Y・Z 軸で表し、axis が [1,0,0] なら boneRotateXyz の X に angle を渡して回したのと同じになる。いまの回転へ足し込み、置き換えない。回すときは boneRotateXyz へ Z・X・Y の順に重ねて同じ回転になる角度の組を入れて1回で回し、入力欄は元の値へ戻す。回すのに使った角度の組を、入力欄が文字で持つ桁に丸まった値で、rotateXyz に boneRotateXyz と同じ並びで返す。TransformView が開いていないとき、一覧でボーンが選ばれていないとき、修飾キーが押されているとき、選ばれているボーンが軸固定のときは受け付けない。IK のリンクの扱いと、ビューと一覧の選択の食い違いは motion_bone_rotate と同じである。"
-    },
-    {
       "tool": "motion_set_camera_view",
       "branching": false,
       "duty": "TransformView の視点を動かす。position に視点位置を、target に見る先を、upVector に上の向きを、それぞれ渡す。PMXView の視点をいったんそこへ入れ、PMXView の表示メニューのカメラ同期で TransformView へ写してから、PMXView の視点と同期の入り切りを呼び出しの前へ戻す。同期で写し、SubView の視点も同じ位置へ動く。TransformView か SubView のカメラをロックしていると、その視点は動かない。PMXView が4画面モードのとき、カメラ同期の項目がいまは押せないときは TOOL_NOT_APPLICABLE を返す。撮るには続けて motion_get_client_image を呼ぶ。成功したときは何も返さない。"
@@ -557,7 +552,7 @@
     {
       "tool": "motion_set_transform_view_ik",
       "branching": false,
-      "duty": "TransformView のIKごとの入り切りを、TransformView のIKの一覧の項目のチェックとして切り替える。enabled にそろえる入り切りを渡す。IKを持つボーンの位置を boneIndices に並べるとそのボーンのIKだけを、省くとモデルのIKを持つボーンすべてを切り替える。IKを切ると、そのIKのリンクに入っているボーンを motion_bone_rotate・motion_rotate_bone_about_axis で回したとき、IKが回し直さない。切り替えた各IKの、IKを持つボーンの位置 boneIndex と、切り替え後の入り切り enabled を、iks に boneIndices の並びのまま返す。boneIndices に同じ位置が重なっているときは、1件にまとめて返す。TransformView が開いていないとき、TransformView のIKの一覧の数がモデルでIKを持つボーンの数と合わないとき、一覧のどれかの項目が、次のいずれかに当たるときは受け付けない。一覧の中での番号で始まっていない。モデルでIKを持つボーンを並べたとき同じ順に当たるボーンの名前で終わっていない。番号と名前の間に英数字がある。番号と名前の間の文字列が、項目ごとに違う。boneIndices の位置がIKを持つボーンでないときは、何も切り替えずに拒否する。"
+      "duty": "TransformView のIKごとの入り切りを、TransformView のIKの一覧の項目のチェックとして切り替える。enabled にそろえる入り切りを渡す。IKを持つボーンの位置を boneIndices に並べるとそのボーンのIKだけを、省くとモデルのIKを持つボーンすべてを切り替える。IKを切ると、そのIKのリンクに入っているボーンを motion_bone_rotate で回したとき、IKが回し直さない。切り替えた各IKの、IKを持つボーンの位置 boneIndex と、切り替え後の入り切り enabled を、iks に boneIndices の並びのまま返す。boneIndices に同じ位置が重なっているときは、1件にまとめて返す。TransformView が開いていないとき、TransformView のIKの一覧の数がモデルでIKを持つボーンの数と合わないとき、一覧のどれかの項目が、次のいずれかに当たるときは受け付けない。一覧の中での番号で始まっていない。モデルでIKを持つボーンを並べたとき同じ順に当たるボーンの名前で終わっていない。番号と名前の間に英数字がある。番号と名前の間の文字列が、項目ごとに違う。boneIndices の位置がIKを持つボーンでないときは、何も切り替えずに拒否する。"
     },
     {
       "tool": "motion_set_transform_view_vmd_frame",
@@ -588,11 +583,6 @@
       "tool": "view_filter_display",
       "branching": false,
       "duty": "画面の絞込みの表示を、画面の選択から決める。materialsFromVertices は画面で選んでいる頂点を使う材質だけを表示に残し、materialsFromFaces は画面で選んでいる面を持つ材質だけを残す。excludeMaterialsFromFaces は、いま表示している材質からその面を持つ材質を外す。verticesByEdgeScale はエッジ倍率が1でない頂点だけを絞込みの表示に出す。面の位置はモデル全体の通し番号で、材質の区切りをまたいで数える。shown に表示へ残した数を返す。"
-    },
-    {
-      "tool": "view_get_camera_angles",
-      "branching": false,
-      "duty": "PmxView のカメラの角度を、中心・回転・距離で読む。center は見る先(注視点)のxyzで、view_set_camera_rotate_center が決めるマウスで回すときの中心とは別のものである。rotation はX・Y・Zの回転を度で表した並びで、VMD のカメラのキーの回転と同じ掛け順で読み、X は -90 以上 90 以下、Y と Z は -180 より大きく 180 以下で返す。X が ±90 を越える回転を入れると、同じ向きを表す組へ取り直すので、Y と Z も入れた値と変わって返ることがある。X が ±90 のときは Y と Z が一意に決まらず、同じ向きを表す組のどれかで返る。distance は中心から視点までの長さである。視点が中心と重なっているとき、上の向きが視線と平行なときは TOOL_NOT_APPLICABLE を返す。"
     },
     {
       "tool": "view_get_vmd_view_state",
@@ -628,11 +618,6 @@
       "tool": "view_select_related",
       "branching": false,
       "duty": "画面の選択を、関連する要素で選び直す。verticesToFaces は頂点から面へ、角の頂点がすべて選ばれている面を選ぶ。facesToVertices は面から頂点へ、その面が使う頂点を選ぶ。expandAdjacentFaces は面から面へ、選んだ面と辺でつながる一続きの面の表示中のものを選ぶ。materialToFaces は選択を読まず、materialIndices か materialSelected で指した材質の面を、materialToVertices はその面が使う頂点を選ぶ。verticesToMaterials は頂点から面へ、その頂点を使う材質の面を選ぶ。facesToMaterials は面から面へ、その面を持つ材質の面を選ぶ。excludeFacesMaterials は面から面へ、それ以外の材質の面を選ぶ。unusedVertices はどの面にも使われていない頂点を、edgeScaleChangedVertices はエッジ倍率が1でない頂点を、選択を読まずに選ぶ。bonesToWeightedVertices はボーンから頂点へ、そのボーンに0でないウェイトが乗る頂点を選ぶ。uvRegionVertices は選択を読まず、minU・maxU・minV・maxV で指したUVの範囲に入る頂点を選ぶ。端の値は範囲に入り、UVを持たない頂点は入らない。materialIndices を添えると、その材質の面が使う頂点だけへ絞る。maxU は minU 以上、maxV は minV 以上でなければ受け付けない。materialIndices と materialSelected は material で始まる2つと uvRegionVertices、UVの範囲の4つは uvRegionVertices のときだけ渡す。読んだ選択は既定で残り、releaseSource に真を渡すと空になる。選択を読まない操作と、読む種類と選び直す種類が同じ操作では何も起きない。選び直した種類を kind に、選んだ要素の数を selected に返す。mode は選んだ結果の入れ方で、replace(既定)は置き換え、add は加え、subtract は除き、intersect は重なりだけを残す。"
-    },
-    {
-      "tool": "view_set_camera_angles",
-      "branching": false,
-      "duty": "PmxView のカメラの角度を、中心・回転・距離で入れる。center・rotation・distance は view_get_camera_angles が返すものと同じ意味で、省いたものはいまの値のままにする。rotation を省いたときは、いまの視線の向きと画面の上の向きをそのまま保つ。視点の座標は単精度で入るので、distance が中心の座標に比べて短いと、入った視点の回転が入れた値と変わることがある。返る値は実際に入った視点のものである。単精度の座標で視点が中心と重なるとき、rotation を省いて、いまの視線で0でなかった X・Y・Z のどれかの成分が単精度の座標で0になり、回転を単精度で表した値が変わるときは、何も変えずに TOOL_INVALID_ARGUMENT を返す。回転は VMD のカメラのキーと同じ掛け順で当て、上の向きも回転から決める。入れたあとの視点をview_get_camera_angles と同じ形で返す。distance を省いたときにいまの視点が中心と重なっていれば、rotation を省いたときにいまの視点が中心と重なっているか上の向きが視線と平行なら、何も変えずに TOOL_NOT_APPLICABLE を返す。"
     },
     {
       "tool": "view_set_camera_rotate_center",

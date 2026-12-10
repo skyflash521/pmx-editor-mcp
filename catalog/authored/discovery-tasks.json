@@ -368,18 +368,6 @@
       ]
     },
     {
-      "task": "PmxView の視点を、中心と X・Y・Z の回転の角度と距離で読み書きする",
-      "searches": [
-        [
-          "カメラの角度"
-        ]
-      ],
-      "tools": [
-        "view_get_camera_angles",
-        "view_set_camera_angles"
-      ]
-    },
-    {
       "task": "頂点のエッジ倍率を読み書きし、1から変わった頂点を表示で絞り込み、選ぶ",
       "searches": [
         [
