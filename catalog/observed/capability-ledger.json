@@ -3316,7 +3316,7 @@
       "target": "IPEVmeEventState.Clone",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: カメラ状態を写すと、写しの位置へ書いたとき写す元の位置も変わる"
+      "remarks": "契約注記: ボーン状態(vme_bone_state)・カメラ状態(vme_camera_state)・照明状態(vme_light_state)・値状態(vme_single_value_state)のハンドルを渡すと、その型の写しを作る。カメラ状態を写すと、写しの位置へ書いたとき写す元の位置も変わる"
     },
     {
       "id": "CAP-407",
@@ -3324,7 +3324,7 @@
       "target": "IPEVmeSingleValueState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 1。V を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 2。V・Clone を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-408",
@@ -3380,7 +3380,7 @@
       "target": "IPEVmeVectorValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "契約注記: スケール(vme_scale)のハンドルも受け付ける"
     },
     {
       "id": "CAP-415",
@@ -3412,7 +3412,7 @@
       "target": "IPEVmeScale",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-419",
@@ -3524,7 +3524,7 @@
       "target": "IPEVmeBoneState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 5。P・T・R・S・D を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 6。P・T・R・S・D・Clone を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-433",
@@ -3604,7 +3604,7 @@
       "target": "IPEVmeLightState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。C・D を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 3。C・D・Clone を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-443",
@@ -3636,7 +3636,7 @@
       "target": "IPEVmdFrameKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)。契約注記: ボーンキー(vmd_bone_key)・モーフキー(vmd_morph_key)・カメラキー(vmd_camera_key)・照明キー(vmd_light_key)・セルフ影キー(vmd_self_shadow_key)のハンドルを受け付ける"
     },
     {
       "id": "CAP-447",
@@ -3652,7 +3652,7 @@
       "target": "IPEVmdBoneKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-449",
@@ -3660,7 +3660,7 @@
       "target": "IPEVmdMorphKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-450",
@@ -3668,7 +3668,7 @@
       "target": "IPEVmdCameraKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-451",
@@ -3676,7 +3676,7 @@
       "target": "IPEVmdLightKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-452",
@@ -3684,7 +3684,7 @@
       "target": "IPEVmdSelfShadowKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-453",

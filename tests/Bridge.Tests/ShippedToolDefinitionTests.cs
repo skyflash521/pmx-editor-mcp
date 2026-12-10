@@ -513,6 +513,35 @@ namespace PmxEditorMcp.Bridge.Tests
                     "model_add_soft_body_anchors",
                     new[] { "model_clone_soft_body_anchor", "model_soft_body_anchor" }
                 },
+                {
+                    "motion_add_vmd_bone_keys",
+                    new[]
+                    {
+                        "motion_clone_vmd_frame_key",
+                        "motion_create_vmd_bone_key",
+                        "motion_to_bone_key_array_vmd_bone_pose_state",
+                    }
+                },
+                {
+                    "motion_add_vmd_camera_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_create_vmd_bas_camera_key" }
+                },
+                {
+                    "motion_add_vmd_light_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_create_vmd_light_key" }
+                },
+                {
+                    "motion_add_vmd_morph_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_create_vmd_morph_key" }
+                },
+                {
+                    "motion_add_vmd_self_shadow_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_create_vmd_self_shadow_key" }
+                },
+                {
+                    "motion_add_vmd_visible_ik_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_clone_vmd_visible_ik_key" }
+                },
             };
             List<string> mismatches = new List<string>();
             foreach (KeyValuePair<string, string[]> adding in sources)
@@ -539,6 +568,25 @@ namespace PmxEditorMcp.Bridge.Tests
                 new[] { "model_add_morph_offsets" },
                 descriptions.Where(d => d.Value.Contains(Sentence, StringComparison.Ordinal))
                     .Select(d => d.Key)
+                    .ToArray());
+        }
+
+        [Fact]
+        public void OnlyTheAddingToolsServedByACopyOfABaseTypeAskForTheKindOfTheirList()
+        {
+            const string Sentence = "handles には足す先のリストが並べる種類のハンドルだけを渡す。";
+
+            Assert.Equal(
+                new[]
+                {
+                    "motion_add_vmd_bone_keys", "motion_add_vmd_camera_keys",
+                    "motion_add_vmd_light_keys", "motion_add_vmd_morph_keys",
+                    "motion_add_vmd_self_shadow_keys", "motion_add_vmd_visible_ik_keys",
+                },
+                ShippedDescriptions(false)
+                    .Where(d => d.Value.Contains(Sentence, StringComparison.Ordinal))
+                    .Select(d => d.Key)
+                    .OrderBy(t => t, StringComparer.Ordinal)
                     .ToArray());
         }
 

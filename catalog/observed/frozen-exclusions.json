@@ -547,8 +547,9 @@
       "capabilityId": "CAP-407",
       "status": "提供",
       "target": "IPEVmeSingleValueState",
-      "remarks": "非対応件数: 1。V を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 2。V・Clone を除く全公開メンバー(型単位)",
       "signatures": [
+        "PEPlugin.Vme.IPEVmeSingleValueState.Clone()",
         "PEPlugin.Vme.IPEVmeSingleValueState.V()"
       ],
       "types": []
@@ -618,11 +619,22 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-418",
+      "status": "提供",
+      "target": "IPEVmeScale",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeScale.Clone()"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-432",
       "status": "提供",
       "target": "IPEVmeBoneState",
-      "remarks": "非対応件数: 5。P・T・R・S・D を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 6。P・T・R・S・D・Clone を除く全公開メンバー(型単位)",
       "signatures": [
+        "PEPlugin.Vme.IPEVmeBoneState.Clone()",
         "PEPlugin.Vme.IPEVmeBoneState.D()",
         "PEPlugin.Vme.IPEVmeBoneState.P()",
         "PEPlugin.Vme.IPEVmeBoneState.R()",
@@ -696,9 +708,10 @@
       "capabilityId": "CAP-442",
       "status": "提供",
       "target": "IPEVmeLightState",
-      "remarks": "非対応件数: 2。C・D を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 3。C・D・Clone を除く全公開メンバー(型単位)",
       "signatures": [
         "PEPlugin.Vme.IPEVmeLightState.C()",
+        "PEPlugin.Vme.IPEVmeLightState.Clone()",
         "PEPlugin.Vme.IPEVmeLightState.D()"
       ],
       "types": []
@@ -718,7 +731,7 @@
       "capabilityId": "CAP-446",
       "status": "提供",
       "target": "IPEVmdFrameKey",
-      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)。契約注記: ボーンキー(vmd_bone_key)・モーフキー(vmd_morph_key)・カメラキー(vmd_camera_key)・照明キー(vmd_light_key)・セルフ影キー(vmd_self_shadow_key)のハンドルを受け付ける",
       "signatures": [
         "PEPlugin.Vmd.IPEVmdFrameKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
       ],
@@ -728,8 +741,9 @@
       "capabilityId": "CAP-448",
       "status": "提供",
       "target": "IPEVmdBoneKey",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
       "signatures": [
+        "PEPlugin.Vmd.IPEVmdBoneKey.Clone()",
         "PEPlugin.Vmd.IPEVmdBoneKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
       ],
       "types": []
@@ -738,8 +752,9 @@
       "capabilityId": "CAP-449",
       "status": "提供",
       "target": "IPEVmdMorphKey",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
       "signatures": [
+        "PEPlugin.Vmd.IPEVmdMorphKey.Clone()",
         "PEPlugin.Vmd.IPEVmdMorphKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
       ],
       "types": []
@@ -748,8 +763,9 @@
       "capabilityId": "CAP-450",
       "status": "提供",
       "target": "IPEVmdCameraKey",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
       "signatures": [
+        "PEPlugin.Vmd.IPEVmdCameraKey.Clone()",
         "PEPlugin.Vmd.IPEVmdCameraKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
       ],
       "types": []
@@ -758,8 +774,9 @@
       "capabilityId": "CAP-451",
       "status": "提供",
       "target": "IPEVmdLightKey",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
       "signatures": [
+        "PEPlugin.Vmd.IPEVmdLightKey.Clone()",
         "PEPlugin.Vmd.IPEVmdLightKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
       ],
       "types": []
@@ -768,8 +785,9 @@
       "capabilityId": "CAP-452",
       "status": "提供",
       "target": "IPEVmdSelfShadowKey",
-      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
       "signatures": [
+        "PEPlugin.Vmd.IPEVmdSelfShadowKey.Clone()",
         "PEPlugin.Vmd.IPEVmdSelfShadowKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
       ],
       "types": []

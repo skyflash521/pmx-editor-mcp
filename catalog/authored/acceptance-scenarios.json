@@ -3252,6 +3252,71 @@
         },
         {
           "kind": "tool",
+          "tool": "motion_clone_vmd_frame_key",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "poseLast"
+              }
+            ]
+          },
+          "record": {
+            "name": "poseCopy",
+            "path": "0",
+            "shape": "number"
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "motion_list_vmd_bone_keys",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "poseCopy"
+              }
+            ],
+            "fields": [
+              "boneIndex",
+              "translation"
+            ]
+          },
+          "expect": {
+            "ok": true,
+            "values": [
+              {
+                "path": "items.0.boneIndex",
+                "equals": 0
+              },
+              {
+                "path": "items.0.translation",
+                "equals": [
+                  0,
+                  10,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "tool",
+          "tool": "session_release_handle",
+          "arguments": {
+            "handles": [
+              {
+                "$from": "poseCopy"
+              }
+            ]
+          },
+          "expect": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool",
           "tool": "motion_update_vmd_morph_keys",
           "arguments": {
             "handles": [
@@ -11133,7 +11198,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_clone_vme_bone_state",
+          "tool": "motion_clone_vme_event_state",
           "arguments": {
             "handles": [
               {
@@ -11171,7 +11236,7 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_clone_vme_scale",
+          "tool": "motion_clone_vme_vector_value",
           "arguments": {
             "handles": [
               {

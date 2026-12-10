@@ -7000,19 +7000,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdBoneKey.Clone()",
-      "editKind": "read",
-      "basis": "VMDボーンキーの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdBoneKey.IplR()",
       "editKind": "read",
       "basis": "回転の補間を返すだけで、エディタの状態を動かさない。モーションのデータは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -7212,19 +7199,6 @@
       "embeddedIn": [
         "motion_list_vmd_camera_keys",
         "motion_update_vmd_camera_keys"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdCameraKey.Clone()",
-      "editKind": "read",
-      "basis": "VMDカメラキーの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -7481,19 +7455,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdLightKey.Clone()",
-      "editKind": "read",
-      "basis": "VMD照明キーの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdLightKey.Color()",
       "editKind": "directChange",
       "basis": "照明の色を持つ。モーションのデータは長寿命の持ち物なので、それへ直に作用する。",
@@ -7512,19 +7473,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdMorphKey.Clone()",
-      "editKind": "read",
-      "basis": "VMDモーフの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdMorphKey.MorphIndex()",
       "editKind": "directChange",
       "basis": "どのモーフのキーかを持つ。モーションのデータは長寿命の持ち物なので、それへ直に作用する。",
@@ -7540,19 +7488,6 @@
       "embeddedIn": [
         "motion_list_vmd_morph_keys",
         "motion_update_vmd_morph_keys"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdSelfShadowKey.Clone()",
-      "editKind": "read",
-      "basis": "VMDセルフ影キーの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -8269,19 +8204,6 @@
       "basis": "そのコマのボーンの移動量を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "motion_list_vme_bone_results"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.Clone()",
-      "editKind": "read",
-      "basis": "ボーンの状態変数の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -9303,19 +9225,6 @@
       "basis": "そのコマの照明の方向を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "motion_list_vme_light_results"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLightState.Clone()",
-      "editKind": "read",
-      "basis": "照明の状態変数の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -10529,19 +10438,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeScale.Clone()",
-      "editKind": "read",
-      "basis": "スケールの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeScale.GS()",
       "editKind": "directChange",
       "basis": "長寿命の持ち物である大きさへ直に作用して、全体にかかる大きさを決める。",
@@ -11087,19 +10983,6 @@
       "postcondition": [
         {
           "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueState.Clone()",
-      "editKind": "read",
-      "basis": "単一値の状態変数の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"

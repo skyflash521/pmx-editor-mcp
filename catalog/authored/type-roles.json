@@ -395,7 +395,8 @@
       "role": "handleTarget",
       "basis": "VMDキー管理基底インターフェイスで、VMDデータの構成要素として、ビルダが発行したハンドルを介して操作する。",
       "elementNoun": "vmd_frame_key",
-      "elementNounPlural": "vmd_frame_keys"
+      "elementNounPlural": "vmd_frame_keys",
+      "japaneseName": "フレームキー"
     },
     {
       "typeName": "PEPlugin.Vmd.IPEVmdIKEnable",

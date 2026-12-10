@@ -59,7 +59,10 @@ namespace PmxEditorMcp.SignatureDump
 
         public string AddTool { get; }
 
-        /// <summary>リストが並べる型と、それを抽象として並べる具象の型。</summary>
+        /// <summary>
+        /// リストが並べる型と、それを抽象として並べる具象の型と、実体の型の写しを作るツールを持つ基底の型。
+        /// リストが並べる型を先頭に置く。
+        /// </summary>
         public IList<string> Types { get; }
 
         /// <summary>実体になる型。具象の型を持たない型ではその型自身。</summary>
@@ -75,6 +78,8 @@ namespace PmxEditorMcp.SignatureDump
         private const string MorphOffsetType = "PEPlugin.Pmx.IPXMorphOffset";
 
         private const string KindMatchedSentence = "handles には足す先のモーフの種類に合うオフセットのハンドルを渡す。";
+
+        private const string SameKindSentence = "handles には足す先のリストが並べる種類のハンドルだけを渡す。";
 
         /// <summary>
         /// 足す元になるツールの名前から、そのツールが返すハンドルの型へ。足す元になるのは、メソッドの
@@ -204,8 +209,8 @@ namespace PmxEditorMcp.SignatureDump
         }
 
         /// <summary>
-        /// 足すツールの名前から、足す先のモーフの種類に合うオフセットを渡すよう案内する1文へ。
-        /// 受け取る型がモーフオフセットで、足す元を案内するツールが当たる。
+        /// 足すツールの名前から、渡すハンドルの種類を案内する1文へ。受け取る型がモーフオフセットで、
+        /// 足す元を案内するツールと、受け取る型に基底の型を含むツールが当たる。
         /// </summary>
         public static IDictionary<string, string> KindMatched(
             IEnumerable<HandleTarget> targets, IDictionary<string, IList<string>> makers)
@@ -220,10 +225,20 @@ namespace PmxEditorMcp.SignatureDump
                 throw new ArgumentNullException(nameof(makers));
             }
 
-            return targets
-                .Where(t => string.Equals(t.Types[0], MorphOffsetType, StringComparison.Ordinal)
-                    && makers.ContainsKey(t.AddTool))
-                .ToDictionary(t => t.AddTool, t => KindMatchedSentence, StringComparer.Ordinal);
+            Dictionary<string, string> notes = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (HandleTarget target in targets.Where(t => makers.ContainsKey(t.AddTool)))
+            {
+                if (string.Equals(target.Types[0], MorphOffsetType, StringComparison.Ordinal))
+                {
+                    notes.Add(target.AddTool, KindMatchedSentence);
+                }
+                else if (target.Types.Skip(1).Except(target.Leaves, StringComparer.Ordinal).Any())
+                {
+                    notes.Add(target.AddTool, SameKindSentence);
+                }
+            }
+
+            return notes;
         }
 
         /// <summary>

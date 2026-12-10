@@ -103,14 +103,22 @@ namespace PmxEditorMcp.SignatureDump
                         .ToDictionary(a => a.Tool, a => a.Holder, StringComparer.Ordinal),
                     schemasByTool,
                     sdkTypes);
+            IList<HandleSource> issuing = Issuing(map, toolNames, signatures).ToList();
+            IDictionary<string, ICollection<string>> bases = BaseTypes(inventory);
             IDictionary<string, string> sources = HandleMakerRule.Sources(
-                Issuing(map, toolNames, signatures),
+                issuing,
                 new HashSet<string>(
                     roles.Issuances.Where(i => !i.Issues).Select(i => i.SignatureKey),
                     StringComparer.Ordinal),
                 ListOwners(roles, signatures),
-                BaseTypes(inventory));
-            IList<HandleTarget> targets = Targets(map, roles, inventory, signatures, schemasByTool);
+                bases);
+            ISet<string> copied = new HashSet<string>(
+                issuing
+                    .Where(s => s.Method && string.Equals(s.Type, s.DeclaringType, StringComparison.Ordinal))
+                    .Select(s => s.Type),
+                StringComparer.Ordinal);
+            IList<HandleTarget> targets = Targets(
+                map, roles, inventory, signatures, schemasByTool, bases, copied);
             IDictionary<string, IList<string>> makers = HandleMakerRule.Makers(sources, targets, byType);
             IDictionary<string, IndexTerm> madeTerms = HandleMakerRule.Terms(sources, makers, byType);
             heldNotes = Prefixed(heldNotes, HandleMakerRule.KindMatched(targets, makers));
@@ -261,13 +269,18 @@ namespace PmxEditorMcp.SignatureDump
             return bases;
         }
 
-        /// <summary>handles を受け取る、要素を足すツールごとの受け取る型。</summary>
+        /// <summary>
+        /// handles を受け取る、要素を足すツールごとの受け取る型。<paramref name="bases"/> は型の名前から
+        /// それが継承する型へ引く表、<paramref name="copied"/> は写しを作るツールを持つ型である。
+        /// </summary>
         private static IList<HandleTarget> Targets(
             ToolMap map,
             TypeRoleTable roles,
             InventoryRecord inventory,
             IDictionary<string, SignatureRecord> signatures,
-            IDictionary<string, ToolSchema> schemasByTool)
+            IDictionary<string, ToolSchema> schemasByTool,
+            IDictionary<string, ICollection<string>> bases,
+            ISet<string> copied)
         {
             IDictionary<string, IList<string>> concrete = ElementCollectionEvidence.ConcreteTypes(
                 inventory,
@@ -292,8 +305,16 @@ namespace PmxEditorMcp.SignatureDump
                 IList<string> leaves = concrete.TryGetValue(type, out branches) && branches.Count != 0
                     ? branches
                     : new[] { type };
+                IEnumerable<string> copiedBases = leaves
+                    .Where(bases.ContainsKey)
+                    .SelectMany(l => bases[l])
+                    .Where(copied.Contains);
                 targets.Add(new HandleTarget(
-                    tool, new[] { type }.Concat(leaves.Where(l => l != type)).ToList(), leaves));
+                    tool,
+                    new[] { type }.Concat(leaves).Concat(copiedBases)
+                        .Distinct(StringComparer.Ordinal)
+                        .ToList(),
+                    leaves));
             }
 
             return targets;

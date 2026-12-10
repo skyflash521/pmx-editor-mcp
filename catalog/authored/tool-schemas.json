@@ -29405,52 +29405,6 @@
       }
     },
     {
-      "tool": "motion_clone_vmd_bone_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vmd_camera_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_clone_vmd_frame_key",
       "branches": [
         {
@@ -29520,99 +29474,7 @@
       }
     },
     {
-      "tool": "motion_clone_vmd_light_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vmd_morph_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vmd_self_shadow_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_clone_vmd_visible_ik_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vme_bone_state",
       "branches": [
         {
           "branch": "held",
@@ -29658,29 +29520,6 @@
       }
     },
     {
-      "tool": "motion_clone_vme_light_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_clone_vme_quaternion_value",
       "branches": [
         {
@@ -29704,53 +29543,7 @@
       }
     },
     {
-      "tool": "motion_clone_vme_scale",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_clone_vme_single_value",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vme_single_value_state",
       "branches": [
         {
           "branch": "held",
