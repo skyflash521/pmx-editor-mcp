@@ -509,19 +509,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.SaveMaterialName(System.String)",
-      "editKind": "directChange",
-      "basis": "材質名をファイルへ書き出すので、直接変更型に当たる。渡したパスにもエディタの導入先にもファイルが現れず、書けたことを外から確かめられないので、呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "fileWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Form.IPEFormConnector.SavePMDFile(System.String)",
       "editKind": "directChange",
       "basis": "いま開いているモデルをPMDのファイルへ書き出すので、直接変更型に当たる。",
@@ -8126,19 +8113,6 @@
           "observerArgs": {
             "handles": "result:"
           }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVme.SetVmd(PEPlugin.Vmd.IPEVmd)",
-      "editKind": "directChange",
-      "basis": "結果を書き出す先のモーションのデータを決める。VMEのデータは長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
         }
       ]
     },

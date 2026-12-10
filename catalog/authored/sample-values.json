@@ -442,13 +442,6 @@
       "basis": "段取りが書き出したPMXで置き換える。読み込めるPMXを作れるのはエディタだけなので、検査の中で書き出したものを読ませる。"
     },
     {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.SaveMaterialName(System.String)",
-      "arguments": {
-        "path": "%PMX_EDITOR_MCP_E2E_TEMP%\\材質名.txt"
-      },
-      "basis": "確認を要する行なので、渡す値を書かなければ呼ばれない。書き先には一時の置き場を渡す。"
-    },
-    {
       "signatureKey": "PEPlugin.Form.IPEFormConnector.SavePMDFile(System.String)",
       "arguments": {
         "path": "%PMX_EDITOR_MCP_E2E_TEMP%\\保存.pmd"

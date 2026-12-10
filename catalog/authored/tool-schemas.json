@@ -40395,67 +40395,6 @@
       }
     },
     {
-      "tool": "motion_set_vmd_vme",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "vmd",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "vmd",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "motion_set_vme_direction_event_operator",
       "branches": [
         {
@@ -46044,24 +45983,6 @@
           "inputs": [
             {
               "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "session_save_material_name",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "path",
               "required": true
             }
           ]

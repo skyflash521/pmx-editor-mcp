@@ -31,6 +31,16 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-013",
+      "status": "非対応",
+      "target": "IPEFormConnector.SaveMaterialName",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.Form.IPEFormConnector.SaveMaterialName(System.String)"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-069",
       "status": "非対応",
       "target": "IPESystemConnector.FindRegisteredPluginsFromMenuText",
@@ -480,6 +490,16 @@
       "remarks": "非対応件数: 1。契約注記: PMDを引数に取る版はレガシーのため対象外",
       "signatures": [
         "PEPlugin.IPEBuilder.CreateVme(PEPlugin.Pmd.IPEPmd)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-404",
+      "status": "提供",
+      "target": "IPEVme",
+      "remarks": "非対応件数: 4。SetVmd は非対応。契約注記: PMDモデルを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVme.SetVmd(PEPlugin.Vmd.IPEVmd)"
       ],
       "types": []
     },

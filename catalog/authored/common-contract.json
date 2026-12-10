@@ -537,7 +537,7 @@
     {
       "tool": "motion_get_vmd_camera_view",
       "branching": false,
-      "duty": "VMD のカメラを、フレームごとに読む。vmd に VMD のハンドルを、frames にフレームの番号を渡す。frames の並びのまま、cameras に、フレーム frame・視点位置 position・注視点 target・上の向き upVector・視野角 fov(度)を返す。position・target・upVector は3つの数の並びで、PMXエディタの VME がカメラの結果として返すのと同じ値である。キーとキーの間のフレームは、キーの補間曲線で補間した値になる。vmd に使えないハンドルを渡したとき、VMD でないハンドルを渡したときは TOOL_INVALID_HANDLE を、VMD にカメラのキーが無いときは TOOL_NOT_APPLICABLE を、frames が多くて返す値が応答の枠に収まらないときは TOOL_RESPONSE_TOO_LARGE を返す。最後のキーより後のフレームは、最後のキーの値になる。motion_set_vmd_vme は、PMX から初期化した VME では VMD のキーを登録しない。カメラの視点は VME を通さずにこのツールで読む。"
+      "duty": "VMD のカメラを、フレームごとに読む。vmd に VMD のハンドルを、frames にフレームの番号を渡す。frames の並びのまま、cameras に、フレーム frame・視点位置 position・注視点 target・上の向き upVector・視野角 fov(度)を返す。position・target・upVector は3つの数の並びで、PMXエディタの VME がカメラの結果として返すのと同じ値である。キーとキーの間のフレームは、キーの補間曲線で補間した値になる。vmd に使えないハンドルを渡したとき、VMD でないハンドルを渡したときは TOOL_INVALID_HANDLE を、VMD にカメラのキーが無いときは TOOL_NOT_APPLICABLE を、frames が多くて返す値が応答の枠に収まらないときは TOOL_RESPONSE_TOO_LARGE を返す。最後のキーより後のフレームは、最後のキーの値になる。"
     },
     {
       "tool": "motion_rotate_bone_about_axis",
