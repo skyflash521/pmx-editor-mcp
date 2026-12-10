@@ -51,6 +51,16 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-111",
+      "status": "非対応",
+      "target": "IPXPmxViewConnector.GetViewAxis",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.View.IPEPMDViewConnector.GetViewAxis()"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-114",
       "status": "提供",
       "target": "IPXPmxViewConnector.BootupVmdView",

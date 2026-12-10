@@ -868,7 +868,7 @@
       "target": "IPXPmxViewConnector.CameraUpVector",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": ""
+      "remarks": "契約注記: PmxView の主カメラのスクリーン軸(X/Y/Z)は、Z が cameraTarget − cameraPosition を正規化したもの、Y が cameraUpVector を正規化したもの、X が外積 Y×Z を正規化したもの"
     },
     {
       "id": "CAP-109",
@@ -890,9 +890,9 @@
       "id": "CAP-111",
       "category": "PmxView",
       "target": "IPXPmxViewConnector.GetViewAxis",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "視点位置・注視点・上の向きから計算できる。値は view_get_pmd_view_connector の cameraPosition・cameraTarget・cameraUpVector で読む"
     },
     {
       "id": "CAP-112",

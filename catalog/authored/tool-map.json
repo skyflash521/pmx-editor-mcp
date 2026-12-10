@@ -4855,24 +4855,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.View.IPEPMDViewConnector.GetViewAxis()",
-      "editKind": "read",
-      "basis": "画面が向いている3つの軸を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.View.IPEPMDViewConnector.IsShaderMode()",
       "editKind": "read",
       "basis": "シェーダを使える環境かどうかを返すだけで、エディタの状態を動かさない。",

@@ -46287,52 +46287,6 @@
       }
     },
     {
-      "tool": "view_get_view_axis",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "view_get_view_control",
       "branches": [
         {
