@@ -695,13 +695,13 @@ namespace PmxEditorMcp.SignatureDump.Tests
             {
                 "CAP-416", "VMEデータ型", "IPEVmePosition",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+                "非対応件数: 3。Clone・Get・GetIP を除く全公開メンバー(型単位)",
             },
             new object[]
             {
                 "CAP-417", "VMEデータ型", "IPEVmeDirection",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
-                "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+                "非対応件数: 2。Clone・Get を除く全公開メンバー(型単位)",
             },
             new object[]
             {

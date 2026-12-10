@@ -11390,19 +11390,22 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_get_vme_direction_operator",
+          "tool": "motion_list_vme_directions",
           "arguments": {
             "handles": [
               {
                 "$from": "direction17"
               }
+            ],
+            "fields": [
+              "direction"
             ]
           },
           "expect": {
             "ok": true,
             "values": [
               {
-                "path": "0",
+                "path": "items.0.direction",
                 "equals": [
                   0,
                   0,
@@ -11523,44 +11526,32 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_get_a_vme_quaternion_value_operator",
+          "tool": "motion_list_vme_quaternion_values",
           "arguments": {
             "handles": [
               {
                 "$from": "rotation17"
               }
+            ],
+            "fields": [
+              "acceleration",
+              "velocity"
             ]
           },
           "expect": {
             "ok": true,
             "values": [
               {
-                "path": "0",
+                "path": "items.0.acceleration",
                 "equals": [
                   0,
                   0,
                   1,
                   0
                 ]
-              }
-            ]
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_get_v_vme_quaternion_value_operator",
-          "arguments": {
-            "handles": [
+              },
               {
-                "$from": "rotation17"
-              }
-            ]
-          },
-          "expect": {
-            "ok": true,
-            "values": [
-              {
-                "path": "0",
+                "path": "items.0.velocity",
                 "equals": [
                   0,
                   0,
@@ -11756,19 +11747,22 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_get_gs_vme_scaling_operator",
+          "tool": "motion_list_vme_scales",
           "arguments": {
             "handles": [
               {
                 "$from": "scale17"
               }
+            ],
+            "fields": [
+              "globalScale"
             ]
           },
           "expect": {
             "ok": true,
             "values": [
               {
-                "path": "0",
+                "path": "items.0.globalScale",
                 "equals": [
                   5,
                   6,
@@ -12303,19 +12297,22 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_get_vme_position_operator",
+          "tool": "motion_list_vme_positions",
           "arguments": {
             "handles": [
               {
                 "$from": "positionState17"
               }
+            ],
+            "fields": [
+              "position"
             ]
           },
           "expect": {
             "ok": true,
             "values": [
               {
-                "path": "0",
+                "path": "items.0.position",
                 "equals": [
                   28,
                   26,

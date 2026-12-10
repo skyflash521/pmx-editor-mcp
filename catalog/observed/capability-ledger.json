@@ -3372,7 +3372,7 @@
       "target": "IPEVmeSingleValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-414",
@@ -3380,7 +3380,7 @@
       "target": "IPEVmeVectorValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: スケール(vme_scale)のハンドルも受け付ける"
+      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)。契約注記: スケール(vme_scale)のハンドルも受け付ける"
     },
     {
       "id": "CAP-415",
@@ -3388,7 +3388,7 @@
       "target": "IPEVmeQuaternionValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-416",
@@ -3396,7 +3396,7 @@
       "target": "IPEVmePosition",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 3。Clone・Get・GetIP を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-417",
@@ -3404,7 +3404,7 @@
       "target": "IPEVmeDirection",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 2。Clone・Get を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-418",
@@ -3412,7 +3412,7 @@
       "target": "IPEVmeScale",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)"
+      "remarks": "非対応件数: 4。Clone・GetGS・GetA・GetV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-419",
@@ -3420,7 +3420,7 @@
       "target": "IPEVmeSingleValueOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-420",
@@ -3428,7 +3428,7 @@
       "target": "IPEVmeVectorValueOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-421",
@@ -3436,7 +3436,7 @@
       "target": "IPEVmeQuaternionValueOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-422",
@@ -3444,7 +3444,7 @@
       "target": "IPEVmePositionOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。Get・GetIP を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-423",
@@ -3452,7 +3452,7 @@
       "target": "IPEVmeDirectionOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 1。Get を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-424",
@@ -3460,7 +3460,7 @@
       "target": "IPEVmeScalingOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 1。GetGS を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-425",

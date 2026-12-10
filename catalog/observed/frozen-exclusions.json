@@ -602,7 +602,7 @@
       "capabilityId": "CAP-416",
       "status": "提供",
       "target": "IPEVmePosition",
-      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 3。Clone・Get・GetIP を除く全公開メンバー(型単位)",
       "signatures": [
         "PEPlugin.Vme.IPEVmePosition.Clone()"
       ],
@@ -612,7 +612,7 @@
       "capabilityId": "CAP-417",
       "status": "提供",
       "target": "IPEVmeDirection",
-      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 2。Clone・Get を除く全公開メンバー(型単位)",
       "signatures": [
         "PEPlugin.Vme.IPEVmeDirection.Clone()"
       ],
@@ -622,9 +622,73 @@
       "capabilityId": "CAP-418",
       "status": "提供",
       "target": "IPEVmeScale",
-      "remarks": "非対応件数: 1。Clone を除く全公開メンバー(型単位)",
+      "remarks": "非対応件数: 4。Clone・GetGS・GetA・GetV を除く全公開メンバー(型単位)",
       "signatures": [
         "PEPlugin.Vme.IPEVmeScale.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-419",
+      "status": "提供",
+      "target": "IPEVmeSingleValueOperator",
+      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeSingleValueOperator.GetA()",
+        "PEPlugin.Vme.IPEVmeSingleValueOperator.GetV()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-420",
+      "status": "提供",
+      "target": "IPEVmeVectorValueOperator",
+      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeVectorValueOperator.GetA()",
+        "PEPlugin.Vme.IPEVmeVectorValueOperator.GetV()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-421",
+      "status": "提供",
+      "target": "IPEVmeQuaternionValueOperator",
+      "remarks": "非対応件数: 2。GetA・GetV を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeQuaternionValueOperator.GetA()",
+        "PEPlugin.Vme.IPEVmeQuaternionValueOperator.GetV()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-422",
+      "status": "提供",
+      "target": "IPEVmePositionOperator",
+      "remarks": "非対応件数: 2。Get・GetIP を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmePositionOperator.Get()",
+        "PEPlugin.Vme.IPEVmePositionOperator.GetIP()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-423",
+      "status": "提供",
+      "target": "IPEVmeDirectionOperator",
+      "remarks": "非対応件数: 1。Get を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeDirectionOperator.Get()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-424",
+      "status": "提供",
+      "target": "IPEVmeScalingOperator",
+      "remarks": "非対応件数: 1。GetGS を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeScalingOperator.GetGS()"
       ],
       "types": []
     },
