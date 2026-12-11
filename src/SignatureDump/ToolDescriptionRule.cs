@@ -138,7 +138,7 @@ namespace PmxEditorMcp.SignatureDump
     public static class ToolDescriptionRule
     {
         /// <summary>説明文の上限。UTF-16の単位の数で数える。</summary>
-        public const int LimitChars = 2048;
+        public const int LimitChars = 4096;
 
         private const string TargetLabel = "対象 ";
 

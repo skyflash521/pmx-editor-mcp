@@ -54,8 +54,11 @@ namespace PmxEditorMcp.SignatureDump.Tests
         [Fact]
         public void TermsThatDoNotFitWithTheirNamesFallBackToTheJapaneseNamesAlone()
         {
+            string prefix = new string('名', 5);
+            int count = CountOver(ToolDescriptionRule.LimitChars, "項目0(" + prefix + "0)・");
+
             ToolDescription description = ToolDescriptionRule
-                .Compose(Material(null, null, Terms(180, new string('名', 5))));
+                .Compose(Material(null, null, Terms(count, prefix)));
 
             Assert.DoesNotContain("(", description.Text, StringComparison.Ordinal);
             Assert.Contains(new string('名', 5) + "0", description.Text, StringComparison.Ordinal);
@@ -66,7 +69,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
         [Fact]
         public void TermsThatDoNotFitEvenAsJapaneseNamesAreKeptFromTheFrontAndTheRestReported()
         {
-            IList<IndexTerm> terms = Terms(400, new string('名', 5));
+            string prefix = new string('名', 5);
+            IList<IndexTerm> terms = Terms(
+                CountOver(ToolDescriptionRule.LimitChars, prefix + "0・"), prefix);
 
             ToolDescription description = ToolDescriptionRule.Compose(Material(null, null, terms));
 
@@ -223,6 +228,11 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 sourceNote,
                 null,
                 terms);
+        }
+
+        private static int CountOver(int limit, string shortest)
+        {
+            return (limit / shortest.Length) + 1;
         }
 
         private static IList<IndexTerm> Terms(int count, string japanesePrefix)
