@@ -877,7 +877,7 @@
       "capabilityId": "CAP-446",
       "status": "提供",
       "target": "IPEVmdFrameKey",
-      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)。契約注記: ボーンキー(vmd_bone_key)・モーフキー(vmd_morph_key)・カメラキー(vmd_camera_key)・照明キー(vmd_light_key)・セルフ影キー(vmd_self_shadow_key)のハンドルを受け付ける",
+      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)。契約注記: ボーンキー(vmd_bone_key)・モーフキー(vmd_morph_key)・カメラキー(vmd_camera_key)・照明キー(vmd_light_key)・セルフ影キー(vmd_self_shadow_key)・表示・IKキー(vmd_visible_ik_key)のハンドルを受け付ける",
       "signatures": [
         "PEPlugin.Vmd.IPEVmdFrameKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
       ],

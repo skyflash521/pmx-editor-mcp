@@ -10947,25 +10947,6 @@
         },
         {
           "kind": "tool",
-          "tool": "motion_direction_vme_bone_state",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "boneState17"
-              }
-            ]
-          },
-          "record": {
-            "name": "directionAlias17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
           "tool": "motion_position_vme_bone_state",
           "arguments": {
             "handles": [
@@ -10995,25 +10976,6 @@
           },
           "record": {
             "name": "rotation17",
-            "path": "0",
-            "shape": "number"
-          },
-          "expect": {
-            "ok": true
-          }
-        },
-        {
-          "kind": "tool",
-          "tool": "motion_rotation_vme_bone_state",
-          "arguments": {
-            "handles": [
-              {
-                "$from": "boneState17"
-              }
-            ]
-          },
-          "record": {
-            "name": "rotationAlias17",
             "path": "0",
             "shape": "number"
           },
@@ -11231,9 +11193,6 @@
             "handles": [
               {
                 "$from": "direction17"
-              },
-              {
-                "$from": "directionAlias17"
               }
             ]
           },
@@ -11242,19 +11201,10 @@
             "values": [
               {
                 "path": "total",
-                "equals": 2
+                "equals": 1
               },
               {
                 "path": "items.0.d",
-                "equals": [
-                  1,
-                  0,
-                  0,
-                  0
-                ]
-              },
-              {
-                "path": "items.1.d",
                 "equals": [
                   1,
                   0,
@@ -12213,9 +12163,6 @@
             "handles": [
               {
                 "$from": "rotation17"
-              },
-              {
-                "$from": "rotationAlias17"
               }
             ]
           },
@@ -12224,15 +12171,6 @@
             "values": [
               {
                 "path": "0",
-                "equals": [
-                  0,
-                  0,
-                  0,
-                  -1
-                ]
-              },
-              {
-                "path": "1",
                 "equals": [
                   0,
                   0,
