@@ -45,7 +45,7 @@ pmx-editor-mcp を登録したMCPクライアントのAIエージェントに、
 | .NET SDK | 10 以上。net48 の参照アセンブリは `Microsoft.NETFramework.ReferenceAssemblies` で解決するので Developer Pack は要らない |
 | Node.js | 22以上。検査の実行に用いる |
 | PowerShell | `pwsh` 7.6以上。Windows標準の `powershell.exe` は別物で、スクリプトはこれでは動かない |
-| Claude Code | 2.1.296 以上の `claude` コマンド。参照クライアントの実機動作確認が `claude -p` を `--effort` 付きで起動する |
+| Claude Code | 2.1.331 以上の `claude` コマンド。参照クライアントの実機動作確認が `claude -p` を `--effort` 付きで起動する |
 | lychee | 文書のリンク検査に用いる。`winget install lycheeverse.lychee` |
 | OS | Windows x64。表示言語は日本語 |
 | PMXエディタ | 各自が導入したx64版の配布物で、0.2.7.3 以上(同梱の `PEPlugin.dll` は 0.0.8.9 以上)。操作の対象は導入フォルダ直下の x64 の `PmxEditor.exe` か `PmxEditor_*.exe` |
@@ -105,6 +105,7 @@ Claude Code のセッションの中では、ホストの配置とエディタ�
 |---|---|
 | `src/HostPlugin/` | ホスト |
 | `src/Bridge/` | ブリッジ |
+| `skills/` | ブリッジがMCPの Skills 拡張で提供するスキル。ビルドでブリッジへ組み込む |
 | `src/SignatureDump/` | SDKの公開APIを列挙し、台帳と機械可読の定義群をそれへ突き合わせる実行器。検査からだけ走らせる |
 | `tests/` | xUnit。UIスレッドとエディタ実機に依存する部分は、実機に触る検査が担保する |
 | `docs/` | 規約と仕様書 |

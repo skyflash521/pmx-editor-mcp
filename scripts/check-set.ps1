@@ -1380,10 +1380,10 @@ $groupPaths = [ordered]@{
     '定義' = @('catalog/*', 'src/SignatureDump/*', 'scripts/acceptance-stub-cases.json',
         'scripts/e2e-stub-cases.json', 'scripts/e2e-setups.mjs', 'scripts/e2e-setups.test.mjs',
         'scripts/e2e-rows.mjs', 'scripts/e2e-rows.test.mjs')
-    'コード' = @('src/*', 'tests/*')
+    'コード' = @('src/*', 'tests/*', 'skills/*')
     'スクリプト' = @('scripts/*')
     'ブリッジ配布' = @('src/Bridge/*', 'src/HostPlugin/*', 'src/SignatureDump/*',
-        'scripts/package*', 'scripts/bridge-standalone.ps1', 'docs/package/*',
+        'scripts/package*', 'scripts/bridge-standalone.ps1', 'docs/package/*', 'skills/*',
         'catalog/observed/licenses/*')
 }
 

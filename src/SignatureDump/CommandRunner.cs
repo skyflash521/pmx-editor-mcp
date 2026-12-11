@@ -73,6 +73,8 @@ namespace PmxEditorMcp.SignatureDump
         /// <summary>ツール定義を組み立ててブリッジへ組み込むC#として書き出す。</summary>
         public const string ToolDefinitionsCommand = "tool-definitions";
 
+        public const string SkillSourcesCommand = "skill-sources";
+
         /// <summary>用途の作業ごとの検索が、その作業に要るツールを引き当てることを照合する。</summary>
         public const string DiscoveryCommand = "discovery";
 
@@ -287,6 +289,11 @@ namespace PmxEditorMcp.SignatureDump
                 return ThirdPartyNoticeRunner.Run(rest, output, error);
             }
 
+            if (string.Equals(args[0], SkillSourcesCommand, StringComparison.Ordinal))
+            {
+                return SkillSourceRunner.Run(rest, output, error);
+            }
+
             error.WriteLine("知らない下位コマンド: " + args[0]);
             WriteUsage(error);
             return ExitCodes.InvalidArguments;
@@ -409,6 +416,7 @@ namespace PmxEditorMcp.SignatureDump
             error.WriteLine(
                 ThirdPartyCommand
                     + " <書き出し先パス> <標準の本文の置き場> <出荷台帳のパス>...");
+            error.WriteLine(SkillSourcesCommand + " <スキルの置き場> <書き出し先パス>");
         }
     }
 }

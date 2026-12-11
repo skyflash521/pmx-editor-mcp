@@ -2,6 +2,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Extensions.Skills;
 using ModelContextProtocol.Protocol;
 using PmxEditorMcp.SignatureDump;
 
@@ -46,6 +47,8 @@ namespace PmxEditorMcp.Bridge
             builder.Logging.AddConsole(options => options.LogToStandardErrorThreshold = LogLevel.Trace);
             builder.Logging.SetMinimumLevel(LogLevel.Warning);
 
+            // Skills 拡張のAPIは実験的と印されている。
+#pragma warning disable MCPEXP005
             builder.Services
                 .AddMcpServer(options =>
                 {
@@ -60,7 +63,9 @@ namespace PmxEditorMcp.Bridge
                 .WithTools(BridgeTools.Create(
                     client,
                     BridgeDeclaration.ReadFromEnvironment(),
-                    BridgeDebugHooks.ReadFromEnvironment()));
+                    BridgeDebugHooks.ReadFromEnvironment()))
+                .WithSkillPackages(BridgeSkills.Create(GeneratedSkills.Files));
+#pragma warning restore MCPEXP005
 
             await builder.Build().RunAsync().ConfigureAwait(false);
         }

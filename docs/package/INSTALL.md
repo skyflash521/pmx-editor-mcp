@@ -51,7 +51,7 @@ PMXエディタをMCP経由で操作できるようにする。
 
 | 項目 | 確かめる |
 |---|---|
-| Claude Code CLI 2.1.296 以上 | 登録先が Claude Code CLI のとき、`claude --version` の示すバージョンが `2.1.296` 以上(文字列でなくバージョン番号として比べる) |
+| Claude Code CLI 2.1.331 以上 | 登録先が Claude Code CLI のとき、`claude --version` の示すバージョンが `2.1.331` 以上(文字列でなくバージョン番号として比べる) |
 
 ## 置き場
 
