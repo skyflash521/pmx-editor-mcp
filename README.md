@@ -2,23 +2,16 @@
 
 PMXエディタをMCP経由で操作可能にするプラグイン。
 
-## 導入手順
+## 導入・更新手順
 
-1. 配布用のzipをダウンロードして展開する。
+次の内容をAIエージェントに指示する。
 
-   リポジトリのページの右側にある「Releases」を開く。
+```
+https://github.com/skyflash521/pmx-editor-mcp/releases/latest
+リリースに添付された ZIP の中の INSTALL.md に従って、PMXエディタ用のMCPプラグインを導入または更新して。
+```
 
-   ![リポジトリのページのReleases](docs/images/github-repository-sidebar.png)
-
-   リリースの「Assets」から `pmx-editor-mcp-<バージョン>.zip` をダウンロードし、任意の場所へ展開する。
-
-   ![リリースのAssetsにあるzip](docs/images/github-release-assets.png)
-
-2. AIエージェントに、展開したフォルダの `INSTALL.md` を読ませてインストールさせる。
-
-## 更新手順
-
-pmx-editor-mcp を登録したMCPクライアントのAIエージェントに、pmx-editor-mcp のアップデートを指示する。
+※ 何がインストールされるのか不安な人は自分で `Releases` から ZIP をダウンロードして自分の目で `INSTALL.md` を確認してね。
 
 ## 開発環境
 

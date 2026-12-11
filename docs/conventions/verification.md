@@ -31,7 +31,6 @@ pwsh -File scripts/verify.ps1
 | `.github/workflows/` の下 | 無し |
 | `.gitignore` | 文書のリンク |
 | `LICENSE` | 無し |
-| `docs/images/` の下 | 文書のリンク |
 | `scripts/` の `.ps1`・`.mjs` のコメントだけ | スクリプト構文・スクリプト構文(PowerShell)。`scripts/package*.ps1` では配布パッケージの生成も、`scripts/check-set.ps1`・`scripts/live-checks.ps1` では検査の上限も走らせる。`#Requires` の行はコメントに数えない |
 | `src/` と `tests/` の C# のコメントだけ | summaryコメントの位置・整形。`src/HostPlugin/` の下のコメントを変えたときはテストも走らせる |
 
