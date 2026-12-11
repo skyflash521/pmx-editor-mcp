@@ -67,7 +67,7 @@
 
 次をすべて通す。
 
-1. `pwsh -File scripts/verify.ps1 -All`
+1. `pwsh -File scripts/verify.ps1 -All # release`
 2. `pwsh -File scripts/verify-live.ps1 -All`
 3. 配布パッケージから導入した状態の検査。[インストール指示書](../package/INSTALL.md)のとおりの
    新規導入・更新・アンインストールと、受入シナリオの全件が合格すること。導入するPMXエディタは、

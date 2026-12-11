@@ -7,7 +7,7 @@
 ## 常設の検査
 
 ```
-pwsh -File scripts/verify.ps1
+pwsh -File scripts/verify.ps1 # before-commit
 ```
 
 これ1本で、**変えたものの群が走る**。どの道がどの群に当たるかは
@@ -27,7 +27,8 @@ pwsh -File scripts/verify.ps1
 | 確定させる変更 | 走らせる検査 |
 |---|---|
 | `*.md`(`skills/` の下を除く) | 文書のリンク。`CHANGELOG.md` では変更履歴も走らせる |
-| `.claude/settings.json` | 参照クライアントの実機動作確認 |
+| `.claude/hooks/` の下と `.claude/settings.json` のうち、`Bash` と `PowerShell` だけに掛かるフック | 無し |
+| `.claude/hooks/` の下と `.claude/settings.json` のうち、上のほか | 参照クライアントの実機動作確認 |
 | `.github/workflows/` の下 | 無し |
 | `.gitignore` | 文書のリンク |
 | `LICENSE` | 無し |
