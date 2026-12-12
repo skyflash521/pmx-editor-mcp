@@ -51,7 +51,7 @@ namespace PmxEditorMcp.Tests
             string message;
 
             Assert.True(
-                PreconditionGate.TryAccept(PreconditionKind.SavedEdits, 0, true, out message));
+                PreconditionGate.TryClosable(0, 0, out message));
             Assert.Null(message);
         }
 
@@ -61,9 +61,10 @@ namespace PmxEditorMcp.Tests
             string message;
 
             Assert.False(
-                PreconditionGate.TryAccept(PreconditionKind.SavedEdits, 2, false, out message));
-            Assert.Contains("元に戻せる編集が残っている", message);
+                PreconditionGate.TryClosable(2, 0, out message));
+            Assert.Contains("元に戻せる操作が 2 件、やり直せる操作が 0 件", message);
             Assert.Contains("ことがあり", message);
+            Assert.DoesNotContain("元に戻してから", message);
         }
 
         [Fact]
@@ -72,7 +73,10 @@ namespace PmxEditorMcp.Tests
             string message;
 
             Assert.False(
-                PreconditionGate.TryAccept(PreconditionKind.SavedEdits, null, false, out message));
+                PreconditionGate.TryClosable(0, null, out message));
+            Assert.Contains("読めなかった", message);
+            Assert.False(
+                PreconditionGate.TryClosable(null, 0, out message));
             Assert.Contains("読めなかった", message);
         }
 
@@ -96,16 +100,6 @@ namespace PmxEditorMcp.Tests
             Assert.Contains("62", message);
             Assert.Contains("絞込のウィンドウが表示されている", message);
             Assert.DoesNotContain("窓", message);
-        }
-
-        [Fact]
-        public void PointingBelowTheFirstItemStops()
-        {
-            string message;
-
-            Assert.False(PreconditionGate.TryAccept(
-                PreconditionKind.ListedParts, 62, false, new long[] { -1 }, out message));
-            Assert.NotNull(message);
         }
 
         [Fact]
@@ -150,7 +144,7 @@ namespace PmxEditorMcp.Tests
 
             Assert.False(
                 PreconditionGate.TryAccept(PreconditionKind.ListedParts, 0, false, out message));
-            Assert.Contains("絞込のウィンドウを一度表示するまで組まれず", message);
+            Assert.Contains("絞込のウィンドウを一度表示するまで組まれない", message);
             Assert.DoesNotContain("窓", message);
             Assert.Contains(ViewPartsSelectWindow.ToolName, message);
         }

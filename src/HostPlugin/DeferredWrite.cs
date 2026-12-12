@@ -118,6 +118,25 @@ namespace PmxEditorMcp
             }
         }
 
+        /// <summary>それらの相手への書き込みを、項目によらずすべて手放す。</summary>
+        public void Forget(IEnumerable<object> targets)
+        {
+            HashSet<object> gone = new HashSet<object>(
+                targets.Where(t => _at.Remove(t)), ReferenceComparer<object>.Instance);
+            if (gone.Count == 0)
+            {
+                return;
+            }
+
+            List<DeferredWrite> kept = _held.Where(w => !gone.Contains(w.Target)).ToList();
+            _held.Clear();
+            _at.Clear();
+            foreach (DeferredWrite write in kept)
+            {
+                Put(write);
+            }
+        }
+
         public IList<string> Rows(object target)
         {
             Dictionary<string, int> fields;

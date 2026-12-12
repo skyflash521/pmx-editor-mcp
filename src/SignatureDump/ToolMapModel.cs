@@ -342,7 +342,8 @@ namespace PmxEditorMcp.SignatureDump
             string eventType,
             IList<string> embeddedIn,
             IList<SetupOperation> setup = null,
-            IDictionary<string, string> argumentTypes = null)
+            IDictionary<string, string> argumentTypes = null,
+            string actionWord = null)
         {
             PropertyRecord.RequireText(signatureKey, nameof(signatureKey));
             PropertyRecord.RequireText(basis, nameof(basis));
@@ -361,9 +362,13 @@ namespace PmxEditorMcp.SignatureDump
                 ? null
                 : new ReadOnlyDictionary<string, string>(
                     new Dictionary<string, string>(argumentTypes, StringComparer.Ordinal));
+            ActionWord = actionWord;
         }
 
         public string SignatureKey { get; }
+
+        /// <summary>メンバー名から導く語の代わりにツールの名前へ使う動作の語。持たない行は null。</summary>
+        public string ActionWord { get; }
 
         /// <summary>
         /// 引数の名前から、そこへ渡す相手の型へ。宣言の型より狭い型を要る引数だけが持つ。
@@ -408,9 +413,14 @@ namespace PmxEditorMcp.SignatureDump
             ToolSetups = new ReadOnlyDictionary<string, IList<SetupOperation>>(
                 toolSetups ?? new Dictionary<string, IList<SetupOperation>>(
                     StringComparer.Ordinal));
+            SignatureKeys = new HashSet<string>(
+                rows.Select(r => r.SignatureKey), StringComparer.Ordinal);
         }
 
         public IList<ToolMapRow> Rows { get; }
+
+        /// <summary>行キーの集合。</summary>
+        public ISet<string> SignatureKeys { get; }
 
         /// <summary>
         /// ツールの名前から、そのツールを呼ぶ前の段取りへ。行から名前を引けないツールの段取りを

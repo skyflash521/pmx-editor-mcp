@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using PEPlugin.Pmx;
 
 namespace PmxEditorMcp
@@ -126,8 +127,8 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// 相手にするPMXを決める。ハンドルが有効でなければ偽で、断る内容を渡す。現在のPMXを
-        /// 複製できなければ、その中継の断り方を渡す。<paramref name="editing"/> は、複製を編集して
+        /// 相手にするPMXを決める。ハンドルが有効でなければ偽で、拒否の内容を渡す。現在のPMXを
+        /// 複製できなければ、その中継の拒否のしかたを渡す。<paramref name="editing"/> は、複製を編集して
         /// 反映する呼び出しのときに真。
         /// </summary>
         public bool TryTake(
@@ -208,13 +209,14 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 変えた複製をまとめて反映し、反映した中身をエディタの画面へ映す。現在のPMXを相手に
-        /// していない呼び出しでは何もしない。<paramref name="suppressUndo"/> を頼まれたら、この
+        /// していない呼び出しでは何もしない。<paramref name="suppressUndo"/> を指定されたら、この
         /// 反映をエディタのUndoへ積ませない。映せなかったときは <paramref name="context"/> へ
-        /// その印を置く。反映できなければ偽で、断る内容を渡す。<paramref name="listRow"/> は
+        /// その印を置く。反映できなければ偽で、拒否の内容を渡す。<paramref name="listRow"/> は
         /// 反映で変えたリストの行で、分からなければ null。<paramref name="rewritten"/> は要素の
         /// 数を変えずに中身だけを書き換えた種類で、渡せばそれを映し直しの手がかりにする。
         /// 反映で panel が 0 のまま表情枠に登録されたモーフが新しくできたら、その警告を
-        /// <paramref name="context"/> へ置く。
+        /// <paramref name="context"/> へ置く。Undoの記録を止め戻しする行で抑止を指定され、<paramref name="vertices"/>
+        /// を渡し、流れが位置の並びを取る反映の行を持てば、その位置の頂点だけを反映する。
         /// </summary>
         public bool TryCommit(
             PmxTarget target,
@@ -224,7 +226,8 @@ namespace PmxEditorMcp
             out string code,
             out string message,
             string listRow = null,
-            IList<string> rewritten = null)
+            IList<string> rewritten = null,
+            IList<int> vertices = null)
         {
             if (target == null)
             {
@@ -239,10 +242,15 @@ namespace PmxEditorMcp
             }
 
             object part = Part(rewritten, suppressUndo);
+            int[] indexed = vertices != null && _flow.IndexedCommit != null && _flow.StopUndo != null && suppressUndo
+                ? vertices.ToArray()
+                : null;
             bool reflected = false;
             if (_flow.StopUndo != null && suppressUndo)
             {
-                _undo.Run(new UndoRows(this), () => reflected = Reflect(target, false, part));
+                _undo.Run(
+                    new UndoRows(this),
+                    () => reflected = indexed != null ? ReflectVertices(target, indexed) : Reflect(target, false, part));
             }
             else
             {
@@ -268,7 +276,8 @@ namespace PmxEditorMcp
             }
 
             code = ToolEnvelope.NotApplicable;
-            message = "複製したPMXを反映できない: " + (part == null ? _flow.Commit : _flow.PartialCommit);
+            message = "複製したPMXを反映できない: "
+                + (indexed != null ? _flow.IndexedCommit : part == null ? _flow.Commit : _flow.PartialCommit);
 
             return false;
         }
@@ -282,7 +291,7 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// 1つの区分だけを反映できるときの、その区分。Undoの記録を止め戻しする行で抑止を頼まれ、
+        /// 1つの区分だけを反映できるときの、その区分。Undoの記録を止め戻しする行で抑止を指定され、
         /// 書き換えた種類が1つの区分に収まり、流れがその行を持つときだけ返す。ほかは null で、
         /// 複製の全体を反映する。
         /// </summary>
@@ -310,6 +319,20 @@ namespace PmxEditorMcp
             }
 
             return parts.Count == 1 ? (object)parts[0] : null;
+        }
+
+        /// <summary>複製のうち、並べた位置の頂点だけを反映する行を1度呼ぶ。</summary>
+        private bool ReflectVertices(PmxTarget target, int[] vertices)
+        {
+            object ignored;
+            SdkRelayRefusal refusal;
+
+            return _relay.TryInvoke(
+                _flow.IndexedCommit,
+                Receiver(),
+                new[] { target.Pmx, PmxUpdateObject.Vertex, (object)vertices },
+                out ignored,
+                out refusal);
         }
 
         /// <summary>

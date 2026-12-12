@@ -35,7 +35,7 @@ $e2eStub = 'scripts/e2e-stub-cases.json'
 $e2eStubForms = 'scripts/e2e-stub-forms.json'
 
 <#
-    形を1つも壊さない通しの実行を指す綴り。どの照合もこの綴りで通しを走らせる。
+    どの項目も期待どおりにした通しの実行を指す綴り。どの照合もこの綴りで通しを走らせる。
 #>
 $wholeForm = '通し'
 
@@ -47,7 +47,8 @@ function Invoke-AcceptanceRunner {
     <#
         .SYNOPSIS
         応答を作る相手と操作役の代わりを立てて受入の実行器を通しで走らせ、終了コードと書き出した
-        ものを返す。Broken を与えると、At が指すツールの呼び出しで、その形の期待だけを違えさせる。
+        ものを返す。Broken を与えると、その種類の期待だけが満たされない応答を返させる。At はそれを返すツールの呼び出しの
+        番号で、file と imageAsText はこの番号を見ず、どの呼び出しにも効く。
     #>
     param([string]$Cases, [string]$Broken, [int]$At)
 
@@ -82,7 +83,7 @@ function Invoke-CheckClient {
     <#
         .SYNOPSIS
         応答を作る待受の代わりを立てて確認クライアントを走らせ、終了コードと書き出したものを返す。
-        Broken を与えると、その項目だけを違えた応答を返させる。
+        Broken を与えると、その項目だけが契約と異なる応答を返させる。
     #>
     param([string]$Broken)
 
@@ -113,7 +114,7 @@ function Invoke-CheckClient {
 function Get-CheckClientForms {
     <#
         .SYNOPSIS
-        確認クライアントが見る応答の項目と、それを違えたときに咎めるはずの項目の番号。
+        確認クライアントが見る応答の項目と、その項目が契約と異なるときに咎めるはずの項目の番号。
         前半は応答の中身を見る層、後半はその手前で行そのものを見る層。
     #>
     [ordered]@{
@@ -146,7 +147,7 @@ function Test-CheckClient {
     <#
         .SYNOPSIS
         確認クライアントが、返った応答を契約と突き合わせて合否を出すことを確かめる。通しでは契約
-        どおりの応答で合格することを、形を指したときはその項目だけを違えた実行が当の項目を咎めて
+        どおりの応答で合格することを、形を指したときはその項目だけが契約と異なる応答で当の項目を咎めて
         落ちることを見る。
     #>
     param([string]$Form)
@@ -162,10 +163,10 @@ function Test-CheckClient {
     if (-not $forms.Contains($Form)) { throw "知らない形: $Form" }
 
     $ran = Invoke-CheckClient -Broken $Form
-    if ($ran.Code -eq 0) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -eq 0) { throw "$Form が契約と異なっても不合格にならない: $($ran.Said)" }
 
     if ($ran.Fell -notcontains $forms[$Form]) {
-        throw "$Form を違えたのに $($forms[$Form]) 番の項目を咎めていない: $($ran.Said)"
+        throw "$Form が契約と異なるのに $($forms[$Form]) 番の項目を咎めていない: $($ran.Said)"
     }
 }
 
@@ -173,7 +174,7 @@ function Invoke-McpCheckClient {
     <#
         .SYNOPSIS
         応答を作るMCPサーバーの代わりを相手にMCPの確認クライアントを走らせ、終了コードと書き出した
-        ものを返す。Broken を与えると、その項目だけを違えた応答を返させる。
+        ものを返す。Broken を与えると、その種類の、契約に無い行を応答より前の標準出力へ混ぜさせる。
     #>
     param([string]$Broken)
 
@@ -190,7 +191,7 @@ function Invoke-McpCheckClient {
 function Get-McpCheckClientForms {
     <#
         .SYNOPSIS
-        MCPの確認クライアントが咎めるはずの、応答の違え方。
+        MCPの確認クライアントが咎めるはずの、標準出力へ混ぜる契約に無い行の種類。
     #>
     @('stdout.nonjson', 'stdout.blank')
 }
@@ -199,7 +200,7 @@ function Test-McpCheckClient {
     <#
         .SYNOPSIS
         MCPの確認クライアントが、サーバーの応答を契約と突き合わせて合否を出すことを確かめる。通しでは
-        契約どおりの応答で合格することを、形を指したときはその項目だけを違えた実行が落ちることを見る。
+        契約どおりの応答で合格することを、形を指したときはその種類の行を標準出力へ混ぜた実行が落ちることを見る。
     #>
     param([string]$Form)
 
@@ -213,14 +214,14 @@ function Test-McpCheckClient {
     if ((Get-McpCheckClientForms) -notcontains $Form) { throw "知らない形: $Form" }
 
     $ran = Invoke-McpCheckClient -Broken $Form
-    if ($ran.Code -eq 0) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -eq 0) { throw "$Form が契約と異なっても不合格にならない: $($ran.Said)" }
 }
 
 function Invoke-LiveHostRunner {
     <#
         .SYNOPSIS
         エディタと待受と確認クライアントの代わりを立てて実機動作確認を走らせ、終了コードと
-        書き出したものを返す。Broken を与えると、その観測だけを違えさせる。
+        書き出したものを返す。Broken を与えると、その観測だけが期待と異なるようにする。
     #>
     param([string]$Broken)
 
@@ -251,7 +252,7 @@ function Invoke-LiveHostRunner {
 function Get-LiveHostRunnerForms {
     <#
         .SYNOPSIS
-        実機動作確認が突き合わせる観測の種類と、それを違えたときに落ちるはずの件の番号。
+        実機動作確認が突き合わせる観測の種類と、その観測が期待と異なるときに落ちるはずの件の番号。
     #>
     [ordered]@{
         'client.code' = 1
@@ -266,8 +267,8 @@ function Test-LiveHostRunner {
     <#
         .SYNOPSIS
         実機動作確認が、観測したものを期待と突き合わせて合否を出すことを確かめる。通しでは期待
-        どおりの観測で全件が合格し、違える形が覆う件と走った件が揃うことを、形を指したときは
-        その観測だけを違えた実行で当の件が落ちることを見る。
+        どおりの観測で全件が合格し、形が覆う件と走った件が揃うことを、形を指したときは
+        その観測だけが期待と異なる実行で当の件が落ちることを見る。
     #>
     param([string]$Form)
 
@@ -279,7 +280,7 @@ function Test-LiveHostRunner {
         $uncovered = @(Compare-Object -ReferenceObject @($forms.Values) `
             -DifferenceObject @($ran.Ran)).Count
         if ($uncovered -ne 0) {
-            throw "違える形が覆う件と、走った件が揃っていない: $($ran.Said)"
+            throw "形が覆う件と、走った件が揃っていない: $($ran.Said)"
         }
 
         return
@@ -288,10 +289,10 @@ function Test-LiveHostRunner {
     if (-not $forms.Contains($Form)) { throw "知らない形: $Form" }
 
     $ran = Invoke-LiveHostRunner -Broken $Form
-    if ($ran.Code -eq 0) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -eq 0) { throw "$Form が期待と異なっても不合格にならない: $($ran.Said)" }
 
     if ($ran.Fell -notcontains $forms[$Form]) {
-        throw "$Form を違えたのに $($forms[$Form]) 番の件が落ちていない: $($ran.Said)"
+        throw "$Form が期待と異なるのに $($forms[$Form]) 番の件が落ちていない: $($ran.Said)"
     }
 }
 
@@ -299,7 +300,7 @@ function Invoke-LiveClientRunner {
     <#
         .SYNOPSIS
         呼び出しの記録を作るクライアントと操作役の代わりを立てて参照クライアントの実機動作確認を
-        走らせ、終了コードと書き出したものを返す。Broken を与えると、その項目だけを違えさせる。
+        走らせ、終了コードと書き出したものを返す。Broken を与えると、その項目だけが期待と異なるようにする。
     #>
     param([string]$Broken)
 
@@ -330,7 +331,7 @@ function Invoke-LiveClientRunner {
 function Get-LiveClientRunnerForms {
     <#
         .SYNOPSIS
-        参照クライアントの実機動作確認が突き合わせる記録の項目と、それを違えたときに落ちるはずの
+        参照クライアントの実機動作確認が突き合わせる記録の項目と、その項目が期待と異なるときに落ちるはずの
         観点の番号。
     #>
     [ordered]@{
@@ -351,7 +352,7 @@ function Test-LiveClientRunner {
         .SYNOPSIS
         参照クライアントの実機動作確認が、呼び出しの記録を期待と突き合わせて合否を出すことを
         確かめる。通しでは期待どおりの記録で合格し、定義の件数だけ歩くことを、形を指したときは
-        その項目だけを違えた実行が当の咎めで落ちることを見る。
+        その項目だけが期待と異なる実行が当の咎めで落ちることを見る。
     #>
     param([string]$Form)
 
@@ -371,10 +372,10 @@ function Test-LiveClientRunner {
     if (-not $forms.Contains($Form)) { throw "知らない形: $Form" }
 
     $ran = Invoke-LiveClientRunner -Broken $Form
-    if ($ran.Code -eq 0) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -eq 0) { throw "$Form が期待と異なっても不合格にならない: $($ran.Said)" }
 
     if ($ran.Fell -notcontains $forms[$Form]) {
-        throw "$Form を違えたのに $($forms[$Form]) 番の観点が落ちていない: $($ran.Said)"
+        throw "$Form が期待と異なるのに $($forms[$Form]) 番の観点が落ちていない: $($ran.Said)"
     }
 }
 
@@ -447,7 +448,7 @@ function Get-ExpectationForms {
 function Get-AcceptanceOperations {
     <#
         .SYNOPSIS
-        定義が求めるエディタとホストの操作を、頼まれる順に並べる。
+        定義が求めるエディタとホストの操作を、要求される順に並べる。
     #>
     param($Defined)
 
@@ -477,7 +478,7 @@ function Assert-NoEditorLeft {
 
     $left = @((Get-Content $Editors -Raw -Encoding UTF8 | ConvertFrom-Json).Live)
     if ($left.Count -ne 0) {
-        throw "${What}のあと、起こしたエディタが閉じられずに残っている: $($left -join '・')"
+        throw "${What}のあと、起動したエディタが閉じられずに残っている: $($left -join '・')"
     }
 }
 
@@ -510,7 +511,8 @@ function Invoke-E2eRunner {
     <#
         .SYNOPSIS
         応答を作る相手と操作役の代わりを立てて自動E2E検査の実行器を走らせ、終了コードと
-        書き出したものを返す。Broken を与えると、At が指す検査でその形の期待だけを違えさせる。
+        書き出したものを返す。Broken を与えると、その種類の期待だけが満たされない応答を返させる。At はそれを返す検査の
+        番号で、names・unresolved・disabled はこの番号を見ず、ツールの一覧と中継の状態の応答に効く。
     #>
     param([string]$Cases, [string]$Broken, [int]$At)
 
@@ -578,8 +580,8 @@ function Test-E2eRunner {
     <#
         .SYNOPSIS
         自動E2E検査の実行器が、返った応答を期待と突き合わせて合否を出すことを確かめる。期待
-        どおりの応答を与えた通しの実行は全件を合格で終え、そのうえで、期待の形ごとにその形だけを
-        違えた実行が不合格になる。
+        どおりの応答を与えた通しの実行は全件を合格で終え、そのうえで、期待の種類ごとに、その期待だけが
+        満たされない実行が不合格になる。
     #>
     param([string]$Cases, [string]$Form)
 
@@ -602,7 +604,7 @@ function Test-E2eRunner {
     $beyond = Get-FormsBeyondCases -Path $e2eStubForms
     if ($beyond.Contains($Form) -and $beyond[$Form] -eq 'wholeRun') {
         $ran = Invoke-E2eRunner -Cases $Cases -Broken $Form -At -1
-        if ($ran.Code -ne 1) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+        if ($ran.Code -ne 1) { throw "$Form の期待が満たされなくても不合格にならない: $($ran.Said)" }
 
         return
     }
@@ -624,10 +626,10 @@ function Test-E2eRunner {
     if ($broken -like 'viewImage.*') { $broken = 'viewImage' }
     if ($broken -eq 'called.prompt') { $broken = 'prompt' }
     $ran = Invoke-E2eRunner -Cases $Cases -Broken $broken -At $at
-    if ($ran.Code -ne 1) { throw "$Form の期待を違えても不合格にならない: $($ran.Said)" }
+    if ($ran.Code -ne 1) { throw "$Form の期待が満たされなくても不合格にならない: $($ran.Said)" }
 
     if ($ran.Fell -notcontains $at) {
-        throw "$Form の期待を違えたのに $at 番の検査が落ちていない: $($ran.Said)"
+        throw "$Form の期待が満たされないのに $at 番の検査が落ちていない: $($ran.Said)"
     }
 }
 
@@ -636,9 +638,9 @@ function Test-AcceptanceRunner {
         .SYNOPSIS
         受入の実行器が、定義どおりに段をこなし、返った結果を期待と突き合わせて合否を出すことを
         確かめる。期待どおりの応答を与えた通しの実行は、全シナリオを合格で終え、定義に並ぶツールの
-        呼び出し・エディタとホストの操作・サーバーの起こし直しを1件残らずこなさなければならない。
+        呼び出し・エディタとホストの操作・サーバーの起動し直しを1件残らずこなさなければならない。
         数えるのはいずれも応答を作った側と操作役の代わりで、実行器の自己申告ではない。そのうえで、
-        期待の形ごとにその形だけを違えた実行が不合格になることを見る。
+        期待の種類ごとに、その期待だけが満たされない実行が不合格になることを見る。
     #>
     param([string]$Cases, [string]$Progress, [string]$Operations, [string]$Editors,
         [string]$Form)
@@ -650,9 +652,26 @@ function Test-AcceptanceRunner {
         $restarts = @($defined.scenarios.steps | Where-Object { $_.kind -eq 'server' }).Count
         $asked = @(Get-AcceptanceOperations -Defined $defined)
 
+        $written = Join-Path $env:TEMP 'pmx-editor-mcp-acceptance-written.txt'
+        $kept = Join-Path $env:TEMP 'pmx-editor-mcp-acceptance-kept.txt'
+        $original = '元の中身'
+        Set-Content -LiteralPath $kept -Value $original -Encoding UTF8 -NoNewline
+
         $ran = Invoke-AcceptanceRunner -Cases $Cases -Broken '' -At 0
         if ($ran.Code -ne 0) {
             throw "期待どおりの応答で通して走らせて合格しない: $($ran.Said)"
+        }
+
+        $traces = @($written)
+        foreach ($file in @($written, $kept)) {
+            foreach ($suffix in @('.pmx-editor-mcp-original', '.pmx-editor-mcp-absent', '.pmx-editor-mcp-written')) {
+                $traces += $file + $suffix
+            }
+        }
+        $left = @($traces | Where-Object { Test-Path -LiteralPath $_ })
+        if ($left) { throw "書き換えたファイルを後始末で戻していない: $($left -join '・')" }
+        if ((Get-Content -LiteralPath $kept -Raw -Encoding UTF8) -ne $original) {
+            throw "書き換える前にあったファイルの中身を後始末で戻していない: $kept"
         }
 
         $held = Get-Content $Progress -Raw | ConvertFrom-Json
@@ -661,12 +680,12 @@ function Test-AcceptanceRunner {
         }
 
         if ($held.starts -ne ($restarts + 1)) {
-            throw ("サーバーを起こした回数が " + ($restarts + 1) + " ではない: $($held.starts)")
+            throw ("サーバーを起動した回数が " + ($restarts + 1) + " ではない: $($held.starts)")
         }
 
         $done = @(Get-Content $Operations -Encoding UTF8)
         if (($done -join '/') -ne ($asked -join '/')) {
-            throw "頼んだ操作が定義と違う。定義: $($asked -join '/') / 実際: $($done -join '/')"
+            throw "要求した操作が定義と違う。定義: $($asked -join '/') / 実際: $($done -join '/')"
         }
 
         Assert-NoEditorLeft -Editors $Editors -What '期待どおりの応答で通した実行'
@@ -677,9 +696,9 @@ function Test-AcceptanceRunner {
     $beyond = Get-FormsBeyondCases -Path $acceptanceStubForms
     if ($beyond.Contains($Form) -and $beyond[$Form] -eq 'broken') {
         $ran = Invoke-AcceptanceRunner -Cases $Cases -Broken $Form -At 0
-        if ($ran.Code -ne 1) { throw "$Form を違えても不合格にならない: $($ran.Said)" }
+        if ($ran.Code -ne 1) { throw "$Form の期待が満たされなくても不合格にならない: $($ran.Said)" }
 
-        Assert-NoEditorLeft -Editors $Editors -What "$Form を違えた実行"
+        Assert-NoEditorLeft -Editors $Editors -What "$Form の期待が満たされない実行"
 
         return
     }
@@ -710,10 +729,10 @@ function Test-AcceptanceRunner {
     $at = $forms[$Form]
     $ran = Invoke-AcceptanceRunner -Cases $Cases -Broken $Form -At $at
     if ($ran.Code -ne 1) {
-        throw "$Form の期待を $at 件目の呼び出しで違えても不合格にならない: $($ran.Said)"
+        throw "$at 件目の呼び出しで $Form の期待が満たされなくても不合格にならない: $($ran.Said)"
     }
 
-    Assert-NoEditorLeft -Editors $Editors -What "$Form の期待を違えた実行"
+    Assert-NoEditorLeft -Editors $Editors -What "$Form の期待が満たされない実行"
 }
 
 function Assert-DerivedForms {
@@ -810,7 +829,7 @@ $packageVersion = $null
 function Get-PackageTables {
     <#
         .SYNOPSIS
-        内容物を確かめる側が突き合わせる表。違え方の形はここから導く。正本は確かめる側が持つ。
+        内容物を確かめる側が突き合わせる表。正しくない内容物の種類はここから導く。正本は確かめる側が持つ。
     #>
     if ($null -eq $script:packageTables) {
         $script:packageTables = & 'scripts/package-contents.ps1' -List | ConvertFrom-Json
@@ -822,7 +841,7 @@ function Get-PackageTables {
 function Get-PackageSpoils {
     <#
         .SYNOPSIS
-        内容物へ入れる違え方と、その入れ方。欠落は内容物1つにつき1つ作る。
+        正しくない内容物の種類と、写しをその状態にする手順。欠落は内容物1つにつき1つ作る。
     #>
     param([string]$Copy)
 
@@ -858,13 +877,19 @@ function Get-PackageSpoils {
 function Test-PackageContents {
     <#
         .SYNOPSIS
-        内容物を確かめる側が、中身を違えたときに落ちることを見る。通しでは組み立てたものが通り、
-        組み立てる側がバージョンを綴りで持っていないことを見る。形を指したときは、その違えを写しへ入れた
-        実行が落ちることを見る。
+        内容物を確かめる側が、内容物が正しくないときに落ちることを見る。通しでは組み立てたものが通り、
+        組み立てる側がバージョンを綴りで持っていないことを見る。形を指したときは、その形に当たる理由で
+        落ちることを見る。
     #>
     param([string]$Form)
 
     if ($Form -eq $wholeForm) {
+        foreach ($left in @(Get-ChildItem -LiteralPath 'dist' -Directory -Filter 'pmx-editor-mcp-check-contents-*' -ErrorAction Ignore)) {
+            if ($left.Name -match '^pmx-editor-mcp-check-contents-(\d+)-' -and
+                -not (Get-Process -Id ([int]$Matches[1]) -ErrorAction Ignore)) {
+                Remove-Item -LiteralPath $left.FullName -Recurse -Force
+            }
+        }
         $said = @(pwsh -NoProfile -File scripts/package.ps1)
         if ($LASTEXITCODE -ne 0) { throw "配布パッケージを組み立てられない。" }
         $script:packageVersion = [System.IO.Path]::GetFileNameWithoutExtension($said[-1]).
@@ -888,9 +913,25 @@ function Test-PackageContents {
     $version = $script:packageVersion
     $staged = Join-Path 'dist' "pmx-editor-mcp-$version"
 
-    $copy = Join-Path ([System.IO.Path]::GetTempPath()) ('contents-' + [guid]::NewGuid().ToString('N'))
-    Copy-Item -Path $staged -Destination $copy -Recurse
+    # 正しくない内容物を作る手順は LICENSE.txt・INSTALL.md の末尾へ書き足すので、この2つをハードリンクにすると
+    # 配布物の原本まで書き換わる。ハードリンクは同じボリュームの中でしか張れず、張れないファイルシステムもある。
+    $copy = Join-Path 'dist' ('pmx-editor-mcp-check-contents-' + $PID + '-' + [guid]::NewGuid().ToString('N'))
+    $rewritten = @((Get-PackageTables).copies)
+    New-Item -ItemType Directory -Path $copy | Out-Null
     try {
+        foreach ($file in Get-ChildItem -LiteralPath $staged -File) {
+            $placed = Join-Path $copy $file.Name
+            if ($rewritten -contains $file.Name) {
+                Copy-Item -LiteralPath $file.FullName -Destination $placed
+            } else {
+                try {
+                    New-Item -ItemType HardLink -Path $placed -Target $file.FullName | Out-Null
+                } catch {
+                    Copy-Item -LiteralPath $file.FullName -Destination $placed
+                }
+            }
+        }
+
         $spoils = Get-PackageSpoils -Copy $copy
         if (-not $spoils.Contains($Form)) { throw "知らない形: $Form" }
 
@@ -1041,20 +1082,16 @@ $checks[$build] = New-Check `
     -Stage 1 `
     -Produces $buildOutput `
     -Run @('dotnet', 'build', 'PmxEditorMcp.sln',
-        '--no-incremental', '-p:UseSharedCompilation=false')
+        '--no-incremental')
 $checks['スクリプト構文'] = New-Check `
     -Groups @('スクリプト') `
     -LimitSeconds 5 `
     -Needs $noArtifact `
     -WithoutEditor `
     -Body {
-        $bad = @()
-        foreach ($file in Get-ChildItem scripts/*.mjs) {
-            $said = node --check $file.FullName 2>&1
-            if ($LASTEXITCODE -ne 0) { $bad += ($file.Name + ': ' + (@($said) -join '; ')) }
-        }
-        $global:LASTEXITCODE = 0
-        if ($bad) { throw ($bad -join "`n") }
+        $files = @(Get-ChildItem scripts/*.mjs | ForEach-Object { $_.FullName })
+        $said = node --experimental-vm-modules --no-warnings scripts/syntax-check.mjs @files 2>&1
+        if ($LASTEXITCODE -ne 0) { throw (@($said) -join "`n") }
     }
 $checks['スクリプト構文(PowerShell)'] = New-Check `
     -Groups @('スクリプト') `
@@ -1076,22 +1113,14 @@ $checks['文書のリンク'] = New-Check `
     -LimitSeconds 3 `
     -Needs $noArtifact `
     -WithoutEditor `
-    -Body {
-        $documents = @(git -c core.quotepath=off ls-files --cached --others --exclude-standard -- '*.md')
-        if ($LASTEXITCODE -ne 0) { throw "文書の一覧を読めない。" }
-        $documents = @($documents | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
-        lychee --offline --no-progress --include-fragments @documents
-    }
+    -Run @('node', 'scripts/link-check.mjs')
 $checks[$derivation] = New-Check `
     -Groups @('定義') `
     -LimitSeconds 3 `
     -Needs $buildOutput `
     -Bundle $exclusionBundle `
     -Produces $exclusionList `
-    -Body {
-        & $dump excluded-baseline $editorDir $ledger $frozenExclusions $baseline
-        if ($LASTEXITCODE -eq 0) { & $dump excluded-signatures $editorDir $baseline $excluded }
-    }
+    -Run @($dump, 'excluded', $editorDir, $ledger, $frozenExclusions, $baseline, $excluded)
 $checks['summaryコメントの位置'] = New-Check `
     -Groups @('コード') `
     -LimitSeconds 3 `
@@ -1109,7 +1138,7 @@ $checks['整形'] = New-Check `
     -Needs $buildOutput `
     -Stage 3 `
     -Bundle $msbuildBundle `
-    -Run @('dotnet', 'format', 'PmxEditorMcp.sln', '--verify-no-changes')
+    -Run @('dotnet', 'format', 'PmxEditorMcp.sln', '--verify-no-changes', '--no-restore')
 $checks['テスト'] = New-Check `
     -Groups @('定義', 'コード') `
     -LimitSeconds 62 `
@@ -1221,7 +1250,7 @@ $checks['受入シナリオの照合'] = New-Check `
 $checks['ブリッジの単独起動'] = New-Check `
     -Groups @('ブリッジ配布') `
     -LimitSeconds 17 `
-    -Needs $noArtifact `
+    -Needs $buildOutput `
     -Stage 3 `
     -Bundle $msbuildBundle `
     -Run @('pwsh', '-NoProfile', '-File', 'scripts/bridge-standalone.ps1')
@@ -1351,10 +1380,10 @@ $groupPaths = [ordered]@{
     '定義' = @('catalog/*', 'src/SignatureDump/*', 'scripts/acceptance-stub-cases.json',
         'scripts/e2e-stub-cases.json', 'scripts/e2e-setups.mjs', 'scripts/e2e-setups.test.mjs',
         'scripts/e2e-rows.mjs', 'scripts/e2e-rows.test.mjs')
-    'コード' = @('src/*', 'tests/*')
+    'コード' = @('src/*', 'tests/*', 'skills/*')
     'スクリプト' = @('scripts/*')
     'ブリッジ配布' = @('src/Bridge/*', 'src/HostPlugin/*', 'src/SignatureDump/*',
-        'scripts/package*', 'scripts/bridge-standalone.ps1', 'docs/package/*',
+        'scripts/package*', 'scripts/bridge-standalone.ps1', 'docs/package/*', 'skills/*',
         'catalog/observed/licenses/*')
 }
 

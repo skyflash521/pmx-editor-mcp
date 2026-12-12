@@ -81,11 +81,15 @@
       "properties": {
         "kind": { "const": "file" },
         "action": {
-          "enum": ["ensureDirectory", "ensureMissing", "removeTree", "expectPresent", "expectMissing"]
+          "enum": ["ensureDirectory", "ensureMissing", "removeTree", "expectPresent", "expectMissing", "writeText"]
         },
-        "path": { "type": "string", "minLength": 1 }
+        "path": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" }
       },
       "required": ["kind", "action", "path"],
+      "if": { "properties": { "action": { "const": "writeText" } } },
+      "then": { "required": ["text"] },
+      "else": { "not": { "required": ["text"] } },
       "additionalProperties": false
     },
     "serverStep": {

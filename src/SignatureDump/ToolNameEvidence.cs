@@ -21,6 +21,11 @@ namespace PmxEditorMcp.SignatureDump
             CommonAssignmentTable assignments,
             InventoryRecord inventory)
         {
+            if (map == null)
+            {
+                throw new ArgumentNullException(nameof(map));
+            }
+
             if (roles == null)
             {
                 throw new ArgumentNullException(nameof(roles));
@@ -47,7 +52,7 @@ namespace PmxEditorMcp.SignatureDump
                 ToolMapEvidence.IndependentToolTypeNames(roles),
                 ToolMapEvidence.HandleTypeNames(roles),
                 ToolMapEvidence.ElementCollectionKeys(roles),
-                ElementPathEvidence.Traversed(inventory, roles));
+                ElementPathEvidence.Traversed(inventory, roles, map.SignatureKeys));
             IDictionary<string, TypeRoleRecord> byType = roles.Types.ToDictionary(
                 t => TypeDefinitionName.OfElement(t.TypeName), t => t, StringComparer.Ordinal);
             IList<string> dispatched = kinds
@@ -55,17 +60,44 @@ namespace PmxEditorMcp.SignatureDump
                 .Select(k => k.Key)
                 .OrderBy(k => k, StringComparer.Ordinal)
                 .ToList();
-            IDictionary<string, ISet<string>> colliding = Colliding(dispatched, byType, signatures);
+            IDictionary<string, string> actionWords = map.Rows
+                .Where(r => r.ActionWord != null)
+                .ToDictionary(r => r.SignatureKey, r => r.ActionWord, StringComparer.Ordinal);
+            foreach (string key in actionWords.Keys)
+            {
+                if (!dispatched.Contains(key)
+                    || signatures[key].MemberKind == MemberKind.Constructor)
+                {
+                    throw new InvalidOperationException(
+                        "名前を導かない行が actionWord を持つ: " + key);
+                }
+            }
+
+            IDictionary<string, ISet<string>> colliding =
+                Colliding(dispatched, byType, signatures, actionWords);
 
             return new ReadOnlyDictionary<string, string>(dispatched.ToDictionary(
-                key => key, key => Named(signatures[key], byType, colliding), StringComparer.Ordinal));
+                key => key,
+                key => Named(signatures[key], byType, colliding, actionWords),
+                StringComparer.Ordinal));
+        }
+
+        private static string ActionWord(
+            SignatureRecord signature, IDictionary<string, string> actionWords)
+        {
+            string word;
+
+            return actionWords.TryGetValue(signature.Key, out word)
+                ? word
+                : ToolNameRule.ActionWord(signature.MemberName);
         }
 
         /// <summary>そのシグネチャのツールの名前。</summary>
         private static string Named(
             SignatureRecord signature,
             IDictionary<string, TypeRoleRecord> byType,
-            IDictionary<string, ISet<string>> colliding)
+            IDictionary<string, ISet<string>> colliding,
+            IDictionary<string, string> actionWords)
         {
             TypeRoleRecord owner = Role(byType, signature.DeclaringType);
             string group = ToolGroups.TokenOf(owner.Group);
@@ -74,7 +106,7 @@ namespace PmxEditorMcp.SignatureDump
                 return ToolNameRule.Compose(group, CreatePrefix + owner.ElementNoun, null);
             }
 
-            string actionWord = ToolNameRule.ActionWord(signature.MemberName);
+            string actionWord = ActionWord(signature, actionWords);
             bool qualify = owner.Role != TypeRole.Connector || Collides(colliding, group, actionWord);
 
             return ToolNameRule.Compose(
@@ -88,7 +120,8 @@ namespace PmxEditorMcp.SignatureDump
         private static IDictionary<string, ISet<string>> Colliding(
             IEnumerable<string> dispatched,
             IDictionary<string, TypeRoleRecord> byType,
-            IDictionary<string, SignatureRecord> signatures)
+            IDictionary<string, SignatureRecord> signatures,
+            IDictionary<string, string> actionWords)
         {
             HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
             List<KeyValuePair<string, string>> words = new List<KeyValuePair<string, string>>();
@@ -103,7 +136,7 @@ namespace PmxEditorMcp.SignatureDump
                     continue;
                 }
 
-                string actionWord = ToolNameRule.ActionWord(signature.MemberName);
+                string actionWord = ActionWord(signature, actionWords);
                 if (!seen.Add(signature.DeclaringType + " " + actionWord))
                 {
                     continue;

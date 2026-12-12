@@ -208,7 +208,6 @@ namespace PmxEditorMcp
             foreach (string builder in builders)
             {
                 rules["PEPlugin.Pmx.IPXPrimitiveBuilder." + builder] = One("material", "材質の数", Source.Material);
-                rules["PXCPlugin.IPXCPrimitiveBuilder." + builder] = One("material", "材質の数", Source.Material);
             }
 
             foreach (string member in new[] { "GetPluginInfo", "RunPlugin" })
@@ -221,36 +220,20 @@ namespace PmxEditorMcp
             {
                 rules["PEPlugin.IPESystemConnector." + member] =
                     Row("n", "登録されているCプラグインの数", "PEPlugin.IPESystemConnector.RegisteredCPluginCount()");
-                rules["PXCPlugin.IPXSystemControl." + member] =
-                    Row("n", "Cプラグインの数", "PXCPlugin.IPXSystemControl.CPluginCount()");
-            }
-
-            foreach (string member in new[] { "GetPEPluginInfo", "RunPEPlugin" })
-            {
-                rules["PXCPlugin.IPXSystemControl." + member] =
-                    Row("n", "PEプラグインの数", "PXCPlugin.IPXSystemControl.PEPluginCount()");
             }
 
             rules["PEPlugin.Vmd.IPEVmd.GetBoneName"] =
                 Row("index", "VMDのボーン名の数", "PEPlugin.Vmd.IPEVmd.GetBoneNames()");
             rules["PEPlugin.Vmd.IPEVmd.GetMorphName"] =
                 Row("index", "VMDのモーフ名の数", "PEPlugin.Vmd.IPEVmd.GetMorphNames()");
-            rules["PEPlugin.Vme.IPEVmeGroupBone.GetBone"] =
-                Row("boneIndex", "グループの要素の数", "PEPlugin.Vme.IPEVmeGroup.GroupCount()");
-            rules["PEPlugin.Vme.IPEVmeGroupMorph.GetMorph"] =
-                Row("boneIndex", "グループの要素の数", "PEPlugin.Vme.IPEVmeGroup.GroupCount()");
             rules["PEPlugin.Vme.IPEVmeGroup.GetElement"] =
                 Row("index", "グループの要素の数", "PEPlugin.Vme.IPEVmeGroup.GroupCount()");
             rules["PEPlugin.Vme.IPEVme.CreateGroupBone"] =
                 Row("index", "VMEのボーンの数", "PEPlugin.Vme.IPEVmeObject.Bone()");
             rules["PEPlugin.Vme.IPEVme.CreateGroupMorph"] =
                 Row("index", "VMEのモーフの数", "PEPlugin.Vme.IPEVmeObject.Morph()");
-            rules["PEPlugin.Vme.IPEVmeResult.Bone"] =
-                Row("boneIndex", "結果のボーンの数", "PEPlugin.Vme.IPEVmeResult.BoneCount()");
             rules["PEPlugin.Vme.IPEVmeResult.GetBoneResult"] =
                 Row("boneIndex", "結果のボーンの数", "PEPlugin.Vme.IPEVmeResult.BoneCount()");
-            rules["PEPlugin.Vme.IPEVmeResult.Morph"] =
-                Row("morphIndex", "結果のモーフの数", "PEPlugin.Vme.IPEVmeResult.MorphCount()");
             rules["PEPlugin.Vme.IPEVmeResult.GetMorphResult"] =
                 Row("morphIndex", "結果のモーフの数", "PEPlugin.Vme.IPEVmeResult.MorphCount()");
             string ui = "PXCPlugin.UIModel.IPXUIModel.";

@@ -1,5 +1,5 @@
 // 受入シナリオの実行器。
-// 定義に並ぶシナリオを、MCPサーバーとして起こしたブリッジ越しに1段ずつ実行し、返った結果を
+// 定義に並ぶシナリオを、MCPサーバーとして起動したブリッジ越しに1段ずつ実行し、返った結果を
 // 定義が書いた期待と突き合わせて合否を出す。
 // シナリオの中身はこの実行器が決めず、定義に書かれたものだけを読む。
 // 導入の前置は差し替え点で、経路ごとの前置スクリプトが受け持つ。
@@ -12,6 +12,7 @@ import path from "node:path";
 import process from "node:process";
 import url from "node:url";
 import { McpClient } from "./mcp-client.mjs";
+import { keepAndWrite, restore } from "./overwrite-restore.mjs";
 
 /**
  * 操作役と前置を待つ上限。操作役は1回の呼び出しの中で待ちを最大3つ重ねる(押す・待受が
@@ -86,7 +87,7 @@ function parseArguments(args) {
 }
 
 /**
- * PowerShellのスクリプトを起こし、書き出したものと、落ちたときの事情を返す。
+ * PowerShellのスクリプトを起動し、書き出したものと、落ちたときの事情を返す。
  * 出力の文字コードは端末の設定で変わる。読めない並びは読めないまま置く。
  */
 function invokeScript(script, args, timeoutMs) {
@@ -95,7 +96,7 @@ function invokeScript(script, args, timeoutMs) {
         ["-NoProfile", "-File", script, ...args],
         { encoding: "utf8", timeout: timeoutMs });
     if (done.error !== undefined) {
-        return { written: null, unavailable: "pwsh を起こせません: " + done.error.message };
+        return { written: null, unavailable: "pwsh を起動できません: " + done.error.message };
     }
     if (done.status !== 0) {
         return {
@@ -113,7 +114,7 @@ const CONTROL_SERVER = path.join(
 
 /**
  * run は1度に1つずつ呼ぶ。戻り値は invokeScript と同じ形で、上限を過ぎた操作は中継ごと終わらせ、
- * 次の run で起こし直す。
+ * 次の run で起動し直す。
  */
 class ControlSession {
     constructor(script) {
@@ -163,7 +164,7 @@ class ControlSession {
                     + (this.stderr.trim() || reason),
             });
         };
-        child.on("error", (error) => ended("pwsh を起こせません: " + error.message));
+        child.on("error", (error) => ended("pwsh を起動できません: " + error.message));
         child.on("exit", (code) => ended("終了コード " + code));
         child.stdin.on("error", (error) => ended("中継へ依頼を書けません: " + error.message));
         this.child = child;
@@ -240,7 +241,7 @@ class ControlSession {
 }
 
 /**
- * 導入の前置を行い、MCPサーバーとして起こす相手を受け取る。前置が何をするかはこの実行器の
+ * 導入の前置を行い、MCPサーバーとして起動する対象を受け取る。前置が何をするかはこの実行器の
  * 知るところではなく、最後の行へ置いた組だけを読む。
  */
 function prepare(setup, setupArgs) {
@@ -251,7 +252,7 @@ function prepare(setup, setupArgs) {
 
     const lines = done.written.split("\n").map((line) => line.trim()).filter((line) => line !== "");
     if (lines.length === 0) {
-        return { server: null, unavailable: setup + " が起こす相手を書きませんでした。" };
+        return { server: null, unavailable: setup + " が起動する対象を書きませんでした。" };
     }
 
     let server;
@@ -537,12 +538,12 @@ function judgeNotice(expected, notice, remembered) {
 function judge(expected, response, remembered) {
     const parsed = split(response.text);
     if (expected.ok !== undefined && expected.ok === response.isError) {
-        return (expected.ok ? "成功するはずが断られました: " : "断るはずが成功しました: ")
+        return (expected.ok ? "成功するはずが拒否されました: " : "拒否されるはずが成功しました: ")
             + parsed.value;
     }
 
     if (expected.code !== undefined && !parsed.value.startsWith(expected.code + ": ")) {
-        return "断る理由が " + expected.code + " ではありません: " + parsed.value;
+        return "拒否の理由が " + expected.code + " ではありません: " + parsed.value;
     }
 
     if (expected.notice !== undefined) {
@@ -655,9 +656,10 @@ async function listEditors(control) {
 /** 後始末をして、成ったかどうかを返す。 */
 async function cleanUp(control) {
     try {
+        const restored = restoreOverwritten();
         await closeEditors(control);
 
-        return true;
+        return restored;
     } catch (thrown) {
         console.error("後始末に失敗しました: " + thrown.message);
 
@@ -728,6 +730,26 @@ async function operate(step, remembered, control) {
     return number;
 }
 
+/** writeText が書き換えたファイル。後始末で元の中身へ戻す。 */
+const overwritten = new Set();
+
+/** writeText が書き換えたファイルを元の中身へ戻す。戻せなかったものがあれば偽を返す。 */
+function restoreOverwritten() {
+    let restored = true;
+    for (const target of overwritten) {
+        try {
+            restore(target);
+        } catch (thrown) {
+            console.error("書き換えたファイルを戻せませんでした(" + target + "): " + thrown.message);
+            restored = false;
+        }
+    }
+
+    overwritten.clear();
+
+    return restored;
+}
+
 /** ファイルの用意と後始末を1つ行う。期待と違えばその理由を返す。 */
 function handleFile(step) {
     const target = expand(step.path);
@@ -751,6 +773,13 @@ function handleFile(step) {
 
     if (step.action === "expectPresent") {
         return fs.existsSync(target) ? null : "作られているはずのものがありません: " + target;
+    }
+
+    if (step.action === "writeText") {
+        keepAndWrite(target, expand(step.text));
+        overwritten.add(target);
+
+        return null;
     }
 
     return fs.existsSync(target) ? "無いはずのものがあります: " + target : null;

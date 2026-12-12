@@ -75,7 +75,8 @@ namespace PmxEditorMcp.SignatureDump
                 record.Basis,
                 record.ElementNoun,
                 record.ElementNounPlural,
-                group);
+                group,
+                record.JapaneseName);
         }
     }
 }

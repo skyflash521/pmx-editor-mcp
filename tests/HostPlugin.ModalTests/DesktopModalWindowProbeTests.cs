@@ -90,6 +90,28 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void TheCaptionOfAModalFormIsReadWhileItsThreadPumpsNoMessages()
+        {
+            Assert.Equal("訊く表示", WhileModalFormBlocked(owner => Probe().TryDescribe(), null));
+        }
+
+        [Fact]
+        public void ALabelHiddenAfterItWasShownIsLeftOutOfTheBody()
+        {
+            Assert.Equal(
+                "訊く表示",
+                WhileModalFormBlocked(owner => Probe().TryDescribe(), "隠したクレジット", hideLabel: true));
+        }
+
+        [Fact]
+        public void TheLabelOfAModalFormIsReadAsItsBodyWhileItsThreadPumpsNoMessages()
+        {
+            Assert.Equal(
+                "訊く表示: 頂点のウェイトも初期化されます",
+                WhileModalFormBlocked(owner => Probe().TryDescribe(), "頂点のウェイトも初期化されます"));
+        }
+
+        [Fact]
         public void AModalFormWithNeitherCaptionNorBodyThatStaysIsReported()
         {
             Assert.Equal(ModalWindows.Wordless, WhileModalForm(owner => Probe().TryDescribe(), string.Empty));
@@ -149,6 +171,47 @@ namespace PmxEditorMcp.Tests
                             asking.BeginInvoke(new Action(asking.Close));
                         }
                     });
+                    asking.ShowDialog(owner);
+                }
+
+                return seen;
+            });
+        }
+
+        /// <summary>モーダルのフォームを出したまま、そのスレッドがメッセージを汲まない間に読む。</summary>
+        private static string WhileModalFormBlocked(Func<IntPtr, string> look, string label, bool hideLabel = false)
+        {
+            return OnSta(owner =>
+            {
+                string seen = null;
+                using (Form asking = Offscreen("訊く表示"))
+                {
+                    Label shown = null;
+                    if (label != null)
+                    {
+                        shown = new Label { Text = label, AutoSize = true };
+                        asking.Controls.Add(shown);
+                    }
+
+                    IntPtr handle = owner.Handle;
+                    asking.Shown += (sender, e) =>
+                    {
+                        if (hideLabel)
+                        {
+                            shown.Visible = false;
+                        }
+
+                        Task<string> looking = Task.Run(() => look(handle));
+                        Stopwatch waited = Stopwatch.StartNew();
+                        while (!looking.IsCompleted)
+                        {
+                            Assert.True(waited.Elapsed < LookLimit, "表示を探す処理が終わらない。");
+                            Thread.Sleep(10);
+                        }
+
+                        seen = looking.Result;
+                        asking.BeginInvoke(new Action(asking.Close));
+                    };
                     asking.ShowDialog(owner);
                 }
 
@@ -252,7 +315,7 @@ namespace PmxEditorMcp.Tests
             internal ClosingOnRead(IntPtr owner)
             {
                 _owner = owner;
-                Text = "訊く表示";
+                Text = string.Empty;
                 ShowInTaskbar = false;
                 StartPosition = FormStartPosition.Manual;
                 Location = new Point(-32000, -32000);

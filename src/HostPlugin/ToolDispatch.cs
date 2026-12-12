@@ -102,11 +102,6 @@ namespace PmxEditorMcp
         /// <summary>ハンドル1件が応答で使う文字数。IDの十進表記の最大の桁数と区切りの1文字。</summary>
         private const int HandleChars = 11;
 
-        private static readonly string[] Identifiers =
-        {
-            ItemTypeName, HandleName, IndexName, ParentIndexName, ParentHandleName, IndexInParentName,
-        };
-
         private readonly SdkRelayTable _relay;
 
         private readonly EventBindingTable _events;
@@ -441,7 +436,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 呼ぶ前に確かめることを満たしているか。UIスレッドの中で呼ぶこと。満たしていなければ偽で、
-        /// <paramref name="refused"/> に断りを持たせる。
+        /// <paramref name="refused"/> に拒否を持たせる。
         /// </summary>
         private bool TryMet(
             McpMethodContext context,
@@ -455,15 +450,17 @@ namespace PmxEditorMcp
                 return true;
             }
 
-            string code;
+            string code = ToolEnvelope.NotApplicable;
             string message;
-            if (PreconditionGate.TryAccept(
-                precondition.Kind,
-                Counted(context, precondition, receiver),
-                _modifiers.AnyHeld(),
-                Pointing(context),
-                out code,
-                out message))
+            if (precondition.Kind == PreconditionKind.SavedEdits
+                ? Closable(precondition, receiver, out message)
+                : PreconditionGate.TryAccept(
+                    precondition.Kind,
+                    Counted(context, precondition, receiver),
+                    _modifiers.AnyHeld(),
+                    Pointing(context),
+                    out code,
+                    out message))
             {
                 return true;
             }
@@ -515,7 +512,28 @@ namespace PmxEditorMcp
                 return null;
             }
 
-            int counted = picked.Value;
+            IList<int> counts = Counts(precondition, receiver);
+
+            return counts == null ? (int?)null : picked.Value + counts.Sum();
+        }
+
+        /// <summary>
+        /// 閉じる呼び出しの数える材料は、元に戻せる操作の数、やり直せる操作の数の順に並ぶ。
+        /// やり直せる操作の数を読む行が無いSDKでは、その数を0とする。
+        /// </summary>
+        private bool Closable(ResolvedPrecondition precondition, object receiver, out string message)
+        {
+            IList<int> counts = Counts(precondition, receiver);
+
+            return PreconditionGate.TryClosable(
+                counts == null ? (int?)null : counts[0],
+                counts == null ? (int?)null : counts.Count > 1 ? counts[1] : 0,
+                out message);
+        }
+
+        private IList<int> Counts(ResolvedPrecondition precondition, object receiver)
+        {
+            List<int> counts = new List<int>();
             foreach (string rowKey in precondition.Counting)
             {
                 object value;
@@ -526,10 +544,10 @@ namespace PmxEditorMcp
                     return null;
                 }
 
-                counted += (int)value;
+                counts.Add((int)value);
             }
 
-            return counted;
+            return counts;
         }
 
         /// <summary>いま選ばれているものの数。1つでも読めなければ null。</summary>
@@ -712,7 +730,7 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// 済んだ呼び出しのあとに、変えた中身をエディタの画面へ映す。断られた呼び出しは映さない。
+        /// 済んだ呼び出しのあとに、変えた中身をエディタの画面へ映す。拒否された呼び出しは映さない。
         /// 映せなかったことの知らせは、どちらの経路のぶんもここで応答へ移す。
         /// </summary>
         private McpMethod Shown(ScreenRefreshKind refresh, McpMethod inner)
@@ -744,7 +762,7 @@ namespace PmxEditorMcp
             };
         }
 
-        /// <summary>止めることを頼まれているか。値の検証は前置きで済んでいる。</summary>
+        /// <summary>止めることを指定されているか。値の検証は前置きで済んでいる。</summary>
         private static bool Suppressed(McpMethodContext context)
         {
             object value;
@@ -941,7 +959,7 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// SDKのメンバーを、受け手そのものへ呼ぶ。ハンドルを発行する呼び出しは、頼まれた数だけ
+        /// SDKのメンバーを、受け手そのものへ呼ぶ。ハンドルを発行する呼び出しは、指定された数だけ
         /// 繰り返して、その全部を1つの応答で返す。
         /// </summary>
         private object InvokeOnce(
@@ -981,6 +999,13 @@ namespace PmxEditorMcp
             }
 
             known.AddRange(Choosing(call.Receiver));
+            bool faceRuns = ScreenFacePlaces.TakesRuns(call.RowKey);
+            if (faceRuns)
+            {
+                known.Add(ScreenFacePlaces.RunsName);
+            }
+
+            faceRuns = faceRuns && context.Params.ContainsKey(ScreenFacePlaces.RunsName);
             int count = 1;
             int offset = 0;
             int limit = int.MaxValue;
@@ -1010,6 +1035,13 @@ namespace PmxEditorMcp
             object[] arguments = new object[call.Arguments.Count];
             for (int at = 0; at < call.Arguments.Count; at++)
             {
+                if (faceRuns
+                    && string.Equals(call.Arguments[at].Name, ScreenFacePlaces.NumbersName, StringComparison.Ordinal)
+                    && !context.Params.ContainsKey(ScreenFacePlaces.NumbersName))
+                {
+                    continue;
+                }
+
                 object value;
                 if (!TryValue(context, call.Arguments[at], out value, out code, out message))
                 {
@@ -1032,11 +1064,14 @@ namespace PmxEditorMcp
             EditStage stage = EditStage.BeforeCommit;
             Exception failure;
             UiInvocation unavailable;
+            Action shutdown = null;
             if (!Run(context, () =>
             {
                 PmxTarget target;
                 IList<Spot> column;
-                if (!TryPositions(context, call, arguments, out refused)
+                PmxTarget current = null;
+                if ((faceRuns && !TryFaceRuns(context, call, arguments, ref current, out refused))
+                    || !TryPositions(context, call, arguments, ref current, out refused)
                     || !TryTake(context, call.Receiver, Targets(call), handle, false, out target, out refused, issues)
                     || !TryColumn(
                         context,
@@ -1064,6 +1099,31 @@ namespace PmxEditorMcp
                 }
 
                 called = column[0].Item;
+                if (call.Danger == DangerKind.Shutdown)
+                {
+                    SdkRelayRefusal known;
+                    if (_relay.Refuses(call.RowKey, out known))
+                    {
+                        refused = Refusal.Of(call.RowKey, known);
+
+                        return;
+                    }
+
+                    object receiver = called;
+                    shutdown = ShuttingDown(
+                        context.Ui,
+                        call.RowKey,
+                        receiver,
+                        arguments,
+                        () =>
+                        {
+                            Refusal changed;
+                            return TryMet(context, precondition, receiver, out changed);
+                        });
+
+                    return;
+                }
+
                 stage = Changing(call.Receiver, target);
                 PmxTarget before = null;
                 if (measures && !TryCurrent(context, out before, out refused))
@@ -1191,6 +1251,7 @@ namespace PmxEditorMcp
                 return refused.Envelope;
             }
 
+            context.AfterResponse = shutdown;
             if (call.Outputs.Count != 0)
             {
                 return Written(call, result);
@@ -1240,6 +1301,41 @@ namespace PmxEditorMcp
             }
         }
 
+        /// <summary>
+        /// エディタを終える呼び出し。エディタは終わる途中でこのプラグインを片付け、応答を書き出す先の
+        /// 接続も閉じる。
+        /// </summary>
+        private Action ShuttingDown(
+            IUiInvoker ui, string rowKey, object receiver, object[] arguments, Func<bool> stillMet)
+        {
+            return () =>
+            {
+                UiInvocation ran = ui.TryInvokeOnUi(() =>
+                {
+                    if (!stillMet())
+                    {
+                        _log.Write("応答のあとに前提条件が崩れたので、エディタを終えなかった: " + rowKey);
+                        return;
+                    }
+
+                    object value;
+                    SdkRelayRefusal refusal;
+                    if (!_relay.TryInvoke(rowKey, receiver, arguments, out value, out refusal))
+                    {
+                        _log.Write("エディタを終える呼び出しを中継できなかった: " + rowKey + "(" + refusal + ")");
+                    }
+                });
+                if (!ran.DidStart)
+                {
+                    _log.Write("エディタを終える呼び出しをUIスレッドへ渡せなかった: " + rowKey);
+                }
+                else if (!ran.DidRun)
+                {
+                    _log.Write("エディタを終える呼び出しは、UIスレッドが進まず終わりを確かめられなかった: " + rowKey);
+                }
+            };
+        }
+
         private static int Most(McpMethodContext context)
         {
             int most = ResponseSize.ValueChars(context.BudgetChars) / HandleChars;
@@ -1275,8 +1371,8 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// 頼まれた数だけ繰り返した生成物をまとめて台帳へ預け、そのハンドルの並びを返す。途中で
-        /// 断るときは、その呼び出しで預けたぶんを台帳から戻す。
+        /// 指定された数だけ繰り返した生成物をまとめて台帳へ預け、そのハンドルの並びを返す。途中で
+        /// 拒否するときは、その呼び出しで預けたぶんを台帳から戻す。
         /// </summary>
         private object Issued(
             McpMethodContext context, ToolCall call, IList<object> results, object receiver)
@@ -1541,7 +1637,7 @@ namespace PmxEditorMcp
                         call.Releases, target, arguments, out ignored, out refusal))
                     {
                         throw new InvalidOperationException(
-                            "手放す呼び出しを断られた: " + call.Releases);
+                            "手放す呼び出しを拒否された: " + call.Releases);
                     }
                 });
                 if (!ran.DidRun)
@@ -2023,7 +2119,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 書き込む組ごとに、位置で預かった値が指す実体を解く。1つでも解けなければ、どれも
-        /// 書き込まないまま断る。
+        /// 書き込まないまま拒否する。
         /// </summary>
         private bool TryPointing(
             IList<Change> writing,
@@ -2197,6 +2293,25 @@ namespace PmxEditorMcp
             held.Put(pending);
             _keeperOf.Remove(pending.Target);
             _keeperOf.Add(pending.Target, keeper);
+        }
+
+        /// <summary>
+        /// 書き込む対象の預かり手。まだ預かり手を持たない対象をハンドルの親の下で指したときは、
+        /// 親の預かり手が預かる。
+        /// </summary>
+        private object KeeperOf(Spot spot)
+        {
+            object keeper = KeeperOf(spot.Item);
+            DeferredWrites held;
+            if (!ReferenceEquals(keeper, spot.Item)
+                || _deferred.TryGetValue(keeper, out held)
+                || spot.ParentHandle == null
+                || spot.Owner == null)
+            {
+                return keeper;
+            }
+
+            return KeeperOf(spot.Owner);
         }
 
         private object KeeperOf(object item)
@@ -2499,6 +2614,26 @@ namespace PmxEditorMcp
             return true;
         }
 
+        /// <summary>並びから外した実体への預かりを、預かり手からも外す。</summary>
+        private void Drop(IEnumerable<object> items)
+        {
+            List<object> gone = items.ToList();
+            foreach (IGrouping<object, object> byKeeper in gone.GroupBy(KeeperOf, ReferenceComparer<object>.Instance))
+            {
+                DeferredWrites held;
+                if (_deferred.TryGetValue(byKeeper.Key, out held))
+                {
+                    held.Forget(byKeeper);
+                }
+            }
+
+            foreach (object item in gone)
+            {
+                _deferred.Remove(item);
+                _keeperOf.Remove(item);
+            }
+        }
+
         /// <summary>反映まで済んだ実体の預かりを外す。捨てられた複製へ解いたものは残す。</summary>
         private void Settle(IEnumerable<object> applied)
         {
@@ -2594,7 +2729,7 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// ハンドルで受け取る引数を、そのハンドルが指す実体へ直す。指していなければ断る。
+        /// ハンドルで受け取る引数を、そのハンドルが指す実体へ直す。指していなければ拒否する。
         /// </summary>
         private static bool TryHeldArgument(
             McpMethodContext context,
@@ -2638,7 +2773,7 @@ namespace PmxEditorMcp
             return true;
         }
 
-        /// <summary>ハンドル1件を、それが指す実体へ直す。指していなければ断る。</summary>
+        /// <summary>ハンドル1件を、それが指す実体へ直す。指していなければ拒否する。</summary>
         private static bool TryOneHeld(
             McpMethodContext context,
             ToolArgument argument,
@@ -2719,7 +2854,7 @@ namespace PmxEditorMcp
             return true;
         }
 
-        /// <summary>組1つを実体へ組み立てる。知らない項目と足りない項目は断る。</summary>
+        /// <summary>組1つを実体へ組み立てる。知らない項目と足りない項目は拒否する。</summary>
         private static bool TryOne(
             ToolArgument argument,
             Type type,
@@ -2766,7 +2901,7 @@ namespace PmxEditorMcp
                 }
 
                 object typed;
-                if (!ValueInput.TryFromJson(member.Type, given, out typed, out code, out message))
+                if (!ValueInput.TryFieldFromJson(member.Type, given, out typed, out code, out message))
                 {
                     code = code ?? ToolEnvelope.NotApplicable;
                     message = message
@@ -2905,7 +3040,8 @@ namespace PmxEditorMcp
                 }
             }
 
-            known.AddRange(Pointing(tool.Access, true, tool.Receiver));
+            List<string> pointing = Pointing(tool.Access, true, tool.Receiver).ToList();
+            known.AddRange(pointing);
             known.AddRange(Choosing(tool.Receiver));
             bool divided = Divided(tool);
             if (!TryOnlyKnown(context, Known(known, tool.Receiver.Kind == ToolReceiverKind.Pmx), out code, out message)
@@ -2920,12 +3056,12 @@ namespace PmxEditorMcp
                     tool.Receiver)
                 || !FieldSelection.TryResolve(
                     requested,
-                    tool.Fields.Select(f => f.Name).ToList(),
+                    Readable(tool, divided),
                     Composed(tool.Access, pointed),
                     out selected,
                     out code,
                     out message,
-                    Identifiers))
+                    Identifying(tool.Access, pointing)))
             {
                 return ToolEnvelope.Failure(code, message);
             }
@@ -3083,7 +3219,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 名前が渡された文字列のどれかを含む要素だけを残す。名前を読めなければ偽で、
-        /// <paramref name="refused"/> に断りを持たせる。照合は序数で、大文字小文字を同じにしない。
+        /// <paramref name="refused"/> に拒否を持たせる。照合は序数で、大文字小文字を同じにしない。
         /// </summary>
         private bool TryNarrow(
             IList<Spot> column,
@@ -3119,7 +3255,7 @@ namespace PmxEditorMcp
             return true;
         }
 
-        /// <summary>名前での絞り込みの頼み方。渡していなければ絞り込まないものとする。</summary>
+        /// <summary>名前での絞り込みの指定のしかた。渡していなければ絞り込まないものとする。</summary>
         private static bool TryNameContains(
             McpMethodContext context, out IList<string> needles, out string code, out string message)
         {
@@ -3440,10 +3576,15 @@ namespace PmxEditorMcp
                     {
                         string lacking;
                         if (!VmePathPoints.TryWrite(
-                            writing[which].Fields[field].RowKey,
-                            column[at].Item,
-                            pointing[which][field],
-                            out lacking))
+                                writing[which].Fields[field].RowKey,
+                                column[at].Item,
+                                pointing[which][field],
+                                out lacking)
+                            || !MorphOffsetKinds.TryWrite(
+                                writing[which].Fields[field].RowKey,
+                                column[at].Item,
+                                pointing[which][field],
+                                out lacking))
                         {
                             refused = new Refusal(
                                 ToolEnvelope.Failure(ToolEnvelope.InvalidArgument, lacking));
@@ -3465,7 +3606,7 @@ namespace PmxEditorMcp
                         if (waiting != null)
                         {
                             Defer(
-                                KeeperOf(column[at].Item),
+                                KeeperOf(column[at]),
                                 new DeferredWrite(column[at].Item, waiting.Field, waiting.Position));
 
                             continue;
@@ -3749,6 +3890,21 @@ namespace PmxEditorMcp
                     }
                 }
 
+                foreach (Assignment assignment in assignments)
+                {
+                    string stray;
+                    if (!MorphOffsetKinds.TryAdd(
+                        byHandle ? assignment.Owner : owners[assignment.Parent],
+                        assignment.Items,
+                        out stray))
+                    {
+                        refused = new Refusal(
+                            ToolEnvelope.Failure(ToolEnvelope.InvalidArgument, stray));
+
+                        return;
+                    }
+                }
+
                 stage = Changing(tool.Receiver, target);
                 ReachedLists reached = new ReachedLists();
                 foreach (Assignment assignment in assignments)
@@ -3814,7 +3970,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 所有するリストに在る、指した位置の要素を台帳へ預けてハンドルを返す。並びを変えず、反映も
-        /// しない。預けたハンドルは親のハンドルに連なる。親をハンドルで指していない呼び出しは断る。
+        /// しない。預けたハンドルは親のハンドルに連なる。親をハンドルで指していない呼び出しは拒否する。
         /// </summary>
         private object Hold(McpMethodContext context, ToolElements tool)
         {
@@ -3940,16 +4096,30 @@ namespace PmxEditorMcp
                 }
 
                 stage = Changing(tool.Receiver, target);
-                foreach (Spot spot in column
-                    .OrderByDescending(s => s.IndexInParent)
-                    .ToList())
+                List<object> taken = new List<object>();
+                try
                 {
-                    list.RemoveAt(spot.Owner, spot.IndexInParent);
+                    foreach (Spot spot in column
+                        .OrderByDescending(s => s.IndexInParent)
+                        .ToList())
+                    {
+                        list.RemoveAt(spot.Owner, spot.IndexInParent);
+                        taken.Add(spot.Item);
+                    }
+                }
+                catch
+                {
+                    Drop(taken);
+                    throw;
                 }
 
                 removed = column.Count;
                 stage = Reflecting(tool.Receiver, target, stage);
                 refused = Commit(context, tool.Receiver, target);
+                if (refused == null)
+                {
+                    Drop(taken);
+                }
             }, out failure, out unavailable))
             {
                 return ToolFailure.Unavailable(unavailable);
@@ -4068,8 +4238,34 @@ namespace PmxEditorMcp
                 PageValue(name, whole.Length, offset, page.Items), warnings.Concat(page.Warnings).ToList());
         }
 
+        /// <summary>組の並びで渡された面の通し番号を、いまのモデルで解いて通し番号の引数へ入れる。</summary>
+        private bool TryFaceRuns(
+            McpMethodContext context, ToolCall call, object[] arguments, ref PmxTarget current, out Refusal refused)
+        {
+            if (!TryCurrentOnce(context, ref current, out refused))
+            {
+                return false;
+            }
+
+            PEPlugin.Pmx.IPXPmx model = current.Pmx as PEPlugin.Pmx.IPXPmx;
+            int faces = model == null ? PositionInput.Unbounded : model.Material.Sum(m => m.Faces.Count);
+            int[] numbers;
+            string code;
+            string message;
+            if (!ScreenFacePlaces.TryRuns(context.Params, faces, out numbers, out code, out message))
+            {
+                refused = new Refusal(ToolEnvelope.Failure(code, message));
+
+                return false;
+            }
+
+            arguments[ArgumentNames(call).IndexOf(ScreenFacePlaces.NumbersName)] = numbers;
+
+            return true;
+        }
+
         private bool TryPositions(
-            McpMethodContext context, ToolCall call, object[] arguments, out Refusal refused)
+            McpMethodContext context, ToolCall call, object[] arguments, ref PmxTarget current, out Refusal refused)
         {
             refused = null;
             if (!PositionArguments.TracksCurrent(call.RowKey))
@@ -4077,8 +4273,7 @@ namespace PmxEditorMcp
                 return true;
             }
 
-            PmxTarget current;
-            if (!TryCurrent(context, out current, out refused))
+            if (!TryCurrentOnce(context, ref current, out refused))
             {
                 return false;
             }
@@ -4153,6 +4348,14 @@ namespace PmxEditorMcp
         private static IList<string> ArgumentNames(ToolCall call)
         {
             return call.Arguments.Select(a => a.Name).ToList();
+        }
+
+        /// <summary>編集中のモデルを、まだ複製していなければ複製する。</summary>
+        private bool TryCurrentOnce(McpMethodContext context, ref PmxTarget current, out Refusal refused)
+        {
+            refused = null;
+
+            return current != null || TryCurrent(context, out current, out refused);
         }
 
         private bool TryCurrent(McpMethodContext context, out PmxTarget current, out Refusal refused)
@@ -4258,6 +4461,7 @@ namespace PmxEditorMcp
             if (ScreenTargets.SelectsAcross(access))
             {
                 yield return TargetNames.Element.Numbered;
+                yield return TargetNames.Element.NumberedRanges;
             }
 
             if (handles)
@@ -4313,6 +4517,58 @@ namespace PmxEditorMcp
                 pointed.Parents,
                 pointed.ByHandle,
                 pointed.ParentByHandle);
+        }
+
+        /// <summary>
+        /// 指し方によっては返る識別の項目の名前から、それが返る指し方を述べる文への対応。
+        /// <paramref name="pointing"/> はそのツールが受け取る指し方の名前とする。
+        /// </summary>
+        private static IDictionary<string, string> Identifying(
+            ToolAccess access, ICollection<string> pointing)
+        {
+            Dictionary<string, string> identifying = new Dictionary<string, string>(StringComparer.Ordinal);
+            string handles = TargetNames.Element.Handles;
+            string parentHandles = TargetNames.Parent.Handles;
+            bool onlyUnderHeldParents = access.Kind == ToolAccessKind.Element
+                && access.Parents.Count == 0
+                && access.Owner != null;
+            if (pointing.Contains(handles) && !onlyUnderHeldParents)
+            {
+                identifying.Add(HandleName, HandleName + " は " + handles + " で指したときだけ返る。");
+            }
+
+            if (access.Kind != ToolAccessKind.Element || !pointing.Contains(TargetNames.Element.All))
+            {
+                return identifying;
+            }
+
+            string notByHandle = " は " + handles + " 以外で指したときだけ返る。";
+            if (access.Parents.Count == 0 && access.Owner == null)
+            {
+                identifying.Add(IndexName, IndexName + notByHandle);
+
+                return identifying;
+            }
+
+            identifying.Add(IndexInParentName, IndexInParentName + notByHandle);
+            if (access.Parents.Count != 0)
+            {
+                identifying.Add(
+                    ParentIndexName,
+                    access.Owner == null
+                        ? ParentIndexName + notByHandle
+                        : ParentIndexName + " は " + handles + " と " + parentHandles
+                            + " のどちらも使わないときだけ返る。");
+            }
+
+            if (access.Owner != null)
+            {
+                identifying.Add(
+                    ParentHandleName,
+                    ParentHandleName + " は " + parentHandles + " で親を指したときだけ返る。");
+            }
+
+            return identifying;
         }
 
         private static IList<string> Composed(ToolAccess access, Pointed pointed)
@@ -4400,12 +4656,12 @@ namespace PmxEditorMcp
                 return false;
             }
 
-            if (elements.Numbered != null)
+            if (elements.Numbered != null || elements.NumberedRanges != null)
             {
                 if (elements.Handles != null || (parents != null && TargetSelection.Points(parents)))
                 {
                     code = ToolEnvelope.InvalidArgument;
-                    message = TargetNames.Element.Numbered
+                    message = TargetNames.Element.Numbered + "・" + TargetNames.Element.NumberedRanges
                         + " は親の指し方・ハンドルと一緒に渡せない。全部の親の下を材質の順につないだ列の"
                         + "位置で対象を指す。";
 
@@ -4744,6 +5000,16 @@ namespace PmxEditorMcp
             return tool.Sets.Any(s => s.ItemType != null);
         }
 
+        private static IList<string> Readable(ToolFields tool, bool divided)
+        {
+            return tool.Sets
+                .Where(s => !divided || s.ItemType != null)
+                .SelectMany(s => s.Fields)
+                .Select(f => f.Name)
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+        }
+
         /// <summary>その実行時の型の項目の組。持たない型では null。</summary>
         private static ToolFieldSet SetOf(ToolFields tool, string itemType)
         {
@@ -4809,7 +5075,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 解いた対象の実行時の型が求める型と合うことを求める。合わない位置は適用できないとして
-        /// 断り、その位置と実行時の型を説明に含める。
+        /// 拒否し、その位置と実行時の型を説明に含める。
         /// </summary>
         private static bool TryOfType(
             IList<Spot> column,
@@ -5051,12 +5317,22 @@ namespace PmxEditorMcp
                 return false;
             }
 
+            child = child ?? PmxPrimitives.Missing(hop.RowKey, owner, PrimitiveBuilder);
             if (child != null)
             {
                 next.Add(child);
             }
 
             return true;
+        }
+
+        private object PrimitiveBuilder()
+        {
+            SdkReceiver found;
+
+            return _receivers.TryGetValue(PmxPrimitives.BuilderType, out found)
+                ? found(_connection)
+                : null;
         }
 
         /// <summary>
@@ -5178,7 +5454,7 @@ namespace PmxEditorMcp
                     continue;
                 }
 
-                if (!ValueInput.TryFromJson(
+                if (!ValueInput.TryFieldFromJson(
                     field.Type, members[field.Name], out value, out code, out message))
                 {
                     code = code ?? ToolEnvelope.NotApplicable;
@@ -5596,7 +5872,7 @@ namespace PmxEditorMcp
             return receiver.Bridged ? _bridged : _pmx;
         }
 
-        /// <summary>その行のリストの中継。持たなければ偽で、断る内容を渡す。</summary>
+        /// <summary>その行のリストの中継。持たなければ偽で、拒否の内容を渡す。</summary>
         private bool TryList(string rowKey, out SdkList list, out Refusal refused)
         {
             refused = null;
@@ -5771,7 +6047,7 @@ namespace PmxEditorMcp
             return call.Receiver.Kind == ToolReceiverKind.Pmx || Takes(call);
         }
 
-        /// <summary>知らない名前の引数を渡す要求を断る。名前の検証は適用より先に済ませる。</summary>
+        /// <summary>知らない名前の引数を渡す要求を拒否する。名前の検証は適用より先に済ませる。</summary>
         private static bool TryOnlyKnown(
             McpMethodContext context,
             IList<string> known,
@@ -5783,7 +6059,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 確認の要否。PMXを受け手に取る初期化は、ハンドルで指したPMXだけを空にし、確認を取らない。
-        /// ハンドルが無ければ断る。
+        /// ハンドルが無ければ拒否する。
         /// </summary>
         private static bool TryPassDanger(
             ToolCall call, long? handle, bool confirm, out string code, out string message)
@@ -5867,7 +6143,7 @@ namespace PmxEditorMcp
             return true;
         }
 
-        /// <summary>返す項目の頼み方。渡していなければ選んでいないものとする。</summary>
+        /// <summary>返す項目の指定のしかた。渡していなければ選んでいないものとする。</summary>
         private static bool TryFields(
             McpMethodContext context, out IList<string> requested, out string code, out string message)
         {
@@ -6158,7 +6434,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 省いてよい、<paramref name="least"/> 以上の整数を読む。省かれているか空なら
-        /// <paramref name="taken"/> を変えずに真を返す。読めなければ偽を返し、断る符号と内容を渡す。
+        /// <paramref name="taken"/> を変えずに真を返す。読めなければ偽を返し、拒否する符号と内容を渡す。
         /// </summary>
         private static bool TryOptionalNumber(
             McpMethodContext context, string name, int least, ref int taken, out string code, out string message)
@@ -6302,7 +6578,7 @@ namespace PmxEditorMcp
             public IList<object> Items { get; }
         }
 
-        /// <summary>UIスレッドの中で決まった断り。包みは同じスレッドの外で返す。</summary>
+        /// <summary>UIスレッドの中で決まった拒否。包みは同じスレッドの外で返す。</summary>
         private sealed class Refusal
         {
             public Refusal(IDictionary<string, object> envelope)
@@ -6332,7 +6608,7 @@ namespace PmxEditorMcp
                         return "このバージョンのSDKに無くなった呼び出し: " + rowKey;
 
                     default:
-                        return "断られた呼び出し: " + rowKey;
+                        return "拒否された呼び出し: " + rowKey;
                 }
             }
         }

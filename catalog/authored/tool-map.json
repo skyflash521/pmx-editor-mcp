@@ -33,13 +33,15 @@
         },
         {
           "tag": "callTool",
-          "tool": "motion_add_element_vme_group",
+          "tool": "motion_add_elements_vme_group",
           "args": {
             "handles": [
               "receiver:"
             ],
             "args": {
-              "el": "setupOut:element"
+              "elArr": [
+                "setupOut:element"
+              ]
             }
           }
         }
@@ -140,24 +142,6 @@
       "signatureKey": "PEPlugin.Form.IPEFormConnector.AppendPMDFile(System.String)",
       "editKind": "directChange",
       "basis": "読み込んだPMDをいま開いているモデルへ足すので、直接変更型に当たる。段取りが書き出したPMDを読ませる。呼び先は読み込みの成否を戻り値で分けないので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.AppendXFile(System.String)",
-      "editKind": "directChange",
-      "basis": "読み込んだXファイルをいま開いているモデルへ足すので、直接変更型に当たる。実行器が書いた形状を読ませる。呼び先は読み込みの成否を戻り値で分けないので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
       "postcondition": [
         {
           "effectType": "observableChange",
@@ -376,6 +360,7 @@
     {
       "signatureKey": "PEPlugin.Form.IPEFormConnector.ImportXFile(System.String)",
       "editKind": "directChange",
+      "actionWord": "open_x_file",
       "basis": "読み込んだXファイルをいま開いているモデルへ取り込むので、直接変更型に当たる。実行器が書いた形状を読ませる。呼び先は取り込んだ結果をモデルごと置き換えるので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
       "postcondition": [
         {
@@ -388,29 +373,6 @@
               "tag": "initPmx"
             }
           ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.InitializePMD()",
-      "editKind": "directChange",
-      "basis": "いま開いているモデルの中身を空にするので、直接変更型に当たる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "readback",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "addElement",
-              "elementType": "vertex"
-            }
-          ],
-          "observerTool": "model_list_vertices"
         }
       ]
     },
@@ -487,24 +449,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.OpenPMDFile(System.String)",
-      "editKind": "directChange",
-      "basis": "読み込んだPMDでいま開いているモデルを置き換えるので、直接変更型に当たる。段取りが書き出したPMDを読ませる。置き換えたあとのモデルは読み込む元と同じ中身なので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Form.IPEFormConnector.OpenPMXFile(System.String)",
       "editKind": "directChange",
       "basis": "読み込んだPMXでいま開いているモデルを置き換えるので、直接変更型に当たる。段取りが書き出したPMXを読ませる。置き換えたあとのモデルは読み込む元と同じ中身なので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
@@ -562,19 +506,6 @@
       "basis": "やり直せる件数を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_form_connector"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Form.IPEFormConnector.SaveMaterialName(System.String)",
-      "editKind": "directChange",
-      "basis": "材質名をファイルへ書き出すので、直接変更型に当たる。渡したパスにもエディタの導入先にもファイルが現れず、書けたことを外から確かめられないので、呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "fileWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -1034,7 +965,7 @@
       "basis": "起動のときに走らせるかどうかを返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1043,7 +974,7 @@
       "basis": "メニューへ登録するかどうかを返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1052,7 +983,7 @@
       "basis": "メニューへ登録する文字列を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1061,7 +992,7 @@
       "basis": "登録プラグインのアセンブリの場所を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1070,7 +1001,7 @@
       "basis": "登録プラグインのクラスの名前を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1079,7 +1010,7 @@
       "basis": "登録プラグインの説明を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1088,7 +1019,7 @@
       "basis": "登録プラグインの名前を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1097,7 +1028,7 @@
       "basis": "登録プラグインの起動のしかたの設定を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1106,7 +1037,7 @@
       "basis": "登録プラグインのバージョンを返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_plugin_info",
-        "session_get_c_plugin_info_system_connector"
+        "session_get_c_plugin_info"
       ]
     },
     {
@@ -1115,24 +1046,6 @@
       "basis": "プラグインのDLLを置く標準の場所を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_system_connector"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.IPESystemConnector.FindRegisteredPluginsFromMenuText(System.String,System.Boolean)",
-      "editKind": "read",
-      "basis": "メニューへの登録の文字列で登録済みのプラグインを探し、見つかった序数を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
       ]
     },
     {
@@ -1156,7 +1069,7 @@
     {
       "signatureKey": "PEPlugin.IPESystemConnector.GetCPluginRunArgsClone(System.String)",
       "editKind": "read",
-      "basis": "接続の根の複製を返すだけで、モデルのデータにも長寿命のオブジェクトにもファイルにも作用しない。"
+      "basis": "接続の起点の複製を返すだけで、モデルのデータにも長寿命のオブジェクトにもファイルにも作用しない。"
     },
     {
       "signatureKey": "PEPlugin.IPESystemConnector.GetPluginInfo(System.Int32)",
@@ -2347,19 +2260,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Pmx.IPXBoneMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMXボーンモーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Pmx.IPXBoneMorphOffset.Rotation()",
       "editKind": "duplicateEdit",
       "updateSpec": {
@@ -2390,19 +2290,6 @@
       "embeddedIn": [
         "model_list_node_items",
         "model_update_node_items"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXBoneNodeItem.Clone()",
-      "editKind": "read",
-      "basis": "PMX表示枠ボーン要素の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -2446,19 +2333,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Pmx.IPXGroupMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMXグループ／フリップモーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Pmx.IPXGroupMorphOffset.Morph()",
       "editKind": "read",
       "basis": "まとめて動かすモーフを返すだけで、エディタの状態を動かさない。",
@@ -2477,19 +2351,6 @@
       "embeddedIn": [
         "model_list_morph_offsets",
         "model_update_morph_offsets"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXHeader.Clone()",
-      "editKind": "read",
-      "basis": "PMXヘッダインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -2644,19 +2505,6 @@
       "embeddedIn": [
         "model_list_morph_offsets",
         "model_update_morph_offsets"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXImpulseMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMXインパルスモーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -3155,19 +3003,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Pmx.IPXMaterialMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMX材質モーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Pmx.IPXMaterialMorphOffset.Diffuse()",
       "editKind": "duplicateEdit",
       "updateSpec": {
@@ -3282,19 +3117,6 @@
       "embeddedIn": [
         "model_list_morph_offsets",
         "model_update_morph_offsets"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXModelInfo.Clone()",
-      "editKind": "read",
-      "basis": "モデル情報インターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -3465,19 +3287,6 @@
       "embeddedIn": [
         "model_list_morphs",
         "model_update_morphs"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Pmx.IPXMorphNodeItem.Clone()",
-      "editKind": "read",
-      "basis": "PMX表示枠モーフ要素の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -3795,7 +3604,7 @@
       "updateSpec": {
         "refresh": []
       },
-      "basis": "複製したPMXをまとめて反映する呼び出しそのもので、複製編集型が確定させる呼び出しに当たる。反映の範囲も反映の後の表示更新も、この流れを起こしたツールの行が決めるので、この行は持たない。"
+      "basis": "複製したPMXをまとめて反映する呼び出しそのもので、複製編集型が確定させる呼び出しに当たる。反映の範囲も反映の後の表示更新も、この流れを始めたツールの行が決めるので、この行は持たない。"
     },
     {
       "signatureKey": "PEPlugin.Pmx.IPXPmxConnector.Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32)",
@@ -3803,7 +3612,7 @@
       "updateSpec": {
         "refresh": []
       },
-      "basis": "複製したPMXをまとめて反映する呼び出しそのもので、複製編集型が確定させる呼び出しに当たる。反映の範囲は引数で受け取り、反映の後の表示更新はこの流れを起こしたツールの行が決めるので、この行は持たない。"
+      "basis": "複製したPMXをまとめて反映する呼び出しそのもので、複製編集型が確定させる呼び出しに当たる。反映の範囲は引数で受け取り、反映の後の表示更新はこの流れを始めたツールの行が決めるので、この行は持たない。"
     },
     {
       "signatureKey": "PEPlugin.Pmx.IPXPmxConnector.Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32[])",
@@ -3811,7 +3620,7 @@
       "updateSpec": {
         "refresh": []
       },
-      "basis": "複製したPMXをまとめて反映する呼び出しそのもので、複製編集型が確定させる呼び出しに当たる。反映の範囲は引数で受け取り、反映の後の表示更新はこの流れを起こしたツールの行が決めるので、この行は持たない。"
+      "basis": "複製したPMXをまとめて反映する呼び出しそのもので、複製編集型が確定させる呼び出しに当たる。反映の範囲は引数で受け取り、反映の後の表示更新はこの流れを始めたツールの行が決めるので、この行は持たない。"
     },
     {
       "signatureKey": "PEPlugin.Pmx.IPXPrimitiveBuilder.AddBox(System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Single,PEPlugin.Pmx.IPXBone)",
@@ -4506,19 +4315,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Pmx.IPXUVMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMXUVモーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Pmx.IPXUVMorphOffset.Offset()",
       "editKind": "duplicateEdit",
       "updateSpec": {
@@ -4793,19 +4589,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Pmx.IPXVertexMorphOffset.Clone()",
-      "editKind": "read",
-      "basis": "PMX頂点モーフオフセットインターフェイスの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Pmx.IPXVertexMorphOffset.Offset()",
       "editKind": "duplicateEdit",
       "updateSpec": {
@@ -5057,24 +4840,6 @@
       "signatureKey": "PEPlugin.View.IPEPMDViewConnector.GetVertexIndices()",
       "editKind": "read",
       "basis": "表示している頂点のリストの中の位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.View.IPEPMDViewConnector.GetViewAxis()",
-      "editKind": "read",
-      "basis": "画面が向いている3つの軸を返すだけで、エディタの状態を動かさない。",
       "postcondition": [
         {
           "effectType": "valueRead",
@@ -6239,7 +6004,7 @@
         },
         {
           "tag": "callTool",
-          "tool": "view_set_selected_vertex_indices_pmd_view_connector",
+          "tool": "view_set_selected_vertex_indices",
           "args": {
             "indices": [
               0
@@ -6651,19 +6416,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.View.IPEWeightEditConnector.BeginDraw()",
-      "editKind": "viewSession",
-      "basis": "ウェイトを塗っている状態にするだけで、モデルのデータにもファイルにも作用しない。実際に塗るのは画面での操作である。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.View.IPEWeightEditConnector.DrawSize()",
       "editKind": "viewSession",
       "basis": "塗る筆の大きさという描画の設定を持つだけで、モデルのデータにもファイルにも作用しない。",
@@ -6679,19 +6431,6 @@
       "embeddedIn": [
         "model_get_weight_edit_connector",
         "model_update_weight_edit_connector"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.View.IPEWeightEditConnector.EndDraw()",
-      "editKind": "viewSession",
-      "basis": "ウェイトを塗っている状態を解くだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -6722,38 +6461,12 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.View.IPEWeightEditConnector.SprayOff()",
-      "editKind": "viewSession",
-      "basis": "スプレーで塗る状態を解くだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.View.IPEWeightEditConnector.SprayOffset()",
       "editKind": "viewSession",
       "basis": "スプレーで塗る量を足すか引くかという描画の設定を持つだけで、モデルのデータにもファイルにも作用しない。",
       "embeddedIn": [
         "model_get_weight_edit_connector",
         "model_update_weight_edit_connector"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.View.IPEWeightEditConnector.SprayOn()",
-      "editKind": "viewSession",
-      "basis": "スプレーで塗る状態にするだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -7269,37 +6982,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdBoneKey.Clone()",
-      "editKind": "read",
-      "basis": "VMDボーンキーの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdBoneKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDボーンキーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdBoneKey.IplR()",
       "editKind": "read",
       "basis": "回転の補間を返すだけで、エディタの状態を動かさない。モーションのデータは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -7395,19 +7077,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdBonePoseState.Clear()",
-      "editKind": "directChange",
-      "basis": "持っている変形状態をすべて消す。ボーンの変形状態は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdBonePoseState.FromPoseArray(PEPlugin.Vmd.PEVmdBonePose[])",
       "editKind": "directChange",
       "basis": "渡された変形状態の並びで中身を置き換える。ボーンの変形状態は長寿命の持ち物なので、それへ直に作用する。",
@@ -7499,37 +7168,6 @@
       "embeddedIn": [
         "motion_list_vmd_camera_keys",
         "motion_update_vmd_camera_keys"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdCameraKey.Clone()",
-      "editKind": "read",
-      "basis": "VMDカメラキーの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdCameraKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDカメラキーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
       ]
     },
     {
@@ -7684,24 +7322,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdFrameKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDキー管理基底インターフェイスと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdFrameKey.FrameIndex()",
       "editKind": "directChange",
       "basis": "何コマめのキーかを持つ。モーションのデータは長寿命の持ち物なので、それへ直に作用する。",
@@ -7804,19 +7424,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdLightKey.Clone()",
-      "editKind": "read",
-      "basis": "VMD照明キーの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdLightKey.Color()",
       "editKind": "directChange",
       "basis": "照明の色を持つ。モーションのデータは長寿命の持ち物なので、それへ直に作用する。",
@@ -7826,61 +7433,12 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdLightKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMD照明キーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vmd.IPEVmdLightKey.Direction()",
       "editKind": "directChange",
       "basis": "照明の向きを持つ。モーションのデータは長寿命の持ち物なので、それへ直に作用する。",
       "embeddedIn": [
         "motion_list_vmd_light_keys",
         "motion_update_vmd_light_keys"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdMorphKey.Clone()",
-      "editKind": "read",
-      "basis": "VMDモーフの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdMorphKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDモーフと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
       ]
     },
     {
@@ -7899,37 +7457,6 @@
       "embeddedIn": [
         "motion_list_vmd_morph_keys",
         "motion_update_vmd_morph_keys"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdSelfShadowKey.Clone()",
-      "editKind": "read",
-      "basis": "VMDセルフ影キーの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdSelfShadowKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMDセルフ影キーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
       ]
     },
     {
@@ -7960,24 +7487,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vmd.IPEVmdVisibleIKKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)",
-      "editKind": "read",
-      "basis": "VMD表示／IKキーと相手のフレーム番号の差を返すだけで、エディタの状態を動かさない。差は返る値そのものなので、読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
         }
       ]
     },
@@ -8351,7 +7860,7 @@
         },
         {
           "tag": "callTool",
-          "tool": "motion_pos_vme_camera",
+          "tool": "motion_position_vme_camera",
           "args": {
             "handles": [
               "setupOut:camera"
@@ -8361,7 +7870,7 @@
         },
         {
           "tag": "callTool",
-          "tool": "motion_p_vme_camera_position",
+          "tool": "motion_position_vme_camera_position",
           "args": {
             "handles": [
               "setupOut:cameraPos"
@@ -8400,7 +7909,7 @@
         },
         {
           "tag": "callTool",
-          "tool": "motion_c_vme_light",
+          "tool": "motion_color_vme_light",
           "args": {
             "handles": [
               "setupOut:light"
@@ -8460,19 +7969,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVme.SetVmd(PEPlugin.Vmd.IPEVmd)",
-      "editKind": "directChange",
-      "basis": "結果を書き出す先のモーションのデータを決める。VMEのデータは長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVme.SetVmeResult(PEPlugin.Vme.IPEVmeResult)",
       "editKind": "directChange",
       "basis": "前に走らせた結果を引き継ぐ。VMEのデータは長寿命の持ち物なので、それへ直に作用する。",
@@ -8499,19 +7995,6 @@
           "observerArgs": {
             "handles": "result:"
           }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.D()",
-      "editKind": "read",
-      "basis": "方向のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
         }
       ]
     },
@@ -8546,35 +8029,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.P()",
-      "editKind": "read",
-      "basis": "位置のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBone.Position()",
       "editKind": "read",
       "basis": "位置のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.R()",
-      "editKind": "read",
-      "basis": "回転量のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
       "postcondition": [
         {
           "effectType": "handleCreated",
@@ -8598,19 +8055,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.S()",
-      "editKind": "read",
-      "basis": "大きさのイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBone.Scale()",
       "editKind": "read",
       "basis": "大きさのイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
@@ -8620,53 +8064,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.T()",
-      "editKind": "read",
-      "basis": "移動量のイベント設定を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.ToBS(PEPlugin.Vme.IPEVmeEventState)",
-      "editKind": "read",
-      "basis": "渡したイベントの状態でのボーンの状態を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_event_states",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBone.ToBoneState(PEPlugin.Vme.IPEVmeEventState)",
-      "editKind": "read",
-      "basis": "渡したイベントの状態でのボーンの状態を返すだけで、エディタの状態を動かさない。ボーンは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_event_states",
-          "observerArgs": {
-            "handles": "result:"
-          }
         }
       ]
     },
@@ -8745,36 +8142,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.Clone()",
-      "editKind": "read",
-      "basis": "ボーンの状態変数の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.D()",
-      "editKind": "read",
-      "basis": "いまの向きを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_directions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.Direction()",
       "editKind": "read",
       "basis": "いまの向きを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -8785,23 +8152,6 @@
           "kind": "handle",
           "comparison": "exists",
           "observerTool": "motion_list_vme_directions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.P()",
-      "editKind": "read",
-      "basis": "いまの位置を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_positions",
           "observerArgs": {
             "handles": "result:"
           }
@@ -8826,23 +8176,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.R()",
-      "editKind": "read",
-      "basis": "いまの回転量を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_quaternion_values",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.Rotation()",
       "editKind": "read",
       "basis": "いまの回転量を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -8860,23 +8193,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.S()",
-      "editKind": "read",
-      "basis": "いまの大きさを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_scales",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.Scale()",
       "editKind": "read",
       "basis": "いまの大きさを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -8887,23 +8203,6 @@
           "kind": "handle",
           "comparison": "exists",
           "observerTool": "motion_list_vme_scales",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeBoneState.T()",
-      "editKind": "read",
-      "basis": "いまの移動量を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_vector_values",
           "observerArgs": {
             "handles": "result:"
           }
@@ -9121,23 +8420,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCamera.Pos()",
-      "editKind": "read",
-      "basis": "カメラの位置を返すだけで、エディタの状態を動かさない。カメラは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_camera_positions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeCamera.Position()",
       "editKind": "read",
       "basis": "カメラの位置を返すだけで、エディタの状態を動かさない。カメラは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -9156,23 +8438,6 @@
     },
     {
       "signatureKey": "PEPlugin.Vme.IPEVmeCamera.Target()",
-      "editKind": "read",
-      "basis": "カメラの注視点を返すだけで、エディタの状態を動かさない。カメラは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_camera_positions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCamera.Tgt()",
       "editKind": "read",
       "basis": "カメラの注視点を返すだけで、エディタの状態を動かさない。カメラは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
       "postcondition": [
@@ -9232,19 +8497,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.P()",
-      "editKind": "read",
-      "basis": "長寿命の持ち物であるカメラ位置の中のものを指すハンドルとして位置のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.Position()",
       "editKind": "read",
       "basis": "長寿命の持ち物であるカメラ位置の中のものを指すハンドルとして位置のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
@@ -9254,59 +8506,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.T()",
-      "editKind": "read",
-      "basis": "長寿命の持ち物であるカメラ位置の中のものを指すハンドルとして移動量のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.ToCS(PEPlugin.Vme.IPEVmeEventState)",
-      "argumentTypes": {
-        "state": "PEPlugin.Vme.IPEVmeCameraState"
-      },
-      "editKind": "read",
-      "basis": "長寿命の持ち物であるカメラ位置の中のものを指すハンドルとして渡したイベントの状態でのカメラ位置の状態を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_event_states",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraPosition.ToCameraState(PEPlugin.Vme.IPEVmeEventState)",
-      "argumentTypes": {
-        "state": "PEPlugin.Vme.IPEVmeCameraState"
-      },
-      "editKind": "read",
-      "basis": "長寿命の持ち物であるカメラ位置の中のものを指すハンドルとして渡したイベントの状態でのカメラ位置の状態を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_event_states",
-          "observerArgs": {
-            "handles": "result:"
-          }
         }
       ]
     },
@@ -9385,36 +8584,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraState.Clone()",
-      "editKind": "read",
-      "basis": "カメラ位置の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraState.P()",
-      "editKind": "read",
-      "basis": "いまの位置を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_positions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeCameraState.Position()",
       "editKind": "read",
       "basis": "いまの位置を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
@@ -9425,23 +8594,6 @@
           "kind": "handle",
           "comparison": "exists",
           "observerTool": "motion_list_vme_positions",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeCameraState.T()",
-      "editKind": "read",
-      "basis": "いまの移動量を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_vector_values",
           "observerArgs": {
             "handles": "result:"
           }
@@ -9462,19 +8614,6 @@
           "observerArgs": {
             "handles": "result:"
           }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeDirection.Clone()",
-      "editKind": "read",
-      "basis": "方向の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
         }
       ]
     },
@@ -9519,61 +8658,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeDirectionOperator.Clear()",
-      "editKind": "directChange",
-      "basis": "持っている方向を初期化する。方向は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeDirectionOperator.Get()",
-      "editKind": "read",
-      "basis": "いまの方向を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "bone",
-              "tool": "motion_add_bone_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_bs_vme_bone"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_d_vme_bone_state"
-            }
-          ]
         }
       ]
     },
@@ -9727,19 +8811,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeGroup.AddElement(PEPlugin.Vme.IPEVmeEventElement)",
-      "editKind": "directChange",
-      "basis": "まとまりへ要素を1つ足す。まとまりは長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeGroup.AddElements(PEPlugin.Vme.IPEVmeEventElement[])",
       "editKind": "directChange",
       "basis": "まとまりへ要素をまとめて足す。まとまりは長寿命の持ち物なので、それへ直に作用する。",
@@ -9817,19 +8888,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeGroupBone.AddBone(PEPlugin.Vme.IPEVmeBone)",
-      "editKind": "directChange",
-      "basis": "まとまりへボーンを1つ足す。まとまりは長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeGroupBone.AddBones(PEPlugin.Vme.IPEVmeBone[])",
       "editKind": "directChange",
       "basis": "まとまりへボーンをまとめて足す。まとまりは長寿命の持ち物なので、それへ直に作用する。",
@@ -9843,52 +8901,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeGroupBone.GetBone(System.Int32)",
-      "editKind": "read",
-      "basis": "その位置のボーンを返すだけで、エディタの状態を動かさない。まとまりは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_bones",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeGroupBone.GetGroupBones()",
-      "editKind": "read",
-      "basis": "まとまりが持つボーンを並べて返すだけで、エディタの状態を動かさない。まとまりは長寿命の持ち物なので、その中のものを指すハンドルを渡す。並びでハンドルを返すので、1つのハンドルとしては引けない。出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeGroupBone.RemoveBone(PEPlugin.Vme.IPEVmeBone)",
       "editKind": "directChange",
       "basis": "まとまりからボーンを1つ取り除く。まとまりは長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeGroupMorph.AddMorph(PEPlugin.Vme.IPEVmeSingleValueElement)",
-      "editKind": "directChange",
-      "basis": "まとまりへモーフを1つ足す。まとまりは長寿命の持ち物なので、それへ直に作用する。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -9912,36 +8927,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeGroupMorph.GetGroupMorphs()",
-      "editKind": "read",
-      "basis": "まとまりが持つモーフを並べて返すだけで、エディタの状態を動かさない。まとまりは長寿命の持ち物なので、その中のものを指すハンドルを渡す。並びでハンドルを返すので、1つのハンドルとしては引けない。出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeGroupMorph.GetMorph(System.Int32)",
-      "editKind": "read",
-      "basis": "その位置のモーフを返すだけで、エディタの状態を動かさない。まとまりは長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_elements",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeGroupMorph.RemoveMorph(PEPlugin.Vme.IPEVmeSingleValueElement)",
       "editKind": "directChange",
       "basis": "まとまりからモーフを1つ取り除く。まとまりは長寿命の持ち物なので、それへ直に作用する。",
@@ -9955,35 +8940,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLight.C()",
-      "editKind": "read",
-      "basis": "長寿命の持ち物である照明の中のものを指すハンドルとして色のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeLight.Color()",
       "editKind": "read",
       "basis": "長寿命の持ち物である照明の中のものを指すハンドルとして色のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLight.D()",
-      "editKind": "read",
-      "basis": "長寿命の持ち物である照明の中のものを指すハンドルとして方向のイベント設定を返すだけで、エディタの状態を動かさない。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
       "postcondition": [
         {
           "effectType": "handleCreated",
@@ -10010,46 +8969,6 @@
       "signatureKey": "PEPlugin.Vme.IPEVmeLight.LS()",
       "editKind": "read",
       "basis": "長寿命の持ち物である照明の中のものを指すハンドルとしていまの照明の状態を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_event_states",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLight.ToLS(PEPlugin.Vme.IPEVmeEventState)",
-      "argumentTypes": {
-        "state": "PEPlugin.Vme.IPEVmeLightState"
-      },
-      "editKind": "read",
-      "basis": "長寿命の持ち物である照明の中のものを指すハンドルとして渡したイベントの状態での照明の状態を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_event_states",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLight.ToLightState(PEPlugin.Vme.IPEVmeEventState)",
-      "argumentTypes": {
-        "state": "PEPlugin.Vme.IPEVmeLightState"
-      },
-      "editKind": "read",
-      "basis": "長寿命の持ち物である照明の中のものを指すハンドルとして渡したイベントの状態での照明の状態を返すだけで、エディタの状態を動かさない。",
       "postcondition": [
         {
           "effectType": "handleCreated",
@@ -10109,56 +9028,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLightState.C()",
-      "editKind": "read",
-      "basis": "いまの色を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_vector_values",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLightState.Clone()",
-      "editKind": "read",
-      "basis": "照明の状態変数の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeLightState.Color()",
       "editKind": "read",
       "basis": "いまの色を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_vector_values",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeLightState.D()",
-      "editKind": "read",
-      "basis": "いまの向きを返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
       "postcondition": [
         {
           "effectType": "handleCreated",
@@ -10306,40 +9178,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmePath.Clear()",
-      "editKind": "directChange",
-      "basis": "通る点をすべて取り除く。空間パスは長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmePath.CreateFrontDirections(SlimDX.Vector3[],System.Int32,System.Boolean)",
-      "editKind": "read",
-      "basis": "渡された点の並びから進む向きを計算して返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "path",
-              "tool": "motion_create_vme_path"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmePath.GetDistanceAtPoint(System.Int32)",
       "editKind": "read",
       "basis": "その点までの道のりを返すだけで、エディタの状態を動かさない。",
@@ -10456,7 +9294,7 @@
     {
       "signatureKey": "PEPlugin.Vme.IPEVmePath.PathType()",
       "editKind": "directChange",
-      "basis": "点のつなぎ方を持つ。空間パスは長寿命の持ち物なので、それへ直に作用する。この行を覆えるツールは受け手をハンドルで要る。作った直後の空間パスには通る点が無く、その状態でこの項目を読むとエディタが範囲の外を指して断る。",
+      "basis": "点のつなぎ方を持つ。空間パスは長寿命の持ち物なので、それへ直に作用する。この行を覆えるツールは受け手をハンドルで要る。作った直後の空間パスには通る点が無く、その状態でこの項目を読むとエディタが範囲の外を指したとして拒否する。",
       "embeddedIn": [
         "motion_list_vme_paths",
         "motion_update_vme_paths"
@@ -10465,7 +9303,7 @@
     {
       "signatureKey": "PEPlugin.Vme.IPEVmePath.RangeMax()",
       "editKind": "read",
-      "basis": "道のりの終わりを返すだけで、エディタの状態を動かさない。この行を覆えるツールは受け手をハンドルで要る。作った直後の空間パスには通る点が無く、その状態でこの項目を読むとエディタが範囲の外を指して断る。",
+      "basis": "道のりの終わりを返すだけで、エディタの状態を動かさない。この行を覆えるツールは受け手をハンドルで要る。作った直後の空間パスには通る点が無く、その状態でこの項目を読むとエディタが範囲の外を指したとして拒否する。",
       "embeddedIn": [
         "motion_list_vme_paths"
       ]
@@ -10473,7 +9311,7 @@
     {
       "signatureKey": "PEPlugin.Vme.IPEVmePath.RangeMin()",
       "editKind": "read",
-      "basis": "道のりの始まりを返すだけで、エディタの状態を動かさない。この行を覆えるツールは受け手をハンドルで要る。作った直後の空間パスには通る点が無く、その状態でこの項目を読むとエディタが範囲の外を指して断る。",
+      "basis": "道のりの始まりを返すだけで、エディタの状態を動かさない。この行を覆えるツールは受け手をハンドルで要る。作った直後の空間パスには通る点が無く、その状態でこの項目を読むとエディタが範囲の外を指したとして拒否する。",
       "embeddedIn": [
         "motion_list_vme_paths"
       ]
@@ -10511,19 +9349,6 @@
       "postcondition": [
         {
           "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmePosition.Clone()",
-      "editKind": "read",
-      "basis": "位置の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
@@ -10652,90 +9477,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmePositionOperator.Get()",
-      "editKind": "read",
-      "basis": "いまの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "bone",
-              "tool": "motion_add_bone_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_bs_vme_bone"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_p_vme_bone_state"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmePositionOperator.GetIP()",
-      "editKind": "read",
-      "basis": "初めの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "bone",
-              "tool": "motion_add_bone_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_bs_vme_bone"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_p_vme_bone_state"
-            }
-          ]
         }
       ]
     },
@@ -10880,74 +9621,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZero(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの回転量を初期化するイベントを積む。回転量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZeroA(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの回転の加速度を初期化するイベントを積む。回転量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZeroV(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの回転の速度を初期化するイベントを積む。回転量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueOperator.Clear()",
       "editKind": "directChange",
       "basis": "持っている量をすべて初期化する。回転量は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueOperator.ClearA()",
-      "editKind": "directChange",
-      "basis": "回転の加速度を単位の量で初期化する。回転量は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueOperator.ClearV()",
-      "editKind": "directChange",
-      "basis": "回転の速度を単位の量で初期化する。回転量は長寿命の持ち物なので、それへ直に作用する。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -10993,91 +9669,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_r_vme_bone_state"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueOperator.GetA()",
-      "editKind": "read",
-      "basis": "回転の加速度を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "bone",
-              "tool": "motion_add_bone_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_bs_vme_bone"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_r_vme_bone_state"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeQuaternionValueOperator.GetV()",
-      "editKind": "read",
-      "basis": "回転の速度を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "bone",
-              "tool": "motion_add_bone_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_bs_vme_bone"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_r_vme_bone_state"
+              "tool": "motion_rotation_vme_bone_state"
             }
           ]
         }
@@ -11136,45 +9728,11 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Bone(System.Int32,System.Int32)",
-      "editKind": "read",
-      "basis": "そのコマのボーンの結果を返すだけで、エディタの状態を動かさない。走らせた結果は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_bone_results",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeResult.BoneCount()",
       "editKind": "read",
       "basis": "結果が持つボーンの本数を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "motion_list_vme_results"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Camera(System.Int32)",
-      "editKind": "read",
-      "basis": "そのコマのカメラの結果を返すだけで、エディタの状態を動かさない。走らせた結果は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_camera_results",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
       ]
     },
     {
@@ -11346,40 +9904,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Light(System.Int32)",
-      "editKind": "read",
-      "basis": "そのコマの照明の結果を返すだけで、エディタの状態を動かさない。走らせた結果は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_light_results",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeResult.Morph(System.Int32,System.Int32)",
-      "editKind": "read",
-      "basis": "そのコマのモーフの結果を返すだけで、エディタの状態を動かさない。走らせた結果は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_morph_results",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeResult.MorphCount()",
       "editKind": "read",
       "basis": "結果が持つモーフの数を返すだけで、エディタの状態を動かさない。",
@@ -11447,19 +9971,6 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeScale.Clone()",
-      "editKind": "read",
-      "basis": "スケールの複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeScale.GS()",
       "editKind": "directChange",
       "basis": "長寿命の持ち物である大きさへ直に作用して、全体にかかる大きさを決める。",
@@ -11500,48 +10011,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeScalingOperator.GetGS()",
-      "editKind": "read",
-      "basis": "全体にかかる大きさを返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "bone",
-              "tool": "motion_add_bone_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_bs_vme_bone"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_s_vme_bone_state"
-            }
-          ]
         }
       ]
     },
@@ -11605,59 +10074,6 @@
       "embeddedIn": [
         "motion_list_vme_single_values",
         "motion_update_vme_single_values"
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueElement.ToVS(PEPlugin.Vme.IPEVmeEventState)",
-      "argumentTypes": {
-        "state": "PEPlugin.Vme.IPEVmeSingleValueState"
-      },
-      "editKind": "read",
-      "basis": "その状態のもとでの単値の状態を返すだけで、エディタの状態を動かさない。要素は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_event_states",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueElement.ToValueState(PEPlugin.Vme.IPEVmeEventState)",
-      "argumentTypes": {
-        "state": "PEPlugin.Vme.IPEVmeSingleValueState"
-      },
-      "editKind": "read",
-      "basis": "その状態のもとでの単値の状態を返すだけで、エディタの状態を動かさない。要素は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_event_states",
-          "observerArgs": {
-            "handles": "result:"
-          }
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueElement.V()",
-      "editKind": "read",
-      "basis": "単値を動かす演算を返すだけで、エディタの状態を動かさない。要素は長寿命の持ち物なので、その中のものを指すハンドルを渡す。出たハンドルを引ける一覧のツールが無いので、出たことは呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
       ]
     },
     {
@@ -11769,74 +10185,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZero(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの値を初期化するイベントを積む。単値のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZeroA(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの加速度を初期化するイベントを積む。単値のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZeroV(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの速度を初期化するイベントを積む。単値のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueOperator.Clear()",
       "editKind": "directChange",
       "basis": "持っている量をすべて初期化する。単値は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueOperator.ClearA()",
-      "editKind": "directChange",
-      "basis": "加速度を初期化する。単値は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueOperator.ClearV()",
-      "editKind": "directChange",
-      "basis": "速度を初期化する。単値は長寿命の持ち物なので、それへ直に作用する。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -11882,91 +10233,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_v_vme_single_value_state"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueOperator.GetA()",
-      "editKind": "read",
-      "basis": "いまの加速度を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "element",
-              "tool": "motion_add_morph_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_vs_vme_single_value_element"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_v_vme_single_value_state"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueOperator.GetV()",
-      "editKind": "read",
-      "basis": "いまの速度を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "element",
-              "tool": "motion_add_morph_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_vs_vme_single_value_element"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_v_vme_single_value_state"
+              "tool": "motion_value_vme_single_value_state"
             }
           ]
         }
@@ -12021,36 +10288,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueState.Clone()",
-      "editKind": "read",
-      "basis": "単一値の状態変数の複製を作って返すだけで、エディタの状態を動かさない。複製は返る値そのものなので、変わったことは読み比べでなく呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeSingleValueState.V()",
-      "editKind": "read",
-      "basis": "いまの単値を返すだけで、エディタの状態を動かさない。状態は長寿命の持ち物なので、その中のものを指すハンドルを渡す。",
-      "postcondition": [
-        {
-          "effectType": "handleCreated",
-          "effectKey": "",
-          "kind": "handle",
-          "comparison": "exists",
-          "observerTool": "motion_list_vme_single_values",
-          "observerArgs": {
-            "handles": "result:"
-          }
         }
       ]
     },
@@ -12251,74 +10488,9 @@
       ]
     },
     {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZero(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマのベクトル量を初期化するイベントを積む。ベクトル量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZeroA(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの加速度を初期化するイベントを積む。ベクトル量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZeroV(System.Int32,System.Int32)",
-      "editKind": "directChange",
-      "basis": "そのコマの速度を初期化するイベントを積む。ベクトル量のイベント設定は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueOperator.Clear()",
       "editKind": "directChange",
       "basis": "持っている量をすべて初期化する。ベクトル量は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueOperator.ClearA()",
-      "editKind": "directChange",
-      "basis": "加速度を単位行列で初期化する。ベクトル量は長寿命の持ち物なので、それへ直に作用する。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueOperator.ClearV()",
-      "editKind": "directChange",
-      "basis": "速度を単位行列で初期化する。ベクトル量は長寿命の持ち物なので、それへ直に作用する。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -12364,91 +10536,7 @@
               "tag": "callTool",
               "args": {},
               "out": "value",
-              "tool": "motion_t_vme_bone_state"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueOperator.GetA()",
-      "editKind": "read",
-      "basis": "加速度の行列を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "bone",
-              "tool": "motion_add_bone_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_bs_vme_bone"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_t_vme_bone_state"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PEPlugin.Vme.IPEVmeVectorValueOperator.GetV()",
-      "editKind": "read",
-      "basis": "速度の行列を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "vme",
-              "tool": "motion_create_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "bone",
-              "tool": "motion_add_bone_vme"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "state",
-              "tool": "motion_bs_vme_bone"
-            },
-            {
-              "tag": "callTool",
-              "args": {},
-              "out": "value",
-              "tool": "motion_t_vme_bone_state"
+              "tool": "motion_translation_vme_bone_state"
             }
           ]
         }
@@ -13006,42 +11094,6 @@
       ]
     },
     {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedBodyIndices()",
-      "editKind": "read",
-      "basis": "剛体について、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()",
-      "editKind": "read",
-      "basis": "ボーンについて、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedFaceIndices()",
       "editKind": "read",
       "basis": "面について、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
@@ -13060,115 +11112,9 @@
       ]
     },
     {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedJointIndices()",
-      "editKind": "read",
-      "basis": "Jointについて、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetSelectedVertexIndices()",
-      "editKind": "read",
-      "basis": "頂点について、いまその画面で選ばれているものの位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.GetVisibleMaterialIndices()",
-      "editKind": "read",
-      "basis": "いま画面へ見せている材質の位置を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedBodyIndices(System.Int32[])",
-      "editKind": "viewSession",
-      "basis": "剛体の選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedBoneIndices(System.Int32[])",
-      "editKind": "viewSession",
-      "basis": "ボーンの選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedFaceIndices(System.Int32[])",
       "editKind": "viewSession",
       "basis": "面の選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedJointIndices(System.Int32[])",
-      "editKind": "viewSession",
-      "basis": "Jointの選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPluginConnector.SetSelectedVertexIndices(System.Int32[])",
-      "editKind": "viewSession",
-      "basis": "頂点の選び方を決めるだけで、モデルのデータにもファイルにも作用しない。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -13189,176 +11135,6 @@
       "basis": "このプラグイン自身のDLLの場所を返すだけで、エディタの状態を動かさない。",
       "embeddedIn": [
         "session_get_c_plugin_run_args"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPrimitiveBuilder.AddBox(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Single,PEPlugin.Pmx.IPXBone)",
-      "editKind": "duplicateEdit",
-      "updateSpec": {
-        "refresh": []
-      },
-      "basis": "いまのPMXを複製して直方体のプリミティブを足し、まとめて反映するので、複製編集型に当たる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "readback",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "addElement",
-              "elementType": "material"
-            },
-            {
-              "tag": "addElement",
-              "elementType": "bone"
-            }
-          ],
-          "observerTool": "model_list_vertices"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPrimitiveBuilder.AddCylinder(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Single,System.Int32,System.Int32,PEPlugin.Pmx.IPXBone)",
-      "editKind": "duplicateEdit",
-      "updateSpec": {
-        "refresh": []
-      },
-      "basis": "いまのPMXを複製して円柱のプリミティブを足し、まとめて反映するので、複製編集型に当たる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "readback",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "addElement",
-              "elementType": "material"
-            },
-            {
-              "tag": "addElement",
-              "elementType": "bone"
-            }
-          ],
-          "observerTool": "model_list_vertices"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPrimitiveBuilder.AddPlane(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Int32,System.Int32,System.Int32,System.Boolean,PEPlugin.Pmx.IPXBone)",
-      "editKind": "duplicateEdit",
-      "updateSpec": {
-        "refresh": []
-      },
-      "basis": "いまのPMXを複製して平面のプリミティブを足し、まとめて反映するので、複製編集型に当たる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "readback",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "addElement",
-              "elementType": "material"
-            },
-            {
-              "tag": "addElement",
-              "elementType": "bone"
-            }
-          ],
-          "observerTool": "model_list_vertices"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPrimitiveBuilder.AddSphere(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Int32,System.Int32,PEPlugin.Pmx.IPXBone)",
-      "editKind": "duplicateEdit",
-      "updateSpec": {
-        "refresh": []
-      },
-      "basis": "いまのPMXを複製して球のプリミティブを足し、まとめて反映するので、複製編集型に当たる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "readback",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "addElement",
-              "elementType": "material"
-            },
-            {
-              "tag": "addElement",
-              "elementType": "bone"
-            }
-          ],
-          "observerTool": "model_list_vertices"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPrimitiveBuilder.AddText(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Drawing.Font,System.String,System.Single,System.Single,PEPlugin.Pmx.IPXBone)",
-      "editKind": "duplicateEdit",
-      "updateSpec": {
-        "refresh": []
-      },
-      "basis": "いまのPMXを複製して文字のプリミティブを足し、まとめて反映するので、複製編集型に当たる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "readback",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "addElement",
-              "elementType": "material"
-            },
-            {
-              "tag": "addElement",
-              "elementType": "bone"
-            }
-          ],
-          "observerTool": "model_list_vertices"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXCPrimitiveBuilder.AddTorus(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Int32,System.Int32,PEPlugin.Pmx.IPXBone)",
-      "editKind": "duplicateEdit",
-      "updateSpec": {
-        "refresh": []
-      },
-      "basis": "いまのPMXを複製して輪のプリミティブを足し、まとめて反映するので、複製編集型に当たる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "readback",
-          "comparison": "anyChanged",
-          "setup": [
-            {
-              "tag": "addElement",
-              "elementType": "material"
-            },
-            {
-              "tag": "addElement",
-              "elementType": "bone"
-            }
-          ],
-          "observerTool": "model_list_vertices"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.CPluginCount()",
-      "editKind": "read",
-      "basis": "登録されているCプラグインの数を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_system_control"
       ]
     },
     {
@@ -13383,42 +11159,6 @@
       "signatureKey": "PXCPlugin.IPXSystemControl.FindPEPlugins(System.String,System.Boolean)",
       "editKind": "read",
       "basis": "メニューの文字列で登録済みのPEプラグインを探し、見つかった序数を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.GetCPluginInfo(System.Int32)",
-      "editKind": "read",
-      "basis": "序数で指した登録Cプラグインの情報を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.GetPEPluginInfo(System.Int32)",
-      "editKind": "read",
-      "basis": "序数で指した登録PEプラグインの情報を返すだけで、エディタの状態を動かさない。",
       "postcondition": [
         {
           "effectType": "valueRead",
@@ -13469,63 +11209,6 @@
           "effectKey": "",
           "kind": "callLogOnly",
           "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.PEPluginCount()",
-      "editKind": "read",
-      "basis": "登録されているPEプラグインの数を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_system_control"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.RemoveShareData(System.String)",
-      "editKind": "viewSession",
-      "basis": "プラグインどうしが受け渡す共有データからキーの項目を消すだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.RunCPlugin(System.Int32)",
-      "editKind": "directChange",
-      "basis": "登録済みのCプラグインを、メニューから呼んだのと同じように走らせる。走らせたものがモデルのデータへ直に作用しうるので、直接変更型に当たる。何が起きるかは走らせた先が決めるので、効果は呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXSystemControl.RunPEPlugin(System.Int32)",
-      "editKind": "directChange",
-      "basis": "登録済みのPEプラグインを、メニューから呼んだのと同じように走らせる。走らせたものがモデルのデータへ直に作用しうるので、直接変更型に当たる。何が起きるかは走らせた先が決めるので、効果は呼び出しの記録で確かめる。",
-      "postcondition": [
-        {
-          "effectType": "observableChange",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
         }
       ]
     },
@@ -13619,42 +11302,6 @@
       ]
     },
     {
-      "signatureKey": "PXCPlugin.IPXViewControl.GetBodyVisibles()",
-      "editKind": "read",
-      "basis": "剛体ひとつずつの表示の状態を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.GetJointVisibles()",
-      "editKind": "read",
-      "basis": "Jointひとつずつの表示の状態を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.IPXViewControl.GetVAxis(out PEPlugin.SDX.V3,out PEPlugin.SDX.V3,out PEPlugin.SDX.V3)",
       "editKind": "read",
       "basis": "仮想の軸のX・Y・Zを取り出すだけで、エディタの状態を動かさない。",
@@ -13689,61 +11336,9 @@
       ]
     },
     {
-      "signatureKey": "PXCPlugin.IPXViewControl.SetBodyVisibles(System.Boolean[])",
-      "editKind": "viewSession",
-      "basis": "剛体ひとつずつの表示を画面の側で決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.SetCameraParameter(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",
-      "editKind": "viewSession",
-      "basis": "視点の向く先と位置と上の向きをまとめて決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.SetJointVisibles(System.Boolean[])",
-      "editKind": "viewSession",
-      "basis": "Jointひとつずつの表示を画面の側で決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.IPXViewControl.SetVAxis(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)",
       "editKind": "viewSession",
       "basis": "仮想の軸のX・Y・Zをまとめて決めるだけで、モデルのデータにもファイルにも作用しない。",
-      "postcondition": [
-        {
-          "effectType": "stateWritten",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists"
-        }
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.IPXViewControl.UpdateView()",
-      "editKind": "viewSession",
-      "basis": "画面を描き直すだけで、モデルのデータにもファイルにも作用しない。",
       "postcondition": [
         {
           "effectType": "stateWritten",
@@ -13824,24 +11419,6 @@
       "basis": "現在のPMXの複製を返すだけで、エディタの状態を動かさない。"
     },
     {
-      "signatureKey": "PXCPlugin.PXCBridge.GetViewAxis(PXCPlugin.IPXCPluginConnector)",
-      "editKind": "read",
-      "basis": "いまの視点が向いている軸を返すだけで、エディタの状態を動かさない。",
-      "postcondition": [
-        {
-          "effectType": "valueRead",
-          "effectKey": "",
-          "kind": "callLogOnly",
-          "comparison": "exists",
-          "setup": [
-            {
-              "tag": "initPmx"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "signatureKey": "PXCPlugin.PXCBridge.PrimitiveBuilder()",
       "editKind": "read",
       "basis": "コネクタの実体を返すだけで、エディタの状態を動かさない。"
@@ -13884,66 +11461,12 @@
       "updateSpec": {
         "refresh": []
       },
-      "basis": "複製したPMXをまとめて反映する呼び出しそのもので、複製編集型が確定させる呼び出しに当たる。反映の範囲も反映の後の表示更新も、この流れを起こしたツールの行が決めるので、この行は持たない。"
+      "basis": "複製したPMXをまとめて反映する呼び出しそのもので、複製編集型が確定させる呼び出しに当たる。反映の範囲も反映の後の表示更新も、この流れを始めたツールの行が決めるので、この行は持たない。"
     },
     {
       "signatureKey": "PXCPlugin.PXCBridge.ViewCtrl(PXCPlugin.IPXCPluginConnector)",
       "editKind": "read",
       "basis": "コネクタの実体を返すだけで、エディタの状態を動かさない。"
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.AssemblyPath()",
-      "editKind": "read",
-      "basis": "プラグインのアセンブリの場所を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.ClassName()",
-      "editKind": "read",
-      "basis": "プラグインのクラスの名前を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.Description()",
-      "editKind": "read",
-      "basis": "プラグインの説明を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.MenuText()",
-      "editKind": "read",
-      "basis": "プラグインのメニューへの登録の文字列を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.Name()",
-      "editKind": "read",
-      "basis": "プラグインの名前を返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
-    },
-    {
-      "signatureKey": "PXCPlugin.PXPluginInfo.Version()",
-      "editKind": "read",
-      "basis": "プラグインのバージョンを返すだけで、エディタの状態を動かさない。",
-      "embeddedIn": [
-        "session_get_c_plugin_info_system_control",
-        "session_get_pe_plugin_info"
-      ]
     },
     {
       "signatureKey": "PXCPlugin.UIModel.IPXUIModel.CreateEventListener(PXCPlugin.Event.IPXEventConnector,System.Int32[])",

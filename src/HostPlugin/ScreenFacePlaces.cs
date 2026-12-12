@@ -11,6 +11,13 @@ namespace PmxEditorMcp
     /// </summary>
     public static class ScreenFacePlaces
     {
+        public const string NumbersName = "indices";
+
+        public const string RunsName = "ranges";
+
+        private static readonly TargetNames Runs =
+            new TargetNames(NumbersName, "range", "all", "handles", null, null, RunsName);
+
         public static IList<string> Reading
         {
             get
@@ -33,6 +40,50 @@ namespace PmxEditorMcp
                     "PXCPlugin.IPXCPluginConnector.SetSelectedFaceIndices(System.Int32[])",
                 };
             }
+        }
+
+        /// <summary>その行が、面の通し番号を組の並びでも受け取るか。</summary>
+        public static bool TakesRuns(string rowKey)
+        {
+            return Writing.Contains(rowKey, StringComparer.Ordinal);
+        }
+
+        /// <summary>
+        /// 組の並びで渡された面の通し番号を、面が <paramref name="faceCount"/> 個のモデルで解く。
+        /// 通し番号の並びと一緒に渡されていれば拒否する。
+        /// </summary>
+        public static bool TryRuns(
+            IDictionary<string, object> parameters,
+            int faceCount,
+            out int[] numbers,
+            out string code,
+            out string message)
+        {
+            if (parameters == null)
+            {
+                throw new ArgumentNullException(nameof(parameters));
+            }
+
+            numbers = null;
+            TargetRequest request;
+            ResolvedTargets resolved;
+            if (!TargetInput.TryTake(parameters, Runs, false, out request, out code, out message)
+                || !TargetSelection.TryResolve(
+                    request,
+                    TargetForm.Indices | TargetForm.Range,
+                    faceCount,
+                    id => false,
+                    out resolved,
+                    out code,
+                    out message,
+                    Runs))
+            {
+                return false;
+            }
+
+            numbers = resolved.Indices.ToArray();
+
+            return true;
         }
 
         /// <summary>表の中の面の選択の行を、換算を掛けたものへ置き換える。ほかの行は触らない。</summary>

@@ -91,7 +91,7 @@ namespace PmxEditorMcp.SignatureDump
                     owned,
                     signatures,
                     toolNames,
-                    ElementPathEvidence.Resolve(inventory, owned));
+                    ElementPathEvidence.Resolve(inventory, owned, map.SignatureKeys));
             }
             catch (InvalidOperationException exception)
             {

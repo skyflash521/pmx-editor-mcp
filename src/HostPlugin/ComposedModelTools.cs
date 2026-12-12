@@ -31,7 +31,11 @@ namespace PmxEditorMcp
             ModelEditNormals.AddTo(methods, edit);
             ModelEditWeights.AddTo(methods, edit);
             ModelSetDeformType.AddTo(methods, edit);
+            ModelSetPassGroups.AddTo(methods, edit);
             ModelEditBones.AddTo(methods, edit, builder);
+            ModelAddSemiStandardBones.AddTo(methods, edit, builder);
+            ModelAddAutoLuminousMorphs.AddTo(methods, edit, builder);
+            ModelEditAutoLuminous.AddTo(methods, edit, builder);
             ModelCreatePhysics.AddTo(methods, edit, builder);
             ModelEditMorphs.AddTo(methods, edit, builder);
             ModelMorphFromMoved.AddTo(methods, edit, builder);
@@ -42,6 +46,7 @@ namespace PmxEditorMcp
             ModelValidatePmx.AddTo(methods, edit);
             ModelFindReferrers.AddTo(methods, edit);
             ModelFindMaterialVertices.AddTo(methods, edit);
+            ModelFindAutoLuminous.AddTo(methods, edit);
             ModelFindVertexBounds.AddTo(methods, edit);
             ModelFindBoneWeights.AddTo(methods, edit);
             ModelFindSurfaceDistances.AddTo(methods, edit);
@@ -53,6 +58,7 @@ namespace PmxEditorMcp
             ModelFindParts.AddTo(methods, edit);
             ModelFindCoincidentVertices.AddTo(methods, edit);
             ModelFindExposedVertices.AddTo(methods, edit);
+            ModelFindUnpairedMirrorVertices.AddTo(methods, edit);
             ModelInsertElements.AddTo(methods, edit, builder);
             ModelDeleteElements.AddTo(methods, edit);
         }

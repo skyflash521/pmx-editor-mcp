@@ -209,12 +209,12 @@ namespace PmxEditorMcp.Tests
     {
         public int PEPluginCount
         {
-            get { return PositionPremise.Counts["plugin.pe"]; }
+            get { throw new NotSupportedException(); }
         }
 
         public int CPluginCount
         {
-            get { return PositionPremise.Counts["plugin.c"]; }
+            get { throw new NotSupportedException(); }
         }
 
         public int[] FindPEPlugins(string menuText, bool contains = true)

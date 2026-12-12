@@ -52,29 +52,13 @@
     </PropertyGroup>
   </Target>
 
-  <Target Name="GenerateRelaySource"
+  <Target Name="GenerateHostSources"
           BeforeTargets="BeforeCompile"
           DependsOnTargets="EnsurePmxEditorDir;BuildRelayGenerator">
-    <Exec Command="&quot;$(RelayGeneratorPath)&quot; relay-source &quot;$(PmxEditorDir)&quot; &quot;$(ToolMapPath)&quot; &quot;$(LedgerPath)&quot; &quot;$(RelaySourcePath)&quot;" />
+    <Exec Command="&quot;$(RelayGeneratorPath)&quot; host-sources &quot;$(PmxEditorDir)&quot; &quot;$(ToolMapPath)&quot; &quot;$(LedgerPath)&quot; &quot;$(TypeRolesPath)&quot; &quot;$(CommonAssignmentsPath)&quot; &quot;$(ToolSchemasPath)&quot; &quot;$(CommonContractPath)&quot; &quot;$(UiStructurePath)&quot; &quot;$(RelaySourcePath)&quot; &quot;$(ToolBindingSourcePath)&quot; &quot;$(UiStructureSourcePath)&quot;" StdOutEncoding="utf-8" StdErrEncoding="utf-8" />
     <ItemGroup>
       <Compile Include="$(RelaySourcePath)" Exclude="@(Compile)" />
-    </ItemGroup>
-  </Target>
-
-  <Target Name="GenerateToolBindingSource"
-          BeforeTargets="BeforeCompile"
-          DependsOnTargets="EnsurePmxEditorDir;BuildRelayGenerator">
-    <Exec Command="&quot;$(RelayGeneratorPath)&quot; tool-bindings &quot;$(PmxEditorDir)&quot; &quot;$(LedgerPath)&quot; &quot;$(TypeRolesPath)&quot; &quot;$(CommonAssignmentsPath)&quot; &quot;$(ToolMapPath)&quot; &quot;$(ToolSchemasPath)&quot; &quot;$(CommonContractPath)&quot; &quot;$(ToolBindingSourcePath)&quot;" />
-    <ItemGroup>
       <Compile Include="$(ToolBindingSourcePath)" Exclude="@(Compile)" />
-    </ItemGroup>
-  </Target>
-
-  <Target Name="GenerateUiStructureSource"
-          BeforeTargets="BeforeCompile"
-          DependsOnTargets="BuildRelayGenerator">
-    <Exec Command="&quot;$(RelayGeneratorPath)&quot; ui-structure-source &quot;$(UiStructurePath)&quot; &quot;$(UiStructureSourcePath)&quot;" />
-    <ItemGroup>
       <Compile Include="$(UiStructureSourcePath)" Exclude="@(Compile)" />
     </ItemGroup>
   </Target>

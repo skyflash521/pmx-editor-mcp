@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using PEPlugin.Pmd;
-using PEPlugin.SDX;
 using PEPlugin.View;
 
 namespace PmxEditorMcp.Tests
 {
     /// <summary>
-    /// TransformView の題材。エディタと同じく、ボーン・モーフの位置は一覧の範囲外なら受け付けず、数の欄は
+    /// TransformView の題材。エディタと同じく、ボーン・モーフの位置は一覧の範囲外なら受け付けず、モーフの値の欄は
     /// 値を文字にして持ち、読むときに文字から読み直す。
     /// </summary>
     internal sealed class FakeTransformView : IPETransformViewConnector
@@ -17,12 +16,6 @@ namespace PmxEditorMcp.Tests
         private readonly Func<int> _bones;
 
         private readonly Func<int> _morphs;
-
-        private string[] _rotate = Written(new V3(0f, 0f, 0f));
-
-        private string[] _translate = Written(new V3(0f, 0f, 0f));
-
-        private string[] _scale = Written(new V3(0f, 0f, 0f));
 
         private string _morphValue = 0f.ToString();
 
@@ -51,8 +44,6 @@ namespace PmxEditorMcp.Tests
 
         public bool AcceptsVpd { get; set; } = true;
 
-        public List<V3> Rotations { get; } = new List<V3>();
-
         public bool Visible { get; set; }
 
         public int SelectedBoneIndex
@@ -61,23 +52,11 @@ namespace PmxEditorMcp.Tests
             set { _bone = Listed(value, _bones()) ? value : _bone; }
         }
 
-        public IPEVector3 BoneRotate_XYZ
-        {
-            get { return Read(_rotate); }
-            set { _rotate = Written(value); }
-        }
+        public IPEVector3 BoneRotate_XYZ { get; set; }
 
-        public IPEVector3 BoneTranslate_XYZ
-        {
-            get { return Read(_translate); }
-            set { _translate = Written(value); }
-        }
+        public IPEVector3 BoneTranslate_XYZ { get; set; }
 
-        public IPEVector3 BoneScale_XYZ
-        {
-            get { return Read(_scale); }
-            set { _scale = Written(value); }
-        }
+        public IPEVector3 BoneScale_XYZ { get; set; }
 
         public int SelectedMorphIndex
         {
@@ -127,25 +106,6 @@ namespace PmxEditorMcp.Tests
             return at >= -1 && at <= count - 1;
         }
 
-        /// <summary>3つの欄へ書く文字。エディタと同じく、それぞれの数を既定の書式で文字にする。</summary>
-        private static string[] Written(IPEVector3 value)
-        {
-            return new[] { value.X.ToString(), value.Y.ToString(), value.Z.ToString() };
-        }
-
-        /// <summary>3つの欄の文字を読み直した値。読めない欄は0になる。</summary>
-        private static IPEVector3 Read(string[] fields)
-        {
-            float x;
-            float y;
-            float z;
-            float.TryParse(fields[0], out x);
-            float.TryParse(fields[1], out y);
-            float.TryParse(fields[2], out z);
-
-            return new V3(x, y, z);
-        }
-
         public Bitmap GetClientImage()
         {
             throw new NotSupportedException();
@@ -158,7 +118,7 @@ namespace PmxEditorMcp.Tests
 
         public void BoneRotate()
         {
-            Rotations.Add(new V3(BoneRotate_XYZ));
+            throw new NotSupportedException();
         }
 
         public void BoneTranslate()

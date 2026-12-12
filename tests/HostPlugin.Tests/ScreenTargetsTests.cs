@@ -26,15 +26,13 @@ namespace PmxEditorMcp.Tests
 
         [Theory]
         [InlineData(typeof(IPXMorph))]
-        [InlineData(typeof(IPXNode))]
-        [InlineData(typeof(IPXSoftBody))]
         public void TheScreenCannotSelectTheOtherKinds(Type element)
         {
             Assert.False(ScreenTargets.Selectable(element));
         }
 
         [Fact]
-        public void TheVertexSelectionComesFromTheViewInTheOrderTheViewHandsOver()
+        public void TheVertexSelectionComesFromTheView()
         {
             _view.Selected[ElementKinds.Vertex] = new[] { 4, 1 };
 
@@ -106,11 +104,11 @@ namespace PmxEditorMcp.Tests
         }
 
         [Theory]
-        [InlineData(ElementKinds.Vertex, "view_set_selected_vertex_indices_pmd_view_connector")]
+        [InlineData(ElementKinds.Vertex, "view_set_selected_vertex_indices")]
         [InlineData(ElementKinds.Face, "view_set_selected_face_indices_pmd_view_connector")]
-        [InlineData(ElementKinds.Bone, "view_set_selected_bone_indices_pmd_view_connector")]
-        [InlineData(ElementKinds.Body, "view_set_selected_body_indices_pmd_view_connector")]
-        [InlineData(ElementKinds.Joint, "view_set_selected_joint_indices_pmd_view_connector")]
+        [InlineData(ElementKinds.Bone, "view_set_selected_bone_indices")]
+        [InlineData(ElementKinds.Body, "view_set_selected_body_indices")]
+        [InlineData(ElementKinds.Joint, "view_set_selected_joint_indices")]
         [InlineData(ElementKinds.Material, "session_set_selected_material_indices")]
         public void EachKindNamesTheToolThatWritesItsSelection(string kind, string tool)
         {

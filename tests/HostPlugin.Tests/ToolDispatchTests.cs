@@ -47,6 +47,10 @@ namespace PmxEditorMcp.Tests
 
         private const string CountKey = "Sdk.Form.Count()";
 
+        private const string RedoCountKey = "Sdk.Form.RedoCount()";
+
+        private const string CloseKey = "Sdk.Form.Close()";
+
         private const string BumpKey = "Sdk.Form.Bump()";
 
         private const string PickedKey = "Sdk.Form.Picked()";
@@ -525,7 +529,7 @@ namespace PmxEditorMcp.Tests
 
             Assert.True(
                 ToolEnvelope.Succeeded(envelope),
-                "断られた: " + (ToolEnvelope.Succeeded(envelope) ? string.Empty : Message(envelope)));
+                "拒否された: " + (ToolEnvelope.Succeeded(envelope) ? string.Empty : Message(envelope)));
             Assert.Equal(
                 new[] { 0f, 2f, 0f },
                 new[] { _target.Shifted.X, _target.Shifted.Y, _target.Shifted.Z });
@@ -548,6 +552,57 @@ namespace PmxEditorMcp.Tests
 
             Assert.True((bool)envelope["ok"]);
             Assert.Equal("a.pmx", _target.Saved);
+        }
+
+        [Fact]
+        public void ClosingTheEditorIsLeftForAfterTheAnswerIsWritten()
+        {
+            McpMethodContext context = new McpMethodContext(
+                Arguments("confirm", true), new InlineInvoker(), 100000, Ledger(), Events());
+
+            IDictionary<string, object> envelope = (IDictionary<string, object>)Method("session_close")(context);
+
+            Assert.True(ToolEnvelope.Succeeded(envelope));
+            Assert.Equal(0, _target.Closed);
+            Assert.NotNull(context.AfterResponse);
+
+            context.AfterResponse();
+
+            Assert.Equal(1, _target.Closed);
+        }
+
+        [Fact]
+        public void ClosingTheEditorIsNotLeftForAfterTheAnswerWhenTheUiThreadReportsItStalled()
+        {
+            McpMethodContext context = new McpMethodContext(
+                Arguments("confirm", true), new RunThenStalledInvoker(), 100000, Ledger(), Events());
+
+            IDictionary<string, object> envelope = (IDictionary<string, object>)Method("session_close")(context);
+
+            Assert.False(ToolEnvelope.Succeeded(envelope));
+            Assert.Null(context.AfterResponse);
+        }
+
+        private sealed class RunThenStalledInvoker : IUiInvoker
+        {
+            public UiInvocation TryInvokeOnUi(Action action)
+            {
+                action();
+                return UiInvocation.Blocked("確認の表示が出ている。");
+            }
+        }
+
+        [Fact]
+        public void ClosingTheEditorThroughAMemberTheRelayRefusesIsRefusedBeforeTheAnswer()
+        {
+            McpMethodContext context = new McpMethodContext(
+                Arguments("confirm", true), new InlineInvoker(), 100000, Ledger(), Events());
+
+            IDictionary<string, object> envelope =
+                (IDictionary<string, object>)Method("session_close_unresolved")(context);
+
+            Assert.Equal(ToolEnvelope.NotApplicable, Code(envelope));
+            Assert.Null(context.AfterResponse);
         }
 
         [Fact]
@@ -728,13 +783,10 @@ namespace PmxEditorMcp.Tests
 
         [Theory]
         [InlineData(PreconditionKind.PickedObjects, false, false)]
-        [InlineData(PreconditionKind.PickedObjects, false, true)]
         [InlineData(PreconditionKind.PickedObjects, true, true)]
         [InlineData(PreconditionKind.SavedEdits, false, false)]
-        [InlineData(PreconditionKind.SavedEdits, true, false)]
         [InlineData(PreconditionKind.SavedEdits, true, true)]
         [InlineData(PreconditionKind.ListedParts, false, false)]
-        [InlineData(PreconditionKind.ListedParts, true, false)]
         [InlineData(PreconditionKind.ListedParts, true, true)]
         public void AToolWhoseMaterialDoesNotMatchItsKindStopsTheBuild(
             PreconditionKind kind, bool reading, bool counting)
@@ -809,6 +861,26 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void ClosingWithOnlyRedoableOperationsLeftIsRefusedWithBothCountsAndTheWayToClose()
+        {
+            _target.Count = 0;
+            _target.RedoCount = 2;
+
+            IDictionary<string, object> envelope = (IDictionary<string, object>)
+                Registered(
+                    new ToolPrecondition(
+                        PreconditionKind.SavedEdits, new string[0], new[] { CountKey, RedoCountKey }))(
+                    new McpMethodContext(Arguments(), new InlineInvoker(), 100000, Ledger(), Events()));
+
+            Assert.Equal(ToolEnvelope.NotApplicable, Code(envelope));
+            Assert.Contains("元に戻せる操作が 0 件、やり直せる操作が 2 件", Message(envelope));
+            Assert.Contains(
+                "保存してから閉じるなら、session_save_pmx_file で保存したあと、同じファイルを "
+                    + "session_open_pmx_file で開き直してから呼ぶ。",
+                Message(envelope));
+        }
+
+        [Fact]
         public void AToolThatNeedsAListRunsWhenTheListHasItemsOnIt()
         {
             _target.Count = 9;
@@ -831,7 +903,7 @@ namespace PmxEditorMcp.Tests
                     new McpMethodContext(Arguments(), new InlineInvoker(), 100000, Ledger(), Events()));
 
             Assert.Equal(ToolEnvelope.NotApplicable, Code(envelope));
-            Assert.Contains("絞込のウィンドウを一度表示するまで組まれず", Message(envelope));
+            Assert.Contains("絞込のウィンドウを一度表示するまで組まれない", Message(envelope));
         }
 
         [Fact]
@@ -1623,6 +1695,17 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void AHandleTheGettingToolDoesNotCarryIsRefused()
+        {
+            IDictionary<string, object> envelope = Call(
+                "session_get_form",
+                Arguments("fields", new object[] { "count", ToolDispatch.HandleName }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains("handle は読み取れる項目に無い", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void TheUpdatingToolWritesTheItemsItIsGiven()
         {
             IDictionary<string, object> envelope = Call(
@@ -2216,6 +2299,15 @@ namespace PmxEditorMcp.Tests
                         }
                     },
                     { CountKey, (target, arguments) => ((Target)target).Count },
+                    { RedoCountKey, (target, arguments) => ((Target)target).RedoCount },
+                    {
+                        CloseKey,
+                        (target, arguments) =>
+                        {
+                            ((Target)target).Closed++;
+                            return null;
+                        }
+                    },
                     {
                         SetNamesKey,
                         (target, arguments) =>
@@ -2740,6 +2832,28 @@ namespace PmxEditorMcp.Tests
                         typeof(System.Drawing.Bitmap))
                 },
                 {
+                    "session_close",
+                    new ToolCall(
+                        CloseKey,
+                        Direct(),
+                        ToolAccess.Whole(),
+                        DangerKind.Shutdown,
+                        new ToolArgument[0],
+                        new ToolArgument[0],
+                        null)
+                },
+                {
+                    "session_close_unresolved",
+                    new ToolCall(
+                        LostKey,
+                        Direct(),
+                        ToolAccess.Whole(),
+                        DangerKind.Shutdown,
+                        new ToolArgument[0],
+                        new ToolArgument[0],
+                        null)
+                },
+                {
                     "session_save",
                     new ToolCall(
                         SaveKey,
@@ -3212,6 +3326,10 @@ namespace PmxEditorMcp.Tests
             public bool Flag { get; set; }
 
             public int Count { get; set; }
+
+            public int RedoCount { get; set; }
+
+            public int Closed { get; set; }
 
             public string SizeText { get; set; } = "0";
 

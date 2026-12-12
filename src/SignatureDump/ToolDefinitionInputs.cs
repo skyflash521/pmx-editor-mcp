@@ -228,7 +228,8 @@ namespace PmxEditorMcp.SignatureDump
             }
 
             TypeRoleTable owned = OwnedRoles(inventory);
-            IDictionary<string, AccessPath> paths = ElementPathEvidence.Resolve(inventory, owned);
+            IDictionary<string, AccessPath> paths =
+                ElementPathEvidence.Resolve(inventory, owned, Map.SignatureKeys);
             IDictionary<string, string> adders = ElementAdders(inventory);
             IDictionary<string, TypeRoleRecord> byType = owned.Types
                 .GroupBy(t => t.TypeName, StringComparer.Ordinal)
@@ -579,6 +580,16 @@ namespace PmxEditorMcp.SignatureDump
                 _roles, TypeGroupEvidence.OwnersByType(_ledger, inventory));
         }
 
+        public IDictionary<string, ISet<string>> Unread(InventoryRecord inventory)
+        {
+            if (inventory == null)
+            {
+                throw new ArgumentNullException(nameof(inventory));
+            }
+
+            return ToolBindingSourceBuilder.Unread(Map, OwnedRoles(inventory), inventory);
+        }
+
         /// <summary>SDKに由来する項目から、その項目が写す型の名前へ。</summary>
         public IDictionary<SchemaItem, string> SdkTypes(InventoryRecord inventory)
         {
@@ -719,7 +730,7 @@ namespace PmxEditorMcp.SignatureDump
         }
 
         /// <summary>
-        /// Undoの記録を止めることを頼めるツールの名前。複製編集型の行を持つツールに限る。
+        /// Undoの記録を止めることを指定できるツールの名前。複製編集型の行を持つツールに限る。
         /// </summary>
         public ISet<string> SuppressingTools(InventoryRecord inventory)
         {
@@ -739,7 +750,7 @@ namespace PmxEditorMcp.SignatureDump
         }
 
         /// <summary>
-        /// ハンドルで指した相手だけを空にするツールの名前。所有の根そのものを空にする初期化が
+        /// ハンドルで指した相手だけを空にするツールの名前。所有の起点そのものを空にする初期化が
         /// これに当たり、ハンドルを必ず取り、確認を取らない。
         /// </summary>
         public ISet<string> HeldOnlyResettingTools(InventoryRecord inventory)
@@ -793,7 +804,9 @@ namespace PmxEditorMcp.SignatureDump
                     ToolMapEvidence.ContractNotes(_ledger)),
                 _methodNotes,
                 _propertyNotes,
-                Schemas);
+                Schemas,
+                SdkTypes(inventory),
+                Unread(inventory));
         }
 
         /// <summary>素材から組み立てた説明文に、合成ツールの説明文を足したもの。</summary>
@@ -849,7 +862,7 @@ namespace PmxEditorMcp.SignatureDump
                 DangerousOperationRule.Classify(inventory.Signatures).Keys, StringComparer.Ordinal);
         }
 
-        /// <summary>型から接続の根へ至る経路。辿り着けない型は持たない。</summary>
+        /// <summary>型から接続の起点へ至る経路。辿り着けない型は持たない。</summary>
         public IDictionary<string, string> ConnectionPaths(InventoryRecord inventory)
         {
             if (inventory == null)

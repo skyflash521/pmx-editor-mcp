@@ -95,13 +95,15 @@ function writeBundleFiles(work, bundles, produced, afterFailure) {
             '        const ran = await runCapped(t.signal, check);',
             '        const code = judgeResult(ran, check.limitSeconds);',
             '        if (code !== 0) {',
+            '            let after = null;',
             '            if (afterFailure) {',
-            '                await runCapped(new AbortController().signal, afterFailure);',
+            '                after = await runCapped(new AbortController().signal, afterFailure);',
             '            }',
             '',
+            '            const cleanup = after && after.code !== 0 ? `\\n後始末に失敗した: ${after.said}` : \'\';',
             '            throw new Error(`終了コード ${code}'
                 + '(${ran.seconds.toFixed(1)}秒 / 上限 ${check.limitSeconds}秒)'
-                + '\\n${ran.said}`);',
+                + '\\n${ran.said}${cleanup}`);',
             '        }',
             '',
             '        if (check.produces) produced.push(check.produces);',

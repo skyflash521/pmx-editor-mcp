@@ -6,9 +6,9 @@ namespace PmxEditorMcp
     public static class PreconditionGate
     {
         /// <summary>
-        /// 満たしていれば真。満たしていなければ偽で、断る理由を <paramref name="message"/> に
+        /// 満たしていれば真。満たしていなければ偽で、拒否の理由を <paramref name="message"/> に
         /// 持たせる。<paramref name="counted"/> は種別ごとに読んだもの——いま選ばれているものの数、
-        /// 元に戻せる編集の数、絞込の一覧に並んでいる項目の数、元に戻せる操作かやり直せる操作の残りの数、
+        /// 絞込の一覧に並んでいる項目の数、元に戻せる操作かやり直せる操作の残りの数、
         /// TransformView の一覧で選ばれているボーンの位置(選ばれていなければ -1)——で、読めなかったときは
         /// null とする。<paramref name="modified"/> は修飾キーが押されているかどうか。
         /// </summary>
@@ -48,7 +48,7 @@ namespace PmxEditorMcp
             message = null;
             if (kind == PreconditionKind.SavedEdits)
             {
-                return TryClosable(counted, out message);
+                throw new ArgumentException("閉じる前の確かめは TryClosable で行う。", nameof(kind));
             }
 
             if (kind == PreconditionKind.ListedParts)
@@ -132,8 +132,7 @@ namespace PmxEditorMcp
             if (listed <= 0)
             {
                 message = "PmxViewの絞込の一覧に項目が1つも並んでいないので呼べない。"
-                    + "この一覧は絞込のウィンドウを一度表示するまで組まれず、"
-                    + "組まれていない間は読み取りが空を返し、書き込みはどの項目へも届かない。"
+                    + "この一覧は絞込のウィンドウを一度表示するまで組まれない。"
                     + "view_update_parts_select_window へ visible に真を渡して"
                     + "絞込のウィンドウを開いてから呼ぶ。"
                     + "開いても項目が並ばないなら、モデルにその種類の要素が無い。";
@@ -239,24 +238,27 @@ namespace PmxEditorMcp
             return true;
         }
 
-        private static bool TryClosable(int? undoable, out string message)
+        public static bool TryClosable(int? undoable, int? redoable, out string message)
         {
             message = null;
-            if (undoable == null)
+            if (undoable == null || redoable == null)
             {
-                message = "元に戻せる編集の数を読めなかったので、閉じてよいかを確かめられない。"
+                message = "元に戻せる操作とやり直せる操作の数を読めなかったので、閉じてよいかを確かめられない。"
                     + "この数を読む呼び出しが、このバージョンのSDKでは中継を持たないか組み立てられなかった。"
                     + "sdk_status で稼働しているSDKのバージョンと中継を作れなかった行を読む。";
 
                 return false;
             }
 
-            if (undoable > 0)
+            if (undoable > 0 || redoable > 0)
             {
-                message = "元に戻せる編集が残っているので閉じない。"
+                message = "元に戻せる操作が " + undoable + " 件、やり直せる操作が " + redoable
+                    + " 件残っているので閉じない。"
                     + "残っていると、エディタが未保存の編集について尋ねる表示を出して止まることがあり、"
-                    + "出ないと確かめられるのは0件のときだけである。"
-                    + "エディタ側で閉じるか、編集を元に戻してから呼ぶ。";
+                    + "出ないと確かめられるのは両方が0件のときだけである。"
+                    + "一度編集したあとは、元に戻す・やり直すでは両方を0件にできない。"
+                    + "保存してから閉じるなら、session_save_pmx_file で保存したあと、同じファイルを "
+                    + "session_open_pmx_file で開き直してから呼ぶ。保存しないなら、エディタ側で閉じる。";
 
                 return false;
             }

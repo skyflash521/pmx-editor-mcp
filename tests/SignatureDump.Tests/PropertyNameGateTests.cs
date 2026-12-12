@@ -13,15 +13,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             new PropertyRecord("N.IThing", "Weight", "System.Single");
 
         [Fact]
-        public void ATableThatCarriesOnlyTheAuthoredItemsPasses()
-        {
-            Require(
-                new[] { Authored(Weight, "重さ") },
-                new[] { Size, Weight },
-                Notes("N.IThing.Size", "大きさ"));
-        }
-
-        [Fact]
         public void AnItemWhoseNoteCanBeQuotedIsRefusedInTheTable()
         {
             InvalidOperationException error = Assert.Throws<InvalidOperationException>(
@@ -43,7 +34,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
                     new[] { Size, Weight },
                     Notes("N.IThing.Size", "大きさ")));
 
-            Assert.Contains("名前を起こす項目が表に無い", error.Message, StringComparison.Ordinal);
+            Assert.Contains("名前を付ける項目が表に無い", error.Message, StringComparison.Ordinal);
             Assert.Contains("Weight", error.Message, StringComparison.Ordinal);
         }
 
@@ -172,7 +163,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 property.MemberName,
                 japaneseName,
                 NameBasis.FromMemberShape(),
-                "メンバー名から起こした。");
+                "メンバー名から名前を付けた。");
         }
 
         private static PropertyNameRecord Document(

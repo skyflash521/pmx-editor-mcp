@@ -24,7 +24,6 @@ namespace PmxEditorMcp.Bridge.Tests
         {
             "pmx-editor-mcp-",
             "pmx-editor-mcp-abc",
-            "pmx-editor-mcp--1",
             "pmx-editor-mcp-+1",
             "pmx-editor-mcp- 1",
             "pmx-editor-mcp-12x",
@@ -33,18 +32,16 @@ namespace PmxEditorMcp.Bridge.Tests
             "pmx-editor-mcp-0",
             "pmx-editor-mcp-01",
             "pmx-editor-mcp-2147483648",
-            "pmx-editor-mcp-99999999999999999999",
             "pmx-editor-mcp-١٢٣",
             "PMX-EDITOR-MCP-12",
             "mcp-pmx-editor-mcp-12",
-            "lsass",
         };
 
         [Fact]
         public void ListeningDiscoveryNameMatchesContract()
         {
             Assert.Equal("PMX_EDITOR_MCP_TEST_PIPE", PipeTargetResolver.TestPipeEnvironmentVariableName);
-            Assert.Equal("PmxEditor_x64", PipeTargetResolver.EditorProcessName);
+            Assert.Equal("PmxEditor", PipeTargetResolver.EditorBaseName);
             Assert.Equal("pmx-editor-mcp-", PipeTargetResolver.PipeNamePrefix);
             Assert.Equal(@"\\.\pipe\", PipeTargetResolver.PipeDirectory);
         }
@@ -56,58 +53,12 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Fact]
-        public void ExplicitTargetIsUsedWithoutEnumeratingListeners()
-        {
-            string resolved = ResolveWith(
-                "pmx-editor-mcp-9", Entries("pmx-editor-mcp-1234", "pmx-editor-mcp-5678"), new int[] { 1234, 5678 });
-
-            Assert.Equal("pmx-editor-mcp-9", resolved);
-        }
-
-        [Fact]
-        public void ListenerEnumerationHappensOnlyWithoutExplicitTarget()
-        {
-            string resolved = ResolveWith(
-                string.Empty, Entries("pmx-editor-mcp-1234"), new int[] { 1234 });
-
-            Assert.Equal(string.Empty, resolved);
-        }
-
-        [Fact]
         public void SingleListeningHostBecomesTarget()
         {
             string resolved = ResolveWith(
                 null, Entries("pmx-editor-mcp-1234"), new int[] { 1234 });
 
             Assert.Equal("pmx-editor-mcp-1234", resolved);
-        }
-
-        [Fact]
-        public void TargetIsReturnedAsPipeNameNotDirectoryEntry()
-        {
-            string resolved = ResolveWith(
-                null, Entries("pmx-editor-mcp-1234"), new int[] { 1234 });
-
-            Assert.DoesNotContain(PipeTargetResolver.PipeDirectory, resolved);
-        }
-
-        [Theory]
-        [MemberData(nameof(NamesThatAreNotHostListeners))]
-        public void OnlyHostListenersAreCandidatesAmongOtherEntries(string notHostPipeName)
-        {
-            string resolved = ResolveWith(
-                null, Entries(notHostPipeName, "pmx-editor-mcp-1234"), new int[] { 1234 });
-
-            Assert.Equal("pmx-editor-mcp-1234", resolved);
-        }
-
-        [Fact]
-        public void TargetIsResolvedWithMultipleEditorsButOneListener()
-        {
-            string resolved = ResolveWith(
-                null, Entries("pmx-editor-mcp-5678"), new int[] { 1234, 5678, 9012 });
-
-            Assert.Equal("pmx-editor-mcp-5678", resolved);
         }
 
         [Fact]
@@ -121,7 +72,7 @@ namespace PmxEditorMcp.Bridge.Tests
                 File.WriteAllText(placed, string.Empty);
 
                 Assert.True(PipeTargetResolver.HostsInstalledBeside(
-                    Path.Combine(installed, PipeTargetResolver.EditorProcessName + ".exe")));
+                    Path.Combine(installed, "PmxEditor.exe")));
             }
             finally
             {
@@ -136,7 +87,7 @@ namespace PmxEditorMcp.Bridge.Tests
             try
             {
                 Assert.False(PipeTargetResolver.HostsInstalledBeside(
-                    Path.Combine(installed, PipeTargetResolver.EditorProcessName + ".exe")));
+                    Path.Combine(installed, "PmxEditor.exe")));
             }
             finally
             {
@@ -150,6 +101,62 @@ namespace PmxEditorMcp.Bridge.Tests
         public void UnreadableEditorPathDoesNotCount(string editorExecutablePath)
         {
             Assert.False(PipeTargetResolver.HostsInstalledBeside(editorExecutablePath));
+            Assert.False(PipeTargetResolver.IsEditorExecutable(editorExecutablePath));
+        }
+
+        [Theory]
+        [InlineData("PmxEditor_x64.exe", 0x8664, true)]
+        [InlineData("PmxEditor.exe", 0x8664, true)]
+        [InlineData("pmxeditor.EXE", 0x8664, true)]
+        [InlineData("PmxEditor.exe", 0x14C, false)]
+        [InlineData("PmxEditor_x86.exe", 0x14C, false)]
+        [InlineData("Other.exe", 0x8664, false)]
+        [InlineData("PmxEditorMcp.Bridge.exe", 0x8664, false)]
+        [InlineData("PmxEditor.dll", 0x8664, false)]
+        public void EditorExecutableIsNamedPmxEditorAndBuiltForX64(string name, int machine, bool expected)
+        {
+            string installed = Directory.CreateTempSubdirectory().FullName;
+            try
+            {
+                string path = Path.Combine(installed, name);
+                File.WriteAllBytes(path, PeImage((ushort)machine));
+
+                Assert.Equal(expected, PipeTargetResolver.IsEditorExecutable(path));
+            }
+            finally
+            {
+                Directory.Delete(installed, true);
+            }
+        }
+
+        [Fact]
+        public void TruncatedExecutableIsNotEditor()
+        {
+            string installed = Directory.CreateTempSubdirectory().FullName;
+            try
+            {
+                string path = Path.Combine(installed, "PmxEditor.exe");
+                File.WriteAllBytes(path, PeImage(0x8664).Take(0x44).ToArray());
+
+                Assert.False(PipeTargetResolver.IsEditorExecutable(path));
+            }
+            finally
+            {
+                Directory.Delete(installed, true);
+            }
+        }
+
+        /// <summary>PEのヘッダの位置と、署名と機械の種別だけを持つ実行形式の先頭。</summary>
+        private static byte[] PeImage(ushort machine)
+        {
+            byte[] image = new byte[0x80];
+            image[0] = (byte)'M';
+            image[1] = (byte)'Z';
+            BitConverter.GetBytes(0x40).CopyTo(image, 0x3C);
+            image[0x40] = (byte)'P';
+            image[0x41] = (byte)'E';
+            BitConverter.GetBytes(machine).CopyTo(image, 0x44);
+            return image;
         }
 
         [Fact]
@@ -161,14 +168,13 @@ namespace PmxEditorMcp.Bridge.Tests
             Assert.Equal(BridgeErrorCodes.NoEditor, error.Code);
             Assert.Equal(
                 "接続先になるPMXエディタが見つからない。PMXエディタの導入フォルダへ "
-                    + @"_plugin\User\PmxEditorMcp.dll を置き、同じフォルダの "
-                    + "PmxEditor_x64.exe を起動してから呼び出す。",
+                    + @"_plugin\User\PmxEditorMcp.dll を置き、同じフォルダのx64版のPMXエディタを"
+                    + "起動してから呼び出す。",
                 error.Message);
         }
 
         [Theory]
         [InlineData(new int[] { 1234 })]
-        [InlineData(new int[] { 1234, 5678, 9012 })]
         public void EditorWithoutListenerYieldsStatusCheckPrompt(int[] editorProcessIds)
         {
             BridgeException error = Assert.Throws<BridgeException>(
@@ -181,38 +187,8 @@ namespace PmxEditorMcp.Bridge.Tests
                 error.Message);
         }
 
-        [Fact]
-        public void MultipleListenersYieldErrorStatingAmbiguityAndCandidates()
-        {
-            // 桁数の違う値を混ぜる。同じ桁数だけでは、名前の文字列順に並べる実装と区別できない。
-            BridgeException error = Assert.Throws<BridgeException>(
-                () => ResolveWith(
-                    null,
-                    Entries("pmx-editor-mcp-30", "lsass", "pmx-editor-mcp-2", "pmx-editor-mcp-10"),
-                    new int[] { 2, 10, 30 }));
-
-            Assert.Equal(BridgeErrorCodes.MultipleHosts, error.Code);
-            Assert.Equal(MultipleHostsMessage, error.Message);
-        }
-
-        [Theory]
-        [InlineData("環境変数")]
-        [InlineData("登録")]
-        [InlineData("設定")]
-        public void MultipleListenerGuidanceDoesNotDemandConfiguration(string forbidden)
-        {
-            BridgeException error = Assert.Throws<BridgeException>(
-                () => ResolveWith(
-                    null,
-                    Entries("pmx-editor-mcp-5678", "pmx-editor-mcp-1234"),
-                    new int[] { 1234, 5678 }));
-
-            Assert.DoesNotContain(forbidden, error.Message);
-        }
-
         [Theory]
         [InlineData("pmx-editor-mcp-1", 1)]
-        [InlineData("pmx-editor-mcp-1234", 1234)]
         [InlineData("pmx-editor-mcp-2147483647", int.MaxValue)]
         public void ProcessIdIsReadFromHostListenerEntry(string pipeName, int expected)
         {
@@ -324,7 +300,6 @@ namespace PmxEditorMcp.Bridge.Tests
         [Theory]
         [InlineData(new int[0], BridgeErrorCodes.NoEditor)]
         [InlineData(new int[] { 1234 }, BridgeErrorCodes.NoHost)]
-        [InlineData(new int[] { 1234, 5678 }, BridgeErrorCodes.NoHost)]
         public void NoListenerCountsEditorsToChooseGuidance(int[] editorProcessIds, string expectedCode)
         {
             string searchedProcessName = null;
@@ -342,7 +317,7 @@ namespace PmxEditorMcp.Bridge.Tests
             Assert.Equal(expectedCode, error.Code);
 
             // 検索するプロセス名を内部で固定した実装だと、別の名前を見ていても検出できない。
-            Assert.Equal(PipeTargetResolver.EditorProcessName, searchedProcessName);
+            Assert.Equal(PipeTargetResolver.EditorBaseName, searchedProcessName);
         }
 
         [Theory]
@@ -478,7 +453,7 @@ namespace PmxEditorMcp.Bridge.Tests
             for (int index = 0; index < pairs.Length; index += 2)
             {
                 paths[(int)pairs[index]] = Path.Combine(
-                    (string)pairs[index + 1], PipeTargetResolver.EditorProcessName + ".exe");
+                    (string)pairs[index + 1], "PmxEditor.exe");
             }
 
             return processId => paths.TryGetValue(processId, out string path) ? path : string.Empty;

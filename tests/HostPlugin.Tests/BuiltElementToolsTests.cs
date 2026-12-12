@@ -272,6 +272,148 @@ namespace PmxEditorMcp.Tests
                 _fixture.Model.Body[1], ((IPXImpulseMorphOffset)Assert.Single(added.Offsets)).Body);
         }
 
+        [Fact]
+        public void AnOffsetOfAnotherKindIsRefusedBeforeItIsAddedToAMorphInTheModel()
+        {
+            _fixture.Model.Material.Add(new FakeMaterial("材質"));
+            _fixture.Model.Morph.Add(new FakeMorph("頂点", MorphKind.Vertex));
+            long offset = Built("model_material_morph_offset");
+
+            IDictionary<string, object> envelope = _fixture.Call(
+                "model_add_morph_offsets",
+                Given(
+                    ToolDispatch.AssignmentsName,
+                    new object[] { Assignment(ToolDispatch.ParentIndexName, 0, offset) }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Contains("model_vertex_morph_offset", ComposedEditFixture.Message(envelope));
+            Assert.Empty(_fixture.Model.Morph[0].Offsets);
+        }
+
+        [Fact]
+        public void AnOffsetOfAnotherKindIsRefusedBeforeItIsAddedToAHeldMorph()
+        {
+            long morph = Built("model_morph");
+            Succeeded(_fixture.Call(
+                "model_update_morphs",
+                Given(TargetNames.Element.Handles, new object[] { morph }),
+                Given(ToolDispatch.ValueName, Value("kind", "Bone"))));
+            long offset = Built("model_vertex_morph_offset");
+
+            IDictionary<string, object> envelope = _fixture.Call(
+                "model_add_morph_offsets",
+                Given(
+                    ToolDispatch.AssignmentsName,
+                    new object[] { Assignment(ToolDispatch.ParentHandleName, morph, offset) }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Contains("model_bone_morph_offset", ComposedEditFixture.Message(envelope));
+        }
+
+        [Fact]
+        public void OffsetsMadeForTheKindOfTheMorphAreAdded()
+        {
+            _fixture.Model.Vertex.Add(new FakeVertex(0f, 0f, 0f));
+            _fixture.Model.Morph.Add(new FakeMorph("UV", MorphKind.UVA2));
+            _fixture.Model.Morph.Add(new FakeMorph("反転", MorphKind.Flip));
+            long uv = Built(
+                "model_uv_morph_offset",
+                Given("vertex", 0),
+                Given("offset", new object[] { 0d, 0d, 0d, 0d }));
+            long group = Built("model_group_morph_offset", Given("morph", 0), Given("ratio", 1d));
+
+            Succeeded(_fixture.Call(
+                "model_add_morph_offsets",
+                Given(
+                    ToolDispatch.AssignmentsName,
+                    new object[]
+                    {
+                        Assignment(ToolDispatch.ParentIndexName, 0, uv),
+                        Assignment(ToolDispatch.ParentIndexName, 1, group),
+                    })));
+
+            Assert.IsAssignableFrom<IPXUVMorphOffset>(Assert.Single(_fixture.Model.Morph[0].Offsets));
+            Assert.IsAssignableFrom<IPXGroupMorphOffset>(Assert.Single(_fixture.Model.Morph[1].Offsets));
+        }
+
+        [Fact]
+        public void AMorphHoldingOffsetsCannotTurnIntoAKindTheyDoNotFit()
+        {
+            _fixture.Model.Vertex.Add(new FakeVertex(0f, 0f, 0f));
+            _fixture.Model.Morph.Add(new FakeMorph("頂点", MorphKind.Vertex));
+            long offset = Built(
+                "model_vertex_morph_offset",
+                Given("vertex", 0),
+                Given("offset", new object[] { 0d, 1d, 0d }));
+            Succeeded(_fixture.Call(
+                "model_add_morph_offsets",
+                Given(
+                    ToolDispatch.AssignmentsName,
+                    new object[] { Assignment(ToolDispatch.ParentIndexName, 0, offset) })));
+
+            IDictionary<string, object> envelope = _fixture.Call(
+                "model_update_morphs",
+                Given("indices", new object[] { 0 }),
+                Given(ToolDispatch.ValueName, Value("kind", "Material")));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Contains("model_remove_morph_offsets", ComposedEditFixture.Message(envelope));
+            Assert.Equal(MorphKind.Vertex, _fixture.Model.Morph[0].Kind);
+        }
+
+        [Fact]
+        public void AHeldMorphHoldingOffsetsCannotTurnIntoAKindTheyDoNotFit()
+        {
+            _fixture.Model.Vertex.Add(new FakeVertex(0f, 0f, 0f));
+            long morph = Built("model_morph");
+            Succeeded(_fixture.Call(
+                "model_update_morphs",
+                Given(TargetNames.Element.Handles, new object[] { morph }),
+                Given(ToolDispatch.ValueName, Value("kind", "Vertex"))));
+            long offset = Built(
+                "model_vertex_morph_offset",
+                Given("vertex", 0),
+                Given("offset", new object[] { 0d, 1d, 0d }));
+            Succeeded(_fixture.Call(
+                "model_add_morph_offsets",
+                Given(
+                    ToolDispatch.AssignmentsName,
+                    new object[] { Assignment(ToolDispatch.ParentHandleName, morph, offset) })));
+
+            IDictionary<string, object> envelope = _fixture.Call(
+                "model_update_morphs",
+                Given(TargetNames.Element.Handles, new object[] { morph }),
+                Given(ToolDispatch.ValueName, Value("kind", "Bone")));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Succeeded(_fixture.Call(
+                "model_add_morphs", Given(TargetNames.Element.Handles, new object[] { morph })));
+            Assert.Equal(MorphKind.Vertex, _fixture.Model.Morph.Last().Kind);
+        }
+
+        [Fact]
+        public void AMorphHoldingOffsetsTurnsIntoAKindTheyFit()
+        {
+            _fixture.Model.Vertex.Add(new FakeVertex(0f, 0f, 0f));
+            _fixture.Model.Morph.Add(new FakeMorph("UV", MorphKind.UV));
+            long offset = Built(
+                "model_uv_morph_offset",
+                Given("vertex", 0),
+                Given("offset", new object[] { 0d, 0d, 0d, 0d }));
+            Succeeded(_fixture.Call(
+                "model_add_morph_offsets",
+                Given(
+                    ToolDispatch.AssignmentsName,
+                    new object[] { Assignment(ToolDispatch.ParentIndexName, 0, offset) })));
+
+            Succeeded(_fixture.Call(
+                "model_update_morphs",
+                Given("indices", new object[] { 0 }),
+                Given(ToolDispatch.ValueName, Value("kind", "UVA3"))));
+
+            Assert.Equal(MorphKind.UVA3, _fixture.Model.Morph[0].Kind);
+        }
+
         private static IDictionary<string, object> Assignment(string parentName, long parent, long handle)
         {
             return new Dictionary<string, object>(StringComparer.Ordinal)

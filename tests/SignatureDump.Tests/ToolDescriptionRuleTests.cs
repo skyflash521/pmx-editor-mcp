@@ -54,8 +54,11 @@ namespace PmxEditorMcp.SignatureDump.Tests
         [Fact]
         public void TermsThatDoNotFitWithTheirNamesFallBackToTheJapaneseNamesAlone()
         {
+            string prefix = new string('名', 5);
+            int count = CountOver(ToolDescriptionRule.LimitChars, "項目0(" + prefix + "0)・");
+
             ToolDescription description = ToolDescriptionRule
-                .Compose(Material(null, null, Terms(180, new string('名', 5))));
+                .Compose(Material(null, null, Terms(count, prefix)));
 
             Assert.DoesNotContain("(", description.Text, StringComparison.Ordinal);
             Assert.Contains(new string('名', 5) + "0", description.Text, StringComparison.Ordinal);
@@ -66,7 +69,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
         [Fact]
         public void TermsThatDoNotFitEvenAsJapaneseNamesAreKeptFromTheFrontAndTheRestReported()
         {
-            IList<IndexTerm> terms = Terms(400, new string('名', 5));
+            string prefix = new string('名', 5);
+            IList<IndexTerm> terms = Terms(
+                CountOver(ToolDescriptionRule.LimitChars, prefix + "0・"), prefix);
 
             ToolDescription description = ToolDescriptionRule.Compose(Material(null, null, terms));
 
@@ -117,6 +122,36 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void TheMakersOfTheHandlesOpenTheUsageLine()
+        {
+            string[] lines = ToolDescriptionRule
+                .Compose(MaterialWithMakers("端まで読む。", new[] { "model_face", "model_clone_face" }))
+                .Text.Split('\n');
+
+            Assert.Equal(2, lines.Length);
+            Assert.Equal("呼び方: handles には model_face・model_clone_face が返すハンドルを渡す。端まで読む。", lines[1]);
+        }
+
+        [Fact]
+        public void TheMakersOfTheHandlesMakeTheUsageLineEvenWithoutAUsageNote()
+        {
+            string[] lines = ToolDescriptionRule
+                .Compose(MaterialWithMakers(null, new[] { "model_face" })).Text.Split('\n');
+
+            Assert.Equal(2, lines.Length);
+            Assert.Equal("呼び方: handles には model_face が返すハンドルを渡す。", lines[1]);
+        }
+
+        [Fact]
+        public void NoMakersLeaveTheUsageLineAsItIs()
+        {
+            Assert.Equal(
+                "呼び方: 端まで読む。",
+                ToolDescriptionRule.Compose(MaterialWithMakers("端まで読む。", new string[0]))
+                    .Text.Split('\n')[1]);
+        }
+
+        [Fact]
         public void ADutyThatIsGivenAUsageNoteCarriesItOnItsOwnLine()
         {
             string[] lines = ToolDescriptionRule.WithUsage("受け持ち。", "端まで読む。").Split('\n');
@@ -162,6 +197,23 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 null);
         }
 
+        private static ToolDescriptionMaterial MaterialWithMakers(
+            string usageNote, IList<string> makers)
+        {
+            return new ToolDescriptionMaterial(
+                "model_add_faces",
+                "model",
+                "add",
+                null,
+                "face",
+                "PEPlugin.Pmx.IPXMaterial",
+                null,
+                null,
+                usageNote,
+                null,
+                makers);
+        }
+
         private static ToolDescriptionMaterial Material(
             string contractNote, string sourceNote, IList<IndexTerm> terms)
         {
@@ -176,6 +228,11 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 sourceNote,
                 null,
                 terms);
+        }
+
+        private static int CountOver(int limit, string shortest)
+        {
+            return (limit / shortest.Length) + 1;
         }
 
         private static IList<IndexTerm> Terms(int count, string japanesePrefix)

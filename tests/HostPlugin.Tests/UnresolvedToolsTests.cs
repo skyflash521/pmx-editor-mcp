@@ -10,7 +10,7 @@ namespace PmxEditorMcp.Tests
     {
         private const string ModulePath = @"C:\plugins\PmxEditorMcp.HostPlugin.dll";
 
-        private const string ReadTool = "view_get_selected_body_indices_pmd_view_connector";
+        private const string ReadTool = "view_get_selected_body_indices";
 
         private const string ReadingTool = "view_get_selected_current_vertex";
 
@@ -174,7 +174,7 @@ namespace PmxEditorMcp.Tests
                 new HandleLedger(_log, new HandleIdIssuer()),
                 new EventQueue(new EventSequenceIssuer())));
 
-            Assert.False((bool)envelope["ok"], "断っていない: " + tool);
+            Assert.False((bool)envelope["ok"], "拒否していない: " + tool);
             IDictionary<string, object> error = (IDictionary<string, object>)envelope["error"];
             Assert.Equal(ToolEnvelope.NotApplicable, error["code"]);
             Assert.Contains(tool, (string)error["message"]);

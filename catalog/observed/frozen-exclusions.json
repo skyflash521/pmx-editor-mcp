@@ -1,6 +1,66 @@
 {
   "capabilities": [
     {
+      "capabilityId": "CAP-007",
+      "status": "非対応",
+      "target": "IPEFormConnector.InitializePMD",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.Form.IPEFormConnector.InitializePMD()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-008",
+      "status": "非対応",
+      "target": "IPEFormConnector.OpenPMDFile",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.Form.IPEFormConnector.OpenPMDFile(System.String)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-011",
+      "status": "非対応",
+      "target": "IPEFormConnector.AppendXFile",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.Form.IPEFormConnector.AppendXFile(System.String)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-013",
+      "status": "非対応",
+      "target": "IPEFormConnector.SaveMaterialName",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.Form.IPEFormConnector.SaveMaterialName(System.String)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-069",
+      "status": "非対応",
+      "target": "IPESystemConnector.FindRegisteredPluginsFromMenuText",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.IPESystemConnector.FindRegisteredPluginsFromMenuText(System.String,System.Boolean)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-111",
+      "status": "非対応",
+      "target": "IPXPmxViewConnector.GetViewAxis",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.View.IPEPMDViewConnector.GetViewAxis()"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-114",
       "status": "提供",
       "target": "IPXPmxViewConnector.BootupVmdView",
@@ -11,12 +71,333 @@
       "types": []
     },
     {
-      "capabilityId": "CAP-269",
-      "status": "提供",
-      "target": "IPXSystemControl.GetCPluginInfo",
-      "remarks": "非対応件数: 1。Int32版を提供。契約注記: IPXCPluginを引数に取る版は対象外。取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨",
+      "capabilityId": "CAP-206",
+      "status": "非対応",
+      "target": "IPEWeightEditConnector.BeginDraw",
+      "remarks": null,
       "signatures": [
-        "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)"
+        "PEPlugin.View.IPEWeightEditConnector.BeginDraw()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-207",
+      "status": "非対応",
+      "target": "IPEWeightEditConnector.EndDraw",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.View.IPEWeightEditConnector.EndDraw()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-212",
+      "status": "非対応",
+      "target": "IPEWeightEditConnector.SprayOn",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.View.IPEWeightEditConnector.SprayOn()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-213",
+      "status": "非対応",
+      "target": "IPEWeightEditConnector.SprayOff",
+      "remarks": null,
+      "signatures": [
+        "PEPlugin.View.IPEWeightEditConnector.SprayOff()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-246",
+      "status": "非対応",
+      "target": "PXCBridge.GetViewAxis",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.PXCBridge.GetViewAxis(PXCPlugin.IPXCPluginConnector)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-252",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetSelectedVertexIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetSelectedVertexIndices()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-253",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.SetSelectedVertexIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.SetSelectedVertexIndices(System.Int32[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-256",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetSelectedBoneIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-257",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.SetSelectedBoneIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.SetSelectedBoneIndices(System.Int32[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-258",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetSelectedBodyIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetSelectedBodyIndices()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-259",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.SetSelectedBodyIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.SetSelectedBodyIndices(System.Int32[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-260",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetSelectedJointIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetSelectedJointIndices()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-261",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.SetSelectedJointIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.SetSelectedJointIndices(System.Int32[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-262",
+      "status": "非対応",
+      "target": "IPXCPluginConnector.GetVisibleMaterialIndices",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPluginConnector.GetVisibleMaterialIndices()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-263",
+      "status": "非対応",
+      "target": "IPXSystemControl.PEPluginCount",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.PEPluginCount()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-265",
+      "status": "非対応",
+      "target": "IPXSystemControl.GetPEPluginInfo",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.GetPEPluginInfo(System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-266",
+      "status": "非対応",
+      "target": "IPXSystemControl.RunPEPlugin",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.RunPEPlugin(System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-267",
+      "status": "非対応",
+      "target": "IPXSystemControl.CPluginCount",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.CPluginCount()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-269",
+      "status": "非対応",
+      "target": "IPXSystemControl.GetCPluginInfo",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)",
+        "PXCPlugin.IPXSystemControl.GetCPluginInfo(System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-270",
+      "status": "非対応",
+      "target": "IPXSystemControl.RunCPlugin",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.RunCPlugin(System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-275",
+      "status": "非対応",
+      "target": "IPXSystemControl.RemoveShareData",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXSystemControl.RemoveShareData(System.String)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-276",
+      "status": "非対応",
+      "target": "IPXViewControl.UpdateView",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.UpdateView()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-286",
+      "status": "非対応",
+      "target": "IPXViewControl.SetCameraParameter",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.SetCameraParameter(PEPlugin.SDX.V3,PEPlugin.SDX.V3,PEPlugin.SDX.V3)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-293",
+      "status": "非対応",
+      "target": "IPXViewControl.GetBodyVisibles",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.GetBodyVisibles()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-294",
+      "status": "非対応",
+      "target": "IPXViewControl.SetBodyVisibles",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.SetBodyVisibles(System.Boolean[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-295",
+      "status": "非対応",
+      "target": "IPXViewControl.GetJointVisibles",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.GetJointVisibles()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-296",
+      "status": "非対応",
+      "target": "IPXViewControl.SetJointVisibles",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXViewControl.SetJointVisibles(System.Boolean[])"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-297",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddPlane",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddPlane(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Int32,System.Int32,System.Int32,System.Boolean,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-298",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddBox",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddBox(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Single,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-299",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddSphere",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddSphere(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Int32,System.Int32,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-300",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddCylinder",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddCylinder(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Single,System.Int32,System.Int32,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-301",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddTorus",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddTorus(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Single,System.Single,System.Int32,System.Int32,PEPlugin.Pmx.IPXBone)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-302",
+      "status": "非対応",
+      "target": "IPXCPrimitiveBuilder.AddText",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.IPXCPrimitiveBuilder.AddText(PEPlugin.Pmx.IPXPmx,System.Int32,PEPlugin.SDX.V3,System.Drawing.Font,System.String,System.Single,System.Single,PEPlugin.Pmx.IPXBone)"
       ],
       "types": []
     },
@@ -42,6 +423,106 @@
       "types": []
     },
     {
+      "capabilityId": "CAP-340",
+      "status": "提供",
+      "target": "IPXHeader",
+      "remarks": "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_headers・model_update_headers でPMXを指して読み書きする",
+      "signatures": [
+        "PEPlugin.Pmx.IPXHeader.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-341",
+      "status": "提供",
+      "target": "IPXModelInfo",
+      "remarks": "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_model_infos・model_update_model_infos でPMXを指して読み書きする",
+      "signatures": [
+        "PEPlugin.Pmx.IPXModelInfo.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-350",
+      "status": "提供",
+      "target": "IPXVertexMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXVertexMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-351",
+      "status": "提供",
+      "target": "IPXUVMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXUVMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-352",
+      "status": "提供",
+      "target": "IPXBoneMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXBoneMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-353",
+      "status": "提供",
+      "target": "IPXImpulseMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXImpulseMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-354",
+      "status": "提供",
+      "target": "IPXMaterialMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXMaterialMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-355",
+      "status": "提供",
+      "target": "IPXGroupMorphOffset",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXGroupMorphOffset.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-358",
+      "status": "提供",
+      "target": "IPXBoneNodeItem",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXBoneNodeItem.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-359",
+      "status": "提供",
+      "target": "IPXMorphNodeItem",
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Pmx.IPXMorphNodeItem.Clone()"
+      ],
+      "types": []
+    },
+    {
       "capabilityId": "CAP-390",
       "status": "提供",
       "target": "IPEBuilder.CreateVmd",
@@ -59,6 +540,427 @@
       "remarks": "非対応件数: 1。契約注記: PMDを引数に取る版はレガシーのため対象外",
       "signatures": [
         "PEPlugin.IPEBuilder.CreateVme(PEPlugin.Pmd.IPEPmd)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-404",
+      "status": "提供",
+      "target": "IPEVme",
+      "remarks": "非対応件数: 4。SetVmd は非対応。契約注記: PMDモデルを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVme.SetVmd(PEPlugin.Vmd.IPEVmd)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-407",
+      "status": "提供",
+      "target": "IPEVmeSingleValueState",
+      "remarks": "非対応件数: 2。V・Clone を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeSingleValueState.Clone()",
+        "PEPlugin.Vme.IPEVmeSingleValueState.V()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-408",
+      "status": "提供",
+      "target": "IPEVmeSingleValueElement",
+      "remarks": "非対応件数: 9。V・ToVS・ToValueState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeSingleValueElement.ToVS(PEPlugin.Vme.IPEVmeEventState)",
+        "PEPlugin.Vme.IPEVmeSingleValueElement.ToValueState(PEPlugin.Vme.IPEVmeEventState)",
+        "PEPlugin.Vme.IPEVmeSingleValueElement.V()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-409",
+      "status": "提供",
+      "target": "IPEVmeGroup",
+      "remarks": "非対応件数: 9。AddElement は非対応。契約注記: デリゲートを要するシグネチャは非対応。ボーングループとモーフグループのハンドルも受け付ける",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeGroup.AddElement(PEPlugin.Vme.IPEVmeEventElement)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-410",
+      "status": "提供",
+      "target": "IPEVmeGroupBone",
+      "remarks": "非対応件数: 12。AddBone・GetBone・GetGroupBones は非対応。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeGroupBone.AddBone(PEPlugin.Vme.IPEVmeBone)",
+        "PEPlugin.Vme.IPEVmeGroupBone.GetBone(System.Int32)",
+        "PEPlugin.Vme.IPEVmeGroupBone.GetGroupBones()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-411",
+      "status": "提供",
+      "target": "IPEVmeGroupMorph",
+      "remarks": "非対応件数: 12。AddMorph・GetMorph・GetGroupMorphs は非対応。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeGroupMorph.AddMorph(PEPlugin.Vme.IPEVmeSingleValueElement)",
+        "PEPlugin.Vme.IPEVmeGroupMorph.GetGroupMorphs()",
+        "PEPlugin.Vme.IPEVmeGroupMorph.GetMorph(System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-416",
+      "status": "提供",
+      "target": "IPEVmePosition",
+      "remarks": "非対応件数: 3。Clone・Get・GetIP を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmePosition.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-417",
+      "status": "提供",
+      "target": "IPEVmeDirection",
+      "remarks": "非対応件数: 3。Clone・Get・Clear を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeDirection.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-418",
+      "status": "提供",
+      "target": "IPEVmeScale",
+      "remarks": "非対応件数: 6。Clone・GetGS・GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeScale.Clone()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-419",
+      "status": "提供",
+      "target": "IPEVmeSingleValueOperator",
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeSingleValueOperator.ClearA()",
+        "PEPlugin.Vme.IPEVmeSingleValueOperator.ClearV()",
+        "PEPlugin.Vme.IPEVmeSingleValueOperator.GetA()",
+        "PEPlugin.Vme.IPEVmeSingleValueOperator.GetV()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-420",
+      "status": "提供",
+      "target": "IPEVmeVectorValueOperator",
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeVectorValueOperator.ClearA()",
+        "PEPlugin.Vme.IPEVmeVectorValueOperator.ClearV()",
+        "PEPlugin.Vme.IPEVmeVectorValueOperator.GetA()",
+        "PEPlugin.Vme.IPEVmeVectorValueOperator.GetV()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-421",
+      "status": "提供",
+      "target": "IPEVmeQuaternionValueOperator",
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeQuaternionValueOperator.ClearA()",
+        "PEPlugin.Vme.IPEVmeQuaternionValueOperator.ClearV()",
+        "PEPlugin.Vme.IPEVmeQuaternionValueOperator.GetA()",
+        "PEPlugin.Vme.IPEVmeQuaternionValueOperator.GetV()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-422",
+      "status": "提供",
+      "target": "IPEVmePositionOperator",
+      "remarks": "非対応件数: 2。Get・GetIP を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmePositionOperator.Get()",
+        "PEPlugin.Vme.IPEVmePositionOperator.GetIP()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-423",
+      "status": "提供",
+      "target": "IPEVmeDirectionOperator",
+      "remarks": "非対応件数: 2。Get・Clear を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeDirectionOperator.Clear()",
+        "PEPlugin.Vme.IPEVmeDirectionOperator.Get()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-424",
+      "status": "提供",
+      "target": "IPEVmeScalingOperator",
+      "remarks": "非対応件数: 1。GetGS を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeScalingOperator.GetGS()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-425",
+      "status": "提供",
+      "target": "IPEVmeSingleValueEventOperator",
+      "remarks": "非対応件数: 9。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZero(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZeroA(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeSingleValueEventOperator.SetZeroV(System.Int32,System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-426",
+      "status": "提供",
+      "target": "IPEVmeVectorValueEventOperator",
+      "remarks": "非対応件数: 13。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZero(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZeroA(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeVectorValueEventOperator.SetZeroV(System.Int32,System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-427",
+      "status": "提供",
+      "target": "IPEVmeQuaternionValueEventOperator",
+      "remarks": "非対応件数: 9。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZero(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZeroA(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeQuaternionValueEventOperator.SetZeroV(System.Int32,System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-431",
+      "status": "提供",
+      "target": "IPEVmePath",
+      "remarks": "非対応件数: 7。Clear・CreateFrontDirections を除く全公開メンバー(型単位)。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmePath.Clear()",
+        "PEPlugin.Vme.IPEVmePath.CreateFrontDirections(SlimDX.Vector3[],System.Int32,System.Boolean)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-432",
+      "status": "提供",
+      "target": "IPEVmeBoneState",
+      "remarks": "非対応件数: 6。P・T・R・S・D・Clone を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeBoneState.Clone()",
+        "PEPlugin.Vme.IPEVmeBoneState.D()",
+        "PEPlugin.Vme.IPEVmeBoneState.P()",
+        "PEPlugin.Vme.IPEVmeBoneState.R()",
+        "PEPlugin.Vme.IPEVmeBoneState.S()",
+        "PEPlugin.Vme.IPEVmeBoneState.T()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-433",
+      "status": "提供",
+      "target": "IPEVmeBone",
+      "remarks": "非対応件数: 13。P・T・R・S・D・ToBS・ToBoneState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeBone.D()",
+        "PEPlugin.Vme.IPEVmeBone.P()",
+        "PEPlugin.Vme.IPEVmeBone.R()",
+        "PEPlugin.Vme.IPEVmeBone.S()",
+        "PEPlugin.Vme.IPEVmeBone.T()",
+        "PEPlugin.Vme.IPEVmeBone.ToBS(PEPlugin.Vme.IPEVmeEventState)",
+        "PEPlugin.Vme.IPEVmeBone.ToBoneState(PEPlugin.Vme.IPEVmeEventState)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-434",
+      "status": "提供",
+      "target": "IPEVmeCameraState",
+      "remarks": "非対応件数: 3。Clone・P・T を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeCameraState.Clone()",
+        "PEPlugin.Vme.IPEVmeCameraState.P()",
+        "PEPlugin.Vme.IPEVmeCameraState.T()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-435",
+      "status": "提供",
+      "target": "IPEVmeCameraPosition",
+      "remarks": "非対応件数: 10。P・T・ToCS・ToCameraState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeCameraPosition.P()",
+        "PEPlugin.Vme.IPEVmeCameraPosition.T()",
+        "PEPlugin.Vme.IPEVmeCameraPosition.ToCS(PEPlugin.Vme.IPEVmeEventState)",
+        "PEPlugin.Vme.IPEVmeCameraPosition.ToCameraState(PEPlugin.Vme.IPEVmeEventState)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-436",
+      "status": "提供",
+      "target": "IPEVmeCamera",
+      "remarks": "非対応件数: 2。Pos・Tgt を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeCamera.Pos()",
+        "PEPlugin.Vme.IPEVmeCamera.Tgt()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-437",
+      "status": "提供",
+      "target": "IPEVmeResult",
+      "remarks": "非対応件数: 5。Bone・Morph・Camera・Light を除く全公開メンバー(型単位)。契約注記: PMDモデルを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeResult.Bone(System.Int32,System.Int32)",
+        "PEPlugin.Vme.IPEVmeResult.Camera(System.Int32)",
+        "PEPlugin.Vme.IPEVmeResult.Light(System.Int32)",
+        "PEPlugin.Vme.IPEVmeResult.Morph(System.Int32,System.Int32)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-442",
+      "status": "提供",
+      "target": "IPEVmeLightState",
+      "remarks": "非対応件数: 3。C・D・Clone を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeLightState.C()",
+        "PEPlugin.Vme.IPEVmeLightState.Clone()",
+        "PEPlugin.Vme.IPEVmeLightState.D()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-443",
+      "status": "提供",
+      "target": "IPEVmeLight",
+      "remarks": "非対応件数: 10。C・D・ToLS・ToLightState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応",
+      "signatures": [
+        "PEPlugin.Vme.IPEVmeLight.C()",
+        "PEPlugin.Vme.IPEVmeLight.D()",
+        "PEPlugin.Vme.IPEVmeLight.ToLS(PEPlugin.Vme.IPEVmeEventState)",
+        "PEPlugin.Vme.IPEVmeLight.ToLightState(PEPlugin.Vme.IPEVmeEventState)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-444",
+      "status": "提供",
+      "target": "IPEVmdBonePoseState",
+      "remarks": "非対応件数: 1。Clear を除く全公開メンバー(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdBonePoseState.Clear()"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-446",
+      "status": "提供",
+      "target": "IPEVmdFrameKey",
+      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)。契約注記: ボーンキー(vmd_bone_key)・モーフキー(vmd_morph_key)・カメラキー(vmd_camera_key)・照明キー(vmd_light_key)・セルフ影キー(vmd_self_shadow_key)・表示・IKキー(vmd_visible_ik_key)のハンドルを受け付ける",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdFrameKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-448",
+      "status": "提供",
+      "target": "IPEVmdBoneKey",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdBoneKey.Clone()",
+        "PEPlugin.Vmd.IPEVmdBoneKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-449",
+      "status": "提供",
+      "target": "IPEVmdMorphKey",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdMorphKey.Clone()",
+        "PEPlugin.Vmd.IPEVmdMorphKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-450",
+      "status": "提供",
+      "target": "IPEVmdCameraKey",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdCameraKey.Clone()",
+        "PEPlugin.Vmd.IPEVmdCameraKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-451",
+      "status": "提供",
+      "target": "IPEVmdLightKey",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdLightKey.Clone()",
+        "PEPlugin.Vmd.IPEVmdLightKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-452",
+      "status": "提供",
+      "target": "IPEVmdSelfShadowKey",
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdSelfShadowKey.Clone()",
+        "PEPlugin.Vmd.IPEVmdSelfShadowKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-453",
+      "status": "提供",
+      "target": "IPEVmdVisibleIKKey",
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)",
+      "signatures": [
+        "PEPlugin.Vmd.IPEVmdVisibleIKKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)"
+      ],
+      "types": []
+    },
+    {
+      "capabilityId": "CAP-455",
+      "status": "非対応",
+      "target": "PXPluginInfo",
+      "remarks": null,
+      "signatures": [
+        "PXCPlugin.PXPluginInfo..ctor()",
+        "PXCPlugin.PXPluginInfo.AssemblyPath()",
+        "PXCPlugin.PXPluginInfo.ClassName()",
+        "PXCPlugin.PXPluginInfo.Description()",
+        "PXCPlugin.PXPluginInfo.MenuText()",
+        "PXCPlugin.PXPluginInfo.Name()",
+        "PXCPlugin.PXPluginInfo.Version()"
       ],
       "types": []
     },

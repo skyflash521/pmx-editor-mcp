@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import {
-    CAPPED_CODE, bundlesOf, derivedLimitOf, isReady, judgeResult, killDescendants,
+    CAPPED_CODE, bundlesOf, derivedLimitOf, descendantsKilled, isReady, judgeResult,
     pathsTouch, runCapped, splitIntoForms, stagesOf, verdictOf, weightOf, withoutEditorOf, withoutEditorRefusal,
 } from './checks.mjs';
 
@@ -14,13 +14,37 @@ process.chdir(root);
 
 const sleeps = 'setInterval(() => {}, 1000);';
 
-/** その置き場へ自分の番号を書いてから寝る孫を、1つ起こして寝る相手。 */
-function spawnsGrandchildAt(path) {
+/**
+ * その置き場へ自分の番号を書いてから待機する孫を、1つ起動して待機する相手。selfAt を渡すと、相手自身の番号も
+ * そこへ書く。
+ */
+function spawnsGrandchildAt(path, selfAt) {
     const grandchild = `require('node:fs').writeFileSync(${JSON.stringify(path)},`
         + ` String(process.pid)); ${sleeps}`;
+    const self = selfAt
+        ? `require('node:fs').writeFileSync(${JSON.stringify(selfAt)}, String(process.pid)); `
+        : '';
 
-    return ['-e', 'require(\'node:child_process\').spawn(process.execPath,'
+    return ['-e', self + 'require(\'node:child_process\').spawn(process.execPath,'
         + ` ['-e', ${JSON.stringify(grandchild)}], { stdio: 'ignore' }); ${sleeps}`];
+}
+
+/**
+ * {@link spawnsGrandchildAt} の相手を子として起動して待機する相手。番号を書くのは曾孫で、子は自分の番号を
+ * childAt へ書く。
+ */
+function spawnsGreatGrandchildAt(path, childAt) {
+    return ['-e', 'require(\'node:child_process\').spawn(process.execPath,'
+        + ` ${JSON.stringify(spawnsGrandchildAt(path, childAt))}, { stdio: 'ignore' }); ${sleeps}`];
+}
+
+function aliveNow(pid) {
+    try {
+        process.kill(pid, 0);
+        return true;
+    } catch {
+        return false;
+    }
 }
 
 /** その置き場に書かれた番号。まだ無ければ0。 */
@@ -59,21 +83,22 @@ async function stillAlive(pid) {
     return true;
 }
 
-/** 別のプロセスを起こして観る分。**呼ばれるまで走らせない**。一度だけ走らせて使い回す。 */
+/** 別のプロセスを起動して観る分。**呼ばれるまで走らせない**。一度だけ走らせて使い回す。 */
 let observed = null;
 function observe() {
     return observed ??= (async () => {
         const work = mkdtempSync(join(tmpdir(), 'pmx-editor-mcp-stub-'));
         const born = join(work, 'born.txt');
         const wholeBorn = join(work, 'whole.txt');
+        const wholeChildBorn = join(work, 'whole-child.txt');
 
-        const whole = spawn('node', spawnsGrandchildAt(wholeBorn), { stdio: 'ignore' });
+        const whole = spawn('node', spawnsGreatGrandchildAt(wholeBorn, wholeChildBorn), { stdio: 'ignore' });
 
         const never = new AbortController();
         const bornCut = new AbortController();
         const began = process.hrtime.bigint();
-        const [capped, tree, , uncapped, unlimited, missing] = await Promise.all([
-            runCapped(never.signal, { file: 'node', args: ['-e', sleeps], limitSeconds: 0.5 }),
+        const [capped, tree, , uncapped, unlimited, missing, wholeGrandchild] = await Promise.all([
+            runCapped(never.signal, { file: 'node', args: ['-e', sleeps], limitSeconds: 0.1 }),
             runCapped(bornCut.signal,
                 { file: 'node', args: spawnsGrandchildAt(born), limitSeconds: 0 }),
             idBornIn(born).then((id) => { bornCut.abort(); return id; }),
@@ -82,23 +107,38 @@ function observe() {
             runCapped(never.signal,
                 { file: 'node', args: ['-e', 'process.exit(5)'], limitSeconds: 0 }),
             runCapped(never.signal, { file: 'pmx-editor-mcp-居ない相手', args: [], limitSeconds: 9 }),
+            idBornIn(wholeBorn).then(async (id) => { await descendantsKilled(whole.pid); return id; }),
         ]);
         const cutSeconds = Number(process.hrtime.bigint() - began) / 1e9;
 
         const grandchild = idIn(born);
-        const wholeGrandchild = await idBornIn(wholeBorn);
-        killDescendants(process.pid);
+        const wholeChild = idIn(wholeChildBorn);
+        const rootLeft = aliveNow(whole.pid);
         rmSync(work, { recursive: true, force: true });
 
         const grandchildLeft = grandchild > 0 && await stillAlive(grandchild);
-        const wholeLeft = wholeGrandchild > 0 && await stillAlive(wholeGrandchild);
-        for (const one of [grandchildLeft ? grandchild : 0, wholeLeft ? wholeGrandchild : 0,
-            whole.pid]) {
-            if (one) spawnSync('taskkill', ['/T', '/F', '/PID', String(one)], { stdio: 'ignore' });
+        const wholeChildLeft = wholeChild > 0 && await stillAlive(wholeChild);
+        const wholeGrandchildLeft = wholeGrandchild > 0 && await stillAlive(wholeGrandchild);
+        const wholeLeft = wholeGrandchildLeft || wholeChildLeft;
+        let rootStopped = false;
+        if (!grandchildLeft && !wholeLeft) {
+            try {
+                process.kill(whole.pid);
+            } catch {
+            }
+
+            rootStopped = !await stillAlive(whole.pid);
+        }
+
+        if (!rootStopped) {
+            for (const one of [grandchildLeft ? grandchild : 0, wholeGrandchildLeft ? wholeGrandchild : 0,
+                wholeChildLeft ? wholeChild : 0, whole.pid]) {
+                if (one) spawnSync('taskkill', ['/T', '/F', '/PID', String(one)], { stdio: 'ignore' });
+            }
         }
 
         return { capped, tree, uncapped, unlimited, missing, cutSeconds, grandchild,
-            grandchildLeft, wholeGrandchild, wholeLeft };
+            grandchildLeft, wholeGrandchild, wholeChild, wholeLeft, rootLeft };
     })();
 }
 
@@ -148,11 +188,12 @@ const items = [
     { named: '打ち切り前の子孫', wanted: true, got: async () => (await observe()).grandchild > 0 },
     { named: '打ち切り後の子孫', wanted: false, got: async () => (await observe()).grandchildLeft },
     { named: '実行停止前の子孫', wanted: true,
-        got: async () => (await observe()).wholeGrandchild > 0 },
+        got: async () => (await observe()).wholeGrandchild > 0 && (await observe()).wholeChild > 0 },
     { named: '実行停止後の子孫', wanted: false, got: async () => (await observe()).wholeLeft },
+    { named: '実行停止後の頂点', wanted: true, got: async () => (await observe()).rootLeft },
     { named: '上限内の終了コード', wanted: 3, got: async () => (await observe()).uncapped.code },
     { named: '上限なしの終了コード', wanted: 5, got: async () => (await observe()).unlimited.code },
-    { named: '起こせない相手の終了コード', wanted: 1,
+    { named: '起動できない相手の終了コード', wanted: 1,
         got: async () => (await observe()).missing.code },
     { named: '上限超過の走り切り', wanted: CAPPED_CODE,
         got: () => judgeResult({ code: 0, seconds: 1.5 }, 1) },

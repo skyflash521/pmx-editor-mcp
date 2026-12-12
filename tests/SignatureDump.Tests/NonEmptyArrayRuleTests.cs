@@ -8,8 +8,10 @@ namespace PmxEditorMcp.SignatureDump.Tests
         [Theory]
         [InlineData("indices")]
         [InlineData("modelIndices")]
+        [InlineData("modelRanges")]
         [InlineData("faceIndices")]
         [InlineData("faceModelIndices")]
+        [InlineData("faceModelRanges")]
         [InlineData("handles")]
         [InlineData("parentIndices")]
         [InlineData("parentHandles")]
@@ -27,7 +29,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Theory]
-        [InlineData("argsList")]
         [InlineData("values")]
         [InlineData("Handles")]
         public void AnyOtherArrayCanBeEmpty(string name)

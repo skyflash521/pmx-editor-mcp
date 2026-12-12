@@ -78,6 +78,14 @@ namespace PmxEditorMcp.Bridge.Tests
                     new Listing(new[] { CountedTotal }, 0, "vertexIndices", "0".Length, 1)
                 },
                 {
+                    "model_find_auto_luminous",
+                    new Listing(
+                        new[] { "vertexCount", CountedTotal },
+                        "0".Length,
+                        "vertexRuns",
+                        "{\"start\":0,\"count\":0}".Length)
+                },
+                {
                     "model_find_bone_weights",
                     new Listing(
                         new[] { "count", CountedTotal },
@@ -118,6 +126,14 @@ namespace PmxEditorMcp.Bridge.Tests
                         "0".Length + "0".Length + "0".Length,
                         "vertices",
                         "{\"vertex\":0,\"depth\":0}".Length)
+                },
+                {
+                    "model_find_unpaired_mirror_vertices",
+                    new Listing(
+                        new[] { "count" },
+                        "0".Length,
+                        "vertices",
+                        "{\"vertex\":0,\"gap\":0}".Length)
                 },
                 {
                     "view_pick_screen_point",

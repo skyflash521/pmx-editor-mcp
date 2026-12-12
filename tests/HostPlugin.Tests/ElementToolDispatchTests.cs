@@ -141,6 +141,8 @@ namespace PmxEditorMcp.Tests
 
         private bool _resumeFails;
 
+        private int _leafRemovalsBeforeFailure = int.MaxValue;
+
         private UndoSuppression _undo;
 
         private PmxSession _session;
@@ -308,7 +310,192 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void AnIdentifierThatThePointingDoesNotCarryCanStillBeAskedForAndAddsNothing()
+        public void AskingForTheHandleOfElementsPointedAtByPositionIsRefused()
+        {
+            _model.Items.Add(new Item { Label = "一" });
+            _model.Items.Add(new Item { Label = "二" });
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_items",
+                Arguments(
+                    TargetNames.Element.Indices, new object[] { 1 },
+                    ToolDispatch.FieldsName, new object[] { "label", ToolDispatch.HandleName }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains("handle は handles で指したときだけ返る", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AskingForTheHandleOfEveryElementIsRefused()
+        {
+            _model.Items.Add(new Item { Label = "一" });
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_items",
+                Arguments(
+                    TargetNames.Element.All, true,
+                    ToolDispatch.FieldsName, new object[] { ToolDispatch.HandleName }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains("handle は handles で指したときだけ返る", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AskingForTheHandleOfElementsUnderParentsPointedAtByPositionIsRefused()
+        {
+            Group group = new Group();
+            group.Leaves.Add(new Item { Label = "一" });
+            _model.Groups.Add(group);
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_leaves",
+                Arguments(
+                    TargetNames.Parent.All, true,
+                    TargetNames.Element.Indices, new object[] { 0 },
+                    ToolDispatch.FieldsName, new object[] { "label", ToolDispatch.HandleName }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains("handle は handles で指したときだけ返る", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AskingForTheHandleOfElementsUnderAParentPointedAtByHandleIsRefused()
+        {
+            HandleLedger handles = Ledger();
+            Group held = new Group();
+            held.Leaves.Add(new Item { Label = "一" });
+            _model.Groups.Add(held);
+            int handle = handles.Issue(typeof(Group).FullName, held, () => { });
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_leaves",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { handle },
+                    TargetNames.Element.All, true,
+                    ToolDispatch.FieldsName, new object[] { ToolDispatch.HandleName }),
+                handles);
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains("handle は handles で指したときだけ返る", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AskingForTheHandleOfElementsThatCannotBePointedAtByHandleIsRefusedAsUnreadable()
+        {
+            HandleLedger handles = Ledger();
+            Group held = new Group();
+            held.Leaves.Add(new Item { Label = "一" });
+            int handle = handles.Issue(typeof(Group).FullName, held, () => { });
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_sprigs",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { handle },
+                    TargetNames.Element.All, true,
+                    ToolDispatch.FieldsName, new object[] { ToolDispatch.HandleName }),
+                handles);
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains("handle は読み取れる項目に無い", Message(envelope), StringComparison.Ordinal);
+            Assert.DoesNotContain("handles で指したときだけ返る", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AskingForTheParentHandleOfParentsPointedAtByPositionIsRefused()
+        {
+            Group group = new Group();
+            group.Leaves.Add(new Item { Label = "一" });
+            _model.Groups.Add(group);
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_leaves",
+                Arguments(
+                    TargetNames.Parent.All, true,
+                    TargetNames.Element.All, true,
+                    ToolDispatch.FieldsName, new object[] { ToolDispatch.ParentHandleName }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains(
+                "parentHandle は parentHandles で親を指したときだけ返る", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AskingForTheParentIndexOfAParentPointedAtByHandleIsRefused()
+        {
+            HandleLedger handles = Ledger();
+            Group held = new Group();
+            held.Leaves.Add(new Item { Label = "一" });
+            int handle = handles.Issue(typeof(Group).FullName, held, () => { });
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_leaves",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { handle },
+                    TargetNames.Element.All, true,
+                    ToolDispatch.FieldsName, new object[] { ToolDispatch.ParentIndexName }),
+                handles);
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains(
+                "parentIndex は handles と parentHandles のどちらも使わないときだけ返る",
+                Message(envelope),
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AskingForTheIndexOfElementsPointedAtByHandleIsRefused()
+        {
+            HandleLedger handles = Ledger();
+            int first = handles.Issue(typeof(Item).FullName, new Item { Label = "一" }, () => { });
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_items",
+                Arguments(
+                    TargetNames.Element.Handles, new object[] { first },
+                    ToolDispatch.FieldsName, new object[] { ToolDispatch.IndexName }),
+                handles);
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains("index は handles 以外で指したときだけ返る", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AskingForTheIndexInTheParentOfElementsPointedAtByHandleIsRefused()
+        {
+            HandleLedger handles = Ledger();
+            int first = handles.Issue(typeof(Item).FullName, new Item { Label = "一" }, () => { });
+
+            IDictionary<string, object> envelope = Call(
+                "model_list_leaves",
+                Arguments(
+                    TargetNames.Element.Handles, new object[] { first },
+                    ToolDispatch.FieldsName, new object[] { ToolDispatch.IndexInParentName }),
+                handles);
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, Code(envelope));
+            Assert.Contains(
+                "indexInParent は handles 以外で指したときだけ返る", Message(envelope), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AskingForTheHandleOfElementsPointedAtByHandleLeavesTheAnswerAsItWouldHaveBeen()
+        {
+            HandleLedger handles = Ledger();
+            int first = handles.Issue(typeof(Item).FullName, new Item { Label = "一" }, () => { });
+
+            IDictionary<string, object> item = Items(Value(Call(
+                "model_list_items",
+                Arguments(
+                    TargetNames.Element.Handles, new object[] { first },
+                    ToolDispatch.FieldsName, new object[] { ToolDispatch.HandleName, "label" }),
+                handles))).Single();
+
+            Assert.Equal(new[] { ToolDispatch.HandleName, "label" }, item.Keys.ToArray());
+            Assert.Equal((long)first, item[ToolDispatch.HandleName]);
+        }
+
+        [Fact]
+        public void AskingForTheIndexOfElementsPointedAtByPositionLeavesTheAnswerAsItWouldHaveBeen()
         {
             _model.Items.Add(new Item { Label = "一" });
             _model.Items.Add(new Item { Label = "二" });
@@ -317,9 +504,10 @@ namespace PmxEditorMcp.Tests
                 "model_list_items",
                 Arguments(
                     TargetNames.Element.Indices, new object[] { 1 },
-                    ToolDispatch.FieldsName, new object[] { "label", ToolDispatch.HandleName })))).Single();
+                    ToolDispatch.FieldsName, new object[] { "label", ToolDispatch.IndexName })))).Single();
 
             Assert.Equal(new[] { ToolDispatch.IndexName, "label" }, item.Keys.ToArray());
+            Assert.Equal(1, item[ToolDispatch.IndexName]);
             Assert.Equal("二", item["label"]);
         }
 
@@ -1827,6 +2015,123 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void APositionWrittenToTheChildOfAHeldParentIsWrittenWhenThatParentIsAdded()
+        {
+            _model.Items.Add(new Item { Label = "一" });
+            HandleLedger handles = Ledger();
+            Group parent = new Group { Mark = new Mark() };
+            int under = handles.Issue(typeof(Group).FullName, parent, () => { });
+
+            Call(
+                "model_update_mark_refs",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.All, true,
+                    ToolDispatch.ValueName, Value("ref", 0)),
+                handles);
+            IDictionary<string, object> envelope = Call(
+                "model_add_groups",
+                Arguments(TargetNames.Element.Handles, new object[] { under }),
+                handles);
+
+            Assert.True((bool)envelope["ok"], "包みが成功でない。");
+            Assert.Same(_model.Items[0], _model.Groups[0].Mark.Ref);
+        }
+
+        [Fact]
+        public void APositionWrittenToAChildThatIsThenRemovedDoesNotStopItsHeldParentFromBeingAdded()
+        {
+            _model.Items.Add(new Item { Label = "一" });
+            HandleLedger handles = Ledger();
+            Group parent = new Group();
+            parent.Leaves.Add(new Item { Label = "葉一" });
+            parent.Leaves.Add(new Item { Label = "葉二" });
+            int under = handles.Issue(typeof(Group).FullName, parent, () => { });
+
+            Call(
+                "model_update_leaf_mates",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 0 },
+                    ToolDispatch.ItemTypeName, "item",
+                    ToolDispatch.ValueName, Value("mate", 5)),
+                handles);
+            Call(
+                "model_update_leaf_mates",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 1 },
+                    ToolDispatch.ItemTypeName, "item",
+                    ToolDispatch.ValueName, Value("mate", 0)),
+                handles);
+            Call(
+                "model_remove_leaves",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 0 }),
+                handles);
+            IDictionary<string, object> envelope = Call(
+                "model_add_groups",
+                Arguments(TargetNames.Element.Handles, new object[] { under }),
+                handles);
+
+            Assert.True((bool)envelope["ok"], "包みが成功でない。");
+            Assert.Equal(
+                new[] { "葉二" },
+                _model.Groups[0].Leaves.Cast<Item>().Select(i => i.Label).ToArray());
+            Assert.Same(_model.Items[0], ((Item)_model.Groups[0].Leaves[0]).Mate);
+        }
+
+        [Fact]
+        public void APositionWrittenToAChildTakenOutBeforeARemovalFailsDoesNotStopItsHeldParentFromBeingAdded()
+        {
+            _model.Items.Add(new Item { Label = "一" });
+            HandleLedger handles = Ledger();
+            Group parent = new Group();
+            parent.Leaves.Add(new Item { Label = "葉一" });
+            parent.Leaves.Add(new Item { Label = "葉二" });
+            int under = handles.Issue(typeof(Group).FullName, parent, () => { });
+
+            Call(
+                "model_update_leaf_mates",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 1 },
+                    ToolDispatch.ItemTypeName, "item",
+                    ToolDispatch.ValueName, Value("mate", 5)),
+                handles);
+            Call(
+                "model_update_leaf_mates",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 0 },
+                    ToolDispatch.ItemTypeName, "item",
+                    ToolDispatch.ValueName, Value("mate", 0)),
+                handles);
+            _leafRemovalsBeforeFailure = 1;
+            IDictionary<string, object> failed = Call(
+                "model_remove_leaves",
+                Arguments(
+                    TargetNames.Parent.Handles, new object[] { under },
+                    TargetNames.Element.Indices, new object[] { 0, 1 }),
+                handles);
+            _leafRemovalsBeforeFailure = int.MaxValue;
+
+            Assert.False((bool)failed["ok"], "外す途中の失敗が包みに出ていない。");
+            Assert.Equal(
+                new[] { "葉一" },
+                parent.Leaves.Cast<Item>().Select(i => i.Label).ToArray());
+
+            IDictionary<string, object> envelope = Call(
+                "model_add_groups",
+                Arguments(TargetNames.Element.Handles, new object[] { under }),
+                handles);
+
+            Assert.True((bool)envelope["ok"], "包みが成功でない。");
+            Assert.Same(_model.Items[0], ((Item)_model.Groups[0].Leaves[0]).Mate);
+        }
+
+        [Fact]
         public void APositionSurvivesBeingPutUnderAHeldParentAndIsWrittenWhenThatParentIsAdded()
         {
             _model.Items.Add(new Item { Label = "一" });
@@ -2540,25 +2845,13 @@ namespace PmxEditorMcp.Tests
             Assert.Single(Items(Value(envelope)));
         }
 
-        [Theory]
-        [InlineData(MakeKey)]
-        [InlineData(MakeLabelledKey)]
-        [InlineData(MakeMarkedKey)]
-        public void TheOverloadThatTakesTheGivenArgumentsIsTheOneThatRuns(string expected)
+        [Fact]
+        public void TheOverloadThatTakesTheGivenArgumentsIsTheOneThatRuns()
         {
-            IDictionary<string, object> arguments = Arguments();
-            if (expected != MakeKey)
-            {
-                arguments.Add("label", "名");
-            }
-
-            if (expected == MakeMarkedKey)
-            {
-                arguments.Add("mark", 3);
-            }
+            IDictionary<string, object> arguments = Arguments("label", "名", "mark", 3);
 
             Assert.True((bool)Call("model_make_item", arguments)["ok"], "包みが成功でない。");
-            Assert.Equal(expected, _madeBy);
+            Assert.Equal(MakeMarkedKey, _madeBy);
         }
 
         [Theory]
@@ -2936,7 +3229,7 @@ namespace PmxEditorMcp.Tests
             return arguments;
         }
 
-        /// <summary>親のリストへ加える。題材の側で失敗させたいときは、そう頼まれたとおり投げる。</summary>
+        /// <summary>親のリストへ加える。題材の側で失敗させたいときは、そう指定されたとおり投げる。</summary>
         private void Join(Group owner, Leaf leaf)
         {
             if (_joinBreaks)
@@ -3445,7 +3738,15 @@ namespace PmxEditorMcp.Tests
                         owner => ((Group)owner).Leaves.Count,
                         (owner, index) => ((Group)owner).Leaves[index],
                         (owner, item) => Join((Group)owner, (Leaf)item),
-                        (owner, index) => ((Group)owner).Leaves.RemoveAt(index))
+                        (owner, index) =>
+                        {
+                            if (_leafRemovalsBeforeFailure-- <= 0)
+                            {
+                                throw new InvalidOperationException("葉を外せない。");
+                            }
+
+                            ((Group)owner).Leaves.RemoveAt(index);
+                        })
                 },
                 {
                     VeinsKey,

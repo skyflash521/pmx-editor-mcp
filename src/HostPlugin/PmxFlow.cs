@@ -28,7 +28,8 @@ namespace PmxEditorMcp
             IList<FlowSlot> reflecting,
             string stopUndo = null,
             string resumeUndo = null,
-            string partialCommit = null)
+            string partialCommit = null,
+            string indexedCommit = null)
         {
             if (stateRead == null)
             {
@@ -58,6 +59,7 @@ namespace PmxEditorMcp
             StopUndo = stopUndo;
             ResumeUndo = resumeUndo;
             PartialCommit = partialCommit;
+            IndexedCommit = indexedCommit;
         }
 
         public string StateRead { get; }
@@ -86,5 +88,11 @@ namespace PmxEditorMcp
         /// 取る。持たない流れでは null。
         /// </summary>
         public string PartialCommit { get; }
+
+        /// <summary>
+        /// 複製のうち1つの区分の、並べた位置の要素だけを反映する行。複製と、反映する区分と、位置の
+        /// 並びを取る。持たない流れでは null。
+        /// </summary>
+        public string IndexedCommit { get; }
     }
 }

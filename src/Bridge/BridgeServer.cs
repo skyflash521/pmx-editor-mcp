@@ -2,7 +2,9 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Extensions.Skills;
 using ModelContextProtocol.Protocol;
+using PmxEditorMcp.SignatureDump;
 
 namespace PmxEditorMcp.Bridge
 {
@@ -19,8 +21,12 @@ namespace PmxEditorMcp.Bridge
             "続きは返った nextOffset を offset へ渡して読む。" +
             "PMXエディタが複数動いているときは、list_editors で見分け、select_editor で" +
             "接続先を選んでから呼ぶ。" +
+            "pmx-editor-mcp 自身のアップデート・アンインストールを指示されたら、" +
+            FixedToolTable.HowToUpdateName + " を呼んでその手順に従う。" +
             "model_ はモデルの中身をどう読み書きするか——頂点と面・材質・ボーンとモーフ・剛体とJoint——を" +
             "受け持つ。" +
+            "model_ のツールで pmxHandle を省けるとき、省くと編集中のモデルを相手にする。" +
+            "ただし handles・parentHandles で指したときは、そのハンドルが預かるものを相手にする。" +
             "motion_ はモーションをどう組み立てるか——VMDのキー・ボーンとモーフの動き・カメラと照明——を" +
             "受け持つ。" +
             "view_ はPmxViewをどう見せて何を選ぶか——カメラ・表示・選択中の要素——を受け持つ。" +
@@ -41,6 +47,8 @@ namespace PmxEditorMcp.Bridge
             builder.Logging.AddConsole(options => options.LogToStandardErrorThreshold = LogLevel.Trace);
             builder.Logging.SetMinimumLevel(LogLevel.Warning);
 
+            // Skills 拡張のAPIは実験的と印されている。
+#pragma warning disable MCPEXP005
             builder.Services
                 .AddMcpServer(options =>
                 {
@@ -55,7 +63,9 @@ namespace PmxEditorMcp.Bridge
                 .WithTools(BridgeTools.Create(
                     client,
                     BridgeDeclaration.ReadFromEnvironment(),
-                    BridgeDebugHooks.ReadFromEnvironment()));
+                    BridgeDebugHooks.ReadFromEnvironment()))
+                .WithSkillPackages(BridgeSkills.Create(GeneratedSkills.Files));
+#pragma warning restore MCPEXP005
 
             await builder.Build().RunAsync().ConfigureAwait(false);
         }

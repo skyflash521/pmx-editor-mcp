@@ -316,7 +316,7 @@ namespace PmxEditorMcp
             return (scale * strength) + (1f - strength);
         }
 
-        private static bool TryRamp(
+        internal static bool TryRamp(
             McpMethodContext context, out Func<V3, float> weight, out string code, out string message)
         {
             weight = spot => 1f;

@@ -73,6 +73,28 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void ARunInRangesThatCarriesAMemberBesideTheTwoIsRefused()
+        {
+            IDictionary<string, object> run = Run(0, 1);
+            run.Add("end", 3);
+
+            Assert.Equal(
+                ToolEnvelope.InvalidArgument,
+                Refused(Arguments(new KeyValuePair<string, object>("ranges", new object[] { run }))));
+        }
+
+        [Fact]
+        public void ARangeThatCarriesAMemberBesideTheTwoIsRefused()
+        {
+            IDictionary<string, object> run = Run(0, 1);
+            run.Add("end", 3);
+
+            Assert.Equal(
+                ToolEnvelope.InvalidArgument,
+                Refused(Arguments(new KeyValuePair<string, object>("range", run))));
+        }
+
+        [Fact]
         public void AllComesThroughAsTheBooleanThatWasGiven()
         {
             TargetRequest request = Taken(

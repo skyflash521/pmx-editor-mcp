@@ -57,7 +57,7 @@ namespace PmxEditorMcp.SignatureDump
         /// <summary>危険操作の確認を受け取る共通引数の名前。</summary>
         public const string ConfirmName = "confirm";
 
-        /// <summary>Undoの記録を止めることを頼む共通引数の名前。</summary>
+        /// <summary>Undoの記録を止めることを指定する共通引数の名前。</summary>
         public const string SuppressName = "suppressUndo";
 
         /// <summary>どのPMXを見るかを切り替える共通引数の名前。</summary>
@@ -107,7 +107,7 @@ namespace PmxEditorMcp.SignatureDump
 
         private static readonly string[] HandleListNames = { "handles", "parentHandles" };
 
-        private static readonly string[] RangeNames = { "range", "ranges", "parentRange" };
+        private static readonly string[] RangeNames = { "range", "ranges", "modelRanges", "parentRange" };
 
         private static readonly string[] WholeNames = { "all", "parentAll", "selected" };
 
@@ -154,7 +154,8 @@ namespace PmxEditorMcp.SignatureDump
             ISet<string> heldOnly,
             ISet<string> suppressing,
             ISet<string> drawing,
-            InputRules rules = null)
+            InputRules rules = null,
+            IDictionary<string, ISet<string>> unread = null)
         {
             if (schemas == null)
             {
@@ -210,7 +211,7 @@ namespace PmxEditorMcp.SignatureDump
                     ListingLimitRule.IsListing(schema)
                         ? ListingLimitRule.Derive(schema, lengths, valueChars)
                         : null,
-                    Readable(schema),
+                    Readable(schema, unread),
                     sdkShapes,
                     rules);
                 definitions.Add(new ToolDefinition(
@@ -935,7 +936,16 @@ namespace PmxEditorMcp.SignatureDump
             {
                 if (text.Choices != null)
                 {
-                    List<string> choices = text.Choices.Select(JsonText.Quote).ToList();
+                    IList<string> taken = item.Allowed ?? text.Choices;
+                    string outside = taken.FirstOrDefault(v => !text.Choices.Contains(v, StringComparer.Ordinal));
+                    if (outside != null)
+                    {
+                        throw new InvalidOperationException(
+                            "受け取る値に無い値をその呼び分けが受け取る: " + item.Name + " の " + outside
+                                + "(" + writing.Schema.Tool + ")");
+                    }
+
+                    List<string> choices = taken.Select(JsonText.Quote).ToList();
                     if (item.Nullable.HasValue && item.Nullable.Value)
                     {
                         choices.Add("null");
@@ -944,10 +954,17 @@ namespace PmxEditorMcp.SignatureDump
                     return written.Add("enum", JsonWriter.Array(choices));
                 }
 
-                if (text.MinLength.HasValue)
+                if (text.MinLength.HasValue && item.Allowed == null)
                 {
                     return written.AddNumber("minLength", text.MinLength.Value);
                 }
+            }
+
+            if (item.Allowed != null)
+            {
+                throw new InvalidOperationException(
+                    "受け取る値を狭められるのは、受け取る値が決まっている項目だけである: " + item.Name
+                        + "(" + writing.Schema.Tool + ")");
             }
 
             if (place.InArray
@@ -1245,8 +1262,15 @@ namespace PmxEditorMcp.SignatureDump
             return JsonWriter.Number(Convert.ToDouble(value, CultureInfo.InvariantCulture));
         }
 
-        private static IList<string> Readable(ToolSchema schema)
+        private static IList<string> Readable(
+            ToolSchema schema, IDictionary<string, ISet<string>> unread)
         {
+            ISet<string> skipped;
+            if (unread == null || !unread.TryGetValue(schema.Tool, out skipped))
+            {
+                skipped = new HashSet<string>(StringComparer.Ordinal);
+            }
+
             SchemaItem answer = ListingLimitRule.Answer(schema.Output);
             if (ListingLimitRule.IsListing(schema))
             {
@@ -1257,7 +1281,10 @@ namespace PmxEditorMcp.SignatureDump
 
             return answer.Members == null
                 ? new string[0]
-                : answer.Members.Select(m => m.Name).Where(n => n != null).ToList();
+                : answer.Members
+                    .Select(m => m.Name)
+                    .Where(n => n != null && !skipped.Contains(n))
+                    .ToList();
         }
 
         private sealed class Bound

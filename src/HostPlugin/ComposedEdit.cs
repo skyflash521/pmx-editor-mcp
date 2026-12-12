@@ -12,9 +12,13 @@ namespace PmxEditorMcp
             string code,
             string message,
             IList<string> warnings,
-            IList<string> rewritten = null)
+            IList<string> rewritten = null,
+            bool untouched = false,
+            IList<int> vertices = null)
         {
             IsDone = done;
+            Untouched = untouched;
+            Vertices = vertices;
             Value = value;
             Code = code;
             Message = message;
@@ -23,6 +27,9 @@ namespace PmxEditorMcp
         }
 
         public bool IsDone { get; }
+
+        /// <summary>モデルを何も変えずに済み、反映しない結末か。</summary>
+        public bool Untouched { get; }
 
         public object Value { get; }
 
@@ -38,6 +45,12 @@ namespace PmxEditorMcp
         /// あとはビューのモデルを丸ごと作り直す。
         /// </summary>
         public IList<string> Rewritten { get; }
+
+        /// <summary>
+        /// 頂点だけを書き換えたときの、書き換えた頂点の位置。Undoの記録を止める呼び出しでは、反映をこの頂点に
+        /// 限る。ほかは null。
+        /// </summary>
+        public IList<int> Vertices { get; }
 
         public static ComposedEditResult Complete(object value)
         {
@@ -62,6 +75,32 @@ namespace PmxEditorMcp
             }
 
             return new ComposedEditResult(true, value, null, null, null, kinds);
+        }
+
+        /// <summary>
+        /// 頂点の中身だけを書き換えて済んだ結末を作る。<paramref name="vertices"/> に書き換えた頂点の位置を
+        /// 渡す。Undoの記録を止める呼び出しでは、反映をその頂点に限る。
+        /// </summary>
+        public static ComposedEditResult CompleteRewritingVertices(
+            object value, IList<string> kinds, IList<int> vertices)
+        {
+            if (kinds == null)
+            {
+                throw new ArgumentNullException(nameof(kinds));
+            }
+
+            if (vertices == null)
+            {
+                throw new ArgumentNullException(nameof(vertices));
+            }
+
+            return new ComposedEditResult(true, value, null, null, null, kinds, false, vertices);
+        }
+
+        /// <summary>モデルを何も変えずに済んだ結末を作る。モデルを反映しない。</summary>
+        public static ComposedEditResult CompleteUntouched(object value)
+        {
+            return new ComposedEditResult(true, value, null, null, null, null, true);
         }
 
         public static ComposedEditResult Refuse(string code, string message)
@@ -118,7 +157,7 @@ namespace PmxEditorMcp
         /// <summary>
         /// <paramref name="body"/> を複製編集の経路へ乗せた呼び出しにする。
         /// <paramref name="known"/> はそのツールが受け取る項目の名前で、どのPMXを相手にするかの
-        /// 指定とUndoの抑止の頼みはここが足す。<paramref name="body"/> はUIスレッドの上で、
+        /// 指定とUndoの抑止の指定はここが足す。<paramref name="body"/> はUIスレッドの上で、
         /// 相手にするPMXを受け取って呼ばれる。
         /// </summary>
         public McpMethod Method(
@@ -280,6 +319,13 @@ namespace PmxEditorMcp
                         return;
                     }
 
+                    if (made.Untouched)
+                    {
+                        answered = made;
+
+                        return;
+                    }
+
                     if (target.Current)
                     {
                         stage = EditStage.AtCommit;
@@ -292,7 +338,8 @@ namespace PmxEditorMcp
                         _refresh,
                         out refusedCode,
                         out refusedMessage,
-                        rewritten: made.Rewritten))
+                        rewritten: made.Rewritten,
+                        vertices: made.Vertices))
                     {
                         answered = made;
                     }

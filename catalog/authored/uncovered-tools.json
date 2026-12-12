@@ -49,10 +49,6 @@
       "reason": "noCase"
     },
     {
-      "tool": "motion_compare_to_vmd_visible_ik_key",
-      "reason": "noCase"
-    },
-    {
       "tool": "motion_create_group_bone_vme",
       "reason": "noEffectCheck"
     },
@@ -62,10 +58,6 @@
     },
     {
       "tool": "motion_create_vmd",
-      "reason": "noEffectCheck"
-    },
-    {
-      "tool": "motion_d_vme_bone_state",
       "reason": "noEffectCheck"
     },
     {
@@ -113,15 +105,7 @@
       "reason": "noCase"
     },
     {
-      "tool": "motion_p_vme_bone_state",
-      "reason": "noEffectCheck"
-    },
-    {
       "tool": "motion_position_vme_bone_state",
-      "reason": "noEffectCheck"
-    },
-    {
-      "tool": "motion_r_vme_bone_state",
       "reason": "noEffectCheck"
     },
     {
@@ -137,28 +121,12 @@
       "reason": "noEffectCheck"
     },
     {
-      "tool": "motion_s_vme_bone_state",
-      "reason": "noEffectCheck"
-    },
-    {
       "tool": "motion_scale_vme_bone_state",
       "reason": "noEffectCheck"
     },
     {
       "tool": "motion_set_ik_vmd_visible_ik_key",
       "reason": "noCase"
-    },
-    {
-      "tool": "motion_t_vme_bone_state",
-      "reason": "noEffectCheck"
-    },
-    {
-      "tool": "motion_to_bone_state_vme_bone",
-      "reason": "noEffectCheck"
-    },
-    {
-      "tool": "motion_to_bs_vme_bone",
-      "reason": "noEffectCheck"
     },
     {
       "tool": "motion_translation_vme_bone_state",
@@ -175,10 +143,6 @@
     {
       "tool": "session_close",
       "reason": "noCase"
-    },
-    {
-      "tool": "session_initialize_pmd",
-      "reason": "noEffectCheck"
     },
     {
       "tool": "session_initialize_pmx",

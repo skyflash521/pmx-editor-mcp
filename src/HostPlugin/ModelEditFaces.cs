@@ -7,9 +7,6 @@ using PEPlugin.SDX;
 
 namespace PmxEditorMcp
 {
-    /// <summary>
-    /// 指した面の向き・対角線・押し出し・共有頂点の分離を行うツール。
-    /// </summary>
     public static class ModelEditFaces
     {
         public const string ToolName = "model_edit_faces";
@@ -22,7 +19,11 @@ namespace PmxEditorMcp
 
         public const string SeparateSharedVertices = "separateSharedVertices";
 
+        public const string LoopCut = "loopCut";
+
         public const string DistanceName = "distance";
+
+        public const string RatiosName = "ratios";
 
         public const string ChangedName = "changed";
 
@@ -35,7 +36,7 @@ namespace PmxEditorMcp
         /// <summary>受け取れる操作。スキーマが並べる順。</summary>
         public static IList<string> Operations
         {
-            get { return new[] { Flip, SwapDiagonal, Extrude, SeparateSharedVertices }; }
+            get { return new[] { Flip, SwapDiagonal, Extrude, SeparateSharedVertices, LoopCut }; }
         }
 
         public static void AddTo(McpMethodTable methods, ComposedEdit edit)
@@ -62,7 +63,9 @@ namespace PmxEditorMcp
                 TargetNames.Element.All,
                 TargetNames.Element.Selected,
                 TargetNames.Element.Numbered,
+                TargetNames.Element.NumberedRanges,
                 DistanceName,
+                RatiosName,
             };
             methods.Add(ToolName, edit.Method(known, Run));
         }
@@ -101,18 +104,25 @@ namespace PmxEditorMcp
                 return ComposedEditResult.Refuse(code, message);
             }
 
+            IList<float> ratios;
+            if (!TryRatios(context, operation, out ratios, out code, out message))
+            {
+                return ComposedEditResult.Refuse(code, message);
+            }
+
             IList<int> counts = model.Material.Select(m => m.Faces.Count).ToList();
             List<KeyValuePair<IPXMaterial, IPXFace>> picked =
                 new List<KeyValuePair<IPXMaterial, IPXFace>>();
-            foreach (int at in parents)
+            IList<IList<int>> pointed;
+            if (!ElementScope.TryFacePositions(context, counts, parents, out pointed, out code, out message))
             {
-                IPXMaterial material = model.Material[at];
-                IList<int> chosen;
-                if (!ElementScope.TryFacePositions(
-                    context, counts, at, out chosen, out code, out message))
-                {
-                    return ComposedEditResult.Refuse(code, message);
-                }
+                return ComposedEditResult.Refuse(code, message);
+            }
+
+            for (int each = 0; each < parents.Count; each++)
+            {
+                IPXMaterial material = model.Material[parents[each]];
+                IList<int> chosen = pointed[each];
 
                 picked.AddRange(chosen.Select(
                     face => new KeyValuePair<IPXMaterial, IPXFace>(material, material.Faces[face])));
@@ -129,9 +139,87 @@ namespace PmxEditorMcp
                 case Extrude:
                     return Raised(model, picked, distance);
 
+                case LoopCut:
+                    return Cut(model, picked, ratios);
+
                 default:
                     return Separated(model, picked);
             }
+        }
+
+        /// <summary>
+        /// loopCut のときだけ受け取る、0より大きく1より小さい数の狭義の昇順の並びを読む。ほかの操作で
+        /// 渡されていれば偽を返す。
+        /// </summary>
+        private static bool TryRatios(
+            McpMethodContext context,
+            string operation,
+            out IList<float> ratios,
+            out string code,
+            out string message)
+        {
+            ratios = new float[0];
+            code = null;
+            message = null;
+            object given;
+            bool pointed = context.Params.TryGetValue(RatiosName, out given);
+            if (operation != LoopCut)
+            {
+                if (!pointed)
+                {
+                    return true;
+                }
+
+                code = ToolEnvelope.InvalidArgument;
+                message = RatiosName + " を渡せるのは " + LoopCut + " のときだけである。";
+
+                return false;
+            }
+
+            code = ToolEnvelope.InvalidArgument;
+            message = RatiosName + " は " + LoopCut
+                + " のときに渡す、0より大きく1より小さい数を小さい順に1つ以上並べたものでなければならない。";
+            object[] items = given as object[];
+            if (items == null || items.Length == 0)
+            {
+                return false;
+            }
+
+            List<float> taken = new List<float>();
+            foreach (object item in items)
+            {
+                float ratio;
+                if (!ValueInput.TrySingle(item, out ratio)
+                    || !(ratio > 0f && ratio < 1f)
+                    || (taken.Count > 0 && !(ratio > taken[taken.Count - 1])))
+                {
+                    return false;
+                }
+
+                taken.Add(ratio);
+            }
+
+            ratios = taken;
+            code = null;
+            message = null;
+
+            return true;
+        }
+
+        private static ComposedEditResult Cut(
+            IPXPmx model, IList<KeyValuePair<IPXMaterial, IPXFace>> picked, IList<float> ratios)
+        {
+            int changed;
+            int vertices;
+            int faces;
+            string message;
+            if (!FaceLoopCut.TryCut(
+                model, picked, ratios, out changed, out vertices, out faces, out message))
+            {
+                return ComposedEditResult.Refuse(ToolEnvelope.InvalidArgument, message);
+            }
+
+            return Answer(changed, vertices, faces);
         }
 
         private static ComposedEditResult Flipped(
@@ -151,22 +239,22 @@ namespace PmxEditorMcp
             IList<KeyValuePair<IPXMaterial, IPXFace>> picked)
         {
             HashSet<IPXFace> taken = new HashSet<IPXFace>(ReferenceComparer<IPXFace>.Instance);
-            Dictionary<object, List<int>> touching = Touching(picked);
             Dictionary<Pair, List<int>> sides = Sides(picked);
             int changed = 0;
             for (int at = 0; at < picked.Count; at++)
             {
                 IPXFace left = picked[at].Value;
-                if (taken.Contains(left))
+                if (taken.Contains(left) || !Distinct(left))
                 {
                     continue;
                 }
 
-                int partner = Candidates(left, touching, sides)
+                int partner = Candidates(left, sides)
                     .Where(other => other > at)
                     .Distinct()
                     .OrderBy(other => other)
                     .Where(other => !taken.Contains(picked[other].Value)
+                        && Distinct(picked[other].Value)
                         && ReferenceEquals(picked[at].Key, picked[other].Key)
                         && Shared(left, picked[other].Value).Count == SharedCorners)
                     .DefaultIfEmpty(-1)
@@ -186,22 +274,18 @@ namespace PmxEditorMcp
             return Answer(changed, 0, 0);
         }
 
-        /// <summary>
-        /// 角を2つ共有しうる面の位置。角がすべて異なる面では、自分の角の組を持つ面に限られる。
-        /// </summary>
-        private static IEnumerable<int> Candidates(
-            IPXFace face, Dictionary<object, List<int>> touching, Dictionary<Pair, List<int>> sides)
+        private static IEnumerable<int> Candidates(IPXFace face, Dictionary<Pair, List<int>> sides)
+        {
+            return Pairs(Corners(face).Select(Keyed).ToArray()).SelectMany(pair => sides[pair]);
+        }
+
+        private static bool Distinct(IPXFace face)
         {
             object[] corners = Corners(face).Select(Keyed).ToArray();
-            bool distinct = !ReferenceEquals(corners[0], corners[1])
+
+            return !ReferenceEquals(corners[0], corners[1])
                 && !ReferenceEquals(corners[1], corners[2])
                 && !ReferenceEquals(corners[0], corners[2]);
-            if (!distinct)
-            {
-                return corners.SelectMany(corner => touching[corner]);
-            }
-
-            return Pairs(corners).SelectMany(pair => sides[pair]);
         }
 
         /// <summary>角の組ごとの、その2つの頂点を角に持つ面の位置。位置は昇順に並ぶ。</summary>
@@ -270,30 +354,6 @@ namespace PmxEditorMcp
         private static object Keyed(IPXVertex corner)
         {
             return (object)corner ?? NoCorner;
-        }
-
-        /// <summary>頂点ごとの、その頂点を角に持つ面の位置。位置は昇順に並ぶ。</summary>
-        private static Dictionary<object, List<int>> Touching(
-            IList<KeyValuePair<IPXMaterial, IPXFace>> picked)
-        {
-            Dictionary<object, List<int>> touching =
-                new Dictionary<object, List<int>>(ReferenceComparer<object>.Instance);
-            for (int at = 0; at < picked.Count; at++)
-            {
-                foreach (IPXVertex corner in Corners(picked[at].Value))
-                {
-                    List<int> held;
-                    if (!touching.TryGetValue(Keyed(corner), out held))
-                    {
-                        held = new List<int>();
-                        touching.Add(Keyed(corner), held);
-                    }
-
-                    held.Add(at);
-                }
-            }
-
-            return touching;
         }
 
         private static void Redraw(IPXFace left, IPXFace right)

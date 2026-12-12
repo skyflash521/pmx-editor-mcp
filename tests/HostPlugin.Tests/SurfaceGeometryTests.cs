@@ -25,6 +25,43 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void TheNearestDistancesAgreeWithComparingEveryPoint()
+        {
+            System.Random random = new System.Random(7);
+            List<SurfaceGeometry.Vec> points = Enumerable.Range(0, 300)
+                .Select(at => new SurfaceGeometry.Vec(
+                    random.NextDouble() * 10, random.NextDouble() * 2, random.NextDouble() * 0.5))
+                .ToList();
+            List<SurfaceGeometry.Vec> queries = Enumerable.Range(0, 60)
+                .Select(at => new SurfaceGeometry.Vec(
+                    (random.NextDouble() * 16) - 3, (random.NextDouble() * 6) - 2, (random.NextDouble() * 4) - 2))
+                .ToList();
+
+            double[] found = SurfaceGeometry.NearestDistances(points, queries);
+
+            for (int at = 0; at < queries.Count; at++)
+            {
+                double wanted = points.Min(point => (point - queries[at]).Length);
+                Assert.Equal(wanted, found[at], 9);
+            }
+        }
+
+        [Fact]
+        public void APointCloudWithoutExtentAnswersAFarQuery()
+        {
+            SurfaceGeometry.Vec[] alone = { new SurfaceGeometry.Vec(1, 0, 0) };
+            SurfaceGeometry.Vec[] stacked = { new SurfaceGeometry.Vec(2, 3, 4), new SurfaceGeometry.Vec(2, 3, 4) };
+            SurfaceGeometry.Vec[] far = { new SurfaceGeometry.Vec(-1, 0, 0), new SurfaceGeometry.Vec(1000, 0, 0) };
+
+            double[] fromAlone = SurfaceGeometry.NearestDistances(alone, far);
+            double[] fromStacked = SurfaceGeometry.NearestDistances(stacked, far);
+
+            Assert.Equal(2, fromAlone[0], 9);
+            Assert.Equal(999, fromAlone[1], 9);
+            Assert.Equal(new SurfaceGeometry.Vec(-3, -3, -4).Length, fromStacked[0], 9);
+        }
+
+        [Fact]
         public void TheInsideDoesNotDependOnTheWindingOrTheNormalsOfTheFaces()
         {
             Cube(0, -1f, 1f);

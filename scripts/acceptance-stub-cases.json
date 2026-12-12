@@ -15,6 +15,23 @@
           "path": "%TEMP%\\pmx-editor-mcp-acceptance-cases\\stub.pmx"
         },
         {
+          "kind": "file",
+          "action": "writeText",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance-written.txt",
+          "text": "%TEMP%\\stub.vmd\r\n"
+        },
+        {
+          "kind": "file",
+          "action": "expectPresent",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance-written.txt"
+        },
+        {
+          "kind": "file",
+          "action": "writeText",
+          "path": "%TEMP%\\pmx-editor-mcp-acceptance-kept.txt",
+          "text": "書き換えた中身\r\n"
+        },
+        {
           "kind": "control",
           "action": "closeAll"
         },

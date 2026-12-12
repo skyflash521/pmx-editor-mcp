@@ -12,7 +12,7 @@ namespace PmxEditorMcp
         /// <summary>ファイルへ書き込む。</summary>
         Overwrite,
 
-        /// <summary>開いているPMXの中身を一度に空にする。</summary>
+        /// <summary>開いているPMXの中身を一度に捨てる。</summary>
         Reset,
     }
 
@@ -36,7 +36,7 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// 確認が要る呼び出しに <paramref name="confirm"/> が無ければ偽を返し、断る内容を渡す。
+        /// 確認が要る呼び出しに <paramref name="confirm"/> が無ければ偽を返し、拒否の内容を渡す。
         /// 真を返したときは <paramref name="code"/> も <paramref name="message"/> も持たない。
         /// </summary>
         public static bool TryPass(DangerKind kind, bool confirm, out string code, out string message)
@@ -66,7 +66,7 @@ namespace PmxEditorMcp
                     return "ファイルへ書き込む";
 
                 case DangerKind.Reset:
-                    return "開いているPMXの中身を空にする";
+                    return "開いているPMXの中身を捨てる";
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(kind), kind, "知らない種別。");

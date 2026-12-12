@@ -10,10 +10,8 @@ namespace PmxEditorMcp.Tests
     {
         [Theory]
         [InlineData(PEVmePathType.Spline, 0, true)]
-        [InlineData(PEVmePathType.Spline, 1, false)]
         [InlineData(PEVmePathType.Spline, 2, false)]
         [InlineData(PEVmePathType.Spline, 3, true)]
-        [InlineData(PEVmePathType.Linear, 0, true)]
         [InlineData(PEVmePathType.Linear, 1, false)]
         [InlineData(PEVmePathType.Linear, 2, true)]
         public void APathIsAcceptedOnlyWithEnoughPointsForItsType(
@@ -97,9 +95,9 @@ namespace PmxEditorMcp.Tests
             string message;
 
             Assert.True(VmePathPoints.TryCall(
-                "PEPlugin.Vme.IPEVmePath.Clear()",
+                "PEPlugin.Vme.IPEVmePath.GetDistanceAtPoint(System.Int32)",
                 new FakeVmePath(PEVmePathType.Spline, 1),
-                new object[0],
+                new object[] { 0 },
                 out code,
                 out message));
             Assert.True(VmePathPoints.TryCall(

@@ -52,23 +52,23 @@
       "target": "IPEFormConnector.Close",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "契約注記: 危険操作(エディタ終了)。該当は Close()。呼び出しには確認が要る"
+      "remarks": "契約注記: 危険操作(エディタ終了)。該当は Close()。呼び出しには確認が要る。成功は終了を求めたことだけを表す。閉じたかは list_editors で確かめる"
     },
     {
       "id": "CAP-007",
       "category": "本体フォーム",
       "target": "IPEFormConnector.InitializePMD",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 危険操作(モデル初期化)。該当は InitializePMD()。呼び出しには確認が要る。置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_initialize_pmx が同じ初期化を行う"
     },
     {
       "id": "CAP-008",
       "category": "本体フォーム",
       "target": "IPEFormConnector.OpenPMDFile",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_open_pmx_file が同じファイルを開く"
     },
     {
       "id": "CAP-009",
@@ -76,7 +76,7 @@
       "target": "IPEFormConnector.ImportXFile",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "契約注記: 置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
+      "remarks": "契約注記: 危険操作(モデル初期化)。該当は ImportXFile(System.String)。編集中のモデルを尋ねずに置き換え、保存していない編集は元に戻せなくなる。置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
     },
     {
       "id": "CAP-010",
@@ -84,15 +84,15 @@
       "target": "IPEFormConnector.AppendPMDFile",
       "status": "提供",
       "owner": "セッション",
-      "remarks": ""
+      "remarks": "契約注記: 拡張子が .pmx・.pmd・.x のファイルを足す"
     },
     {
       "id": "CAP-011",
       "category": "本体フォーム",
       "target": "IPEFormConnector.AppendXFile",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_append_pmd_file が同じファイルを足す"
     },
     {
       "id": "CAP-012",
@@ -106,9 +106,9 @@
       "id": "CAP-013",
       "category": "本体フォーム",
       "target": "IPEFormConnector.SaveMaterialName",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "保存材質名ファイルパスを取る。契約注記: 危険操作(上書き保存)。該当は SaveMaterialName(System.String)。呼び出しには確認が要る"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "呼んでも何も行わない"
     },
     {
       "id": "CAP-014",
@@ -124,7 +124,7 @@
       "target": "IPEFormConnector.OpenPMXFile",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "PMXファイルパスを取り真偽値を返す。契約注記: 置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す"
+      "remarks": "PMXファイルパスを取り真偽値を返す。契約注記: 危険操作(モデル初期化)。該当は OpenPMXFile(System.String)。編集中のモデルを尋ねずに置き換え、保存していない編集は元に戻せなくなる。置き換えたあと、画面の頂点・面・ボーン・剛体・Jointの選択を全部外す。PMDのファイルも開く"
     },
     {
       "id": "CAP-016",
@@ -554,9 +554,9 @@
       "id": "CAP-069",
       "category": "システム",
       "target": "IPESystemConnector.FindRegisteredPluginsFromMenuText",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_find_pe_plugins が同じ検索を行う。contains の真偽は逆に渡し、menuText が空文字か null なら呼ばずに0件とする"
     },
     {
       "id": "CAP-070",
@@ -868,7 +868,7 @@
       "target": "IPXPmxViewConnector.CameraUpVector",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": ""
+      "remarks": "契約注記: PmxView の主カメラのスクリーン軸(X/Y/Z)は、Z が cameraTarget − cameraPosition を正規化したもの、Y が cameraUpVector を正規化したもの、X が外積 Y×Z を正規化したもの"
     },
     {
       "id": "CAP-109",
@@ -890,9 +890,9 @@
       "id": "CAP-111",
       "category": "PmxView",
       "target": "IPXPmxViewConnector.GetViewAxis",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "視点位置・注視点・上の向きから計算できる。値は view_get_pmd_view_connector の cameraPosition・cameraTarget・cameraUpVector で読む"
     },
     {
       "id": "CAP-112",
@@ -964,7 +964,7 @@
       "target": "IPXPmxViewConnector.GetClientImage",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": ""
+      "remarks": "契約注記: TransformView で付けただけで形状へ入れていない姿勢は、PmxView の変形同期の間を除き写らない。その姿勢のまま撮るには motion_get_client_image を使う"
     },
     {
       "id": "CAP-121",
@@ -1340,7 +1340,7 @@
       "target": "IPETransformViewConnector.UpdateView",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-168",
@@ -1348,7 +1348,7 @@
       "target": "IPETransformViewConnector.GetClientImage",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ。ボーンの線と、選んでいるボーンのハンドルも写る。ボーンの線は view_update_view_setting_connector に view の transformView と visibleBone の偽を渡して消す。ハンドルは editor_press_item で TransformView のツールバーの「ハンドル表示」(tsOperate/tbOpC1_Handle)を切って消す。視点は motion_set_camera_view で、視野角は view_update_view_setting_connector に view の transformView と perspective を渡して入れる"
     },
     {
       "id": "CAP-169",
@@ -1356,7 +1356,7 @@
       "target": "IPETransformViewConnector.ResetTransform",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView でボーンに取らせている姿勢とモーフの値を初期化し、初期の状態へ戻す。TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView でボーンに取らせている姿勢とモーフの値を初期化し、初期の状態へ戻す。TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-170",
@@ -1364,7 +1364,7 @@
       "target": "IPETransformViewConnector.SelectedBoneIndex",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-171",
@@ -1372,7 +1372,7 @@
       "target": "IPETransformViewConnector.BoneRotate_XYZ",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-172",
@@ -1380,7 +1380,7 @@
       "target": "IPETransformViewConnector.BoneTranslate_XYZ",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-173",
@@ -1388,7 +1388,7 @@
       "target": "IPETransformViewConnector.BoneScale_XYZ",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-174",
@@ -1396,7 +1396,7 @@
       "target": "IPETransformViewConnector.BoneRotate",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView のビューで選んでいるボーンを、motion_update_transform_view_connector の boneRotateXyz の値だけ回す。値の単位は度で、Z・X・Y の順にいまの回転へ足し込み、置き換えない。軸はボーンのローカル軸ではなく、親ボーンの回転を受けたモデルの X・Y・Z 軸で、正の角で、X は +Y を +Z へ、Y は +Z を +X へ、Z は +X を +Y へ回す。軸固定のボーンでは、どの成分も固定軸まわりに回す。IK のリンクに入っているボーンは、その IK が効いている間、回した後に IK が末端を目標へ届かせるよう回し直すので、目標へ向かう向きは変わらない。ビューでボーンが選ばれていないときは、一覧で選んでいても何もせずに成功を返す。一覧でボーンを選ぶとビューの選択も同じボーンになるが、絞込で表示から外れているボーンを一覧で選ぶとビューの選択は空になる。ビューの選択が外れても一覧の選択は残り、同じ位置を selectedBoneIndex へ渡し直してもビューの選択は戻らない。揃え直すには selectedBoneIndex に -1 を渡してから位置を渡す。傾いた軸まわりに回すには motion_rotate_bone_about_axis を使う。IK のリンクに入っているボーンを IK に回し直させずに回すには、先に motion_set_transform_view_ik でその IK を切る。TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView のビューで選んでいるボーンを、motion_update_transform_view_connector の boneRotateXyz の値だけ回す。値の単位は度で、Z・X・Y の順にいまの回転へ足し込み、置き換えない。boneRotateXyz の値は、回した後も、回すのを拒否された後も、書いたまま残り、次の回転に使われる。一時の値で回すときは、書く前に motion_get_transform_view_connector で値を読み、拒否されたときも含めてその値を書き戻す。軸はボーンのローカル軸ではなく、親ボーンの回転を受けたモデルの X・Y・Z 軸で、正の角で、X は +Y を +Z へ、Y は +Z を +X へ、Z は +X を +Y へ回す。軸固定のボーンでは、どの成分も固定軸まわりに回す。IK のリンクに入っているボーンは、その IK が効いている間、回した後に IK が末端を目標へ届かせるよう回し直すので、目標へ向かう向きは変わらない。TransformView の一覧でボーンが選ばれていないときと、Shift・Ctrl・Alt のどれかが押されている間は TOOL_NOT_APPLICABLE で拒否する。ビューでボーンが選ばれていないときは、一覧で選んでいても何もせずに成功を返す。一覧でボーンを選ぶとビューの選択も同じボーンになるが、絞込で表示から外れているボーンを一覧で選ぶとビューの選択は空になる。ビューの選択が外れても一覧の選択は残り、同じ位置を selectedBoneIndex へ渡し直してもビューの選択は戻らない。揃え直すには selectedBoneIndex に -1 を渡してから位置を渡す。IK のリンクに入っているボーンを IK に回し直させずに回すには、先に motion_set_transform_view_ik でその IK を切る。TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-175",
@@ -1404,7 +1404,7 @@
       "target": "IPETransformViewConnector.BoneTranslate",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView のビューで選んでいるボーンを、motion_update_transform_view_connector の boneTranslateXyz の値だけ動かす。値はいまの移動量へ足し込み、置き換えない。軸はボーンのローカル軸ではなく、親ボーンの回転を受けたモデルの X・Y・Z 軸である。軸固定のボーンでは、どの成分も固定軸の向きに動かす。ビューでボーンが選ばれていないときは、一覧で選んでいても何もせずに成功を返す。一覧でボーンを選ぶとビューの選択も同じボーンになるが、絞込で表示から外れているボーンを一覧で選ぶとビューの選択は空になる。ビューの選択が外れても一覧の選択は残り、同じ位置を selectedBoneIndex へ渡し直してもビューの選択は戻らない。揃え直すには selectedBoneIndex に -1 を渡してから位置を渡す。TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView のビューで選んでいるボーンを、motion_update_transform_view_connector の boneTranslateXyz の値だけ動かす。値はいまの移動量へ足し込み、置き換えない。軸はボーンのローカル軸ではなく、親ボーンの回転を受けたモデルの X・Y・Z 軸である。軸固定のボーンでは、どの成分も固定軸の向きに動かす。TransformView の一覧でボーンが選ばれていないときと、Shift・Ctrl・Alt のどれかが押されている間は TOOL_NOT_APPLICABLE で拒否する。ビューでボーンが選ばれていないときは、一覧で選んでいても何もせずに成功を返す。一覧でボーンを選ぶとビューの選択も同じボーンになるが、絞込で表示から外れているボーンを一覧で選ぶとビューの選択は空になる。ビューの選択が外れても一覧の選択は残り、同じ位置を selectedBoneIndex へ渡し直してもビューの選択は戻らない。揃え直すには selectedBoneIndex に -1 を渡してから位置を渡す。TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-176",
@@ -1412,7 +1412,7 @@
       "target": "IPETransformViewConnector.BoneScaling",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView のビューで選んでいるボーンを、motion_update_transform_view_connector の boneScaleXyz の値だけ拡大縮小する。値は倍率で、そのボーン自身の回転を受けた X・Y・Z 軸ごとに掛かる。TransformView の「現在値へ積算」が入っていればいまの倍率へ掛け合わせ、入っていなければ置き換える。この入り切りは editor_press_item で window PmxViewForm.TransformView・path panel1/tabControl1/tabPage3/chkScaleOffset を指して読み書きでき、エディタを起動したときは入っている。ビューでボーンが選ばれていないときは、一覧で選んでいても何もせずに成功を返す。一覧でボーンを選ぶとビューの選択も同じボーンになるが、絞込で表示から外れているボーンを一覧で選ぶとビューの選択は空になる。ビューの選択が外れても一覧の選択は残り、同じ位置を selectedBoneIndex へ渡し直してもビューの選択は戻らない。揃え直すには selectedBoneIndex に -1 を渡してから位置を渡す。TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView のビューで選んでいるボーンを、motion_update_transform_view_connector の boneScaleXyz の値だけ拡大縮小する。値は倍率で、そのボーン自身の回転を受けた X・Y・Z 軸ごとに掛かる。TransformView の「現在値へ積算」が入っていればいまの倍率へ掛け合わせ、入っていなければ置き換える。この入り切りは editor_press_item で window PmxViewForm.TransformView・path panel1/tabControl1/tabPage3/chkScaleOffset を指して読み書きでき、エディタを起動したときは入っている。TransformView の一覧でボーンが選ばれていないときと、Shift・Ctrl・Alt のどれかが押されている間は TOOL_NOT_APPLICABLE で拒否する。ビューでボーンが選ばれていないときは、一覧で選んでいても何もせずに成功を返す。一覧でボーンを選ぶとビューの選択も同じボーンになるが、絞込で表示から外れているボーンを一覧で選ぶとビューの選択は空になる。ビューの選択が外れても一覧の選択は残り、同じ位置を selectedBoneIndex へ渡し直してもビューの選択は戻らない。揃え直すには selectedBoneIndex に -1 を渡してから位置を渡す。TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-177",
@@ -1420,7 +1420,7 @@
       "target": "IPETransformViewConnector.SelectedMorphIndex",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-178",
@@ -1428,7 +1428,7 @@
       "target": "IPETransformViewConnector.MorphValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-179",
@@ -1436,7 +1436,7 @@
       "target": "IPETransformViewConnector.MorphChecker",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-180",
@@ -1444,7 +1444,7 @@
       "target": "IPETransformViewConnector.SetVpd",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: IK のリンクに入っているボーンへ入れた回転は、その IK が効いている間、IK が末端を目標へ届かせるよう回し直すので、目標へ向かう向きは変わらない。TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: IK のリンクに入っているボーンへ入れた回転は、その IK が効いている間、IK が末端を目標へ届かせるよう回し直すので、目標へ向かう向きは変わらない。TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-181",
@@ -1452,7 +1452,7 @@
       "target": "IPETransformViewConnector.SetVpdFromText",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "契約注記: IK のリンクに入っているボーンへ入れた回転は、その IK が効いている間、IK が末端を目標へ届かせるよう回し直すので、目標へ向かう向きは変わらない。TransformView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: IK のリンクに入っているボーンへ入れた回転は、その IK が効いている間、IK が末端を目標へ届かせるよう回し直すので、目標へ向かう向きは変わらない。TransformView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-182",
@@ -1650,17 +1650,17 @@
       "id": "CAP-206",
       "category": "ウェイト編集補助",
       "target": "IPEWeightEditConnector.BeginDraw",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_update_weight_edit_connector の drawing に true を渡すのと同じ"
     },
     {
       "id": "CAP-207",
       "category": "ウェイト編集補助",
       "target": "IPEWeightEditConnector.EndDraw",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_update_weight_edit_connector の drawing に false を渡すのと同じ"
     },
     {
       "id": "CAP-208",
@@ -1698,17 +1698,17 @@
       "id": "CAP-212",
       "category": "ウェイト編集補助",
       "target": "IPEWeightEditConnector.SprayOn",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_update_weight_edit_connector の spray に true を渡すのと同じ"
     },
     {
       "id": "CAP-213",
       "category": "ウェイト編集補助",
       "target": "IPEWeightEditConnector.SprayOff",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": ""
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_update_weight_edit_connector の spray に false を渡すのと同じ"
     },
     {
       "id": "CAP-214",
@@ -1740,7 +1740,7 @@
       "target": "IPEPartsSelectConnector.SelectObject",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": ""
+      "remarks": "契約注記: selectObject を別の値へ切り替えるか、selectedPartsVisible を書くか、rangeBegin・rangeEnd の値を変えると、絞込がかけ直される。かけ直した後に selectObject が Material で selectedPartsVisible が真なら、ビューには絞込の材質の一覧で印の付いた材質だけが描かれる。この条件で絞込をかけ直したとき、モデルを開いた直後など一覧が組まれていない間は印が無いので、どの材質も描かれない。selectedMaterialIndex に0以上を渡すのも一覧が組まれてからにする。組むには view_update_parts_select_window に visible の真を渡す"
     },
     {
       "id": "CAP-218",
@@ -1812,7 +1812,7 @@
       "target": "IPEPartsSelectConnector.GetCheckedMaterialIndices",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: PmxViewの絞込が持つ材質の一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は空を返す。組まれているかは MaterialItemsCount が返す数で分かる"
+      "remarks": "契約注記: PmxViewの絞込が持つ材質の一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間と、一覧に項目が1つも無いときは TOOL_NOT_APPLICABLE で拒否する。並んでいる項目の数は MaterialItemsCount が返す"
     },
     {
       "id": "CAP-227",
@@ -1820,7 +1820,7 @@
       "target": "IPEPartsSelectConnector.SetCheckedMaterialIndices",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: PmxViewの絞込が持つ材質の一覧へ印を付け直す。一覧に並んでいない位置が1つでもあれば、印も絞込の適用も変えずに断る。通る回は、すべての印を外してから渡した位置の項目に印を付ける。印を付け直したあとは絞込の適用がやり直され、絞込の対象が材質であれば、印の付いた材質の頂点だけがビューに残る。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は何も変えずに断る"
+      "remarks": "契約注記: PmxViewの絞込が持つ材質の一覧へ印を付け直す。一覧に並んでいない位置が1つでもあれば、印も絞込の適用も変えずに拒否する。通る回は、すべての印を外してから渡した位置の項目に印を付ける。印を付け直したあとは絞込の適用がやり直され、絞込の対象が材質であれば、印の付いた材質の頂点だけがビューに残る。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は何も変えずに拒否する"
     },
     {
       "id": "CAP-228",
@@ -1828,7 +1828,7 @@
       "target": "IPEPartsSelectConnector.GetCheckedBoneIndices",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: PmxViewの絞込が持つボーンの一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は空を返す。組まれているかは BoneItemsCount が返す数で分かる"
+      "remarks": "契約注記: PmxViewの絞込が持つボーンの一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間と、一覧に項目が1つも無いときは TOOL_NOT_APPLICABLE で拒否する。並んでいる項目の数は BoneItemsCount が返す"
     },
     {
       "id": "CAP-229",
@@ -1836,7 +1836,7 @@
       "target": "IPEPartsSelectConnector.SetCheckedBoneIndices",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: PmxViewの絞込が持つボーンの一覧へ印を付け直す。一覧に並んでいない位置が1つでもあれば、印も絞込の適用も変えずに断る。通る回は、すべての印を外してから渡した位置の項目に印を付ける。印を付け直したあとは絞込の適用がやり直され、絞込の対象がボーンであれば、印の付いた項目から求めた頂点だけがビューに残る。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は何も変えずに断る"
+      "remarks": "契約注記: PmxViewの絞込が持つボーンの一覧へ印を付け直す。一覧に並んでいない位置が1つでもあれば、印も絞込の適用も変えずに拒否する。通る回は、すべての印を外してから渡した位置の項目に印を付ける。印を付け直したあとは絞込の適用がやり直され、絞込の対象がボーンであれば、印の付いた項目から求めた頂点だけがビューに残る。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は何も変えずに拒否する"
     },
     {
       "id": "CAP-230",
@@ -1844,7 +1844,7 @@
       "target": "IPEPartsSelectConnector.GetCheckedExpressionIndices",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: PmxViewの絞込が持つ表情の一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は空を返す。組まれているかは ExpressionItemsCount が返す数で分かる"
+      "remarks": "契約注記: PmxViewの絞込が持つ表情の一覧のうち、印の付いている項目の位置を返す。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間と、一覧に項目が1つも無いときは TOOL_NOT_APPLICABLE で拒否する。並んでいる項目の数は ExpressionItemsCount が返す"
     },
     {
       "id": "CAP-231",
@@ -1852,7 +1852,7 @@
       "target": "IPEPartsSelectConnector.SetCheckedExpressionIndices",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: PmxViewの絞込が持つ表情の一覧へ印を付け直す。一覧に並んでいない位置が1つでもあれば、印も絞込の適用も変えずに断る。通る回は、すべての印を外してから渡した位置の項目に印を付ける。印を付け直したあとは絞込の適用がやり直され、絞込の対象が表情であれば、印の付いた項目から求めた頂点だけがビューに残る。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は何も変えずに断る"
+      "remarks": "契約注記: PmxViewの絞込が持つ表情の一覧へ印を付け直す。一覧に並んでいない位置が1つでもあれば、印も絞込の適用も変えずに拒否する。通る回は、すべての印を外してから渡した位置の項目に印を付ける。印を付け直したあとは絞込の適用がやり直され、絞込の対象が表情であれば、印の付いた項目から求めた頂点だけがビューに残る。この一覧は絞込のウィンドウを一度表示するまで組まれず、組まれていない間は何も変えずに拒否する"
     },
     {
       "id": "CAP-232",
@@ -1908,7 +1908,7 @@
       "target": "IPESubViewConnector.UpdateView",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: SubView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: SubView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ"
     },
     {
       "id": "CAP-239",
@@ -1916,7 +1916,7 @@
       "target": "IPESubViewConnector.GetClientImage",
       "status": "提供",
       "owner": "ビュー",
-      "remarks": "契約注記: SubView が開いていないときは TOOL_NOT_APPLICABLE で断る。editor_open_window で開いてから呼ぶ"
+      "remarks": "契約注記: SubView が開いていないときは TOOL_NOT_APPLICABLE を返す。editor_open_window で開いてから呼ぶ。TransformView で付けただけで形状へ入れていない姿勢は、PmxView の変形同期の間を除き写らない。その姿勢のまま撮るには motion_get_client_image を使う"
     },
     {
       "id": "CAP-240",
@@ -1970,9 +1970,9 @@
       "id": "CAP-246",
       "category": "Cプラグイン連携",
       "target": "PXCBridge.GetViewAxis",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_view_control の viewAxis が同じ値を返す"
     },
     {
       "id": "CAP-247",
@@ -2018,17 +2018,17 @@
       "id": "CAP-252",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetSelectedVertexIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_selected_vertex_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-253",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.SetSelectedVertexIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_selected_vertex_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-254",
@@ -2050,65 +2050,65 @@
       "id": "CAP-256",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetSelectedBoneIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_selected_bone_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-257",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.SetSelectedBoneIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_selected_bone_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-258",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetSelectedBodyIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_selected_body_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-259",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.SetSelectedBodyIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_selected_body_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-260",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetSelectedJointIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_selected_joint_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-261",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.SetSelectedJointIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_selected_joint_indices が同じ選択を扱う"
     },
     {
       "id": "CAP-262",
       "category": "Cプラグイン連携",
       "target": "IPXCPluginConnector.GetVisibleMaterialIndices",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_checked_material_indices が同じ印を読む。一覧に項目が1つも無いときは、空を返す代わりに TOOL_NOT_APPLICABLE で拒否する"
     },
     {
       "id": "CAP-263",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.PEPluginCount",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_get_system_connector の registeredPluginCount が同じ件数を返す"
     },
     {
       "id": "CAP-264",
@@ -2116,31 +2116,31 @@
       "target": "IPXSystemControl.FindPEPlugins",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨。プラグインが登録したメニュー文字列を探す。登録していないプラグインの文字列は空で、代わりにメニューへ出る名前では見つからない。contains が真なら menuText を含むもの(menuText が空文字か null なら全部)、偽なら menuText と一致するものを返す"
     },
     {
       "id": "CAP-265",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.GetPEPluginInfo",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_get_plugin_info が同じ項目を返す。menuText は option.registerMenuText が返す"
     },
     {
       "id": "CAP-266",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.RunPEPlugin",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_run_plugin が同じプラグインを実行する"
     },
     {
       "id": "CAP-267",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.CPluginCount",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_get_system_connector の registeredCPluginCount が同じ件数を返す"
     },
     {
       "id": "CAP-268",
@@ -2148,23 +2148,23 @@
       "target": "IPXSystemControl.FindCPlugins",
       "status": "提供",
       "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨。プラグインが登録したメニュー文字列を探す。登録していないプラグインの文字列は空で、代わりにメニューへ出る名前では見つからない。contains が真なら menuText を含むもの(menuText が空文字か null なら全部)、偽なら menuText と一致するものを返す"
     },
     {
       "id": "CAP-269",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.GetCPluginInfo",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "非対応件数: 1。Int32版を提供。契約注記: IPXCPluginを引数に取る版は対象外。取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_get_c_plugin_info が同じ項目を返す"
     },
     {
       "id": "CAP-270",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.RunCPlugin",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_run_c_plugin が同じプラグインを実行する"
     },
     {
       "id": "CAP-271",
@@ -2202,17 +2202,17 @@
       "id": "CAP-275",
       "category": "Cプラグイン連携",
       "target": "IPXSystemControl.RemoveShareData",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "session_remove_share_object が同じ共有データを外す"
     },
     {
       "id": "CAP-276",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.UpdateView",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_update_view_pmd_view_connector が同じ描き直しを行う"
     },
     {
       "id": "CAP-277",
@@ -2290,9 +2290,9 @@
       "id": "CAP-286",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.SetCameraParameter",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_camera_view が同じ視点を入れて描き直す"
     },
     {
       "id": "CAP-287",
@@ -2346,81 +2346,81 @@
       "id": "CAP-293",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.GetBodyVisibles",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_body_visibles が同じ表示状態を扱う"
     },
     {
       "id": "CAP-294",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.SetBodyVisibles",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_body_visibles が同じ表示状態を扱う"
     },
     {
       "id": "CAP-295",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.GetJointVisibles",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_get_joint_visibles が同じ表示状態を扱う"
     },
     {
       "id": "CAP-296",
       "category": "Cプラグイン連携",
       "target": "IPXViewControl.SetJointVisibles",
-      "status": "提供",
-      "owner": "ビュー",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "view_set_joint_visibles が同じ表示状態を扱う"
     },
     {
       "id": "CAP-297",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddPlane",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_plane_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-298",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddBox",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_box_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-299",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddSphere",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_sphere_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-300",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddCylinder",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_cylinder_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-301",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddTorus",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_torus_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-302",
       "category": "Cプラグイン連携",
       "target": "IPXCPrimitiveBuilder.AddText",
-      "status": "提供",
-      "owner": "モデル",
-      "remarks": "契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "model_add_text_primitive_builder が同じ形を足す"
     },
     {
       "id": "CAP-303",
@@ -2751,12 +2751,20 @@
       "remarks": "契約注記: 危険操作(上書き保存)。該当は ToFile(System.String,System.Boolean)。呼び出しには確認が要る"
     },
     {
+      "id": "CAP-482",
+      "category": "モデルデータ型",
+      "target": "IPXPmx.Clone",
+      "status": "提供",
+      "owner": "モデル",
+      "remarks": "契約注記: 写しへ書いても写す元は変わらない"
+    },
+    {
       "id": "CAP-340",
       "category": "モデルデータ型",
       "target": "IPXHeader",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_headers・model_update_headers でPMXを指して読み書きする"
     },
     {
       "id": "CAP-341",
@@ -2764,7 +2772,7 @@
       "target": "IPXModelInfo",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_model_infos・model_update_model_infos でPMXを指して読み書きする"
     },
     {
       "id": "CAP-342",
@@ -2823,6 +2831,14 @@
       "remarks": "全公開メンバーへのアクセス(型単位)"
     },
     {
+      "id": "CAP-483",
+      "category": "モデルデータ型",
+      "target": "IPXMorph.Kind",
+      "status": "提供",
+      "owner": "モデル",
+      "remarks": "契約注記: オフセットを持つモーフの kind は、持っているオフセットに合う種類へだけ書ける。Group と Flip、UV と UVA1〜UVA4 はそれぞれ同じ型のオフセットを受け付ける"
+    },
+    {
       "id": "CAP-477",
       "category": "モデルデータ型",
       "target": "IPXMorph.Panel",
@@ -2836,7 +2852,7 @@
       "target": "IPXMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "全公開メンバーへのアクセス(型単位)。契約注記: 頂点モーフオフセット・UVモーフオフセット・ボーンモーフオフセット・材質モーフオフセット・グループ／フリップモーフオフセット・インパルスモーフオフセットのどれも受け付ける"
     },
     {
       "id": "CAP-350",
@@ -2844,7 +2860,7 @@
       "target": "IPXVertexMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-351",
@@ -2852,7 +2868,7 @@
       "target": "IPXUVMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-352",
@@ -2860,7 +2876,7 @@
       "target": "IPXBoneMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-353",
@@ -2868,7 +2884,7 @@
       "target": "IPXImpulseMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-354",
@@ -2876,7 +2892,7 @@
       "target": "IPXMaterialMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-355",
@@ -2884,7 +2900,7 @@
       "target": "IPXGroupMorphOffset",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-356",
@@ -2900,7 +2916,7 @@
       "target": "IPXNodeItem",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "全公開メンバーへのアクセス(型単位)。契約注記: 表示枠ボーン要素・表示枠モーフ要素のどちらも受け付ける"
     },
     {
       "id": "CAP-358",
@@ -2908,7 +2924,7 @@
       "target": "IPXBoneNodeItem",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-359",
@@ -2916,7 +2932,7 @@
       "target": "IPXMorphNodeItem",
       "status": "提供",
       "owner": "モデル",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-360",
@@ -3276,7 +3292,7 @@
       "target": "IPEVme",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 3。契約注記: PMDモデルを要するシグネチャは非対応"
+      "remarks": "非対応件数: 4。SetVmd は非対応。契約注記: PMDモデルを要するシグネチャは非対応"
     },
     {
       "id": "CAP-405",
@@ -3295,12 +3311,20 @@
       "remarks": ""
     },
     {
+      "id": "CAP-484",
+      "category": "VMEデータ型",
+      "target": "IPEVmeEventState.Clone",
+      "status": "提供",
+      "owner": "変形・モーション",
+      "remarks": "契約注記: ボーン状態(vme_bone_state)・カメラ状態(vme_camera_state)・照明状態(vme_light_state)・値状態(vme_single_value_state)のハンドルを渡すと、その型の写しを作る。カメラ状態を写すと、写しの位置へ書いたとき写す元の位置も変わる"
+    },
+    {
       "id": "CAP-407",
       "category": "VMEデータ型",
       "target": "IPEVmeSingleValueState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。V・Clone を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-408",
@@ -3308,7 +3332,7 @@
       "target": "IPEVmeSingleValueElement",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 9。V・ToVS・ToValueState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-409",
@@ -3316,7 +3340,7 @@
       "target": "IPEVmeGroup",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 8。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 9。AddElement は非対応。契約注記: デリゲートを要するシグネチャは非対応。ボーングループとモーフグループのハンドルも受け付ける"
     },
     {
       "id": "CAP-410",
@@ -3324,7 +3348,7 @@
       "target": "IPEVmeGroupBone",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 8。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 12。AddBone・GetBone・GetGroupBones は非対応。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-411",
@@ -3332,7 +3356,7 @@
       "target": "IPEVmeGroupMorph",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 8。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 12。AddMorph・GetMorph・GetGroupMorphs は非対応。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-412",
@@ -3348,7 +3372,7 @@
       "target": "IPEVmeSingleValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-414",
@@ -3356,7 +3380,7 @@
       "target": "IPEVmeVectorValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)。契約注記: スケール(vme_scale)のハンドルも受け付ける"
     },
     {
       "id": "CAP-415",
@@ -3364,7 +3388,7 @@
       "target": "IPEVmeQuaternionValue",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-416",
@@ -3372,7 +3396,7 @@
       "target": "IPEVmePosition",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 3。Clone・Get・GetIP を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-417",
@@ -3380,7 +3404,7 @@
       "target": "IPEVmeDirection",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 3。Clone・Get・Clear を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-418",
@@ -3388,7 +3412,7 @@
       "target": "IPEVmeScale",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 6。Clone・GetGS・GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-419",
@@ -3396,7 +3420,7 @@
       "target": "IPEVmeSingleValueOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-420",
@@ -3404,7 +3428,7 @@
       "target": "IPEVmeVectorValueOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-421",
@@ -3412,7 +3436,7 @@
       "target": "IPEVmeQuaternionValueOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 4。GetA・GetV・ClearA・ClearV を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-422",
@@ -3420,7 +3444,7 @@
       "target": "IPEVmePositionOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。Get・GetIP を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-423",
@@ -3428,7 +3452,7 @@
       "target": "IPEVmeDirectionOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。Get・Clear を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-424",
@@ -3436,7 +3460,7 @@
       "target": "IPEVmeScalingOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 1。GetGS を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-425",
@@ -3444,7 +3468,7 @@
       "target": "IPEVmeSingleValueEventOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 9。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-426",
@@ -3452,7 +3476,7 @@
       "target": "IPEVmeVectorValueEventOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 10。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 13。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-427",
@@ -3460,7 +3484,7 @@
       "target": "IPEVmeQuaternionValueEventOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 9。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-428",
@@ -3484,7 +3508,7 @@
       "target": "IPEVmeScalingEventOperator",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 12。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 15。SetZero・SetZeroA・SetZeroV を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-431",
@@ -3492,7 +3516,31 @@
       "target": "IPEVmePath",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 5。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応"
+      "remarks": "非対応件数: 7。Clear・CreateFrontDirections を除く全公開メンバー(型単位)。契約注記: デリゲートまたはPMDモデルを要するシグネチャは非対応"
+    },
+    {
+      "id": "CAP-485",
+      "category": "VMEデータ型",
+      "target": "IPEVmePath.SetPoint",
+      "status": "提供",
+      "owner": "変形・モーション",
+      "remarks": "契約注記: 空の pos を渡すとパスの初期化になる"
+    },
+    {
+      "id": "CAP-487",
+      "category": "VMEデータ型",
+      "target": "IPEVmePath.RegisterDirectionEvent",
+      "status": "提供",
+      "owner": "変形・モーション",
+      "remarks": "契約注記: dir の要素を、frame から1フレームに1つずつ並びの順に登録する"
+    },
+    {
+      "id": "CAP-488",
+      "category": "VMEデータ型",
+      "target": "IPEVmePath.RegisterPositionEvent",
+      "status": "提供",
+      "owner": "変形・モーション",
+      "remarks": "契約注記: pos の要素を、frame から1フレームに1つずつ並びの順に登録する"
     },
     {
       "id": "CAP-432",
@@ -3500,7 +3548,7 @@
       "target": "IPEVmeBoneState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 6。P・T・R・S・D・Clone を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-433",
@@ -3508,7 +3556,7 @@
       "target": "IPEVmeBone",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 13。P・T・R・S・D・ToBS・ToBoneState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-434",
@@ -3516,7 +3564,7 @@
       "target": "IPEVmeCameraState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 3。Clone・P・T を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-435",
@@ -3524,7 +3572,7 @@
       "target": "IPEVmeCameraPosition",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 10。P・T・ToCS・ToCameraState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-436",
@@ -3532,7 +3580,7 @@
       "target": "IPEVmeCamera",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 2。Pos・Tgt を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-437",
@@ -3540,7 +3588,7 @@
       "target": "IPEVmeResult",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 1。契約注記: PMDモデルを要するシグネチャは非対応"
+      "remarks": "非対応件数: 5。Bone・Morph・Camera・Light を除く全公開メンバー(型単位)。契約注記: PMDモデルを要するシグネチャは非対応"
     },
     {
       "id": "CAP-438",
@@ -3580,7 +3628,7 @@
       "target": "IPEVmeLightState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": ""
+      "remarks": "非対応件数: 3。C・D・Clone を除く全公開メンバー(型単位)"
     },
     {
       "id": "CAP-443",
@@ -3588,7 +3636,7 @@
       "target": "IPEVmeLight",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "非対応件数: 6。契約注記: デリゲートを要するシグネチャは非対応"
+      "remarks": "非対応件数: 10。C・D・ToLS・ToLightState を除く全公開メンバー(型単位)。契約注記: デリゲートを要するシグネチャは非対応"
     },
     {
       "id": "CAP-444",
@@ -3596,7 +3644,15 @@
       "target": "IPEVmdBonePoseState",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。Clear を除く全公開メンバー(型単位)"
+    },
+    {
+      "id": "CAP-486",
+      "category": "VMDデータ型",
+      "target": "IPEVmdBonePoseState.FromPoseArray",
+      "status": "提供",
+      "owner": "変形・モーション",
+      "remarks": "契約注記: 空の arr を渡すとポーズ状態の初期化になる"
     },
     {
       "id": "CAP-445",
@@ -3612,7 +3668,7 @@
       "target": "IPEVmdFrameKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 1。CompareTo を除く全公開メンバーへのアクセス(型単位)。契約注記: ボーンキー(vmd_bone_key)・モーフキー(vmd_morph_key)・カメラキー(vmd_camera_key)・照明キー(vmd_light_key)・セルフ影キー(vmd_self_shadow_key)・表示・IKキー(vmd_visible_ik_key)のハンドルを受け付ける"
     },
     {
       "id": "CAP-447",
@@ -3628,7 +3684,7 @@
       "target": "IPEVmdBoneKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-449",
@@ -3636,7 +3692,7 @@
       "target": "IPEVmdMorphKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-450",
@@ -3644,7 +3700,7 @@
       "target": "IPEVmdCameraKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-451",
@@ -3652,7 +3708,7 @@
       "target": "IPEVmdLightKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-452",
@@ -3660,7 +3716,7 @@
       "target": "IPEVmdSelfShadowKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 3。CompareTo・Clone を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-453",
@@ -3668,7 +3724,7 @@
       "target": "IPEVmdVisibleIKKey",
       "status": "提供",
       "owner": "変形・モーション",
-      "remarks": "全公開メンバーへのアクセス(型単位)"
+      "remarks": "非対応件数: 2。CompareTo を除く全公開メンバーへのアクセス(型単位)"
     },
     {
       "id": "CAP-454",
@@ -3682,9 +3738,9 @@
       "id": "CAP-455",
       "category": "Cプラグイン連携",
       "target": "PXPluginInfo",
-      "status": "提供",
-      "owner": "セッション",
-      "remarks": "非対応件数: 1。プラグイン情報の読み取り用データ(型単位)。契約注記: 取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨"
+      "status": "非対応",
+      "owner": "",
+      "remarks": "プラグイン情報の読み取り用データ(型単位)。これを返すツールを提供しない"
     },
     {
       "id": "CAP-456",

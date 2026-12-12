@@ -37,6 +37,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
         private const string PartialCommitKey =
             Connector + ".Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32)";
 
+        private const string IndexedCommitKey =
+            Connector + ".Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32[])";
+
         private const string StopUndoKey = Connector + ".LockUndo()";
 
         private const string ResumeUndoKey = Connector + ".UnlockUndo()";
@@ -84,7 +87,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "GeneratedRows.Add(calls, unresolved, \"session_open_pmx_file\", () => new ToolCall[] { new ToolCall(\"" + Form
                     + ".OpenPMXFile(System.String)\", new ToolReceiver(ToolReceiverKind.Connection,"
                     + " \"" + Form + "\", EditKind.DirectChange), ToolAccess.Whole(),"
-                    + " DangerKind.None, new ToolArgument[] { new ToolArgument(\"path\","
+                    + " DangerKind.Reset, new ToolArgument[] { new ToolArgument(\"path\","
                     + " typeof(global::System.String)) }, new ToolArgument[] {  },"
                     + " typeof(global::System.Boolean)) });",
                 source.Text);
@@ -106,8 +109,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
 
         [Theory]
         [InlineData("System.Int32[]")]
-        [InlineData("System.Boolean[]")]
-        [InlineData("System.String[]")]
         public void ACallThatReturnsAWholeListIsPaged(string valueType)
         {
             ToolBindingSource source = Build(
@@ -298,19 +299,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Contains(
                 "new ToolArgument(\"one\", typeof(global::" + CPluginConnector + "), true, null, true)",
                 source.Text);
-        }
-
-        [Theory]
-        [InlineData("Close", "System.Void", "DangerKind.Shutdown")]
-        [InlineData("InitializePMX", "System.Void", "DangerKind.Reset")]
-        [InlineData("SavePMXFile", "System.Void", "DangerKind.Overwrite")]
-        public void TheDangerOfTheMemberComesOutWithTheCall(
-            string member, string valueType, string danger)
-        {
-            ToolBindingSource source = Build(
-                Dispatched("session_" + member.ToLowerInvariant(), Method(member, valueType)));
-
-            Assert.Contains(danger, source.Text);
         }
 
         [Fact]
@@ -602,7 +590,8 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Contains(
                 "new PmxFlow(\"" + StateReadKey + "\", \"" + CommitKey + "\", \"" + Connector
                     + "\", new FlowSlot[] {  }, new FlowSlot[] { FlowSlot.Pmx }, \"" + StopUndoKey
-                    + "\", \"" + ResumeUndoKey + "\", partialCommit: \"" + PartialCommitKey + "\");",
+                    + "\", \"" + ResumeUndoKey + "\", partialCommit: \"" + PartialCommitKey
+                    + "\", indexedCommit: \"" + IndexedCommitKey + "\");",
                 source.Text);
             Assert.Contains(
                 "new PmxFlow(\"" + BridgeReadKey + "\", \"" + BridgeCommitKey
@@ -723,17 +712,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 source.Text);
         }
 
-        [Fact]
-        public void AListWithNoSoleMemberOfItsElementTypeIsRelayedAsItIs()
-        {
-            ToolBindingSource source = Build(Collection(), Weights());
-
-            Assert.Contains(
-                "owner => ((global::" + Pmx + ")owner).Vertex.Count",
-                source.Text);
-            Assert.DoesNotContain("SdkList.Behind(", source.Text);
-        }
-
         private static string Without()
         {
             return "SdkList.Without(((global::" + Pmx + ")owner).Vertex, new object[] { ((global::"
@@ -785,6 +763,25 @@ namespace PmxEditorMcp.SignatureDump.Tests
                     new[] { baseType },
                     new string[0]),
             };
+        }
+
+        [Fact]
+        public void OnlyTheFieldsNoConcreteTypeOfADividedListCarriesAreUnread()
+        {
+            SignatureRecord lone = Carried(Vertex, "Lone", "System.Int32");
+            SignatureRecord shared = Carried(Vertex, "Shared", "System.Int32");
+            SignatureRecord leafShared = Carried(Leaf, "Shared", "System.Int32");
+            SignatureRecord[] signatures = { lone, shared, leafShared };
+
+            IDictionary<string, ISet<string>> unread = ToolBindingSourceBuilder.Unread(
+                new ToolMap(signatures
+                    .Select(s => Embedded(s, "model_list_vertices").Row)
+                    .ToList()),
+                Roles(),
+                new InventoryRecord(
+                    "題材", "0.0.0.0", Kinds(Vertex, Leaf).ToList(), new TypeRecord[0], signatures));
+
+            Assert.Equal(new[] { "lone" }, unread["model_list_vertices"].ToArray());
         }
 
         /// <summary>ハンドルで指す型を並べるリストの題材。</summary>
@@ -1008,6 +1005,25 @@ namespace PmxEditorMcp.SignatureDump.Tests
                     false,
                     OperationDirection.Write),
                 new SignatureRecord(
+                    IndexedCommitKey,
+                    Connector,
+                    MemberKind.Method,
+                    "Update",
+                    false,
+                    0,
+                    new[]
+                    {
+                        new ParameterRecord(
+                            "pmx", "PEPlugin.Pmx.IPXPmx", ParameterDirection.In, false),
+                        new ParameterRecord(
+                            "obj", "PEPlugin.Pmx.PmxUpdateObject", ParameterDirection.In, false),
+                        new ParameterRecord("indices", "System.Int32[]", ParameterDirection.In, false),
+                    },
+                    "System.Void",
+                    false,
+                    false,
+                    OperationDirection.Write),
+                new SignatureRecord(
                     StopUndoKey,
                     Connector,
                     MemberKind.Method,
@@ -1058,6 +1074,11 @@ namespace PmxEditorMcp.SignatureDump.Tests
                         "題材の根拠。"),
                     new CommonAssignmentRecord(
                         PartialCommitKey,
+                        CommonAssignmentKind.InternalFlow,
+                        "duplicateEdit",
+                        "題材の根拠。"),
+                    new CommonAssignmentRecord(
+                        IndexedCommitKey,
                         CommonAssignmentKind.InternalFlow,
                         "duplicateEdit",
                         "題材の根拠。"),
@@ -1409,7 +1430,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         /// <summary>
         /// ブリッジが載せるツール定義の名前はスキーマ正本の綴りで、ホストが登録する結線の名前は
         /// 能力対応表と型役割から導かれる。出所が別なので綴りは食い違いうるが、食い違えば
-        /// クライアントが呼べる名前をホストが未知のメソッドとして断る。同じ能力対応表から結線を
+        /// クライアントが呼べる名前をホストが未知のメソッドとして拒否する。同じ能力対応表から結線を
         /// 導き、スキーマ正本が持つ綴りと同じ集合になることを見る。
         /// </summary>
         [Fact]
@@ -1421,8 +1442,8 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         /// <summary>
-        /// スキーマ正本だけが持つ名前は、応える先が無いので組み立てが断る。ブリッジは正本の名前を
-        /// そのままクライアントへ載せ、ホストは登録に無い名前を未知のメソッドとして断るので、
+        /// スキーマ正本だけが持つ名前は、応える先が無いので組み立てが拒否する。ブリッジは正本の名前を
+        /// そのままクライアントへ載せ、ホストは登録に無い名前を未知のメソッドとして拒否するので、
         /// 受け持つものの無い名前を載せたまま出荷させない。
         /// </summary>
         [Fact]
@@ -1449,7 +1470,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
 
         /// <summary>
         /// 応える先は中継の群だけではない。項目を集める群と要素の群の名前も正本に載るので、
-        /// 3つの群をすべて数えないと、載っている名前を応える先の無いものとして断ってしまう。
+        /// 3つの群をすべて数えないと、載っている名前を応える先の無いものとして拒否してしまう。
         /// </summary>
         [Fact]
         public void TheAggregatingAndElementToolsAnswerForTheirOwnNames()

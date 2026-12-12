@@ -1,5 +1,5 @@
 // 実機動作確認を確かめるための、待受へ繋がずに答えるだけの確認クライアント。
-// 実物と同じ引数を受け、実物が書く言い分と終了コードを返すか、その1か所だけを違えて返す。
+// 実物と同じ引数を受け、実物が書く言い分と終了コードを返すか、その1か所だけを実物と異なる内容で返す。
 // 待受の有無だけは、名前の一覧から本当に見る。
 
 import fs from "node:fs";
@@ -13,7 +13,7 @@ const PIPE_PREFIX = "pmx-editor-mcp-";
 /** バージョンが合わないハンドシェイクへホストが返すエラーコード。共通契約が定める。 */
 const PROTOCOL_MISMATCH = -32001;
 
-/** 題材が違える形を伝える環境変数。操作役・待受・この代わりが同じ値を読む。 */
+/** 題材がどの形で期待と異なる結果を作るかを伝える環境変数。操作役・待受・この代わりが同じ値を読む。 */
 const BROKEN_NAME = "PMX_EDITOR_MCP_STUB_BROKEN";
 
 /** 常駐コネクタの取得と失効を記す行に共通する書き出し。ホスト側の実装が定める。 */
@@ -75,7 +75,7 @@ async function hold(editor, broken) {
     return broken === "client.holdCode" ? EXIT_OK : EXIT_CLOSED_WHILE_HOLDING;
 }
 
-/** バージョンの合わないハンドシェイクへの答え。断って切ることまでを言う。 */
+/** バージョンの合わないハンドシェイクへの答え。拒否して切ることまでを言う。 */
 function mismatched(broken) {
     console.log("handshake {\"protocol\":2} -> エラー " + PROTOCOL_MISMATCH);
     console.log("切断が要るエラー応答(" + PROTOCOL_MISMATCH

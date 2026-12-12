@@ -15,7 +15,7 @@ namespace PmxEditorMcp
         public const string CountName = "count";
 
         /// <summary>
-        /// 選択の指定が1つも渡されていないことを確かめる。渡されていれば偽を返し、断る内容を渡す。
+        /// 選択の指定が1つも渡されていないことを確かめる。渡されていれば偽を返し、拒否の内容を渡す。
         /// <paramref name="wanted"/> は、その指定を渡せる操作の名前である。
         /// </summary>
         public static bool TryNoTarget(
@@ -37,7 +37,10 @@ namespace PmxEditorMcp
 
             code = null;
             message = null;
-            string[] held = { names.Indices, names.Range, names.All, names.Selected, names.Numbered, names.Ranges };
+            string[] held =
+            {
+                names.Indices, names.Range, names.All, names.Selected, names.Numbered, names.Ranges, names.NumberedRanges,
+            };
             foreach (string name in held.Where(n => n != null && given.ContainsKey(n)))
             {
                 code = ToolEnvelope.InvalidArgument;
@@ -52,7 +55,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// 1つの集合の指定を読む。<paramref name="handles"/> が偽なら、ハンドルの配列は読まない。
-        /// 値の形が違えば偽で、断る内容を渡す。
+        /// 値の形が違えば偽で、拒否の内容を渡す。
         /// </summary>
         public static bool TryTake(
             IDictionary<string, object> parameters,
@@ -80,11 +83,13 @@ namespace PmxEditorMcp
             bool? all;
             bool? selected;
             IList<TargetRun> runs;
+            IList<TargetRun> numberedRuns;
             IList<long> held = null;
             if (!TryIndices(parameters, names.Indices, out indices, out code, out message)
                 || !TryIndices(parameters, names.Numbered, out numbered, out code, out message)
                 || !TryRange(parameters, names, out start, out count, out code, out message)
-                || !TryRanges(parameters, names, out runs, out code, out message)
+                || !TryRanges(parameters, names.Ranges, out runs, out code, out message)
+                || !TryRanges(parameters, names.NumberedRanges, out numberedRuns, out code, out message)
                 || !TryAll(parameters, names, out all, out code, out message)
                 || !TryFlag(parameters, names.Selected, out selected, out code, out message)
                 || (handles && !TryHandles(parameters, names, out held, out code, out message)))
@@ -92,13 +97,30 @@ namespace PmxEditorMcp
                 return false;
             }
 
-            request = new TargetRequest(indices, start, count, all, held, selected, numbered, runs);
+            request = new TargetRequest(indices, start, count, all, held, selected, numbered, runs, numberedRuns);
 
             return true;
         }
 
+        /// <summary>モデル全体で数えた通し番号で対象を指しているか。</summary>
+        public static bool Numbers(IDictionary<string, object> parameters, TargetNames names)
+        {
+            if (parameters == null)
+            {
+                throw new ArgumentNullException(nameof(parameters));
+            }
+
+            if (names == null)
+            {
+                throw new ArgumentNullException(nameof(names));
+            }
+
+            return (names.Numbered != null && parameters.ContainsKey(names.Numbered))
+                || (names.NumberedRanges != null && parameters.ContainsKey(names.NumberedRanges));
+        }
+
         /// <summary>
-        /// 受け取る名前だけが来ているかを見る。知らない名前が1つでもあれば偽で、断る内容を渡す。
+        /// 受け取る名前だけが来ているかを見る。知らない名前が1つでもあれば偽で、拒否の内容を渡す。
         /// </summary>
         public static bool TryOnlyKnown(
             IDictionary<string, object> parameters,
@@ -135,8 +157,7 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// その並びの中で、指した位置を解く。位置は昇順で重なりを持たない。解けなければ偽で、
-        /// 断る内容を渡す。
+        /// その並びの中で、指した位置を解く。解けなければ偽で、拒否の内容を渡す。
         /// </summary>
         public static bool TryPositions(
             IDictionary<string, object> parameters,
@@ -145,7 +166,8 @@ namespace PmxEditorMcp
             out IList<int> positions,
             out string code,
             out string message,
-            ScreenPick selected = null)
+            ScreenPick selected = null,
+            bool listed = false)
         {
             positions = null;
             TargetRequest request;
@@ -175,7 +197,9 @@ namespace PmxEditorMcp
                 return false;
             }
 
-            positions = resolved.Indices.OrderBy(at => at).ToList();
+            positions = listed
+                ? resolved.Indices.ToList()
+                : resolved.Indices.OrderBy(at => at).ToList();
 
             return true;
         }
@@ -260,7 +284,7 @@ namespace PmxEditorMcp
 
         private static bool TryRanges(
             IDictionary<string, object> parameters,
-            TargetNames names,
+            string name,
             out IList<TargetRun> runs,
             out string code,
             out string message)
@@ -269,13 +293,13 @@ namespace PmxEditorMcp
             message = null;
             runs = null;
             object value;
-            if (names.Ranges == null || !parameters.TryGetValue(names.Ranges, out value))
+            if (name == null || !parameters.TryGetValue(name, out value))
             {
                 return true;
             }
 
             code = ToolEnvelope.InvalidArgument;
-            message = names.Ranges + " は " + Pair + "の配列でなければならない。";
+            message = name + " は " + Pair + "の配列でなければならない。";
             object[] items = value as object[];
             if (items == null)
             {
@@ -309,6 +333,9 @@ namespace PmxEditorMcp
             int start;
             int count;
             if (members == null
+                || members.Keys.Any(
+                    key => !string.Equals(key, StartName, StringComparison.Ordinal)
+                        && !string.Equals(key, CountName, StringComparison.Ordinal))
                 || !members.TryGetValue(StartName, out given)
                 || !ValueInput.TryIndex(given, out start)
                 || !members.TryGetValue(CountName, out given)
@@ -324,7 +351,7 @@ namespace PmxEditorMcp
 
         private static string Pair
         {
-            get { return StartName + " と " + CountName + " の組"; }
+            get { return StartName + " と " + CountName + " だけを持つ組"; }
         }
 
         private static bool TryAll(
@@ -394,7 +421,7 @@ namespace PmxEditorMcp
 
         /// <summary>
         /// ハンドルの配列を読む。配列でないか整数でない要素を含めば偽を返し、
-        /// <paramref name="name"/> を挙げて断る内容を渡す。
+        /// <paramref name="name"/> を挙げて拒否の内容を渡す。
         /// </summary>
         internal static bool TryHandleList(object value, string name, out IList<long> handles, out string message)
         {

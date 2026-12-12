@@ -254,6 +254,17 @@
       ]
     },
     {
+      "task": "TransformView の表示フレームを指定した番号へ移す",
+      "searches": [
+        [
+          "再生フレーム位置"
+        ]
+      ],
+      "tools": [
+        "motion_set_transform_view_frame"
+      ]
+    },
+    {
       "task": "VMD の1フレームの姿勢を TransformView へ当てる",
       "searches": [
         [
@@ -285,6 +296,150 @@
       "tools": [
         "model_list_morphs",
         "model_update_morphs"
+      ]
+    },
+    {
+      "task": "pmx-editor-mcp 自身の更新とアンインストール",
+      "searches": [
+        [
+          "アップデート"
+        ],
+        [
+          "アンインストール"
+        ]
+      ],
+      "tools": [
+        "how_to_update"
+      ]
+    },
+    {
+      "task": "モーフを当てた後の頂点の位置の範囲を、モデルを変えずに測る",
+      "searches": [
+        [
+          "モーフを当てた後の位置"
+        ]
+      ],
+      "tools": [
+        "model_find_vertex_bounds"
+      ]
+    },
+    {
+      "task": "面に使われていない単独の頂点を数え、その位置を引く",
+      "searches": [
+        [
+          "単独"
+        ]
+      ],
+      "tools": [
+        "model_validate_pmx"
+      ]
+    },
+    {
+      "task": "面非参照の頂点を数え、その位置を引く",
+      "searches": [
+        [
+          "面非参照"
+        ]
+      ],
+      "tools": [
+        "model_validate_pmx"
+      ]
+    },
+    {
+      "task": "未使用の頂点を数え、その位置を引く",
+      "searches": [
+        [
+          "未使用"
+        ]
+      ],
+      "tools": [
+        "model_validate_pmx"
+      ]
+    },
+    {
+      "task": "孤立した頂点を数え、その位置を引く",
+      "searches": [
+        [
+          "孤立"
+        ]
+      ],
+      "tools": [
+        "model_validate_pmx"
+      ]
+    },
+    {
+      "task": "頂点のエッジ倍率を読み書きし、1から変わった頂点を表示で絞り込み、選ぶ",
+      "searches": [
+        [
+          "エッジ倍率"
+        ]
+      ],
+      "tools": [
+        "model_list_vertices",
+        "model_update_vertices",
+        "view_filter_display",
+        "view_select_related"
+      ]
+    },
+    {
+      "task": "材質モーフのオフセットを作る・写すツールを探す",
+      "searches": [
+        [
+          "材質モーフ"
+        ]
+      ],
+      "tools": [
+        "model_clone_morph_offset",
+        "model_find_referrers",
+        "model_list_morphs",
+        "model_material_morph_offset",
+        "model_validate_pmx"
+      ]
+    },
+    {
+      "task": "モーフオフセットを作り、モーフへ足す",
+      "searches": [
+        [
+          "モーフオフセット"
+        ]
+      ],
+      "tools": [
+        "model_add_morph_offsets",
+        "model_bone_morph_offset",
+        "model_clone_morph_offset",
+        "model_group_morph_offset",
+        "model_impulse_morph_offset",
+        "model_material_morph_offset",
+        "model_remove_morph_offsets",
+        "model_uv_morph_offset",
+        "model_validate_pmx",
+        "model_vertex_morph_offset"
+      ]
+    },
+    {
+      "task": "表示枠の要素を作り、表示枠へ足す",
+      "searches": [
+        [
+          "表示枠"
+        ]
+      ],
+      "tools": [
+        "model_add_node_items",
+        "model_add_nodes",
+        "model_add_semi_standard_bones",
+        "model_bone_node_item",
+        "model_clone_node",
+        "model_clone_node_item",
+        "model_edit_nodes",
+        "model_find_referrers",
+        "model_list_pmxes",
+        "model_morph_node_item",
+        "model_node",
+        "model_remove_node_items",
+        "model_remove_nodes",
+        "model_validate_pmx",
+        "session_get_form_connector",
+        "session_update_form_connector"
       ]
     }
   ]

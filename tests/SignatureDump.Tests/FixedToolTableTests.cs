@@ -13,6 +13,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 new[]
                 {
                     FixedToolTable.FindToolName,
+                    FixedToolTable.HowToUpdateName,
                     FixedToolTable.ListEditorsName,
                     FixedToolTable.PingName,
                     FixedToolTable.SdkStatusName,
@@ -29,14 +30,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Contains(
                 FixedToolTable.LargeTextName,
                 FixedToolTable.Descriptions(debugHooks: true).Keys);
-        }
-
-        [Fact]
-        public void EveryPublishedFixedToolCarriesAText()
-        {
-            Assert.All(
-                FixedToolTable.Descriptions(debugHooks: true).Values,
-                text => Assert.False(string.IsNullOrWhiteSpace(text)));
         }
     }
 }

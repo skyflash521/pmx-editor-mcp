@@ -63,9 +63,12 @@ namespace PmxEditorMcp.SignatureDump
         /// <summary>道が始まる型。</summary>
         public const string PmxTypeName = "PEPlugin.Pmx.IPXPmx";
 
-        /// <summary>型の名前から、その型の受け手へ至る道。辿り着けない型は持たない。</summary>
+        /// <summary>
+        /// 型の名前から、その型の受け手へ至る道。辿り着けない型は持たない。
+        /// </summary>
+        /// <param name="provided">提供対象の行キー。単数の段は、この中のプロパティだけを辿る。</param>
         public static IDictionary<string, AccessPath> Resolve(
-            InventoryRecord inventory, TypeRoleTable roles)
+            InventoryRecord inventory, TypeRoleTable roles, ISet<string> provided)
         {
             if (inventory == null)
             {
@@ -75,6 +78,11 @@ namespace PmxEditorMcp.SignatureDump
             if (roles == null)
             {
                 throw new ArgumentNullException(nameof(roles));
+            }
+
+            if (provided == null)
+            {
+                throw new ArgumentNullException(nameof(provided));
             }
 
             IDictionary<string, TypeRole> roleOf = roles.Types.ToDictionary(
@@ -119,16 +127,17 @@ namespace PmxEditorMcp.SignatureDump
                 }
             }
 
-            Walk(inventory, roleOf, signatures, issued, paths);
+            Walk(inventory, roleOf, signatures, issued, provided, paths);
 
             return new ReadOnlyDictionary<string, AccessPath>(paths);
         }
 
         /// <summary>受け手へ至る道が辿る行のキー。</summary>
-        public static ISet<string> Traversed(InventoryRecord inventory, TypeRoleTable roles)
+        public static ISet<string> Traversed(
+            InventoryRecord inventory, TypeRoleTable roles, ISet<string> provided)
         {
             HashSet<string> traversed = new HashSet<string>(StringComparer.Ordinal);
-            foreach (AccessPath path in Resolve(inventory, roles).Values)
+            foreach (AccessPath path in Resolve(inventory, roles, provided).Values)
             {
                 if (path.RowKey != null)
                 {
@@ -190,8 +199,8 @@ namespace PmxEditorMcp.SignatureDump
 
         /// <summary>
         /// ハンドルを発行されうる型。列挙をそのまま持たない側のための形で、
-        /// <paramref name="concrete"/> は抽象の型からその枝の型を引く表である。所有の根は、その枝の
-        /// 型へハンドルが発行されうるなら、根の型も発行されうるものに数える。
+        /// <paramref name="concrete"/> は抽象の型からその枝の型を引く表である。所有の起点は、その枝の
+        /// 型へハンドルが発行されうるなら、起点の型も発行されうるものに数える。
         /// </summary>
         public static ISet<string> Issued(
             IDictionary<string, SignatureRecord> signatures,
@@ -292,12 +301,14 @@ namespace PmxEditorMcp.SignatureDump
             IDictionary<string, TypeRole> roleOf,
             IDictionary<string, SignatureRecord> signatures,
             ISet<string> issued,
+            ISet<string> provided,
             IDictionary<string, AccessPath> paths)
         {
             IDictionary<string, IList<SignatureRecord>> members = inventory.Signatures
                 .Where(s => s.MemberKind == MemberKind.Property
                     && s.CanRead
-                    && s.Parameters.Count == 0)
+                    && s.Parameters.Count == 0
+                    && provided.Contains(s.Key))
                 .GroupBy(s => TypeDefinitionName.OfElement(s.DeclaringType), StringComparer.Ordinal)
                 .ToDictionary(
                     g => g.Key,

@@ -56,10 +56,22 @@ export function runCapped(signal, { file, args, limitSeconds }) {
     });
 }
 
+function descendantKiller(pid) {
+    return ['-NoProfile', '-NonInteractive', '-File', 'scripts/kill-descendants.ps1', '-Root', String(pid)];
+}
+
 /** その相手の子孫を、木を辿って終わらせる。相手自身は終わらせない。 */
 export function killDescendants(pid) {
-    spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-File',
-        'scripts/kill-descendants.ps1', '-Root', String(pid)], { stdio: 'ignore' });
+    spawnSync('pwsh', descendantKiller(pid), { stdio: 'ignore' });
+}
+
+/** {@link killDescendants} と同じことを、終わるまで待たずに始め、終わったら解ける約束を返す。 */
+export function descendantsKilled(pid) {
+    return new Promise((done) => {
+        spawn('pwsh', descendantKiller(pid), { stdio: 'ignore' })
+            .on('error', () => done())
+            .on('close', () => done());
+    });
 }
 
 /** その検査が要る出来上がりが揃っているか。 */
@@ -103,7 +115,7 @@ export function bundlesOf(checks) {
     return bundles;
 }
 
-/** 形を持つ検査を、形1つにつき1件へ割る。形は組へ分け、組ごとに1回だけ相手を起こす。 */
+/** 形を持つ検査を、形1つにつき1件へ割る。形は組へ分け、組ごとに1回だけ相手を起動する。 */
 export function splitIntoForms(checks, work, atOnce) {
     return checks.flatMap((check) => {
         if (!check.forms || check.forms.length === 0) return [check];

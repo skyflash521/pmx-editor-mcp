@@ -1,6 +1,6 @@
 // 自動E2E検査の実行器を確かめるための、MCPサーバーとして応答を作って返すだけの相手。
 // 実行器が投げたツールの呼び出しの順から、その検査が求める結末を引き、期待どおりの応答か、その
-// 結末の形だけを違えた応答を返す。実機のエディタもホストもブリッジも要らない。包みからMCPの
+// 結末だけが期待と異なる応答を返す。実機のエディタもホストもブリッジも要らない。包みからMCPの
 // 結果への写し方はブリッジの実装が定める。
 
 import fs from "node:fs";
@@ -30,22 +30,16 @@ const SAME_VIEW = "うつしたすがた";
 /** 写したビューと合わない画像の代わり。 */
 const OTHER_VIEW = "ちがうすがた";
 
-/** 書き込んだ置き場を確かめる段を違えるときの名前。結末の名前ではない。 */
 const BROKEN_FILE = "file";
 
-/** 違える形のうち、呼び先まで届く段を確認の表示で止めるもの。 */
 const BROKEN_PROMPT = "prompt";
 
-/** 違える形のうち、公開するツールの名前を1つ欠けさせるもの。 */
 const BROKEN_NAMES = "names";
 
-/** 違える形のうち、中継を作れなかった行を残すもの。 */
 const BROKEN_UNRESOLVED = "unresolved";
 
-/** 違える形のうち、呼び出しの失敗で無効にした行を残すもの。 */
 const BROKEN_DISABLED = "disabled";
 
-/** 違える形のうち、ブリッジ自身の誤りを返すもの。この誤りは接続先を名乗らない。 */
 const BROKEN_NOTICE = "notice";
 
 /** ブリッジ自身の誤りの綴り。接続先を名乗らず、本文はこの1行だけになる。 */
@@ -54,7 +48,7 @@ const BRIDGE_FAILURE = "BRIDGE_TIMEOUT: ホストの応答が時間内に返ら�
 /** 包みへ足す警告。結末を変えない。 */
 const WARNING = "確かめのための警告。";
 
-/** 確認の表示が出て止まったことを知らせる断りの綴り。ホストの包みが定める。 */
+/** 確認の表示が出て止まったことを知らせる拒否の綴り。ホストの包みが定める。 */
 const PROMPT_SHOWN = "TOOL_PROMPT_SHOWN";
 
 /** ホストが受け持ち、ブリッジが固定のツールとして公開する名前。 */
@@ -124,7 +118,7 @@ function borrowed(one, params, remembered) {
     return null;
 }
 
-/** その検査へ返す包み。違える形を渡すと、その結末を確かめる突き合わせだけが外れる包みになる。 */
+/** その検査へ返す包み。形を渡すと、その結末を確かめる突き合わせだけが外れる。 */
 function answer(one, broken, params, remembered, round) {
     const wrong = broken === one.expect;
     if (one.expect === "called" && broken === BROKEN_PROMPT) {
@@ -134,13 +128,13 @@ function answer(one, broken, params, remembered, round) {
     if (one.expect === "refusal") {
         return wrong
             ? { ok: true, value: null }
-            : { ok: false, error: { code: one.code, message: "断った。" } };
+            : { ok: false, error: { code: one.code, message: "拒否した。" } };
     }
 
     if (one.expect === "denied") {
         return wrong
             ? { ok: false, error: { code: one.code, message: "別の事情。" } }
-            : { ok: false, error: { code: one.code, message: "断った: " + one.says } };
+            : { ok: false, error: { code: one.code, message: "拒否した: " + one.says } };
     }
 
     if (one.expect === "reads") {
@@ -163,7 +157,7 @@ function answer(one, broken, params, remembered, round) {
     }
 
     if (wrong) {
-        return { ok: false, error: { code: "TOOL_OPERATION_FAILED", message: "断った。" } };
+        return { ok: false, error: { code: "TOOL_OPERATION_FAILED", message: "拒否した。" } };
     }
 
     if (one.writes !== undefined && broken !== BROKEN_FILE) {
@@ -217,7 +211,6 @@ function published(cases, broken) {
     return [...kept, ...FIXED_TOOLS].sort();
 }
 
-/** 中継の状態。違える形を渡すと、空であるはずの並びに行が残る。 */
 function status(cases, broken) {
     return {
         runningSdkVersion: "0.0.0-stub",

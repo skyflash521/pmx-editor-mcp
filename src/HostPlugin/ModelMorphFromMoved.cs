@@ -507,7 +507,11 @@ namespace PmxEditorMcp
         }
 
         internal static bool TryBase(
-            McpMethodContext context, out IPXPmx based, out string code, out string message)
+            McpMethodContext context,
+            out IPXPmx based,
+            out string code,
+            out string message,
+            string asked = null)
         {
             based = null;
             code = null;
@@ -519,7 +523,7 @@ namespace PmxEditorMcp
                 || !ValueInput.TryInteger(given, out id))
             {
                 code = ToolEnvelope.InvalidArgument;
-                message = BasePmxHandleName
+                message = asked ?? BasePmxHandleName
                     + " に、動かす前のモデルの複製のハンドルを整数で渡す。";
 
                 return false;

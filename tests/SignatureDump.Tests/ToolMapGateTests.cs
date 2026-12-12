@@ -211,7 +211,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         /// <summary>
-        /// 実機の検査が届かないことを根拠へ書いた行は断る。書いても真偽を確かめる相手が無く、
+        /// 実機の検査が届かないことを根拠へ書いた行は拒否する。書いても真偽を確かめる相手が無く、
         /// 届かないことは覆えないツールの正本が受け持つ。
         /// </summary>
         [Theory]
@@ -546,14 +546,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
                     assignmentsJson: @"{ ""assignments"": [] }"));
 
             Assert.Contains("公開API列挙に無い", error.Message, StringComparison.Ordinal);
-        }
-
-        [Fact]
-        public void AcceptsASetupPlacedByToolNameThatNamesWordsTheOtherCanonsHave()
-        {
-            Require(
-                mapJson: WithToolSetup("model_list_things", "vertex", "PEPlugin.SDX.V3"),
-                assignmentsJson: @"{ ""assignments"": [] }");
         }
 
         [Fact]

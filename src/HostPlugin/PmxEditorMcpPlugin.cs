@@ -204,6 +204,8 @@ namespace PmxEditorMcp
                     connection => connection.RunArgs.Host.Connector.View.TransformViewSetting;
                 receivers[ToolDispatch.ReceiverKey(ToolDispatch.ViewSettingType, ToolDispatch.Views[2])] =
                     connection => connection.RunArgs.Host.Connector.View.PMDViewHelper.SubViewSetting;
+                receivers[PmxPrimitives.BuilderType] =
+                    connection => PmxPrimitives.Builder(connection.Use());
                 ScreenRefresh refresh = new ScreenRefresh(
                     () => Receiver(receivers, ViewType),
                     () => Receiver(receivers, FormType),
@@ -242,7 +244,7 @@ namespace PmxEditorMcp
                 if (relay.RefusedTools.Count > 0)
                 {
                     _log.Write(
-                        "読み込まれたSDKでは組み立てられず、断るツール: " + string.Join(", ", relay.RefusedTools));
+                        "読み込まれたSDKでは組み立てられず、拒否するツール: " + string.Join(", ", relay.RefusedTools));
                 }
 
                 ComposedModelTools.AddTo(
@@ -261,8 +263,7 @@ namespace PmxEditorMcp
                     () => Receiver(receivers, BuilderType),
                     () => Receiver(receivers, SubViewType),
                     OpenForms,
-                    () => Receiver(receivers, TransformViewType),
-                    new PressedModifierKeys());
+                    () => Receiver(receivers, TransformViewType));
                 HandleRelease.AddTo(methods);
                 MotionGetVmdCameraView.AddTo(methods, () => Receiver(receivers, BuilderType));
                 EventPoll.AddTo(methods);
@@ -347,8 +348,8 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// 接続の根を常駐保持し、Cプラグイン連携のコネクタを先に得て、モデルの更新を数え始める。要求を受ける前に
-        /// 済ませる。コネクタを得られなくても、数え始められなくても根は保ち、待受も続ける。
+        /// 接続の起点を常駐保持し、Cプラグイン連携のコネクタを先に得て、モデルの更新を数え始める。要求を受ける前に
+        /// 済ませる。コネクタを得られなくても、数え始められなくても起点は保ち、待受も続ける。
         /// </summary>
         private void HoldResidentConnection(IPERunArgs args)
         {

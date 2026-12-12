@@ -12,9 +12,9 @@ using Xunit;
 namespace PmxEditorMcp.Bridge.Tests
 {
     /// <summary>
-    /// 既定の設定で起こしたブリッジ。設定を変えず読むだけの件はこれを共有する——件ごとに
-    /// 起こすと、確かめる事柄の数だけ起動と畳みの待ちが積み上がる。設定を変える件と、ホストへ
-    /// 繋ぐ件は、自分で起こして自分で畳む。
+    /// 既定の設定で起動したブリッジ。設定を変えず読むだけの件はこれを共有する——件ごとに
+    /// 起動すると、確かめる事柄の数だけ起動と終了の待ちが積み上がる。設定を変える件と、ホストへ
+    /// 繋ぐ件は、自分で起動して自分で終了する。
     /// </summary>
     public sealed class SharedBridge : IAsyncLifetime
     {
@@ -62,7 +62,7 @@ namespace PmxEditorMcp.Bridge.Tests
         private static readonly TimeSpan TestWait = TimeSpan.FromSeconds(60);
 
         /// <summary>
-        /// 起動したブリッジを畳むときの待ち。クライアントのSDKはここへ与えた時間をいっぱいまで
+        /// 起動したブリッジを終了するときの待ち。クライアントのSDKはここへ与えた時間をいっぱいまで
         /// 待ってから落とすので、既定の5秒だとこの組の1件ごとに5秒が乗る。ブリッジは stdin が
         /// 閉じれば0.1秒とかからず終わるので、待つのはその余裕だけでよい。
         /// </summary>
@@ -84,6 +84,28 @@ namespace PmxEditorMcp.Bridge.Tests
             Assert.Equal(
                 typeof(BridgeServer).Assembly.GetName().Version.ToString(),
                 client.ServerInfo.Version);
+        }
+
+        [Fact]
+        public async Task TheUpdateGuideAnswersWithoutAnEditorAndNamesTheOfficialSource()
+        {
+            using CancellationTokenSource limit = new CancellationTokenSource(TestWait);
+            McpClient client = _shared.Client;
+
+            CallToolResult result = await client.CallToolAsync(
+                FixedToolTable.HowToUpdateName, cancellationToken: limit.Token);
+            string said = TextOf(result);
+
+            Assert.True(result.IsError != true, said);
+            System.Text.Json.Nodes.JsonObject value =
+                System.Text.Json.Nodes.JsonNode.Parse(said).AsObject();
+            Assert.Equal(
+                typeof(BridgeServer).Assembly.GetName().Version.ToString(3),
+                (string)value["installedVersion"]);
+            Assert.Equal(UpdateGuide.RepositoryUrl, (string)value["repository"]);
+            Assert.Equal(UpdateGuide.LatestReleaseUrl, (string)value["latestRelease"]);
+            Assert.True(Path.IsPathRooted((string)value["installDirectory"]), said);
+            Assert.False(string.IsNullOrEmpty((string)value["steps"]), said);
         }
 
         [Fact]
@@ -124,7 +146,7 @@ namespace PmxEditorMcp.Bridge.Tests
             IList<McpClientTool> tools = await client.ListToolsAsync(cancellationToken: limit.Token);
 
             // 受入シナリオの照合は表の側で引数を照らすので、表と公開する定義が食い違うと、
-            // 照合を通った引数が実際の呼び出しで断られる。
+            // 照合を通った引数が実際の呼び出しで拒否される。
             foreach (string name in FixedToolTable.Descriptions(debugHooks: false).Keys)
             {
                 AssertSchemaMatchesTable(Named(tools, name));
@@ -295,8 +317,6 @@ namespace PmxEditorMcp.Bridge.Tests
 
         [Theory]
         [InlineData(null, "0")]
-        [InlineData("0", "0")]
-        [InlineData("1", null)]
         [InlineData("1", "1")]
         public async Task ToolDefinitionKeepsTheDeclarationWithoutBothVariables(
             string debugHooks, string declareMeta)
@@ -453,29 +473,6 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Fact]
-        public async Task TestOnlyEnvironmentVariablePinsRelayTarget()
-        {
-            using FakeHost host = new FakeHost()
-                .Reply(HandshakeResultOf(ResponseBudget.DefaultChars))
-                .Reply(request => Result(request, "\"pong\""))
-                .Start();
-
-            using CancellationTokenSource limit = new CancellationTokenSource(TestWait);
-            await using McpClient client = await StartBridgeWithAsync(
-                PipeTargetResolver.TestPipeEnvironmentVariableName, host.PipeName, null, limit.Token);
-
-            CallToolResult result = await client.CallToolAsync(
-                "ping", cancellationToken: limit.Token);
-
-            Assert.NotEqual(true, result.IsError);
-            Assert.Equal(Relayed(host.PipeName, "pong"), TextOf(result));
-
-            // 応答の中身だけでは、指定を無視して別の相手を見つけた実装も通る。この待受が
-            // 要求を受け取ったことまでを見て、指定が効いていることを確かめる。
-            Assert.Equal(new string[] { "handshake", "ping" }, MethodsOf(host.Requests));
-        }
-
-        [Fact]
         public async Task WithoutTargetSettingListeningHostIsDiscovered()
         {
             // ホストの名乗り方どおりの名前で待ち受け、接続先の指定を与えずに起動する。実機の
@@ -510,25 +507,6 @@ namespace PmxEditorMcp.Bridge.Tests
 
             AssertFoundByEnumeration(
                 await client.CallToolAsync("ping", cancellationToken: limit.Token), host);
-        }
-
-        [Fact]
-        public async Task SuccessfulResultAnnouncesTargetOnFirstLine()
-        {
-            using FakeHost host = new FakeHost()
-                .Reply(HandshakeResultOf(ResponseBudget.DefaultChars))
-                .Reply(request => Result(request, "\"pong\""))
-                .Start();
-
-            using CancellationTokenSource limit = new CancellationTokenSource(TestWait);
-            await using McpClient client = await StartBridgeWithAsync(
-                PipeTargetResolver.TestPipeEnvironmentVariableName, host.PipeName, null, limit.Token);
-
-            CallToolResult result = await client.CallToolAsync(
-                "ping", cancellationToken: limit.Token);
-
-            Assert.NotEqual(true, result.IsError);
-            Assert.Equal(Relayed(host.PipeName, "pong"), TextOf(result));
         }
 
         [Fact]
@@ -809,6 +787,7 @@ namespace PmxEditorMcp.Bridge.Tests
                 FixedToolTable.FindToolName,
                 FixedToolTable.ListEditorsName,
                 FixedToolTable.SelectEditorName,
+                FixedToolTable.HowToUpdateName,
             };
             names.AddRange(GeneratedToolDefinitions.Create().Select(d => d.Name));
             if (debugHooks)

@@ -1,6 +1,6 @@
 // MCPの確認クライアントを確かめるための、応答を作って返すだけのMCPサーバー。
 // 確認クライアントが送る要求——初期化・ping の呼び出し・ツールの一覧——へ、契約どおりの応答を
-// 返すか、1か所だけを違えて返す。
+// 返す。形を指すと、ping の応答より前に契約に無い行を標準出力へ混ぜる。
 
 import process from "node:process";
 import readline from "node:readline";
@@ -14,7 +14,6 @@ const INSTRUCTIONS = "作ったサーバーである。model_ は作ったツー
 
 const PONG = "接続先: pmx-editor-mcp-1\npong";
 
-/** 違え方の名前と、その違え方で ping の応答より前に標準出力へ混ぜる行。 */
 const NOISES = {
     "stdout.nonjson": "作った診断の行である。",
     "stdout.blank": "",
@@ -33,7 +32,7 @@ function parseArguments(args) {
 
         broken = args[at + 1] ?? "";
         if (broken !== "" && !BROKEN.includes(broken)) {
-            return { error: "知らない違え方: " + broken };
+            return { error: "知らない形: " + broken };
         }
     }
 

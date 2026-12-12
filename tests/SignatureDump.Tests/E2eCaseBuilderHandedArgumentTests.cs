@@ -8,9 +8,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
     /// <summary>引数でハンドルを取る呼び出しの組み立て。渡す相手も作ってから呼ぶ。</summary>
     public sealed class E2eCaseBuilderHandedArgumentTests
     {
-        private const string RowKey = "PEPlugin.Vmd.IPEVmdBoneKey.CompareTo(PEPlugin.Vmd.IPEVmdFrameKey)";
+        private const string RowKey = "PEPlugin.Vmd.IPEVmdBoneKey.Take(PEPlugin.Vmd.IPEVmdFrameKey)";
 
-        private const string Tool = "motion_compare_to_vmd_bone_key";
+        private const string Tool = "motion_take_vmd_bone_key";
 
         private const string Receiver = "motion_create_vmd_bone_key";
 
@@ -153,7 +153,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 new ToolMap(new[]
                 {
                     new ToolMapRow(
-                        RowKey, ToolMapEditKind.Read, null, "相手と比べて並び順を返す。",
+                        RowKey, ToolMapEditKind.Read, null, "相手を受け取る。",
                         null, null, null, null, argumentTypes),
                 }),
                 new ToolSchemaTable(

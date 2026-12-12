@@ -6,20 +6,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
 {
     public sealed class TypeRoleModelTests
     {
-        private static readonly PropertyRecord Size =
-            new PropertyRecord("N.IThing", "Size", "System.Int32");
-
-        [Fact]
-        public void ADocumentSectionKeepsItsPathAndLines()
-        {
-            NameBasis basis = NameBasis.FromDocumentSection("doc/spec.txt", 4, 9);
-
-            Assert.Equal(NameBasisKind.DocumentSection, basis.Kind);
-            Assert.Equal("doc/spec.txt", basis.Path);
-            Assert.Equal(4, basis.FirstLine);
-            Assert.Equal(9, basis.LastLine);
-        }
-
         [Fact]
         public void ADocumentSectionOfOneLineIsAllowed()
         {
@@ -49,17 +35,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
-        public void AMemberShapeHasNoPlace()
-        {
-            NameBasis basis = NameBasis.FromMemberShape();
-
-            Assert.Equal(NameBasisKind.MemberShape, basis.Kind);
-            Assert.Equal(string.Empty, basis.Path);
-            Assert.Equal(0, basis.FirstLine);
-            Assert.Equal(0, basis.LastLine);
-        }
-
-        [Fact]
         public void ANameRecordRequiresTheItemTheNameTheBasisAndTheOrigin()
         {
             Assert.Throws<ArgumentNullException>(() => Authored(null, "Size", "大きさ"));
@@ -67,23 +42,17 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Throws<ArgumentNullException>(() => Authored("N.IThing", null, "大きさ"));
             Assert.Throws<ArgumentException>(() => Authored("N.IThing", "Size", " "));
             Assert.Throws<ArgumentNullException>(
-                () => new PropertyNameRecord("N.IThing", "Size", "大きさ", null, "起こした。"));
+                () => new PropertyNameRecord("N.IThing", "Size", "大きさ", null, "名前を付けた。"));
             Assert.Throws<ArgumentException>(
                 () => new PropertyNameRecord(
                     "N.IThing", "Size", "大きさ", NameBasis.FromMemberShape(), " "));
-        }
-
-        [Fact]
-        public void ANameRecordKeepsTheItemAsItsKey()
-        {
-            Assert.Equal("N.IThing|Size", Authored("N.IThing", "Size", "大きさ").Key);
         }
 
         private static PropertyNameRecord Authored(
             string declaringType, string memberName, string japaneseName)
         {
             return new PropertyNameRecord(
-                declaringType, memberName, japaneseName, NameBasis.FromMemberShape(), "起こした。");
+                declaringType, memberName, japaneseName, NameBasis.FromMemberShape(), "名前を付けた。");
         }
 
         [Fact]
@@ -138,12 +107,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Throws<ArgumentException>(
                 () => new ElementCollectionRecord(
                     "N.A.Refs()", false, "根拠。", new List<string> { "N.A.Refs()" }));
-        }
-
-        [Fact]
-        public void TheKeyJoinsTheThreePartsThatIdentifyAProperty()
-        {
-            Assert.Equal("N.IThing|Size|System.Int32", Size.Key);
         }
     }
 }

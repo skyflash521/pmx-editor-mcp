@@ -1,6 +1,6 @@
 # ブリッジが、共有ランタイムを解決できない環境で単独で動くことを確かめる。
-# 解決できない環境をこの検査自身が作り、その環境が本当に成立していることを、フレームワーク依存で
-# 発行した実行ファイルがそこで起動に失敗することで確かめる。
+# 解決できない環境をこの検査自身が作り、その環境が本当に成立していることを、ビルドが作った
+# フレームワーク依存の実行ファイルがそこで起動に失敗することで確かめる。ビルドを済ませてから走らせる。
 [CmdletBinding()]
 param(
     # 発行と試しに使う置き場。省略すると一時領域へ作る。
@@ -24,7 +24,6 @@ if ($ours) {
 }
 
 $contained = Join-Path $Root "contained"
-$dependent = Join-Path $Root "dependent"
 $alone = Join-Path $Root "alone"
 $absent = Join-Path $Root "absent"
 
@@ -45,14 +44,21 @@ function Get-MachineKind {
 function Invoke-WithoutSharedRuntime {
     <#
         .SYNOPSIS
-        共有ランタイムを解決できない環境で起こし、書き出したものと終了コードを返す。空の置き場を
+        共有ランタイムを解決できない環境で起動し、書き出したものと終了コードを返す。空の置き場を
         ランタイムの在り処として指し、`dotnet` を引ける場所を通り道から外す。
     #>
     param([string]$FilePath, [string[]]$Arguments)
 
+    # .NETのホストは、自分の機械の種別の名前を持つ変数を DOTNET_ROOT より先に見る。
+    $archRoots = @('DOTNET_ROOT_X64', 'DOTNET_ROOT_X86', 'DOTNET_ROOT(x86)', 'DOTNET_ROOT_ARM64')
+    $previousArchRoots = @{}
+    foreach ($named in $archRoots) {
+        $previousArchRoots[$named] = [System.Environment]::GetEnvironmentVariable($named)
+    }
     $previousRoot = $env:DOTNET_ROOT
     $previousPath = $env:PATH
     try {
+        foreach ($named in $archRoots) { Remove-Item -LiteralPath "Env:$named" -ErrorAction Ignore }
         $env:DOTNET_ROOT = $absent
 
         $env:PATH = Split-Path -Parent (Get-Command node).Source
@@ -70,17 +76,23 @@ function Invoke-WithoutSharedRuntime {
     } finally {
         $env:DOTNET_ROOT = $previousRoot
         $env:PATH = $previousPath
+        foreach ($named in $archRoots) {
+            if ($null -eq $previousArchRoots[$named]) {
+                Remove-Item -LiteralPath "Env:$named" -ErrorAction Ignore
+            } else {
+                Set-Item -LiteralPath "Env:$named" -Value $previousArchRoots[$named]
+            }
+        }
     }
 }
 
 try {
-    foreach ($each in @($contained, $dependent, $alone, $absent)) {
+    foreach ($each in @($contained, $alone, $absent)) {
         New-Item -ItemType Directory -Force -Path $each | Out-Null
     }
 
     $publish = Join-Path $PSScriptRoot "publish-bridge.ps1"
     & $publish -Destination $contained -SelfContained $true | Out-Null
-    & $publish -Destination $dependent -SelfContained $false | Out-Null
 
     $exe = Join-Path $contained "PmxEditorMcp.Bridge.exe"
     if (-not (Test-Path $exe)) { throw "発行した実行ファイルが無い: $exe" }
@@ -91,8 +103,9 @@ try {
     }
 
     # 共有ランタイムを解決できない環境が成立していることを、フレームワーク依存版で確かめる。
-    $broken = Invoke-WithoutSharedRuntime `
-        -FilePath (Join-Path $dependent "PmxEditorMcp.Bridge.exe") -Arguments @()
+    $dependent = Join-Path (Split-Path -Parent $PSScriptRoot) "src/Bridge/bin/Debug/net10.0/PmxEditorMcp.Bridge.exe"
+    if (-not (Test-Path $dependent)) { throw "ビルドが作ったフレームワーク依存の実行ファイルが無い: $dependent" }
+    $broken = Invoke-WithoutSharedRuntime -FilePath $dependent -Arguments @()
     if ($broken.Code -ne $FrameworkMissingCode) {
         throw ("共有ランタイムを解決できない環境になっていない(終了コード $($broken.Code)): " +
             "$($broken.Said)$($broken.Noise)")

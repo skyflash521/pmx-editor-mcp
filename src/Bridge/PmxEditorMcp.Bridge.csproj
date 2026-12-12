@@ -27,6 +27,7 @@
 
   <ItemGroup>
     <PackageReference Include="ModelContextProtocol" />
+    <PackageReference Include="ModelContextProtocol.Extensions.Skills" />
     <!-- ModelContextProtocol が推移的に持つのは Hosting.Abstractions だけで、
          Generic Host の実装は含まれない。 -->
     <PackageReference Include="Microsoft.Extensions.Hosting" />
@@ -35,6 +36,8 @@
   <PropertyGroup>
     <!-- 本文の評価の時点では、中間の置き場はまだ決まっていない。 -->
     <ToolDefinitionPath>$(BaseIntermediateOutputPath)$(Configuration)\$(TargetFramework)\GeneratedToolDefinitions.g.cs</ToolDefinitionPath>
+    <SkillSourcePath>$(BaseIntermediateOutputPath)$(Configuration)\$(TargetFramework)\GeneratedSkills.g.cs</SkillSourcePath>
+    <SkillsDirectory>$(MSBuildThisFileDirectory)..\..\skills</SkillsDirectory>
     <ObservedDirectory>$(MSBuildThisFileDirectory)..\..\catalog\observed</ObservedDirectory>
     <AuthoredDirectory>$(MSBuildThisFileDirectory)..\..\catalog\authored</AuthoredDirectory>
   </PropertyGroup>
@@ -53,9 +56,18 @@
   <Target Name="GenerateToolDefinitions"
           BeforeTargets="BeforeCompile"
           DependsOnTargets="EnsurePmxEditorDir;BuildDefinitionGenerator">
-    <Exec Command="&quot;$(DefinitionGeneratorPath)&quot; tool-definitions &quot;$(PmxEditorDir)&quot; &quot;$(ObservedDirectory)\capability-ledger.json&quot; &quot;$(AuthoredDirectory)\common-contract.json&quot; &quot;$(AuthoredDirectory)\type-roles.json&quot; &quot;$(AuthoredDirectory)\property-names.json&quot; &quot;$(AuthoredDirectory)\common-assignments.json&quot; &quot;$(AuthoredDirectory)\tool-map.json&quot; &quot;$(AuthoredDirectory)\tool-schemas.json&quot; &quot;$(ToolDefinitionPath)&quot;" />
+    <Exec Command="&quot;$(DefinitionGeneratorPath)&quot; tool-definitions &quot;$(PmxEditorDir)&quot; &quot;$(ObservedDirectory)\capability-ledger.json&quot; &quot;$(AuthoredDirectory)\common-contract.json&quot; &quot;$(AuthoredDirectory)\type-roles.json&quot; &quot;$(AuthoredDirectory)\property-names.json&quot; &quot;$(AuthoredDirectory)\common-assignments.json&quot; &quot;$(AuthoredDirectory)\tool-map.json&quot; &quot;$(AuthoredDirectory)\tool-schemas.json&quot; &quot;$(ToolDefinitionPath)&quot;" StdOutEncoding="utf-8" StdErrEncoding="utf-8" />
     <ItemGroup>
       <Compile Include="$(ToolDefinitionPath)" Exclude="@(Compile)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="GenerateSkills"
+          BeforeTargets="BeforeCompile"
+          DependsOnTargets="BuildDefinitionGenerator">
+    <Exec Command="&quot;$(DefinitionGeneratorPath)&quot; skill-sources &quot;$(SkillsDirectory)&quot; &quot;$(SkillSourcePath)&quot;" StdOutEncoding="utf-8" StdErrEncoding="utf-8" />
+    <ItemGroup>
+      <Compile Include="$(SkillSourcePath)" Exclude="@(Compile)" />
     </ItemGroup>
   </Target>
 

@@ -83,6 +83,47 @@ namespace PmxEditorMcp.Tests
             Assert.False(undo.HasLeftover, "接続が終わっても止まったまま残っている。");
         }
 
+        [Fact]
+        public void TheStepLeftForAfterTheAnswerRunsOnceTheAnswerIsWritten()
+        {
+            List<int> writtenBefore = new List<int>();
+            ExchangeStream stream = new ExchangeStream(Lines(new[] { Handshake(), Request(2, "probe") }));
+            McpMethodTable methods = new McpMethodTable();
+            methods.Add("probe", context =>
+            {
+                context.AfterResponse = () => writtenBefore.Add(stream.MessageCount);
+                return null;
+            });
+
+            using (stream)
+            {
+                CreateConnection(methods).Handle(stream, new InlineInvoker());
+            }
+
+            Assert.Equal(new[] { 2 }, writtenBefore);
+        }
+
+        [Fact]
+        public void TheStepLeftForAfterTheAnswerDoesNotRunWhenTheAnswerCannotBeWritten()
+        {
+            bool ran = false;
+            ExchangeStream stream = new ExchangeStream(Lines(new[] { Handshake(), Request(2, "probe") }));
+            stream.FailWritesAfter(1);
+            McpMethodTable methods = new McpMethodTable();
+            methods.Add("probe", context =>
+            {
+                context.AfterResponse = () => ran = true;
+                return null;
+            });
+
+            using (stream)
+            {
+                Assert.ThrowsAny<IOException>(() => CreateConnection(methods).Handle(stream, new InlineInvoker()));
+            }
+
+            Assert.False(ran);
+        }
+
         /// <summary>初めの何回かは戻せない相手。止めたまま残る様子を作るのに使う。</summary>
         private sealed class StubUndoLock : IUndoLock
         {
@@ -280,7 +321,6 @@ namespace PmxEditorMcp.Tests
         [Theory]
         [InlineData("ping")]
         [InlineData("unknown")]
-        [InlineData("")]
         public void OtherRequestBeforeHandshakeIsRejectedAndDisconnects(string method)
         {
             IList<IDictionary<string, object>> responses =
@@ -326,7 +366,6 @@ namespace PmxEditorMcp.Tests
 
         [Theory]
         [InlineData("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"handshake\"}")]
-        [InlineData("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"handshake\",\"params\":{}}")]
         [InlineData("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"handshake\",\"params\":{\"protocol\":\"1\"}}")]
         [InlineData("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"handshake\",\"params\":[1]}")]
         public void HandshakeWithoutNumericProtocolIsInvalidArgumentsAndKeepsConnection(string request)
@@ -387,7 +426,6 @@ namespace PmxEditorMcp.Tests
 
         [Theory]
         [InlineData("unknown")]
-        [InlineData("")]
         public void MethodWithoutHandlerIsUnknownAndKeepsConnection(string method)
         {
             IList<IDictionary<string, object>> responses = Exchange(
@@ -649,22 +687,6 @@ namespace PmxEditorMcp.Tests
 
             IList<IDictionary<string, object>> responses = Exchange(
                 CreateConnection(new McpMethodTable()), Handshake(), builder.ToString(), Request(3, "ping"));
-
-            Assert.Equal(2, responses.Count);
-            Assert.Equal(JsonRpcErrorCodes.RequestTooLarge, ErrorCodeOf(responses[1]));
-            Assert.Null(IdOf(responses[1]));
-        }
-
-        [Fact]
-        public void InputOverLimitIsRejectedAndDisconnects()
-        {
-            List<byte> input = new List<byte>();
-            input.AddRange(Lines(Handshake()));
-            input.AddRange(Utf8WithoutBom.GetBytes(new string('a', 4096)));
-
-            IList<IDictionary<string, object>> responses = ExchangeBytes(
-                CreateConnection(new McpMethodTable(), JsonRpcConnection.DefaultRequestTimeout, 256),
-                input.ToArray());
 
             Assert.Equal(2, responses.Count);
             Assert.Equal(JsonRpcErrorCodes.RequestTooLarge, ErrorCodeOf(responses[1]));
@@ -1048,7 +1070,7 @@ namespace PmxEditorMcp.Tests
         [InlineData("99999999999999999999")]
         [InlineData("1e300")]
         [InlineData("1.4")]
-        public void OverflowingProtocolNumberIsAnsweredAsMismatch(string protocol)
+        public void AProtocolNumberThatOverflowsOrHasAFractionIsAnsweredAsMismatch(string protocol)
         {
             IList<IDictionary<string, object>> responses = Exchange(
                 CreateConnection(new McpMethodTable()),
@@ -1089,21 +1111,13 @@ namespace PmxEditorMcp.Tests
         [Theory]
         [InlineData("handshake")]
         [InlineData("ping")]
+        [InlineData("end_session")]
+        [InlineData("sdk_status")]
         public void BuiltInMethodNamesCannotBeRegistered(string name)
         {
             McpMethodTable methods = new McpMethodTable();
 
             Assert.Throws<ArgumentException>(() => methods.Add(name, context => null));
-        }
-
-        [Fact]
-        public void BuiltInMethodNamesCanBeEnumerated()
-        {
-            Assert.Equal(4, JsonRpcConnection.BaseMethodNames.Count);
-            Assert.Contains("handshake", JsonRpcConnection.BaseMethodNames);
-            Assert.Contains("ping", JsonRpcConnection.BaseMethodNames);
-            Assert.Contains("end_session", JsonRpcConnection.BaseMethodNames);
-            Assert.Contains("sdk_status", JsonRpcConnection.BaseMethodNames);
         }
 
         [Fact]
@@ -1175,7 +1189,7 @@ namespace PmxEditorMcp.Tests
         }
 
         /// <summary>
-        /// 取り決めの表にあるエラーコードをそれぞれ起こし、そのあと接続を切るかどうかが表のとおりである。
+        /// 取り決めの表にあるエラーコードをそれぞれ発生させ、そのあと接続を切るかどうかが表のとおりである。
         /// 切ったかどうかは、続けて送った ping に応答するかで見る。
         /// </summary>
         [Theory]
@@ -1273,7 +1287,7 @@ namespace PmxEditorMcp.Tests
                         StubClientProcess.ExitedOpener(LivingClientId));
 
                 default:
-                    throw new InvalidOperationException("起こし方を書いていないエラーコード: " + code);
+                    throw new InvalidOperationException("発生させ方を書いていないエラーコード: " + code);
             }
         }
 

@@ -80,6 +80,9 @@ namespace PmxEditorMcp
         /// この呼び出しの応答へ添える警告。UIスレッドの中の段が置き、呼び出しを包む側が応答へ移す。
         /// </summary>
         public IList<string> Notices { get; } = new List<string>();
+
+        /// <summary>応答を書き出し終えたあとに、接続が要求を処理したスレッドで実行する段。</summary>
+        public Action AfterResponse { get; set; }
     }
 
     /// <summary>ホストが公開する処理。戻り値がそのまま応答の result になる。</summary>
@@ -273,7 +276,7 @@ namespace PmxEditorMcp
         /// すべてを指定して生成する。<paramref name="clock"/> は単調に進む時刻で、省くとホストの読み込みから数えた
         /// 経過時間を用いる。<paramref name="gatePollInterval"/> は要求の処理を直列化する錠を待つ間に相手の切断を
         /// 見に行く間隔で、省くと <see cref="DefaultGatePollInterval"/> を用いる。<paramref name="currentUi"/> は
-        /// セッションを終わらせるときにハンドルを手放す稼働世代を返すもので、省くと常に断る窓口を用いる。
+        /// セッションを終わらせるときにハンドルを手放す稼働世代を返すもので、省くと常に拒否する窓口を用いる。
         /// </summary>
         public JsonRpcConnection(
             HostLog log,
@@ -562,6 +565,7 @@ namespace PmxEditorMcp
                     try
                     {
                         object result;
+                        Action afterResponse = null;
                         if (isPing)
                         {
                             result = "pong";
@@ -571,7 +575,8 @@ namespace PmxEditorMcp
                             result = BuildSdkStatusResult();
                         }
                         else if (!TryInvoke(
-                            channel, errors, request, method, parameters, scope, received, out result))
+                            channel, errors, request, method, parameters, scope, received,
+                            out result, out afterResponse))
                         {
                             DiscardHandles(scope, issuedBefore);
                             continue;
@@ -580,6 +585,10 @@ namespace PmxEditorMcp
                         if (!WriteResult(channel, errors, request.Id, result))
                         {
                             DiscardHandles(scope, issuedBefore);
+                        }
+                        else if (afterResponse != null)
+                        {
+                            RunAfterResponse(request, afterResponse);
                         }
                     }
                     catch
@@ -648,7 +657,7 @@ namespace PmxEditorMcp
             }
         }
 
-        /// <summary>ハンドシェイクの検査の結末。引数の不備と、断る結末とで切断の要否が分かれる。</summary>
+        /// <summary>ハンドシェイクの検査の結末。引数の不備と、拒否する結末とで切断の要否が分かれる。</summary>
         private enum HandshakeOutcome
         {
             Accepted,
@@ -656,7 +665,7 @@ namespace PmxEditorMcp
             /// <summary>引数が契約に合わない。応答は返したが接続は保つ。</summary>
             InvalidParams,
 
-            /// <summary>断った。応答を返して切断する。</summary>
+            /// <summary>拒否した。応答を返して切断する。</summary>
             Refused,
         }
 
@@ -812,9 +821,11 @@ namespace PmxEditorMcp
             IDictionary<string, object> parameters,
             ConnectionScope scope,
             TimeSpan received,
-            out object result)
+            out object result,
+            out Action afterResponse)
         {
             result = null;
+            afterResponse = null;
 
             TimeSpan remaining = _requestTimeout - (_clock() - received);
             if (remaining <= TimeSpan.Zero)
@@ -862,7 +873,20 @@ namespace PmxEditorMcp
             }
 
             result = running.Result;
+            afterResponse = context.AfterResponse;
             return true;
+        }
+
+        private void RunAfterResponse(JsonRpcRequest request, Action afterResponse)
+        {
+            try
+            {
+                afterResponse();
+            }
+            catch (Exception exception)
+            {
+                _log.WriteException("応答のあとの段で例外が起きた: " + request.Method, exception);
+            }
         }
 
         private void RespondToFailure(

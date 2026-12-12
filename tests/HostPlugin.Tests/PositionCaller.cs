@@ -114,10 +114,6 @@ namespace PmxEditorMcp.Tests
                                 Bones = PositionPremise.Counts["vmeResult.bone"],
                                 Morphs = PositionPremise.Counts["vmeResult.morph"],
                             });
-                    case "@groupBone":
-                        return Issue("PEPlugin.Vme.IPEVmeGroupBone", new FakeVmeGroup(PositionPremise.Counts["vmeGroup.element"]));
-                    case "@groupMorph":
-                        return Issue("PEPlugin.Vme.IPEVmeGroupMorph", new FakeVmeGroup(PositionPremise.Counts["vmeGroup.element"]));
                     case "@ui":
                         FakeUiModel ui = new FakeUiModel();
                         UiModelCounts.Remember(

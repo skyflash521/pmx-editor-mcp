@@ -119,9 +119,17 @@ namespace PmxEditorMcp
                 return null;
             }
 
-            return string.Equals(kind, ElementKinds.Material, StringComparison.Ordinal)
-                ? "session_set_selected_material_indices"
-                : "view_set_selected_" + kind + "_indices_pmd_view_connector";
+            switch (kind)
+            {
+                case ElementKinds.Material:
+                    return "session_set_selected_material_indices";
+
+                case ElementKinds.Face:
+                    return "view_set_selected_face_indices_pmd_view_connector";
+
+                default:
+                    return "view_set_selected_" + kind + "_indices";
+            }
         }
 
         /// <summary>

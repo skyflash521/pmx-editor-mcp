@@ -35,11 +35,6 @@ namespace PmxEditorMcp.Tests
             get { return _edit.Model; }
         }
 
-        public int Clones
-        {
-            get { return _edit.Clones; }
-        }
-
         /// <summary>VMDやPMXを作る相手の題材。</summary>
         public FakeHostBuilder Builder { get; } = new FakeHostBuilder();
 
@@ -68,8 +63,6 @@ namespace PmxEditorMcp.Tests
         {
             get { return _edit.Handles; }
         }
-
-        public SwitchedModifierKeys Keys { get; } = new SwitchedModifierKeys();
 
         /// <summary>開いているウィンドウとしてツールへ渡す一覧。</summary>
         public List<System.Windows.Forms.Form> Forms { get; } = new List<System.Windows.Forms.Form>();
@@ -126,7 +119,6 @@ namespace PmxEditorMcp.Tests
                     () => SubView,
                     () => new List<System.Windows.Forms.Form>(Forms),
                     () => TransformView,
-                    Keys,
                     Poses);
             }
 

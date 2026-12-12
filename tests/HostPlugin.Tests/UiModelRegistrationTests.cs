@@ -7,6 +7,25 @@ namespace PmxEditorMcp.Tests
     public sealed class UiModelRegistrationTests
     {
         [Fact]
+        public void AModelIsRegisteredWithoutAMatrix()
+        {
+            using (GeneratedToolFixture fixture = new GeneratedToolFixture())
+            {
+                PositionPremise.Fill(fixture.Model);
+                IDictionary<string, object> registered = fixture.Call(
+                    "session_register_ui_model",
+                    ComposedEditFixture.Given("name", "題材"),
+                    ComposedEditFixture.Given("m", null),
+                    ComposedEditFixture.Given("visible", false),
+                    ComposedEditFixture.Given("transform", false));
+
+                Assert.True(
+                    (bool)registered["ok"],
+                    "登録できない: " + (registered.ContainsKey("error") ? ComposedEditFixture.Message(registered) : string.Empty));
+            }
+        }
+
+        [Fact]
         public void APositionIsCheckedAgainstTheModelAtRegistrationNotTheCurrentOne()
         {
             using (GeneratedToolFixture fixture = new GeneratedToolFixture())

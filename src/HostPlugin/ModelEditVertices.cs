@@ -706,40 +706,104 @@ namespace PmxEditorMcp
             IPXPmx based;
             string code;
             string message;
-            if (!ModelMorphFromMoved.TryBase(context, out based, out code, out message))
+            if (!ModelMorphFromMoved.TryBase(
+                    context,
+                    out based,
+                    out code,
+                    out message,
+                    ModelMorphFromMoved.BasePmxHandleName + " に、写す値を持つモデルのハンドルを整数で渡す。"))
             {
                 return ComposedEditResult.Refuse(code, message);
             }
 
-            string differs = ModelCompareShape.Differs(based, model);
-            if (differs != null)
+            foreach (int at in chosen)
             {
-                return ComposedEditResult.Refuse(ToolEnvelope.InvalidArgument, differs);
+                if (!PositionInput.TryWithin(
+                        at,
+                        based.Vertex.Count,
+                        "指した頂点",
+                        out code,
+                        out message,
+                        ModelMorphFromMoved.BasePmxHandleName + " の頂点の数"))
+                {
+                    return ComposedEditResult.Refuse(code, message);
+                }
             }
 
+            IDictionary<string, IPXBone> named = UniqueNames(model);
+            IDictionary<string, IPXBone> basedNamed = UniqueNames(based);
             int changed = 0;
             foreach (int at in chosen.Distinct())
             {
                 IPXVertex source = based.Vertex[at];
                 IPXVertex vertex = model.Vertex[at];
-                if (Vectors.Same(vertex.Position, source.Position)
+                bool sdef = PmxStateCheck.DeformsAsSdef(vertex);
+                bool paired = sdef
+                    && PmxStateCheck.DeformsAsSdef(source)
+                    && Named(vertex.Bone1, named)
+                    && Named(vertex.Bone2, named)
+                    && Named(source.Bone1, basedNamed)
+                    && Named(source.Bone2, basedNamed)
+                    && !SameBone(vertex.Bone1, vertex.Bone2);
+                bool sameBones = paired
+                    && SameBone(vertex.Bone1, source.Bone1)
+                    && SameBone(vertex.Bone2, source.Bone2);
+                bool swappedBones = paired
+                    && SameBone(vertex.Bone1, source.Bone2)
+                    && SameBone(vertex.Bone2, source.Bone1);
+                V3 center = vertex.SDEF_C;
+                V3 r0 = vertex.SDEF_R0;
+                V3 r1 = vertex.SDEF_R1;
+                V3 position = vertex.Position;
+                vertex.Position = Vectors.Copied(source.Position);
+                if (sameBones || swappedBones)
+                {
+                    vertex.SDEF_C = Vectors.Copied(source.SDEF_C);
+                    vertex.SDEF_R0 = Vectors.Copied(swappedBones ? source.SDEF_R1 : source.SDEF_R0);
+                    vertex.SDEF_R1 = Vectors.Copied(swappedBones ? source.SDEF_R0 : source.SDEF_R1);
+                }
+                else if (sdef)
+                {
+                    VertexWeights.ProjectSdefCenter(vertex);
+                }
+
+                if (Vectors.Same(position, vertex.Position)
                     && Vectors.Same(vertex.Normal, source.Normal)
-                    && Vectors.Same(vertex.SDEF_C, source.SDEF_C)
-                    && Vectors.Same(vertex.SDEF_R0, source.SDEF_R0)
-                    && Vectors.Same(vertex.SDEF_R1, source.SDEF_R1))
+                    && Vectors.Same(center, vertex.SDEF_C)
+                    && Vectors.Same(r0, vertex.SDEF_R0)
+                    && Vectors.Same(r1, vertex.SDEF_R1))
                 {
                     continue;
                 }
 
-                vertex.Position = Vectors.Copied(source.Position);
                 vertex.Normal = Vectors.Copied(source.Normal);
-                vertex.SDEF_C = Vectors.Copied(source.SDEF_C);
-                vertex.SDEF_R0 = Vectors.Copied(source.SDEF_R0);
-                vertex.SDEF_R1 = Vectors.Copied(source.SDEF_R1);
                 changed++;
             }
 
             return Answer(changed, 0, 0, None(model), new[] { ElementKinds.Vertex });
+        }
+
+        private static IDictionary<string, IPXBone> UniqueNames(IPXPmx model)
+        {
+            return model.Bone
+                .Where(bone => !string.IsNullOrEmpty(bone.Name))
+                .GroupBy(bone => bone.Name, StringComparer.Ordinal)
+                .Where(group => group.Count() == 1)
+                .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        }
+
+        private static bool Named(IPXBone bone, IDictionary<string, IPXBone> unique)
+        {
+            IPXBone listed;
+            return bone != null
+                && !string.IsNullOrEmpty(bone.Name)
+                && unique.TryGetValue(bone.Name, out listed)
+                && ReferenceEquals(listed, bone);
+        }
+
+        private static bool SameBone(IPXBone held, IPXBone based)
+        {
+            return string.Equals(held.Name, based.Name, StringComparison.Ordinal);
         }
 
         private static ComposedEditResult Displaced(

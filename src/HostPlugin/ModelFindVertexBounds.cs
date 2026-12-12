@@ -53,7 +53,10 @@ namespace PmxEditorMcp
                 throw new ArgumentNullException(nameof(edit));
             }
 
-            List<string> known = new List<string>(VertexPointing) { MaterialIndicesName, BoxesName, RunsName };
+            List<string> known = new List<string>(VertexPointing)
+            {
+                MaterialIndicesName, BoxesName, RunsName, MorphedPositions.MorphsName,
+            };
             methods.Add(ToolName, edit.Read(known, Run));
         }
 
@@ -80,8 +83,21 @@ namespace PmxEditorMcp
                 return ComposedEditResult.Refuse(ToolEnvelope.InvalidArgument, message);
             }
 
-            List<KeyValuePair<int, V3>> points = chosen
-                .Select(at => new KeyValuePair<int, V3>(at, model.Vertex[at].Position))
+            IDictionary<int, float> morphs;
+            if (!MorphedPositions.TryRead(context, model, out morphs, out code, out message))
+            {
+                return ComposedEditResult.Refuse(code, message);
+            }
+
+            List<int> pointed = chosen.ToList();
+            IDictionary<int, V3> morphed = null;
+            if (morphs != null && !MorphedPositions.TryPositions(model, pointed, morphs, out morphed, out message))
+            {
+                return ComposedEditResult.Refuse(ToolEnvelope.InvalidArgument, message);
+            }
+
+            List<KeyValuePair<int, V3>> points = pointed
+                .Select(at => new KeyValuePair<int, V3>(at, morphed == null ? model.Vertex[at].Position : morphed[at]))
                 .ToList();
             Dictionary<string, object> value = Bounds(points);
             if (boxes != null)

@@ -41,12 +41,12 @@ function Get-ChangedRows {
         try {
             git show "${Ref}:$map" | Set-Content -Path $before -Encoding utf8
             if ($LASTEXITCODE -ne 0) { throw "指した版の能力対応表を取り出せない: $Ref" }
+
+            $changed = & $dump changed-rows $before $map
+            if ($LASTEXITCODE -ne 0) { throw "変わった行を選べない(終了コード $LASTEXITCODE)。" }
         } finally {
             [Console]::OutputEncoding = $spoken
         }
-
-        $changed = & $dump changed-rows $before $map
-        if ($LASTEXITCODE -ne 0) { throw "変わった行を選べない(終了コード $LASTEXITCODE)。" }
 
         Set-Content -Path $rows -Value (@($changed) -join [Environment]::NewLine) -Encoding utf8
     } finally {
@@ -91,17 +91,37 @@ try {
 
         Set-Location $Root
         $part = $Cases + '.part'
-        & $Dump e2e-cases $Editor `
-            catalog/observed/capability-ledger.json `
-            catalog/authored/common-contract.json `
-            catalog/authored/type-roles.json `
-            catalog/authored/property-names.json `
-            catalog/authored/common-assignments.json `
-            $Map `
-            catalog/authored/tool-schemas.json `
-            catalog/authored/sample-values.json `
-            $part | Out-Null
-        if ($LASTEXITCODE -ne 0) { return $LASTEXITCODE }
+        $start = [System.Diagnostics.ProcessStartInfo]::new((Join-Path $Root $Dump))
+        foreach ($each in @(
+            'e2e-cases', $Editor,
+            'catalog/observed/capability-ledger.json',
+            'catalog/authored/common-contract.json',
+            'catalog/authored/type-roles.json',
+            'catalog/authored/property-names.json',
+            'catalog/authored/common-assignments.json',
+            $Map,
+            'catalog/authored/tool-schemas.json',
+            'catalog/authored/sample-values.json',
+            $part)) {
+            $start.ArgumentList.Add($each)
+        }
+        $start.WorkingDirectory = $Root
+        $start.UseShellExecute = $false
+        $start.RedirectStandardOutput = $true
+        $start.RedirectStandardError = $true
+        $start.StandardErrorEncoding = [System.Text.UTF8Encoding]::new($false)
+        $process = [System.Diagnostics.Process]::Start($start)
+        try {
+            $said = $process.StandardError.ReadToEndAsync()
+            $null = $process.StandardOutput.ReadToEndAsync()
+            while (-not $process.WaitForExit(100)) { }
+            $process.WaitForExit()
+        } finally {
+            if (-not $process.HasExited) { $process.Kill($true) }
+        }
+
+        if ($said.Result) { Write-Error $said.Result.TrimEnd() }
+        if ($process.ExitCode -ne 0) { return $process.ExitCode }
 
         Move-Item -LiteralPath $part -Destination $Cases -Force
 
@@ -129,7 +149,7 @@ try {
     if ($rising) {
         try { $editor = [int](Receive-Job -Job $rising -Wait -AutoRemoveJob) }
         catch {
-            Write-Warning "起こしたエディタを引き取れなかった: $($_.Exception.Message)" `
+            Write-Warning "起動したエディタを引き取れなかった: $($_.Exception.Message)" `
                 -WarningAction Continue
         }
     }

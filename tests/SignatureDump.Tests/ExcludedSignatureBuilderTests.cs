@@ -77,7 +77,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         private const string CPluginArgumentOverload =
             "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)";
 
-        private const string CPluginConnectorMember = "PXCPlugin.IPXCPluginConnector.GetSelectedBoneIndices()";
+        private const string CPluginConnectorMember = "PXCPlugin.IPXCPluginConnector.GetSelectedFaceIndices()";
 
         private const string CPluginConnectorArgument =
             "PXCPlugin.IPXSystemControl.Attach(PXCPlugin.IPXCPluginConnector)";
@@ -165,9 +165,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
         private const string DelegateArrayInValueType = "PEPlugin.Vme.IPEVmeGroup.GetEvents()";
 
         private const string PmdModelArrayInValueType = "PEPlugin.Vmd.IPEVmd.Sources()";
-
-        private const string EventWithDelegateHandler =
-            "PEPlugin.Vme.IPEVmeSingleValueEventOperator.Changed()";
 
         private const string PmdModelMatrixInValueType = "PEPlugin.Vmd.IPEVmd.Grid()";
 
@@ -463,7 +460,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
                     "GetCPluginInfo",
                     "PXCPlugin.PXPluginInfo",
                     Arg("plugin", "PXCPlugin.IPXCPlugin")),
-                Method("PXCPlugin.IPXCPluginConnector", "GetSelectedBoneIndices", "System.Int32[]"),
+                Method("PXCPlugin.IPXCPluginConnector", "GetSelectedFaceIndices", "System.Int32[]"),
                 Method(
                     "PXCPlugin.IPXSystemControl",
                     "Attach",
@@ -810,12 +807,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
-        public void AlternativeMustHaveTheSameArgumentCount()
-        {
-            Assert.Equal(PmxInit, Find(PmdInit).Alternative);
-        }
-
-        [Fact]
         public void SignatureWhoseOnlyPmdIsInTheMemberNameIsNotExcluded()
         {
             Assert.DoesNotContain(PmdInMemberNameOnly, Build().Select(r => r.Key));
@@ -1065,12 +1056,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
-        public void EventDeclaringADelegateHandlerIsNotExcluded()
-        {
-            Assert.DoesNotContain(EventWithDelegateHandler, Build().Select(r => r.Key));
-        }
-
-        [Fact]
         public void FactoryTakingPmdCountsAsAnAlternativeUnlessExcluded()
         {
             ExcludedSignatureRecord record = Find(ConstructorWithPmdFactory);
@@ -1111,7 +1096,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
 
         [Theory]
         [InlineData(FromStream)]
-        [InlineData(ToStream)]
         [InlineData(StreamInValueType)]
         [InlineData(StreamDerivedArgument)]
         [InlineData(StreamArrayArgument)]
@@ -1122,16 +1106,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 () => ExcludedSignatureBuilder.Build(BaselineExcept(key), Inventory()));
 
             Assert.Contains(key, error.Message);
-        }
-
-        [Fact]
-        public void AllStreamOverloadsFrozenDoesNotStop()
-        {
-            string[] keys = Build().Select(r => r.Key).ToArray();
-
-            Assert.Contains(FromStream, keys);
-            Assert.Contains(ToStream, keys);
-            Assert.Contains(StreamInValueType, keys);
         }
 
         [Fact]

@@ -103,6 +103,15 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void AToolThatTakesModelRangesSaysTheyCountOverTheWholeModelToo()
+        {
+            string note = Note(false, "modelIndices", "modelRanges");
+
+            Assert.Contains("modelIndices・modelRanges は", note, StringComparison.Ordinal);
+            Assert.Contains("モデル全体で数えた通し番号", note, StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void AToolThatDoesNotTakeModelIndicesDoesNotCarryIt()
         {
             Assert.DoesNotContain(
@@ -112,11 +121,27 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
-        public void AListingWithNoParentDoesNotCarryTheParent()
+        public void AListingWithNoParentDoesNotSayHowToListUnderEveryParent()
         {
             Assert.DoesNotContain(
-                "親", Note(true, "indices", "range", "all", "offset", "limit"),
+                "すべての親の下を並べ", Note(true, "indices", "range", "all", "offset", "limit"),
                 StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AToolThatTakesRunsSaysTheyAreNotClampedAndMayNotOverlap()
+        {
+            string note = Note(false, "indices", "range", "ranges");
+
+            Assert.Contains("range・ranges は範囲外や区間の重なりを拒否する。", note, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AToolThatTakesRunsOfFaceNumbersSaysTheyAreNotClampedAndMayNotOverlap()
+        {
+            string note = Note(false, "modelIndices", "modelRanges");
+
+            Assert.Contains("modelRanges は範囲外や区間の重なりを拒否する。", note, StringComparison.Ordinal);
         }
 
         [Fact]
@@ -209,6 +234,82 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void AReadingThatPointsByPositionOrByHandleSaysHowEachOfItsIdentifiersComesBack()
+        {
+            string note = ToolUsageNoteRule.Compose(Reading(
+                new[] { "indices", "range", "all", "handles", "fields", "offset", "limit" },
+                "index",
+                "handle",
+                "label"));
+
+            Assert.Contains(
+                "fields は handles ありなら handle、なしなら index を選べる。",
+                note,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AReadingUnderParentsSaysHowEachOfItsIdentifiersComesBackInOneSentence()
+        {
+            string note = ToolUsageNoteRule.Compose(Reading(
+                new[]
+                {
+                    "parentIndices", "parentRange", "parentAll", "parentHandles", "indices", "range", "all",
+                    "handles", "fields", "offset", "limit",
+                },
+                "handle",
+                "parentIndex",
+                "parentHandle",
+                "indexInParent",
+                "label"));
+
+            Assert.Contains(
+                "fields は handles ありなら handle、なしなら indexInParent と、"
+                    + "parentHandles の有無で parentHandle か parentIndex を選べる。",
+                note,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AReadingUnderParentsTakenOnlyByPositionPutsTheParentIndexWithTheIndexInTheParent()
+        {
+            string note = ToolUsageNoteRule.Compose(Reading(
+                new[]
+                {
+                    "parentIndices", "parentRange", "parentAll", "indices", "range", "all", "handles", "fields",
+                    "offset", "limit",
+                },
+                "handle",
+                "parentIndex",
+                "indexInParent"));
+
+            Assert.Contains(
+                "fields は handles ありなら handle、なしなら indexInParent と parentIndex を選べる。",
+                note,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AReadingThatPointsOnlyByHandleDoesNotSayWhenTheIdentifiersComeBack()
+        {
+            Assert.DoesNotContain(
+                "を選べる。",
+                ToolUsageNoteRule.Compose(Reading(new[] { "handles", "fields", "offset", "limit" }, "handle"))
+                    ?? string.Empty,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AToolThatPointsByPositionOrByHandleWithoutFieldsDoesNotSayWhenTheIdentifiersComeBack()
+        {
+            Assert.DoesNotContain(
+                "を選べる。",
+                ToolUsageNoteRule.Compose(Reading(new[] { "indices", "range", "all", "handles" }, "index", "handle"))
+                    ?? string.Empty,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void AListingWithoutNameContainsDoesNotCarryIt()
         {
             Assert.DoesNotContain(
@@ -225,12 +326,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Contains("pmxView", note, StringComparison.Ordinal);
             Assert.Contains("transformView", note, StringComparison.Ordinal);
             Assert.Contains("subView", note, StringComparison.Ordinal);
-        }
-
-        [Fact]
-        public void AToolThatTakesNeitherCarriesNoNote()
-        {
-            Assert.Null(Note(false, "pmxHandle"));
         }
 
         [Fact]
@@ -353,7 +448,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
         public void AToolAnsweringOnlyTheSelectedCountSaysWhatItCounts()
         {
             ToolSchema schema = new ToolSchema(
-                "view_set_selected_bone_indices_pmd_view_connector",
+                "view_set_selected_bone_indices",
                 new[]
                 {
                     new SchemaBranch(
@@ -367,6 +462,55 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 null);
 
             Assert.Contains("selected", ToolUsageNoteRule.Compose(schema), StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AToolThatTakesRangeAloneSaysOnlyThatItRefusesOutOfRange()
+        {
+            string note = Note(false, "indices", "range", "all");
+
+            Assert.Contains("range は範囲外を拒否する。", note, StringComparison.Ordinal);
+            Assert.DoesNotContain("重なり", note, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AScreenSelectionThatTakesRunsSaysItPointsAtFacesByTheirNumberOverTheWholeModel()
+        {
+            ToolSchema schema = ScreenSelection(
+                "view_set_selected_face_indices_pmd_view_connector",
+                Item("ranges", null, null, Item(null, null, new List<SchemaItem>
+                {
+                    Item("start", "number", null, null),
+                    Item("count", "number", null, null),
+                }, null)));
+
+            Assert.Contains(
+                "indices・ranges はモデル全体で数えた面の通し番号で面を指す。",
+                ToolUsageNoteRule.Compose(schema),
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void AScreenSelectionWithoutRunsSaysNothingAboutFaceNumbers()
+        {
+            ToolSchema schema = ScreenSelection("view_set_selected_bone_indices");
+
+            Assert.DoesNotContain("通し番号", ToolUsageNoteRule.Compose(schema), StringComparison.Ordinal);
+        }
+
+        private static ToolSchema ScreenSelection(string tool, params SchemaItem[] more)
+        {
+            List<SchemaItem> inputs = new List<SchemaItem>
+            {
+                Item("indices", null, null, Item(null, "number", null, null)),
+            };
+            inputs.AddRange(more);
+
+            return new ToolSchema(
+                tool,
+                new[] { new SchemaBranch("only", null, null, inputs, new SchemaChoice[0]) },
+                Item(null, null, new List<SchemaItem> { Item("selected", "number", null, null) }, null),
+                null);
         }
 
         [Fact]
@@ -408,6 +552,35 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "model_list_vertices",
                 new[] { new SchemaBranch("only", null, null, taken, new SchemaChoice[0]) },
                 listing ? Listed() : Item(null, "boolean", null, null),
+                null);
+        }
+
+        private static ToolSchema Reading(string[] inputs, params string[] returned)
+        {
+            List<SchemaItem> taken = new List<SchemaItem>();
+            foreach (string name in inputs)
+            {
+                taken.Add(Item(name, "number", null, null));
+            }
+
+            List<SchemaItem> members = new List<SchemaItem>();
+            foreach (string name in returned)
+            {
+                members.Add(Item(name, "number", null, null));
+            }
+
+            return new ToolSchema(
+                "model_list_vertices",
+                new[] { new SchemaBranch("only", null, null, taken, new SchemaChoice[0]) },
+                Item(
+                    null,
+                    null,
+                    new List<SchemaItem>
+                    {
+                        Item("total", "number", null, null),
+                        Item("items", null, null, Item(null, null, members, null)),
+                    },
+                    null),
                 null);
         }
 

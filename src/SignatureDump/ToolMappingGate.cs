@@ -14,6 +14,8 @@ namespace PmxEditorMcp.SignatureDump
         /// <summary>値の組を受け取る入力の名前。</summary>
         private const string ValueName = "value";
 
+        private const string NameContainsName = "nameContains";
+
         /// <summary>食い違いがあれば <see cref="InvalidOperationException"/>。</summary>
         public static void Require(
             ToolMap map,
@@ -376,11 +378,6 @@ namespace PmxEditorMcp.SignatureDump
             }
         }
 
-        /// <summary>
-        /// 2つの呼び分けを見分けられるか。見分けられるのは、分岐を選ぶ項目が同じ名前で違う値を選ぶ
-        /// とき、片方が必ず渡す名前をもう片方がどの入力にも持たないとき、必ず1つを渡すまとまりが
-        /// 共通の名前を持たないときのいずれかで、入れ子の組の中にも同じ規則を当てる。
-        /// </summary>
         private static bool Tellable(SchemaBranch first, SchemaBranch second)
         {
             if (first.SelectorName != null
@@ -393,6 +390,8 @@ namespace PmxEditorMcp.SignatureDump
 
             return Missing(first.Inputs, second.Inputs)
                 || Missing(second.Inputs, first.Inputs)
+                || Unheld(first, second.Inputs)
+                || Unheld(second, first.Inputs)
                 || Apart(first, second)
                 || Inside(first.Inputs, second.Inputs);
         }
@@ -405,12 +404,52 @@ namespace PmxEditorMcp.SignatureDump
                     o => string.Equals(o.Name, i.Name, StringComparison.Ordinal)));
         }
 
-        /// <summary>必ず1つを渡すまとまりで、共通の名前を持たない組があるか。</summary>
+        private static bool Unheld(SchemaBranch from, IEnumerable<SchemaItem> other)
+        {
+            return from.Choices.Where(c => c.Required).Any(
+                choice => !Standing(from, choice).Any(
+                    name => other.Any(o => string.Equals(o.Name, name, StringComparison.Ordinal))));
+        }
+
+        /// <summary>
+        /// 必ず1つを渡すまとまりを満たす名前。nameContains を受ける呼び分けでは、まとまりの代わりに
+        /// nameContains だけを渡しても満たす。
+        /// </summary>
+        private static IEnumerable<string> Standing(SchemaBranch branch, SchemaChoice choice)
+        {
+            bool narrows = branch.Inputs.Any(
+                i => !i.Injected && string.Equals(i.Name, NameContainsName, StringComparison.Ordinal));
+
+            return narrows ? choice.Names.Concat(new[] { NameContainsName }) : choice.Names;
+        }
+
         private static bool Apart(SchemaBranch first, SchemaBranch second)
         {
             return first.Choices.Where(c => c.Required).Any(
                 one => second.Choices.Where(c => c.Required).Any(
-                    other => !one.Names.Intersect(other.Names, StringComparer.Ordinal).Any()));
+                    other => !Standing(first, one)
+                            .Intersect(Standing(second, other), StringComparer.Ordinal)
+                            .Any()
+                        && Standing(first, one).All(
+                            mine => Standing(second, other).All(
+                                theirs => !Together(first, mine, theirs)
+                                    || !Together(second, mine, theirs)))));
+        }
+
+        /// <summary>その呼び分けが、2つの名前を一緒に受け取るか。</summary>
+        private static bool Together(SchemaBranch branch, string one, string other)
+        {
+            return Accepts(branch, one)
+                && Accepts(branch, other)
+                && !branch.Choices.Any(
+                    c => c.Names.Contains(one, StringComparer.Ordinal)
+                        && c.Names.Contains(other, StringComparer.Ordinal));
+        }
+
+        private static bool Accepts(SchemaBranch branch, string name)
+        {
+            return branch.Inputs.Any(
+                i => !i.Injected && string.Equals(i.Name, name, StringComparison.Ordinal));
         }
 
         /// <summary>両方が持つ同じ名前の組の中で、必ず渡す名前が食い違うか。</summary>

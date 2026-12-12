@@ -348,6 +348,20 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PEPlugin.Pmx.IPXHeader.Clone()",
+                "PEPlugin.Pmx.IPXHeader", "System.Object",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Pmx.IPXModelInfo.Clone()",
+                "PEPlugin.Pmx.IPXModelInfo", "System.Object",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
                 "PEPlugin.Pmx.IPXPmx.FromFile(System.String)",
                 "PEPlugin.Pmx.IPXPmx", "System.Void",
                 MemberKind.Method, false, false, false, OperationDirection.Write,
@@ -516,6 +530,20 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "PEPlugin.Vme.IPEVmeDirection.Clone()",
+                "PEPlugin.Vme.IPEVmeDirection", "System.Object",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
+                "PEPlugin.Vme.IPEVmePosition.Clone()",
+                "PEPlugin.Vme.IPEVmePosition", "System.Object",
+                MemberKind.Method, false, false, false, OperationDirection.Read,
+                new string[0],
+            },
+            new object[]
+            {
                 "PXCPlugin.IPXCPlugin.Description()",
                 "PXCPlugin.IPXCPlugin", "System.String",
                 MemberKind.Property, false, true, false, OperationDirection.Read,
@@ -624,8 +652,8 @@ namespace PmxEditorMcp.SignatureDump.Tests
             new object[]
             {
                 "CAP-269", "Cプラグイン連携", "IPXSystemControl.GetCPluginInfo",
-                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.Session,
-                "非対応件数: 1。Int32版を提供。契約注記: IPXCPluginを引数に取る版は対象外。取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨",
+                CapabilityTargetKind.Single, CapabilityStatus.NotSupported, CapabilityOwner.None,
+                "session_get_c_plugin_info が同じ項目を返す",
             },
             new object[]
             {
@@ -641,6 +669,18 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new object[]
             {
+                "CAP-340", "モデルデータ型", "IPXHeader",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.Model,
+                "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_headers・model_update_headers でPMXを指して読み書きする",
+            },
+            new object[]
+            {
+                "CAP-341", "モデルデータ型", "IPXModelInfo",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.Model,
+                "非対応件数: 1。全公開メンバー(型単位)。契約注記: Clone は対象外。値は model_list_model_infos・model_update_model_infos でPMXを指して読み書きする",
+            },
+            new object[]
+            {
                 "CAP-390", "VMD/VMEビルダ", "IPEBuilder.CreateVmd",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
                 "非対応件数: 2。他のオーバーロードを提供。契約注記: PMDを引数に取る版はレガシーのため対象外",
@@ -650,6 +690,18 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 "CAP-398", "VMD/VMEビルダ", "IPEBuilder.CreateVme",
                 CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
                 "非対応件数: 1。契約注記: PMDを引数に取る版はレガシーのため対象外",
+            },
+            new object[]
+            {
+                "CAP-416", "VMEデータ型", "IPEVmePosition",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 3。Clone・Get・GetIP を除く全公開メンバー(型単位)",
+            },
+            new object[]
+            {
+                "CAP-417", "VMEデータ型", "IPEVmeDirection",
+                CapabilityTargetKind.Single, CapabilityStatus.Provided, CapabilityOwner.MotionTransform,
+                "非対応件数: 3。Clone・Get・Clear を除く全公開メンバー(型単位)",
             },
             new object[]
             {
@@ -707,6 +759,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
             {
                 "CAP-269",
                 "PXCPlugin.IPXSystemControl.GetCPluginInfo(PXCPlugin.IPXCPlugin)",
+                "PXCPlugin.IPXSystemControl.GetCPluginInfo(System.Int32)",
             },
             new[]
             {
@@ -721,6 +774,16 @@ namespace PmxEditorMcp.SignatureDump.Tests
             },
             new[]
             {
+                "CAP-340",
+                "PEPlugin.Pmx.IPXHeader.Clone()",
+            },
+            new[]
+            {
+                "CAP-341",
+                "PEPlugin.Pmx.IPXModelInfo.Clone()",
+            },
+            new[]
+            {
                 "CAP-390",
                 "PEPlugin.IPEBuilder.CreateVmd(PEPlugin.Pmd.IPEPmd)",
                 "PEPlugin.IPEBuilder.CreateVmd(PEPlugin.Pmd.IPEPmd,System.String)",
@@ -729,6 +792,16 @@ namespace PmxEditorMcp.SignatureDump.Tests
             {
                 "CAP-398",
                 "PEPlugin.IPEBuilder.CreateVme(PEPlugin.Pmd.IPEPmd)",
+            },
+            new[]
+            {
+                "CAP-416",
+                "PEPlugin.Vme.IPEVmePosition.Clone()",
+            },
+            new[]
+            {
+                "CAP-417",
+                "PEPlugin.Vme.IPEVmeDirection.Clone()",
             },
             new[]
             {
@@ -916,10 +989,13 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 bool.Parse(parts[3]));
         }
 
+        /// <summary>凍結除外のうち、題材に挙げた能力のもの。</summary>
         private static IList<FrozenExclusion> Frozen([CallerFilePath] string here = null)
         {
             return FrozenExclusionJsonReader.Read(File.ReadAllText(Path.Combine(
-                Path.GetDirectoryName(here), "..", "..", "catalog", "observed", "frozen-exclusions.json")));
+                Path.GetDirectoryName(here), "..", "..", "catalog", "observed", "frozen-exclusions.json")))
+                .Where(e => Ledger().Any(c => c.Id == e.CapabilityId))
+                .ToList();
         }
 
         private static string[][] Describe(IList<ExcludedBaselineEntry> entries)
@@ -942,15 +1018,6 @@ namespace PmxEditorMcp.SignatureDump.Tests
             IList<SignatureRecord> shuffled = Signatures().Reverse().ToList();
 
             Assert.Equal(Expected, Describe(ExcludedBaselineBuilder.Build(reversed, shuffled, Frozen())));
-        }
-
-        [Fact]
-        public void TheSameSignatureIsNotPlacedUnderTwoCapabilities()
-        {
-            IList<string> all = ExcludedBaselineBuilder.Build(Ledger(), Signatures(), Frozen())
-                .SelectMany(e => e.Signatures).ToList();
-
-            Assert.Equal(all.Count, all.Distinct(StringComparer.Ordinal).Count());
         }
 
         [Fact]

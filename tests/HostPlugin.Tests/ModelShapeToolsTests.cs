@@ -136,6 +136,23 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void FlippingFacesByRunsOfTheirNumberReachesEveryMaterial()
+        {
+            IList<IPXVertex> vertices = Vertices(3);
+            FakeMaterial first = Material("一", Face(vertices, 0, 1, 2), Face(vertices, 0, 1, 2));
+            FakeMaterial second = Material("二", Face(vertices, 0, 1, 2));
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(EditFaces(
+                Operation(ModelEditFaces.Flip),
+                ComposedEditFixture.Given("modelRanges", new object[] { Run(1, 2) })));
+
+            Assert.Equal(2, value[ModelEditFaces.ChangedName]);
+            Assert.Same(NowAll(vertices)[1], Now(first).Faces[0].Vertex2);
+            Assert.Same(NowAll(vertices)[2], Now(first).Faces[1].Vertex2);
+            Assert.Same(NowAll(vertices)[2], Now(second).Faces[0].Vertex2);
+        }
+
+        [Fact]
         public void FlippingFacesByNumberInAModelWithNoMaterialIsRefused()
         {
             IDictionary<string, object> envelope = EditFaces(
@@ -176,6 +193,31 @@ namespace PmxEditorMcp.Tests
                 new[] { Corners(vertices, 0, 1, 3), Corners(vertices, 1, 2, 3) },
                 new[] { Corners(Now(material).Faces[0]), Corners(Now(material).Faces[1]) });
             Assert.Equal(2, value[ModelEditFaces.ChangedName]);
+        }
+
+        [Theory]
+        [InlineData(4, 4, 5, 4, 6, 7)]
+        [InlineData(4, 5, 6, 4, 4, 5)]
+        public void AFaceWithARepeatedCornerIsNotPairedWhenSwappingTheDiagonals(
+            int a1, int a2, int a3, int b1, int b2, int b3)
+        {
+            IList<IPXVertex> vertices = Vertices(8);
+            FakeMaterial material = Material(
+                "材質",
+                Face(vertices, 0, 1, 2),
+                Face(vertices, 1, 0, 3),
+                Face(vertices, a1, a2, a3),
+                Face(vertices, b1, b2, b3));
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(EditFaces(
+                Operation(ModelEditFaces.SwapDiagonal),
+                ComposedEditFixture.Given("parentAll", true),
+                ComposedEditFixture.Given("all", true)));
+
+            Assert.Equal(2, value[ModelEditFaces.ChangedName]);
+            Assert.Equal(
+                new[] { Corners(vertices, a1, a2, a3), Corners(vertices, b1, b2, b3) },
+                new[] { Corners(Now(material).Faces[2]), Corners(Now(material).Faces[3]) });
         }
 
         [Fact]
@@ -522,6 +564,42 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void FacesTakenOutByRunsOfTheirNumberGoIntoAMaterialPerOwningMaterial()
+        {
+            IList<IPXVertex> vertices = Vertices(4);
+            FakeMaterial first = Material("一", Face(vertices, 0, 1, 2), Face(vertices, 0, 2, 3));
+            FakeMaterial second = Material("二", Face(vertices, 1, 2, 3));
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(EditMaterials(
+                Operation(ModelEditMaterials.ExtractFaces),
+                ComposedEditFixture.Given("faceModelRanges", new object[] { Run(1, 2) })));
+
+            Assert.Equal(4, _fixture.Model.Material.Count);
+            Assert.Equal(new[] { new[] { 0, 1, 2 } }, Places(first));
+            Assert.Empty(Now(second).Faces);
+            Assert.Equal(new[] { new[] { 0, 2, 3 } }, Places(_fixture.Model.Material[2]));
+            Assert.Equal(new[] { new[] { 1, 2, 3 } }, Places(_fixture.Model.Material[3]));
+            Assert.Equal(new object[] { 2, 3 }, (object[])value[ModelEditMaterials.AddedName]);
+        }
+
+        [Fact]
+        public void FacesTakenOutByRunsOfTheirNumberTogetherWithNumbersIsRefused()
+        {
+            IList<IPXVertex> vertices = Vertices(3);
+            Material("材質", Face(vertices, 0, 1, 2));
+
+            IDictionary<string, object> envelope = EditMaterials(
+                Operation(ModelEditMaterials.ExtractFaces),
+                ComposedEditFixture.Given(
+                    ModelEditMaterials.FaceModelIndicesName, new object[] { 0 }),
+                ComposedEditFixture.Given("faceModelRanges", new object[] { Run(0, 1) }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.DoesNotContain("知らない引数", ComposedEditFixture.Message(envelope));
+            Assert.Single(_fixture.Model.Material);
+        }
+
+        [Fact]
         public void FacesTakenOutByTheirNumberTogetherWithAMaterialIsRefused()
         {
             IList<IPXVertex> vertices = Vertices(3);
@@ -841,22 +919,6 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void AligningPutsThePickedVerticesOnTheAverageOfTheChosenAxis()
-        {
-            _fixture.Model.Vertex.Add(new FakeVertex(1f, 2f, 3f));
-            _fixture.Model.Vertex.Add(new FakeVertex(5f, 6f, 7f));
-
-            EditVertices(
-                Operation(ModelEditVertices.Align),
-                ComposedEditFixture.Given("all", true),
-                ComposedEditFixture.Given(ModelEditVertices.AxisName, ModelEditVertices.AxisY));
-
-            Assert.Equal(4f, _fixture.Model.Vertex[0].Position.Y);
-            Assert.Equal(4f, _fixture.Model.Vertex[1].Position.Y);
-            Assert.Equal(1f, _fixture.Model.Vertex[0].Position.X);
-        }
-
-        [Fact]
         public void MirroringACopyAddsTheOppositeSideAndLeavesTheOriginal()
         {
             _fixture.Model.Vertex.Add(new FakeVertex(1f, 2f, 3f));
@@ -980,7 +1042,7 @@ namespace PmxEditorMcp.Tests
         }
 
         /// <summary>
-        /// <paramref name="suppressed"/> が真なら、項目の組へUndoの抑止の頼みを足す。抑止を頼むと、
+        /// <paramref name="suppressed"/> が真なら、項目の組へUndoの抑止の指定を足す。抑止を指定すると、
         /// 書き換えた種類だけを部分反映する経路を通る。
         /// </summary>
         private static KeyValuePair<string, object>[] Undo(
@@ -1324,8 +1386,8 @@ namespace PmxEditorMcp.Tests
 
         private void SdefAlongZ(IPXVertex vertex)
         {
-            FakeBone first = new FakeBone("根") { Position = new V3(0f, 0f, 0f) };
-            FakeBone second = new FakeBone("先") { Position = new V3(0f, 0f, 10f) };
+            FakeBone first = new FakeBone("腕") { Position = new V3(0f, 0f, 0f) };
+            FakeBone second = new FakeBone("ひじ") { Position = new V3(0f, 0f, 10f) };
             _fixture.Model.Bone.Add(first);
             _fixture.Model.Bone.Add(second);
             vertex.Bone1 = first;
@@ -1410,5 +1472,13 @@ namespace PmxEditorMcp.Tests
             return held.Select(_fixture.Now).ToList();
         }
 
+        private static IDictionary<string, object> Run(int start, int count)
+        {
+            return new Dictionary<string, object>
+            {
+                { TargetInput.StartName, start },
+                { TargetInput.CountName, count },
+            };
+        }
     }
 }

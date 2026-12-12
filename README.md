@@ -2,19 +2,16 @@
 
 PMXエディタをMCP経由で操作可能にするプラグイン。
 
-## 導入手順
+## 導入・更新手順
 
-1. 配布用のzipをダウンロードして展開する。
+次の内容をAIエージェントに指示する。
 
-   リポジトリのページの右側にある「Releases」を開く。
+```
+https://github.com/skyflash521/pmx-editor-mcp/releases/latest
+リリースに添付された ZIP の中の INSTALL.md に従って、PMXエディタ用のMCPプラグインを導入または更新して。
+```
 
-   ![リポジトリのページのReleases](docs/images/github-repository-sidebar.png)
-
-   リリースの「Assets」から `pmx-editor-mcp-<バージョン>.zip` をダウンロードし、任意の場所へ展開する。
-
-   ![リリースのAssetsにあるzip](docs/images/github-release-assets.png)
-
-2. AIエージェントに、展開したフォルダの `INSTALL.md` を読ませてインストールさせる。
+※ 何がインストールされるのか不安な人は自分で `Releases` から ZIP をダウンロードして自分の目で `INSTALL.md` を確認してね。
 
 ## 開発環境
 
@@ -41,10 +38,10 @@ PMXエディタをMCP経由で操作可能にするプラグイン。
 | .NET SDK | 10 以上。net48 の参照アセンブリは `Microsoft.NETFramework.ReferenceAssemblies` で解決するので Developer Pack は要らない |
 | Node.js | 22以上。検査の実行に用いる |
 | PowerShell | `pwsh` 7.6以上。Windows標準の `powershell.exe` は別物で、スクリプトはこれでは動かない |
-| Claude Code | 2.1.72 以上の `claude` コマンド。参照クライアントの実機動作確認が `claude -p` を `--effort` 付きで起動する |
+| Claude Code | 2.1.331 以上の `claude` コマンド。参照クライアントの実機動作確認が `claude -p` を `--effort` 付きで起動する |
 | lychee | 文書のリンク検査に用いる。`winget install lycheeverse.lychee` |
 | OS | Windows x64。表示言語は日本語 |
-| PMXエディタ | 各自が導入したx64版の配布物で、0.2.7.3 以上(同梱の `PEPlugin.dll` は 0.0.8.9 以上)。操作の対象は `PmxEditor_x64.exe` |
+| PMXエディタ | 各自が導入したx64版の配布物で、0.2.7.3 以上(同梱の `PEPlugin.dll` は 0.0.8.9 以上)。操作の対象は導入フォルダ直下の x64 の `PmxEditor.exe` か `PmxEditor_*.exe` |
 | セッション | ログオンした対話的なデスクトップ。実機に触る検査はエディタの画面を操作する |
 
 ### 構築手順
@@ -101,6 +98,7 @@ Claude Code のセッションの中では、ホストの配置とエディタ�
 |---|---|
 | `src/HostPlugin/` | ホスト |
 | `src/Bridge/` | ブリッジ |
+| `skills/` | ブリッジがMCPの Skills 拡張で提供するスキル。ビルドでブリッジへ組み込む |
 | `src/SignatureDump/` | SDKの公開APIを列挙し、台帳と機械可読の定義群をそれへ突き合わせる実行器。検査からだけ走らせる |
 | `tests/` | xUnit。UIスレッドとエディタ実機に依存する部分は、実機に触る検査が担保する |
 | `docs/` | 規約と仕様書 |

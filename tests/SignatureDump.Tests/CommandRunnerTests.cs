@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Threading.Tasks;
 using PmxEditorMcp.SignatureDump.Tests.Sample;
 using Xunit;
 
@@ -15,8 +17,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
         // それに分類が提供の能力の備考で、そのいずれかが違えば実物では止まる。
         private static readonly string[][] LedgerRows =
         {
+            new[] { "CAP-007", "本体フォーム", "IPEFormConnector.InitializePMD", "非対応", "" },
             new[] { "CAP-114", "PmxView", "IPXPmxViewConnector.BootupVmdView", "提供", "変形・モーション" },
-            new[] { "CAP-269", "Cプラグイン連携", "IPXSystemControl.GetCPluginInfo", "提供", "セッション" },
+            new[] { "CAP-269", "Cプラグイン連携", "IPXSystemControl.GetCPluginInfo", "非対応", "" },
             new[] { "CAP-304", "Cプラグイン連携", "IPXUIModel.SetAutoRelease", "非対応", "" },
             new[] { "CAP-339", "モデルデータ型", "IPXPmx", "提供", "モデル" },
             new[] { "CAP-390", "VMD/VMEビルダ", "IPEBuilder.CreateVmd", "提供", "変形・モーション" },
@@ -33,8 +36,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
         private static readonly Dictionary<string, string> LedgerRemarks =
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
+            { "CAP-007", "session_initialize_pmx が同じ初期化を行う" },
             { "CAP-114", "非対応件数: 1。PMX+VMD版と引数なし版を対象。契約注記: PMDを引数に取る版はレガシーのため対象外" },
-            { "CAP-269", "非対応件数: 1。Int32版を提供。契約注記: IPXCPluginを引数に取る版は対象外。取得経路(GetCPluginRunArgsClone)は一次資料で利用非推奨" },
+            { "CAP-269", "session_get_c_plugin_info が同じ項目を返す" },
             { "CAP-304", "引数のIPXCPlugin(実装拡張点・非対応)を取得経路から得られないため" },
             { "CAP-339", "非対応件数: 2。全公開メンバー(型単位)。契約注記: FromStream/ToStreamはファイルパス版で代替し対象外" },
             { "CAP-390", "非対応件数: 2。他のオーバーロードを提供。契約注記: PMDを引数に取る版はレガシーのため対象外" },
@@ -125,6 +129,7 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Equal("signatures", CommandRunner.SignaturesCommand);
             Assert.Equal("excluded-baseline", CommandRunner.ExcludedBaselineCommand);
             Assert.Equal("excluded-signatures", CommandRunner.ExcludedSignaturesCommand);
+            Assert.Equal("excluded", CommandRunner.ExcludedCommand);
             Assert.Equal("ledger-coverage", CommandRunner.LedgerCoverageCommand);
             Assert.Equal("property-names", CommandRunner.PropertyNamesCommand);
             Assert.Equal("type-roles", CommandRunner.TypeRolesCommand);
@@ -565,6 +570,47 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void HostSourcesSubcommandStopsAtTheFirstSourceThatFails()
+        {
+            string structure = Path.Combine(_root, "ui-structure.json");
+            File.WriteAllText(structure, "{}");
+            string written = Path.Combine(_root, "ui.g.cs");
+            StringWriter error = new StringWriter();
+
+            int code = CommandRunner.Run(
+                new[]
+                {
+                    CommandRunner.HostSourcesCommand,
+                    Path.Combine(_root, "no-editor"),
+                    Path.Combine(_root, "map.json"),
+                    Path.Combine(_root, "ledger.json"),
+                    Path.Combine(_root, "roles.json"),
+                    Path.Combine(_root, "assignments.json"),
+                    Path.Combine(_root, "schemas.json"),
+                    Path.Combine(_root, "contract.md"),
+                    structure,
+                    Path.Combine(_root, "relay.g.cs"),
+                    Path.Combine(_root, "tools.g.cs"),
+                    written,
+                },
+                new StringWriter(),
+                error);
+
+            Assert.Equal(ExitCodes.InputUnavailable, code);
+            Assert.Single(
+                error.ToString().Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries),
+                line => line.StartsWith("対象のアセンブリが無い", StringComparison.Ordinal));
+            Assert.False(File.Exists(written));
+
+            int argumentCode = CommandRunner.Run(
+                new[] { CommandRunner.HostSourcesCommand },
+                new StringWriter(),
+                new StringWriter());
+
+            Assert.Equal(ExitCodes.InvalidArguments, argumentCode);
+        }
+
+        [Fact]
         public void ToolMappingSubcommandRunsTheCollation()
         {
             int code = CommandRunner.Run(
@@ -650,6 +696,45 @@ namespace PmxEditorMcp.SignatureDump.Tests
         }
 
         [Fact]
+        public void ExcludedSubcommandDoesNotWriteTheListWhenTheBaselineCannotBeWritten()
+        {
+            string ledgerPath = Path.Combine(_root, "no-ledger.json");
+            string frozenPath = Path.Combine(_root, "frozen.json");
+            File.WriteAllText(frozenPath, "{\"capabilities\":[]}");
+            string baselinePath = Path.Combine(_root, "excluded-baseline.json");
+            File.WriteAllText(
+                baselinePath,
+                "{\"capabilities\":[{\"capabilityId\":\"CAP-1\",\"signatures\":["
+                    + "\"PmxEditorMcp.SignatureDump.Tests.Sample.ISampleApi.GetCount()\"]}]}");
+            string excludedPath = Path.Combine(_root, "excluded-signatures.json");
+            File.WriteAllText(excludedPath, Existing);
+            string editorDirectory = CreateEditorDirectory();
+
+            int code = CommandRunner.Run(
+                new[]
+                {
+                    CommandRunner.ExcludedCommand,
+                    editorDirectory,
+                    ledgerPath,
+                    frozenPath,
+                    baselinePath,
+                    excludedPath,
+                },
+                new StringWriter(),
+                new StringWriter());
+
+            Assert.Equal(ExitCodes.InputUnavailable, code);
+            Assert.Equal(Existing, File.ReadAllText(excludedPath));
+
+            int argumentCode = CommandRunner.Run(
+                new[] { CommandRunner.ExcludedCommand, Path.Combine(_root, "none"), ledgerPath, frozenPath, baselinePath },
+                new StringWriter(),
+                new StringWriter());
+
+            Assert.Equal(ExitCodes.InvalidArguments, argumentCode);
+        }
+
+        [Fact]
         public void UsageShowsEverySubcommandAndItsArguments()
         {
             StringWriter error = new StringWriter();
@@ -670,6 +755,12 @@ namespace PmxEditorMcp.SignatureDump.Tests
             Assert.Contains(
                 CommandRunner.ExcludedSignaturesCommand
                     + " <PMXエディタ導入ディレクトリ> <ベースライン正本のパス> <書き出し先パス>",
+                usage,
+                StringComparison.Ordinal);
+            Assert.Contains(
+                CommandRunner.ExcludedCommand
+                    + " <PMXエディタ導入ディレクトリ> <能力台帳のパス> <凍結した除外の組の正本のパス>"
+                    + " <ベースラインの書き出し先パス> <除外一覧の書き出し先パス>",
                 usage,
                 StringComparison.Ordinal);
             Assert.Contains(
@@ -760,9 +851,11 @@ namespace PmxEditorMcp.SignatureDump.Tests
                 usage,
                 StringComparison.Ordinal);
             Assert.Contains(
-                CommandRunner.RelaySourceCommand
+                CommandRunner.HostSourcesCommand
                     + " <PMXエディタ導入ディレクトリ> <能力対応表の正本のパス> <能力台帳のパス>"
-                    + " <書き出し先パス>",
+                    + " <型役割表の正本のパス> <共通契約割当の正本のパス> <スキーマ正本のパス>"
+                    + " <共通契約の正本のパス> <画面の構造の台帳のパス>"
+                    + " <中継の書き出し先パス> <結び付きの書き出し先パス> <画面の構造の書き出し先パス>",
                 usage,
                 StringComparison.Ordinal);
             Assert.Contains(
@@ -931,78 +1024,85 @@ namespace PmxEditorMcp.SignatureDump.Tests
         public void ExecutableEntryPointRunsEnumeration()
         {
             string outputPath = Path.Combine(_root, "from-main.json");
-            StringWriter summary = new StringWriter();
-            TextWriter previous = Console.Out;
-            int code;
-            try
-            {
-                Console.SetOut(summary);
-                code = Program.Main(
-                    new[] { CommandRunner.SignaturesCommand, CreateEditorDirectory(), outputPath });
-            }
-            finally
-            {
-                Console.SetOut(previous);
-            }
 
-            Assert.Equal(ExitCodes.Success, code);
-            Assert.False(string.IsNullOrWhiteSpace(summary.ToString()));
+            Launched ran = Launch(CommandRunner.SignaturesCommand, CreateEditorDirectory(), outputPath);
+
+            Assert.Equal(ExitCodes.Success, ran.Code);
+            Assert.Contains("書き出した: " + outputPath, ran.Output, StringComparison.Ordinal);
             Assert.Contains(SampleSignature, File.ReadAllText(outputPath), StringComparison.Ordinal);
         }
 
         [Fact]
         public void ExecutableEntryPointRunsTheFreeze()
         {
-            StringWriter error = new StringWriter();
-            TextWriter previous = Console.Error;
-            int code;
-            try
-            {
-                Console.SetError(error);
-                code = Program.Main(new[]
-                {
-                    CommandRunner.ExcludedBaselineCommand,
-                    CreateEditorDirectory(),
-                    CreateLedger(),
-                    FrozenPath(),
-                    Path.Combine(_root, "from-main-baseline.json"),
-                });
-            }
-            finally
-            {
-                Console.SetError(previous);
-            }
+            Launched ran = Launch(
+                CommandRunner.ExcludedBaselineCommand,
+                CreateEditorDirectory(),
+                CreateLedger(),
+                FrozenPath(),
+                Path.Combine(_root, "from-main-baseline.json"));
 
-            Assert.Equal(ExitCodes.Unresolved, code);
-            Assert.Contains("指す先が無い", error.ToString(), StringComparison.Ordinal);
+            Assert.Equal(ExitCodes.Unresolved, ran.Code);
+            Assert.Contains("指す先が無い", ran.Error, StringComparison.Ordinal);
         }
 
-        [Fact]
-        public void ExecutableEntryPointAlsoReflectsInputDifferencesInResults()
+        private static Launched Launch(params string[] args)
         {
-            string missing = Path.Combine(_root, "none");
-            StringWriter error = new StringWriter();
-            TextWriter previous = Console.Error;
-            int code;
-            try
+            ProcessStartInfo start = new ProcessStartInfo(Executable())
             {
-                Console.SetError(error);
-                code = Program.Main(new[]
-                {
-                    CommandRunner.ExcludedBaselineCommand,
-                    missing,
-                    CreateLedger(),
-                    FrozenPath(),
-                    Path.Combine(_root, "from-main-missing.json"),
-                });
+                Arguments = string.Join(" ", args.Select(Quoted)),
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                StandardOutputEncoding = new UTF8Encoding(false),
+                StandardErrorEncoding = new UTF8Encoding(false),
+            };
+            using (Process process = Process.Start(start))
+            {
+                Task<string> error = process.StandardError.ReadToEndAsync();
+                string output = process.StandardOutput.ReadToEnd();
+                process.WaitForExit();
+
+                return new Launched(process.ExitCode, output, error.Result);
             }
-            finally
+        }
+
+        private static string Executable([CallerFilePath] string here = null)
+        {
+            string configuration = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory).Parent.Name;
+
+            return Path.Combine(
+                Path.GetDirectoryName(here),
+                "..",
+                "..",
+                "src",
+                "SignatureDump",
+                "bin",
+                configuration,
+                "net48",
+                "PmxEditorMcp.SignatureDump.exe");
+        }
+
+        private static string Quoted(string arg)
+        {
+            return "\"" + arg + "\"";
+        }
+
+        private sealed class Launched
+        {
+            internal Launched(int code, string output, string error)
             {
-                Console.SetError(previous);
+                Code = code;
+                Output = output;
+                Error = error;
             }
 
-            Assert.Equal(ExitCodes.InputUnavailable, code);
-            Assert.Contains(missing, error.ToString(), StringComparison.Ordinal);
+            internal int Code { get; }
+
+            internal string Output { get; }
+
+            internal string Error { get; }
         }
     }
 }

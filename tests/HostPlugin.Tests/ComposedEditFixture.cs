@@ -26,6 +26,9 @@ namespace PmxEditorMcp.Tests
         private const string PartialCommitKey =
             "PEPlugin.Pmx.IPXPmxConnector.Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32)";
 
+        private const string IndexedCommitKey =
+            "PEPlugin.Pmx.IPXPmxConnector.Update(PEPlugin.Pmx.IPXPmx,PEPlugin.Pmx.PmxUpdateObject,System.Int32[])";
+
         private readonly string _root;
 
         private readonly HostLog _log;
@@ -81,7 +84,8 @@ namespace PmxEditorMcp.Tests
                     new[] { FlowSlot.Pmx },
                     StopUndoKey,
                     ResumeUndoKey,
-                    PartialCommitKey),
+                    PartialCommitKey,
+                    IndexedCommitKey),
                 typeof(PEPlugin.Pmx.IPXPmx),
                 _undo,
                 _cache);
@@ -109,9 +113,6 @@ namespace PmxEditorMcp.Tests
 
         public FakePmx LastClone { get; private set; }
 
-        /// <summary>複製を得た回数。</summary>
-        public int Clones { get; private set; }
-
         /// <summary>エディタの代役が状態の複製と反映に使った時間の累計。</summary>
         public TimeSpan EditorTime
         {
@@ -127,6 +128,9 @@ namespace PmxEditorMcp.Tests
         /// <summary>1つの区分だけを反映した回の、区分と位置。全体を反映した回は入らない。</summary>
         public IList<KeyValuePair<PEPlugin.Pmx.PmxUpdateObject, int>> Partials { get; } =
             new List<KeyValuePair<PEPlugin.Pmx.PmxUpdateObject, int>>();
+
+        /// <summary>頂点の位置の並びだけを反映した回の、その並び。</summary>
+        public IList<int[]> Indexed { get; } = new List<int[]>();
 
         /// <summary>最後の反映が、Undoの記録を止めている間に届いたか。</summary>
         public bool Suppressed { get; private set; }
@@ -334,7 +338,6 @@ namespace PmxEditorMcp.Tests
                         StateReadKey,
                         (target, arguments) =>
                         {
-                            Clones++;
                             _editor.Start();
                             try
                             {
@@ -384,6 +387,27 @@ namespace PmxEditorMcp.Tests
                             }
 
                             UndoLocked = false;
+
+                            return null;
+                        }
+                    },
+                    {
+                        IndexedCommitKey,
+                        (target, arguments) =>
+                        {
+                            Commits++;
+                            Suppressed = UndoLocked;
+                            _editor.Start();
+                            try
+                            {
+                                Indexed.Add((int[])arguments[2]);
+                                FakeEditorState.ReflectVertices(
+                                    Model, (PEPlugin.Pmx.IPXPmx)arguments[0], (int[])arguments[2]);
+                            }
+                            finally
+                            {
+                                _editor.Stop();
+                            }
 
                             return null;
                         }

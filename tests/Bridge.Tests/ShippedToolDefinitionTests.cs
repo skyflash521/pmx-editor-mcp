@@ -261,7 +261,7 @@ namespace PmxEditorMcp.Bridge.Tests
         }
 
         [Fact]
-        public void CreatingAMotionWithOnlyTheMorphNamesIsNotTaken()
+        public void CreatingAMotionTakesTheBoneNamesAndTheMorphNamesOnlyTogether()
         {
             JsonSchema schema = SchemaOf("motion_create_vmd");
 
@@ -299,6 +299,39 @@ namespace PmxEditorMcp.Bridge.Tests
             Assert.False(Takes(schema, "{}"));
             Assert.False(Takes(schema, "{\"confirm\":true}"));
             Assert.False(Takes(schema, "{\"pmxHandle\":1,\"confirm\":true}"));
+        }
+
+        [Theory]
+        [InlineData("session_open_pmx_file")]
+        [InlineData("session_open_x_file")]
+        public void ReplacingTheOpenModelFromAFileTakesAConfirmation(string tool)
+        {
+            JsonSchema schema = SchemaOf(tool);
+
+            Assert.False(Takes(schema, "{\"path\":\"a\"}"));
+            Assert.True(Takes(schema, "{\"path\":\"a\",\"confirm\":true}"));
+            Assert.Contains(
+                "保存していない編集は元に戻せなくなる",
+                GeneratedToolDefinitions.Create().Single(d => d.Name == tool).Description,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void ListingNodeItemsOffersOnlyTheFieldsItsItemsAreReadWith()
+        {
+            JsonSchema schema = SchemaOf("model_list_node_items");
+
+            Assert.True(Takes(schema, "{\"all\":true,\"fields\":[\"itemType\",\"bone\",\"morph\"]}"));
+            foreach (string unread in new[] { "boneItem", "isBone", "isMorph", "morphItem" })
+            {
+                Assert.False(Takes(schema, "{\"all\":true,\"fields\":[\"" + unread + "\"]}"));
+            }
+
+            string description = GeneratedToolDefinitions.Create()
+                .Single(d => d.Name == "model_list_node_items").Description;
+            Assert.DoesNotContain("isBone", description, StringComparison.Ordinal);
+            Assert.DoesNotContain("morphItem", description, StringComparison.Ordinal);
+            Assert.DoesNotContain("モーフ要素への参照", description, StringComparison.Ordinal);
         }
 
         [Fact]
@@ -359,6 +392,14 @@ namespace PmxEditorMcp.Bridge.Tests
 
             Assert.True(
                 over.Count == 0, "説明文が上限の文字数を超える: " + string.Join("・", over));
+        }
+
+        [Theory]
+        [InlineData("model_clone_header")]
+        [InlineData("model_clone_model_info")]
+        public void ACopyNoToolTakesIsNotShipped(string tool)
+        {
+            Assert.DoesNotContain(tool, GeneratedToolDefinitions.Create().Select(d => d.Name));
         }
 
         [Fact]
@@ -436,6 +477,316 @@ namespace PmxEditorMcp.Bridge.Tests
                             + string.Join("・", expected.Except(actual, StringComparer.Ordinal))
                             + " / 余計 "
                             + string.Join("・", actual.Except(expected, StringComparer.Ordinal)));
+                }
+            }
+
+            Assert.True(mismatches.Count == 0, string.Join("\n", mismatches));
+        }
+
+        [Fact]
+        public void EachAddingToolOfAChildElementNamesTheToolsThatReturnItsHandles()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+            Dictionary<string, string[]> sources = new Dictionary<string, string[]>(StringComparer.Ordinal)
+            {
+                { "model_add_faces", new[] { "model_clone_face", "model_face" } },
+                { "model_add_ik_links", new[] { "model_clone_ik_link", "model_ik_link" } },
+                {
+                    "model_add_morph_offsets",
+                    new[]
+                    {
+                        "model_bone_morph_offset", "model_clone_morph_offset",
+                        "model_group_morph_offset", "model_impulse_morph_offset",
+                        "model_material_morph_offset", "model_uv_morph_offset",
+                        "model_vertex_morph_offset",
+                    }
+                },
+                {
+                    "model_add_node_items",
+                    new[]
+                    {
+                        "model_bone_node_item", "model_clone_node_item", "model_morph_node_item",
+                    }
+                },
+                {
+                    "model_add_soft_body_anchors",
+                    new[] { "model_clone_soft_body_anchor", "model_soft_body_anchor" }
+                },
+                {
+                    "motion_add_vmd_bone_keys",
+                    new[]
+                    {
+                        "motion_clone_vmd_frame_key",
+                        "motion_create_vmd_bone_key",
+                        "motion_to_bone_key_array_vmd_bone_pose_state",
+                    }
+                },
+                {
+                    "motion_add_vmd_camera_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_create_vmd_bas_camera_key" }
+                },
+                {
+                    "motion_add_vmd_light_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_create_vmd_light_key" }
+                },
+                {
+                    "motion_add_vmd_morph_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_create_vmd_morph_key" }
+                },
+                {
+                    "motion_add_vmd_self_shadow_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_create_vmd_self_shadow_key" }
+                },
+                {
+                    "motion_add_vmd_visible_ik_keys",
+                    new[] { "motion_clone_vmd_frame_key", "motion_clone_vmd_visible_ik_key" }
+                },
+            };
+            List<string> mismatches = new List<string>();
+            foreach (KeyValuePair<string, string[]> adding in sources)
+            {
+                string sentence = "handles には " + string.Join("・", adding.Value) + " が返すハンドルを渡す。";
+                if (!descriptions[adding.Key].Contains(sentence, StringComparison.Ordinal))
+                {
+                    mismatches.Add(adding.Key + " が足す元を案内しない: " + descriptions[adding.Key]);
+                }
+            }
+
+            Assert.True(mismatches.Count == 0, string.Join("\n", mismatches));
+        }
+
+        [Fact]
+        public void OnlyTheAddingToolOfMorphOffsetsAsksForOffsetsThatSuitTheMorph()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+            const string Sentence = "handles には足す先のモーフの種類に合うオフセットのハンドルを渡す。";
+
+            Assert.Contains(Sentence, descriptions["model_add_morph_offsets"], StringComparison.Ordinal);
+            Assert.Equal(
+                new[] { "model_add_morph_offsets" },
+                descriptions.Where(d => d.Value.Contains(Sentence, StringComparison.Ordinal))
+                    .Select(d => d.Key)
+                    .ToArray());
+        }
+
+        [Fact]
+        public void OnlyTheAddingToolsServedByACopyOfABaseTypeAskForTheKindOfTheirList()
+        {
+            const string Sentence = "handles には足す先のリストが並べる種類のハンドルだけを渡す。";
+
+            Assert.Equal(
+                new[]
+                {
+                    "motion_add_vmd_bone_keys", "motion_add_vmd_camera_keys",
+                    "motion_add_vmd_light_keys", "motion_add_vmd_morph_keys",
+                    "motion_add_vmd_self_shadow_keys", "motion_add_vmd_visible_ik_keys",
+                },
+                ShippedDescriptions(false)
+                    .Where(d => d.Value.Contains(Sentence, StringComparison.Ordinal))
+                    .Select(d => d.Key)
+                    .OrderBy(t => t, StringComparer.Ordinal)
+                    .ToArray());
+        }
+
+        [Theory]
+        [InlineData("model_insert_elements", "写しは、写す元を指した順によらず、入る並びごとに写す元の位置の昇順に並ぶ。")]
+        [InlineData("model_edit_vertices", "mirrorCopy は鏡像の複製を指した順によらず元の位置の昇順に足し")]
+        [InlineData("model_edit_materials", "added は足した材質の位置で、指した順によらず元の材質の位置の昇順に並ぶ。")]
+        public void EachToolAddingCopiesTellsThatTheCopiesFollowTheOrderOfTheirSources(string tool, string sentence)
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(sentence, descriptions[tool], StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void TheCheckedMaterialsTellThatTheyRefuseUntilTheListIsBuilt()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "PmxViewの絞込が持つ材質の一覧のうち、印の付いている項目の位置を返す。"
+                    + "この一覧は絞込のウィンドウを一度表示するまで組まれず、"
+                    + "組まれていない間と、一覧に項目が1つも無いときは TOOL_NOT_APPLICABLE で拒否する。",
+                descriptions["view_get_checked_material_indices"],
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void UpdatingMorphsTellsThatTheKindMustFitTheOffsetsHeld()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "オフセットを持つモーフの kind は、持っているオフセットに合う種類へだけ書ける。"
+                    + "Group と Flip、UV と UVA1〜UVA4 はそれぞれ同じ型のオフセットを受け付ける",
+                descriptions["model_update_morphs"],
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void ApplyingTheMaterialFilterTellsThatAnUnbuiltListLeavesNothing()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "selectObject を別の値へ切り替えるか、selectedPartsVisible を書くか、rangeBegin・rangeEnd の値を変えると、絞込がかけ直される。"
+                    + "かけ直した後に selectObject が Material で selectedPartsVisible が真なら、"
+                    + "ビューには絞込の材質の一覧で印の付いた材質だけが描かれる。"
+                    + "この条件で絞込をかけ直したとき、モデルを開いた直後など一覧が組まれていない間は印が無いので、どの材質も描かれない。"
+                    + "selectedMaterialIndex に0以上を渡すのも一覧が組まれてからにする。"
+                    + "組むには view_update_parts_select_window に visible の真を渡す",
+                descriptions["view_update_parts_select_connector"],
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void EveryToolMakingCopiesTellsThatItReturnsTheHandlesOfTheCopies()
+        {
+            List<KeyValuePair<string, string>> copying = ShippedDescriptions(false)
+                .Where(d => d.Key.Contains("_clone_", StringComparison.Ordinal))
+                .ToList();
+
+            Assert.NotEmpty(copying);
+            Assert.All(
+                copying,
+                d => Assert.Contains(
+                    "返るのは写しのハンドルの番号", d.Value, StringComparison.Ordinal));
+            Assert.All(
+                copying,
+                d => Assert.Contains(
+                    "要らなくなったら session_release_handle へ渡す。", d.Value, StringComparison.Ordinal));
+        }
+
+        [Theory]
+        [InlineData(
+            "model_clone_pmx",
+            "写しへ書いても写す元は変わらない",
+            "呼び方: 返るのは写しのハンドルの番号。要らなくなったら session_release_handle へ渡す。")]
+        [InlineData(
+            "motion_clone_vmd",
+            null,
+            "呼び方: 返るのは写しのハンドルの番号で、指した対象の順に並ぶ。"
+                + "要らなくなったら session_release_handle へ渡す。"
+                + "handles で指して写すと、そのハンドルを手放したとき写しも手放される。")]
+        [InlineData(
+            "model_clone_vertex",
+            null,
+            "返るのは写しのハンドルの番号で、指した対象の順に並ぶ。"
+                + "要らなくなったら session_release_handle へ渡す。"
+                + "リストへ加えたハンドルは、加えた時点で手放される。"
+                + "handles で指して写すと、そのハンドルを手放したとき写しも手放される。")]
+        public void EachToolMakingCopiesTellsWhatComesBackAndHowLongItLives(
+            string tool, string source, string copies)
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            if (source != null)
+            {
+                Assert.Contains(source, descriptions[tool], StringComparison.Ordinal);
+            }
+
+            Assert.Contains(copies, descriptions[tool], StringComparison.Ordinal);
+        }
+
+        [Theory]
+        [InlineData("motion_clone_vme_position")]
+        [InlineData("motion_clone_vme_direction")]
+        [InlineData("motion_clone_vme_camera_state")]
+        public void ACopySharingItsValuesWithItsSourceIsNotShipped(string tool)
+        {
+            Assert.DoesNotContain(tool, GeneratedToolDefinitions.Create().Select(d => d.Name));
+        }
+
+        [Fact]
+        public void CopyingAnEventStateTellsThatACopiedCameraStateSharesItsPosition()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "カメラ状態を写すと、写しの位置へ書いたとき写す元の位置も変わる",
+                descriptions["motion_clone_vme_event_state"],
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void NoToolMakingCopiesSaysItsCopiesStandApartBeyondTheWholeModel()
+        {
+            Assert.All(
+                ShippedDescriptions(false).Where(
+                    d => d.Key.Contains("_clone_", StringComparison.Ordinal)
+                        && !string.Equals(d.Key, "model_clone_pmx", StringComparison.Ordinal)),
+                d => Assert.DoesNotContain("写す元は変わらない", d.Value, StringComparison.Ordinal));
+        }
+
+        [Theory]
+        [InlineData("view_capture_image")]
+        [InlineData("view_get_client_image_pmd_view_connector")]
+        [InlineData("view_get_client_image_sub_view_connector")]
+        public void EachImageOfAViewWithoutThePoseNamesTheToolThatTakesThePose(string tool)
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+
+            Assert.Contains(
+                "TransformView で付けただけで形状へ入れていない姿勢は、PmxView の変形同期の間を除き写らない。"
+                    + "その姿勢のまま撮るには motion_get_client_image を使う",
+                descriptions[tool],
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void TheImageOfTheTransformViewTellsHowToLeaveOutTheBonesAndTheHandle()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+            string description = descriptions["motion_get_client_image"];
+
+            Assert.Contains(
+                "ボーンの線は view_update_view_setting_connector に view の transformView と visibleBone の偽を渡して消す。",
+                description,
+                StringComparison.Ordinal);
+            Assert.Contains(
+                "ハンドルは editor_press_item で TransformView のツールバーの「ハンドル表示」(tsOperate/tbOpC1_Handle)を切って消す。",
+                description,
+                StringComparison.Ordinal);
+            Assert.Contains(
+                "視点は motion_set_camera_view で、視野角は view_update_view_setting_connector に view の transformView と perspective を渡して入れる",
+                description,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void EachSourceOfAChildElementCarriesTheNameOfItsKind()
+        {
+            IDictionary<string, string> descriptions = ShippedDescriptions(false)
+                .ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal);
+            Dictionary<string, string> kinds = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "model_face", "face(面)" },
+                { "model_clone_face", "face(面)" },
+                { "model_ik_link", "ik_link(IKリンク)" },
+                { "model_material_morph_offset", "material_morph_offset(材質モーフオフセット)" },
+                { "model_group_morph_offset", "group_morph_offset(グループ／フリップモーフオフセット)" },
+                { "model_clone_morph_offset", "morph_offset(モーフオフセット)" },
+                { "model_morph_node_item", "morph_node_item(表示枠モーフ要素)" },
+                { "model_clone_node_item", "node_item(表示枠要素)" },
+                { "model_soft_body_anchor", "soft_body_anchor(剛体アンカー)" },
+            };
+            List<string> mismatches = new List<string>();
+            foreach (KeyValuePair<string, string> kind in kinds)
+            {
+                if (!descriptions[kind.Key].Contains("索引語: " + kind.Value, StringComparison.Ordinal))
+                {
+                    mismatches.Add(kind.Key + " が要素の種類を索引語に持たない: " + descriptions[kind.Key]);
                 }
             }
 
@@ -2707,6 +3058,11 @@ namespace PmxEditorMcp.Bridge.Tests
                 Func<JsonObject, bool> common,
                 bool argumentsRequired)
             {
+                Choices = (branch["choices"] as JsonArray ?? new JsonArray())
+                    .Select(c => new HostChoice(
+                        c["names"].AsArray().Select(n => n.GetValue<string>()).ToList(),
+                        c["required"].GetValue<bool>()))
+                    .ToList();
                 List<string> names = new List<string>();
                 List<string> required = new List<string>();
                 foreach (JsonNode input in branch["inputs"].AsArray())
@@ -2716,11 +3072,14 @@ namespace PmxEditorMcp.Bridge.Tests
                         continue;
                     }
 
-                    names.Add(Text(input, "name"));
+                    string name = Text(input, "name");
+                    names.Add(name);
                     if ((input["required"] != null && input["required"].GetValue<bool>())
-                        || (argumentsRequired && Text(input, "origin") == null))
+                        || (argumentsRequired
+                            && Text(input, "origin") == null
+                            && !Choices.Any(c => c.Names.Contains(name))))
                     {
-                        required.Add(Text(input, "name"));
+                        required.Add(name);
                     }
                 }
 
@@ -2728,11 +3087,6 @@ namespace PmxEditorMcp.Bridge.Tests
                 Required = required;
                 Rules = rules;
                 Common = common;
-                Choices = (branch["choices"] as JsonArray ?? new JsonArray())
-                    .Select(c => new HostChoice(
-                        c["names"].AsArray().Select(n => n.GetValue<string>()).ToList(),
-                        c["required"].GetValue<bool>()))
-                    .ToList();
                 JsonNode selector = branch["selector"];
                 Selector = selector == null ? null : Text(selector, "name");
                 SelectorValue = selector == null ? null : Text(selector, "value");
@@ -2815,14 +3169,18 @@ namespace PmxEditorMcp.Bridge.Tests
             Regex noted = new Regex("危険操作\\([^)]+\\)。該当は ([^(。]+)");
             Regex head = new Regex("^対象 \\S+ / 動作 (\\S+) / 出所 (\\S+)$");
             ILookup<string, string> toolsByTypeAndMember = GeneratedToolDefinitions.Create()
-                .Select(d => new KeyValuePair<string, Match>(d.Name, head.Match(FirstLine(d.Description))))
-                .Where(d => d.Value.Success)
-                .ToLookup(
-                    d => TypeAndMember(
-                        d.Value.Groups[2].Value.Substring(d.Value.Groups[2].Value.LastIndexOf('.') + 1),
-                        d.Value.Groups[1].Value),
-                    d => d.Key,
-                    StringComparer.Ordinal);
+                .Select(d => new { d.Name, d.Description, Head = head.Match(FirstLine(d.Description)) })
+                .Where(d => d.Head.Success)
+                .SelectMany(d =>
+                {
+                    string type = d.Head.Groups[2].Value.Substring(d.Head.Groups[2].Value.LastIndexOf('.') + 1);
+                    return new[] { d.Head.Groups[1].Value }
+                        .Concat(noted.Matches(d.Description).Cast<Match>().Select(m => m.Groups[1].Value))
+                        .Select(member => TypeAndMember(type, member))
+                        .Distinct(StringComparer.Ordinal)
+                        .Select(key => new KeyValuePair<string, string>(key, d.Name));
+                })
+                .ToLookup(d => d.Key, d => d.Value, StringComparer.Ordinal);
             HashSet<string> tools = new HashSet<string>(StringComparer.Ordinal);
             JsonArray capabilities =
                 JsonNode.Parse(File.ReadAllText(Observed("capability-ledger.json")))["capabilities"].AsArray();

@@ -23,6 +23,12 @@ namespace PmxEditorMcp.SignatureDump
 
         private const string ModelIndicesName = "modelIndices";
 
+        private const string ModelRangesName = "modelRanges";
+
+        private const string RangesName = "ranges";
+
+        private const string FaceModelRangesName = "faceModelRanges";
+
         private const string SelectedName = "selected";
 
         private const string TotalName = "total";
@@ -59,8 +65,18 @@ namespace PmxEditorMcp.SignatureDump
         private const string NameNarrowsTheWholeList =
             "対象を指さずに " + NameContainsName + " を渡すと全件から絞り込む。";
 
-        private const string RangeIsNotClamped =
-            RangeName + " は端で詰めず、リストの件数を超えると断る。";
+        private const string RangeIsNotClamped = " は範囲外を拒否する。";
+
+        private const string RangeOrRunsAreRefused = " は範囲外や区間の重なりを拒否する。";
+
+        private const string PointsAtFacesOnScreen =
+            IndicesName + "・" + RangesName + " はモデル全体で数えた面の通し番号で面を指す。";
+
+        private static readonly string[] ClampedNames =
+            { RangeName, RangesName, ModelRangesName, FaceModelRangesName };
+
+        private static readonly string[] OverlappingNames =
+            { RangesName, ModelRangesName, FaceModelRangesName };
 
         private const string TakesTheScreenSelection =
             SelectedName + " に真を渡すと、画面がいま選んでいるものを対象にする。";
@@ -69,7 +85,7 @@ namespace PmxEditorMcp.SignatureDump
             IndicesName + "・" + RangeName + " の位置は、指した親のそれぞれの中で数える。";
 
         private const string CountsOverTheWholeModel =
-            ModelIndicesName + " は、すべての親の下を並べた列の中の位置で指し、面ではモデル全体で数えた通し番号になる。"
+            " は、すべての親の下を並べた列の中の位置で指し、面ではモデル全体で数えた通し番号になる。"
                 + "親の指し方とは一緒に渡さない。";
 
         private const string ValueName = "value";
@@ -100,12 +116,48 @@ namespace PmxEditorMcp.SignatureDump
 
         private const string PmxName = "pmx";
 
+        private const string FieldsName = "fields";
+
         private const string ChoosesTheModel =
             PmxHandleName + " にPMXのハンドルを渡すと、そのPMXを使う。渡さなければ編集中のモデルを使う。";
 
         private const string MakesNew =
             "呼ぶたびに新しく作る。返るのは作ったもののハンドルの番号で、要らなくなったら"
                 + " session_release_handle へ渡す。リストへ加えたハンドルは、加えた時点で手放される。";
+
+        private const string CopiesBack = "返るのは写しのハンドルの番号";
+
+        private const string CopiesInOrder = "で、指した対象の順に並ぶ。";
+
+        private const string CopiesReleased = "要らなくなったら session_release_handle へ渡す。";
+
+        private const string CopiesAdded = "リストへ加えたハンドルは、加えた時点で手放される。";
+
+        private const string CopiesHeld =
+            HandlesName + " で指して写すと、そのハンドルを手放したとき写しも手放される。";
+
+        /// <summary>
+        /// 写しを作るツールの、返る値と写しの扱い。<paramref name="added"/> は写しをリストへ加える
+        /// ツールがあるか。
+        /// </summary>
+        public static string Copies(ToolSchema schema, bool added)
+        {
+            if (schema == null)
+            {
+                throw new ArgumentNullException(nameof(schema));
+            }
+
+            bool many = Takes(schema, HandlesName)
+                || Takes(schema, IndicesName)
+                || Takes(schema, RangeName)
+                || Takes(schema, AllName);
+
+            return CopiesBack
+                + (many ? CopiesInOrder : "。")
+                + CopiesReleased
+                + (added ? CopiesAdded : string.Empty)
+                + (Takes(schema, HandlesName) ? CopiesHeld : string.Empty);
+        }
 
         /// <summary>
         /// そのツールの呼び方を、スキーマ正本から引いて組み立てる。対象の指し方は書かない。
@@ -129,10 +181,16 @@ namespace PmxEditorMcp.SignatureDump
             return schema == null ? null : ComposeNote(schema, false, true);
         }
 
-        /// <summary>そのツールの呼び方。対象の指し方も書く。書くことが無ければ null。</summary>
-        public static string Compose(ToolSchema schema, bool listedUnderParents = true)
+        /// <summary>
+        /// そのツールの呼び方。対象の指し方も書き、<paramref name="addition"/> を末尾へ継ぎ足す。
+        /// 書くことが無ければ null。
+        /// </summary>
+        public static string Compose(
+            ToolSchema schema, bool listedUnderParents = true, string addition = null)
         {
-            return ComposeNote(schema, true, listedUnderParents);
+            string note = ComposeNote(schema, true, listedUnderParents);
+
+            return addition == null ? note : (note ?? string.Empty) + addition;
         }
 
         private static string ComposeNote(ToolSchema schema, bool pointing, bool listedUnderParents)
@@ -166,6 +224,10 @@ namespace PmxEditorMcp.SignatureDump
             if (AnswersOnlySelected(schema))
             {
                 built.Append(ReadsBack);
+                if (Takes(schema, RangesName))
+                {
+                    built.Append(PointsAtFacesOnScreen);
+                }
             }
 
             if (Takes(schema, NameContainsName))
@@ -182,9 +244,11 @@ namespace PmxEditorMcp.SignatureDump
                 built.Append(NameNarrowsTheWholeList);
             }
 
-            if (Takes(schema, RangeName))
+            string[] clamped = ClampedNames.Where(n => Takes(schema, n)).ToArray();
+            if (clamped.Length != 0)
             {
-                built.Append(RangeIsNotClamped);
+                built.Append(string.Join("・", clamped)).Append(
+                    OverlappingNames.Any(n => Takes(schema, n)) ? RangeOrRunsAreRefused : RangeIsNotClamped);
             }
 
             if (pointing && Takes(schema, SelectedName))
@@ -202,8 +266,22 @@ namespace PmxEditorMcp.SignatureDump
                 built.Append(CountsInEachParent);
             }
 
+            if (pointing
+                && Takes(schema, FieldsName)
+                && Takes(schema, HandlesName)
+                && Takes(schema, AllName))
+            {
+                built.Append(IdentifiersComeBack(schema));
+            }
+
             if (pointing && Takes(schema, ModelIndicesName))
             {
+                built.Append(ModelIndicesName);
+                if (Takes(schema, ModelRangesName))
+                {
+                    built.Append("・").Append(ModelRangesName);
+                }
+
                 built.Append(CountsOverTheWholeModel);
             }
 
@@ -241,6 +319,74 @@ namespace PmxEditorMcp.SignatureDump
             }
 
             return built.Length == 0 ? null : built.ToString();
+        }
+
+        /// <summary>
+        /// そのツールの返す識別の項目それぞれが、どの指し方で返るかを1文で述べる。返す識別の項目が
+        /// 無ければ空。
+        /// </summary>
+        private static string IdentifiersComeBack(ToolSchema schema)
+        {
+            SchemaItem answer = schema.Output;
+            if (IsListing(schema))
+            {
+                answer = answer.Members.First(
+                    m => string.Equals(m.Name, ItemsName, StringComparison.Ordinal)).Element;
+            }
+
+            HashSet<string> returned = new HashSet<string>(
+                answer == null || answer.Members == null
+                    ? new string[0]
+                    : answer.Members.Select(m => m.Name).Where(n => n != null),
+                StringComparer.Ordinal);
+            bool parentsByHandle = Takes(schema, ParentHandlesName);
+            List<string> unheld = new[] { "index", "indexInParent" }.Where(returned.Contains).ToList();
+            if (!parentsByHandle && returned.Contains("parentIndex"))
+            {
+                unheld.Add("parentIndex");
+            }
+
+            string body = string.Join(" と ", unheld);
+            string underParents = null;
+            if (parentsByHandle && returned.Contains("parentHandle") && returned.Contains("parentIndex"))
+            {
+                underParents = ParentHandlesName + " の有無で parentHandle か parentIndex";
+            }
+            else if (parentsByHandle && returned.Contains("parentHandle"))
+            {
+                underParents = ParentHandlesName + " ありなら parentHandle";
+            }
+            else if (parentsByHandle && returned.Contains("parentIndex"))
+            {
+                underParents = ParentHandlesName + " なしなら parentIndex";
+            }
+
+            if (underParents != null)
+            {
+                body = body.Length == 0 ? underParents : body + " と、" + underParents;
+            }
+
+            bool handle = returned.Contains("handle");
+            if (!handle && body.Length == 0)
+            {
+                return string.Empty;
+            }
+
+            string sentence = FieldsName + " は " + HandlesName;
+            if (handle)
+            {
+                sentence += " ありなら handle";
+                if (body.Length != 0)
+                {
+                    sentence += "、なしなら " + body;
+                }
+            }
+            else
+            {
+                sentence += " なしなら " + body;
+            }
+
+            return sentence + " を選べる。";
         }
 
         private static bool Takes(ToolSchema schema, string name)

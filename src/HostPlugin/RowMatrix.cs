@@ -7,8 +7,6 @@ namespace PmxEditorMcp
 {
     public sealed class RowMatrix
     {
-        private static readonly double LockedCosine = Math.Sqrt(Math.Pow(2d, -50d));
-
         private readonly double[,] _cells;
 
         private RowMatrix(double[,] cells)
@@ -19,6 +17,13 @@ namespace PmxEditorMcp
         public static RowMatrix Diagonal(double x, double y, double z)
         {
             return new RowMatrix(new double[,] { { x, 0d, 0d }, { 0d, y, 0d }, { 0d, 0d, z } });
+        }
+
+        /// <summary>行に、ローカルの X・Y・Z 軸が向く先を並べた行列。</summary>
+        public static RowMatrix Rows(double[] x, double[] y, double[] z)
+        {
+            return new RowMatrix(
+                new double[,] { { x[0], x[1], x[2] }, { y[0], y[1], y[2] }, { z[0], z[1], z[2] } });
         }
 
         /// <summary>
@@ -156,22 +161,6 @@ namespace PmxEditorMcp
             }
 
             return new V3(x, y, z);
-        }
-
-        /// <summary>
-        /// <see cref="YawPitchRoll"/> へ Y・X・Z の順に渡すと同じ行列になる、X・Y・Z の角(ラジアン)。
-        /// X の余弦が0に近いときは Z を0にする。
-        /// </summary>
-        public V3 ToYawPitchRollAngles()
-        {
-            double x = Math.Asin(Math.Max(-1d, Math.Min(1d, -_cells[2, 1])));
-            if (Math.Cos(x) < LockedCosine)
-            {
-                return new V3((float)x, (float)Math.Atan2(-_cells[0, 2], _cells[0, 0]), 0f);
-            }
-
-            return new V3(
-                (float)x, (float)Math.Atan2(_cells[2, 0], _cells[2, 2]), (float)Math.Atan2(_cells[0, 1], _cells[1, 1]));
         }
 
         private static float Clamped(float value)

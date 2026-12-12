@@ -1150,10 +1150,7 @@ namespace PmxEditorMcp.Tests
 
         public IList<IPXSoftBody> SoftBody { get; } = new List<IPXSoftBody>();
 
-        public IPXPrimitiveBuilder Primitive
-        {
-            get { return new FakePrimitiveBuilder(); }
-        }
+        public IPXPrimitiveBuilder Primitive { get; set; } = new FakePrimitiveBuilder();
 
         public void Clear()
         {
@@ -1250,6 +1247,37 @@ namespace PmxEditorMcp.Tests
             Carry(made, source, PmxUpdateObject.All, new Tables(source));
 
             return made;
+        }
+
+        /// <summary>
+        /// 位置の並びを取る反映。並べた位置の頂点だけを、ウェイトをそろえてから現在のPMXへ写す。
+        /// </summary>
+        public static void ReflectVertices(FakePmx state, IPXPmx passed, int[] indices)
+        {
+            if (state == null)
+            {
+                throw new ArgumentNullException(nameof(state));
+            }
+
+            if (passed == null)
+            {
+                throw new ArgumentNullException(nameof(passed));
+            }
+
+            if (indices == null)
+            {
+                throw new ArgumentNullException(nameof(indices));
+            }
+
+            Tables taken = new Tables(passed);
+            Tables old = new Tables(state);
+            foreach (int index in indices)
+            {
+                NormalizeWeight(passed.Vertex[index], passed.Bone, taken.Bone);
+                Put(state, s => s.Vertex, passed.Vertex, index);
+            }
+
+            Relink(state, taken, old);
         }
 
         /// <summary>
@@ -2433,7 +2461,7 @@ namespace PmxEditorMcp.Tests
         }
     }
 
-    public sealed class FakePrimitiveBuilder : IPXPrimitiveBuilder, PXCPlugin.IPXCPrimitiveBuilder
+    public sealed class FakePrimitiveBuilder : IPXPrimitiveBuilder
     {
         public void AddPlane(int material, V3 pos, float width, float height, int uc, int vc, int dir, bool uv, IPXBone bone)
         {
@@ -2461,36 +2489,6 @@ namespace PmxEditorMcp.Tests
         }
 
         public void AddText(int material, V3 pos, System.Drawing.Font font, string text, float d, float ex, IPXBone bone)
-        {
-            throw new NotSupportedException();
-        }
-
-        public void AddPlane(IPXPmx pmx, int material, V3 pos, float width, float height, int uc, int vc, int dir, bool uv, IPXBone bone)
-        {
-            throw new NotSupportedException();
-        }
-
-        public void AddBox(IPXPmx pmx, int material, V3 pos, float width, float height, float depth, IPXBone bone)
-        {
-            throw new NotSupportedException();
-        }
-
-        public void AddSphere(IPXPmx pmx, int material, V3 pos, float r, int slices, int stacks, IPXBone bone)
-        {
-            throw new NotSupportedException();
-        }
-
-        public void AddCylinder(IPXPmx pmx, int material, V3 pos, float r1, float r2, float length, int slices, int stacks, IPXBone bone)
-        {
-            throw new NotSupportedException();
-        }
-
-        public void AddTorus(IPXPmx pmx, int material, V3 pos, float r1, float r2, int sides, int rings, IPXBone bone)
-        {
-            throw new NotSupportedException();
-        }
-
-        public void AddText(IPXPmx pmx, int material, V3 pos, System.Drawing.Font font, string text, float d, float ex, IPXBone bone)
         {
             throw new NotSupportedException();
         }

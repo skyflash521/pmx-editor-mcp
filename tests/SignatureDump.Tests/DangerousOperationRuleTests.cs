@@ -15,8 +15,9 @@ namespace PmxEditorMcp.SignatureDump.Tests
         [InlineData(FormConnector, "Close", DangerKind.Shutdown)]
         [InlineData(FormConnector, "InitializePMD", DangerKind.Reset)]
         [InlineData(FormConnector, "InitializePMX", DangerKind.Reset)]
-        [InlineData(FormConnector, "SavePMXFile", DangerKind.Overwrite)]
-        [InlineData("PEPlugin.View.IPEViewSettingConnector", "SaveViewSetting", DangerKind.Overwrite)]
+        [InlineData(FormConnector, "OpenPMXFile", DangerKind.Reset)]
+        [InlineData(FormConnector, "OpenPMDFile", DangerKind.Reset)]
+        [InlineData(FormConnector, "ImportXFile", DangerKind.Reset)]
         [InlineData(Pmx, "ToFile", DangerKind.Overwrite)]
         [InlineData(Pmx, "Clear", DangerKind.Reset)]
         public void TheKindFollowsTheDeclaringTypeAndTheMemberName(
@@ -31,9 +32,10 @@ namespace PmxEditorMcp.SignatureDump.Tests
         [Theory]
         [InlineData(Pmx, "Add")]
         [InlineData("PEPlugin.Pmx.IPXMaterialMorphOffset", "Clear")]
-        [InlineData("PEPlugin.Vme.IPEVme", "Clear")]
         [InlineData("PEPlugin.Pmx.IPXBone", "Close")]
         [InlineData("PEPlugin.Pmx.IPXBone", "InitializePMX")]
+        [InlineData(FormConnector, "AppendPMDFile")]
+        [InlineData(FormConnector, "AppendXFile")]
         public void TheOthersAreNotDangerous(string declaringType, string memberName)
         {
             DangerKind kind;

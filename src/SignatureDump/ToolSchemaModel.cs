@@ -61,7 +61,8 @@ namespace PmxEditorMcp.SignatureDump
             int? maxItems,
             bool emptyAllowed = false,
             bool uniqueItems = false,
-            string nullMeaning = null)
+            string nullMeaning = null,
+            IList<string> allowed = null)
         {
             Shape = shape;
             Members = members == null ? null : new ReadOnlyCollection<SchemaItem>(members);
@@ -79,6 +80,7 @@ namespace PmxEditorMcp.SignatureDump
             EmptyAllowed = emptyAllowed;
             UniqueItems = uniqueItems;
             NullMeaning = nullMeaning;
+            Allowed = allowed == null ? null : new ReadOnlyCollection<string>(allowed);
         }
 
         /// <summary>値の表現の綴り。組と配列、およびSDKに由来する項目では null。</summary>
@@ -128,6 +130,9 @@ namespace PmxEditorMcp.SignatureDump
         public bool EmptyAllowed { get; }
 
         public bool UniqueItems { get; }
+
+        /// <summary>その呼び分けで受け取る値。受け取る値をその呼び分けで狭めない項目では null。</summary>
+        public IList<string> Allowed { get; }
 
         /// <summary>この項目と、その内側の項目をすべて並べたもの。</summary>
         public IEnumerable<SchemaItem> WithNested

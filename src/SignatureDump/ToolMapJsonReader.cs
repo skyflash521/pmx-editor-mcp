@@ -52,6 +52,8 @@ namespace PmxEditorMcp.SignatureDump
 
         private const string ArgumentTypesName = "argumentTypes";
 
+        private const string ActionWordName = "actionWord";
+
         private const string TagName = "tag";
 
         private const string ElementTypeName = "elementType";
@@ -100,7 +102,8 @@ namespace PmxEditorMcp.SignatureDump
                         JsonForm.Optional(EventTypeName, JsonForm.Text()),
                         JsonForm.Optional(EmbeddedInName, JsonForm.Array(JsonForm.Text())),
                         JsonForm.Optional(SetupName, Setup),
-                        JsonForm.Optional(ArgumentTypesName, JsonForm.Map(JsonForm.Text()))),
+                        JsonForm.Optional(ArgumentTypesName, JsonForm.Map(JsonForm.Text())),
+                        JsonForm.Optional(ActionWordName, JsonForm.Text())),
                     SignatureKeyName,
                     allowEmpty: true)),
             JsonForm.Optional(
@@ -282,6 +285,9 @@ namespace PmxEditorMcp.SignatureDump
                 members.ContainsKey(SetupName) ? ReadSetup(members[SetupName]) : null,
                 members.ContainsKey(ArgumentTypesName)
                     ? ReadArgumentTypes((IDictionary<string, object>)members[ArgumentTypesName])
+                    : null,
+                members.ContainsKey(ActionWordName)
+                    ? Name((string)members[ActionWordName], ActionWordName)
                     : null);
         }
 

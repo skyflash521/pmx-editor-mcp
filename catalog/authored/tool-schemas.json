@@ -484,6 +484,59 @@
       }
     },
     {
+      "tool": "model_add_auto_luminous_morphs",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "pmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
+              "name": "suppressUndo",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            },
+            {
+              "name": "names",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "shape": "text"
+              },
+              "required": false,
+              "uniqueItems": true
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "added",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "shape": "number"
+            }
+          },
+          {
+            "name": "skipped",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "shape": "text"
+            }
+          }
+        ]
+      }
+    },
+    {
       "tool": "model_add_bodies",
       "branches": [
         {
@@ -558,55 +611,6 @@
       }
     },
     {
-      "tool": "model_add_box_c_primitive_builder",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "pmx",
-              "injected": true
-            },
-            {
-              "name": "material",
-              "required": true
-            },
-            {
-              "name": "pos",
-              "required": true
-            },
-            {
-              "name": "width",
-              "required": true
-            },
-            {
-              "name": "height",
-              "required": true
-            },
-            {
-              "name": "depth",
-              "required": true
-            },
-            {
-              "name": "bone",
-              "required": true,
-              "nullable": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
       "tool": "model_add_box_primitive_builder",
       "branches": [
         {
@@ -636,63 +640,6 @@
             },
             {
               "name": "depth",
-              "required": true
-            },
-            {
-              "name": "bone",
-              "required": true,
-              "nullable": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "model_add_cylinder_c_primitive_builder",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "pmx",
-              "injected": true
-            },
-            {
-              "name": "material",
-              "required": true
-            },
-            {
-              "name": "pos",
-              "required": true
-            },
-            {
-              "name": "r1",
-              "required": true
-            },
-            {
-              "name": "r2",
-              "required": true
-            },
-            {
-              "name": "length",
-              "required": true
-            },
-            {
-              "name": "slices",
-              "required": true
-            },
-            {
-              "name": "stacks",
               "required": true
             },
             {
@@ -1212,67 +1159,6 @@
       }
     },
     {
-      "tool": "model_add_plane_c_primitive_builder",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "pmx",
-              "injected": true
-            },
-            {
-              "name": "material",
-              "required": true
-            },
-            {
-              "name": "pos",
-              "required": true
-            },
-            {
-              "name": "width",
-              "required": true
-            },
-            {
-              "name": "height",
-              "required": true
-            },
-            {
-              "name": "uc",
-              "required": true
-            },
-            {
-              "name": "vc",
-              "required": true
-            },
-            {
-              "name": "dir",
-              "required": true
-            },
-            {
-              "name": "uv",
-              "required": true
-            },
-            {
-              "name": "bone",
-              "required": true,
-              "nullable": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
       "tool": "model_add_plane_primitive_builder",
       "branches": [
         {
@@ -1327,6 +1213,106 @@
       "output": {
         "origin": "hostOutput",
         "shape": "null_value"
+      }
+    },
+    {
+      "tool": "model_add_semi_standard_bones",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "pmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
+              "name": "suppressUndo",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            },
+            {
+              "name": "items",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "shape": "text"
+              },
+              "required": true,
+              "uniqueItems": true
+            },
+            {
+              "name": "excludeMaterialIndices",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "name": "addToFrames",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "added",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "shape": "number"
+            }
+          },
+          {
+            "name": "skipped",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "members": [
+                {
+                  "name": "item",
+                  "origin": "hostOutput",
+                  "shape": "text"
+                },
+                {
+                  "name": "side",
+                  "origin": "hostOutput",
+                  "shape": "text"
+                },
+                {
+                  "name": "reason",
+                  "origin": "hostOutput",
+                  "shape": "text"
+                },
+                {
+                  "name": "missing",
+                  "origin": "hostOutput",
+                  "element": {
+                    "origin": "hostOutput",
+                    "shape": "text"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "changedVertices",
+            "origin": "hostOutput",
+            "shape": "number"
+          }
+        ]
       }
     },
     {
@@ -1450,55 +1436,6 @@
       }
     },
     {
-      "tool": "model_add_sphere_c_primitive_builder",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "pmx",
-              "injected": true
-            },
-            {
-              "name": "material",
-              "required": true
-            },
-            {
-              "name": "pos",
-              "required": true
-            },
-            {
-              "name": "r",
-              "required": true
-            },
-            {
-              "name": "slices",
-              "required": true
-            },
-            {
-              "name": "stacks",
-              "required": true
-            },
-            {
-              "name": "bone",
-              "required": true,
-              "nullable": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
       "tool": "model_add_sphere_primitive_builder",
       "branches": [
         {
@@ -1528,59 +1465,6 @@
             },
             {
               "name": "stacks",
-              "required": true
-            },
-            {
-              "name": "bone",
-              "required": true,
-              "nullable": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "model_add_text_c_primitive_builder",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "pmx",
-              "injected": true
-            },
-            {
-              "name": "material",
-              "required": true
-            },
-            {
-              "name": "pos",
-              "required": true
-            },
-            {
-              "name": "font",
-              "required": true
-            },
-            {
-              "name": "text",
-              "required": true
-            },
-            {
-              "name": "d",
-              "required": true
-            },
-            {
-              "name": "ex",
               "required": true
             },
             {
@@ -1630,59 +1514,6 @@
             },
             {
               "name": "ex",
-              "required": true
-            },
-            {
-              "name": "bone",
-              "required": true,
-              "nullable": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "model_add_torus_c_primitive_builder",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "pmx",
-              "injected": true
-            },
-            {
-              "name": "material",
-              "required": true
-            },
-            {
-              "name": "pos",
-              "required": true
-            },
-            {
-              "name": "r1",
-              "required": true
-            },
-            {
-              "name": "r2",
-              "required": true
-            },
-            {
-              "name": "sides",
-              "required": true
-            },
-            {
-              "name": "rings",
               "required": true
             },
             {
@@ -1782,19 +1613,6 @@
             }
           }
         ]
-      }
-    },
-    {
-      "tool": "model_begin_draw",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
       }
     },
     {
@@ -2593,200 +2411,6 @@
       }
     },
     {
-      "tool": "model_clone_bone_morph_offset",
-      "branches": [
-        {
-          "branch": "position",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "indices",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "range",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                },
-                {
-                  "name": "count",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "ranges",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "start",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  },
-                  {
-                    "name": "count",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "name": "all",
-              "origin": "hostInput",
-              "shape": "boolean"
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "all",
-                "indices",
-                "range",
-                "ranges"
-              ],
-              "required": true
-            }
-          ]
-        },
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "model_clone_bone_node_item",
-      "branches": [
-        {
-          "branch": "position",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "indices",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "range",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                },
-                {
-                  "name": "count",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "ranges",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "start",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  },
-                  {
-                    "name": "count",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "name": "all",
-              "origin": "hostInput",
-              "shape": "boolean"
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "all",
-                "indices",
-                "range",
-                "ranges"
-              ],
-              "required": true
-            }
-          ]
-        },
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "model_clone_face",
       "branches": [
         {
@@ -2923,11 +2547,39 @@
               "element": {
                 "origin": "hostInput",
                 "shape": "number"
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         },
         {
           "branch": "heldParent",
@@ -3017,123 +2669,6 @@
                 "shape": "number"
               },
               "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "model_clone_group_morph_offset",
-      "branches": [
-        {
-          "branch": "position",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "indices",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "range",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                },
-                {
-                  "name": "count",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "ranges",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "start",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  },
-                  {
-                    "name": "count",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "name": "all",
-              "origin": "hostInput",
-              "shape": "boolean"
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "all",
-                "indices",
-                "range",
-                "ranges"
-              ],
-              "required": true
-            }
-          ]
-        },
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "model_clone_header",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
             }
           ]
         }
@@ -3493,103 +3028,6 @@
       }
     },
     {
-      "tool": "model_clone_impulse_morph_offset",
-      "branches": [
-        {
-          "branch": "position",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "indices",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "range",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                },
-                {
-                  "name": "count",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "ranges",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "start",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  },
-                  {
-                    "name": "count",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "name": "all",
-              "origin": "hostInput",
-              "shape": "boolean"
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "all",
-                "indices",
-                "range",
-                "ranges"
-              ],
-              "required": true
-            }
-          ]
-        },
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "model_clone_joint",
       "branches": [
         {
@@ -3796,221 +3234,7 @@
       }
     },
     {
-      "tool": "model_clone_material_morph_offset",
-      "branches": [
-        {
-          "branch": "position",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "indices",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "range",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                },
-                {
-                  "name": "count",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "ranges",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "start",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  },
-                  {
-                    "name": "count",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "name": "all",
-              "origin": "hostInput",
-              "shape": "boolean"
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "all",
-                "indices",
-                "range",
-                "ranges"
-              ],
-              "required": true
-            }
-          ]
-        },
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "model_clone_model_info",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "model_clone_morph",
-      "branches": [
-        {
-          "branch": "position",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "indices",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "range",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                },
-                {
-                  "name": "count",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "ranges",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "start",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  },
-                  {
-                    "name": "count",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "name": "all",
-              "origin": "hostInput",
-              "shape": "boolean"
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "all",
-                "indices",
-                "range",
-                "ranges"
-              ],
-              "required": true
-            }
-          ]
-        },
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "model_clone_morph_node_item",
       "branches": [
         {
           "branch": "position",
@@ -4960,103 +4184,6 @@
       }
     },
     {
-      "tool": "model_clone_uv_morph_offset",
-      "branches": [
-        {
-          "branch": "position",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "indices",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "range",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                },
-                {
-                  "name": "count",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "ranges",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "start",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  },
-                  {
-                    "name": "count",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "name": "all",
-              "origin": "hostInput",
-              "shape": "boolean"
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "all",
-                "indices",
-                "range",
-                "ranges"
-              ],
-              "required": true
-            }
-          ]
-        },
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "model_clone_vertex",
       "branches": [
         {
@@ -5134,103 +4261,6 @@
                 "range",
                 "ranges",
                 "selected"
-              ],
-              "required": true
-            }
-          ]
-        },
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "model_clone_vertex_morph_offset",
-      "branches": [
-        {
-          "branch": "position",
-          "inputs": [
-            {
-              "name": "pmxHandle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "indices",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "range",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                },
-                {
-                  "name": "count",
-                  "origin": "hostInput",
-                  "shape": "number",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "ranges",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "start",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  },
-                  {
-                    "name": "count",
-                    "origin": "hostInput",
-                    "shape": "number",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "name": "all",
-              "origin": "hostInput",
-              "shape": "boolean"
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "all",
-                "indices",
-                "range",
-                "ranges"
               ],
               "required": true
             }
@@ -5748,6 +4778,39 @@
               "origin": "hostInput",
               "shape": "text",
               "required": false
+            },
+            {
+              "name": "chains",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "element": {
+                  "origin": "hostInput",
+                  "shape": "number",
+                  "bounds": {
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "closed",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            },
+            {
+              "name": "cover",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
+              "name": "thickness",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
             }
           ],
           "choices": [
@@ -5759,7 +4822,7 @@
                 "ranges",
                 "selected"
               ],
-              "required": true
+              "required": false
             }
           ]
         }
@@ -5782,6 +4845,11 @@
               "origin": "hostOutput",
               "shape": "number"
             }
+          },
+          {
+            "name": "changed",
+            "origin": "hostOutput",
+            "shape": "number"
           }
         ]
       }
@@ -5970,7 +5038,10 @@
               "name": "kind",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "face"
+              ]
             },
             {
               "name": "modelIndices",
@@ -5981,8 +5052,34 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             },
             {
               "name": "related",
@@ -5992,7 +5089,15 @@
               "default": "repair"
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -6132,6 +5237,258 @@
       "output": {
         "origin": "hostOutput",
         "shape": "image"
+      }
+    },
+    {
+      "tool": "model_edit_auto_luminous",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "pmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
+              "name": "suppressUndo",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            },
+            {
+              "name": "operation",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": true
+            },
+            {
+              "name": "indices",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "name": "range",
+              "origin": "hostInput",
+              "members": [
+                {
+                  "name": "start",
+                  "origin": "hostInput",
+                  "shape": "number",
+                  "required": true,
+                  "bounds": {
+                    "minimum": 0
+                  }
+                },
+                {
+                  "name": "count",
+                  "origin": "hostInput",
+                  "shape": "number",
+                  "required": true,
+                  "bounds": {
+                    "minimum": 1
+                  }
+                }
+              ]
+            },
+            {
+              "name": "ranges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "all",
+              "origin": "hostInput",
+              "shape": "boolean"
+            },
+            {
+              "name": "selected",
+              "origin": "hostInput",
+              "shape": "boolean"
+            },
+            {
+              "name": "materialIndices",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "name": "colorType",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "textureMode",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "textureSubtract",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "popup",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "q",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "red",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "green",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "blue",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "power",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "interval",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "phase",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "rectBlink",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            },
+            {
+              "name": "morphName",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "morphRed",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "morphGreen",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "morphBlue",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "morphPower",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "overwriteMorph",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            }
+          ],
+          "choices": [
+            {
+              "names": [
+                "all",
+                "indices",
+                "materialIndices",
+                "range",
+                "ranges",
+                "selected"
+              ],
+              "required": true
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "changed",
+            "origin": "hostOutput",
+            "shape": "number"
+          },
+          {
+            "name": "morphIndex",
+            "origin": "hostOutput",
+            "shape": "number"
+          },
+          {
+            "name": "morphOffsets",
+            "origin": "hostOutput",
+            "shape": "number"
+          }
+        ]
       }
     },
     {
@@ -6440,6 +5797,15 @@
               "origin": "hostInput",
               "shape": "number",
               "required": false
+            },
+            {
+              "name": "ratios",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "shape": "number"
+              }
             }
           ],
           "choices": [
@@ -6493,17 +5859,60 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             },
             {
               "name": "distance",
               "origin": "hostInput",
               "shape": "number",
               "required": false
+            },
+            {
+              "name": "ratios",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "shape": "number"
+              }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -6742,7 +6151,11 @@
               "name": "operation",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "extractFaces",
+                "extractFacesWithVertices"
+              ]
             },
             {
               "name": "faceModelIndices",
@@ -6753,11 +6166,45 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "faceModelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "faceModelIndices",
+                "faceModelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -7915,6 +7362,50 @@
               }
             },
             {
+              "name": "ratio",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false,
+              "bounds": {
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            {
+              "name": "ramp",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "axis",
+                    "origin": "hostInput",
+                    "shape": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "from",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "to",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "curve",
+                    "origin": "hostInput",
+                    "shape": "text",
+                    "required": false
+                  }
+                ]
+              }
+            },
+            {
               "name": "axis",
               "origin": "hostInput",
               "shape": "text",
@@ -7923,19 +7414,26 @@
             {
               "name": "fromBone",
               "origin": "hostInput",
-              "shape": "number",
               "required": false,
-              "bounds": {
-                "minimum": 0
-              }
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
+              },
+              "uniqueItems": true
             },
             {
               "name": "toBone",
               "origin": "hostInput",
-              "shape": "number",
               "required": false,
-              "bounds": {
-                "minimum": 0
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
               }
             },
             {
@@ -7949,6 +7447,12 @@
                   "minimum": 0
                 }
               }
+            },
+            {
+              "name": "surfacePmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
             },
             {
               "name": "projection",
@@ -8059,6 +7563,33 @@
                   "minimum": 0
                 }
               }
+            },
+            {
+              "name": "chains",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "element": {
+                  "origin": "hostInput",
+                  "shape": "number",
+                  "bounds": {
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            {
+              "name": "closed",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            },
+            {
+              "name": "curve",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
             }
           ],
           "choices": [
@@ -8083,21 +7614,13 @@
             "name": "changed",
             "origin": "hostOutput",
             "shape": "number"
+          },
+          {
+            "name": "unpaired",
+            "origin": "hostOutput",
+            "shape": "number"
           }
         ]
-      }
-    },
-    {
-      "tool": "model_end_draw",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
       }
     },
     {
@@ -8119,6 +7642,80 @@
       "output": {
         "origin": "hostOutput",
         "element": {}
+      }
+    },
+    {
+      "tool": "model_find_auto_luminous",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "pmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false,
+              "default": 0,
+              "bounds": {
+                "minimum": 0
+              }
+            },
+            {
+              "name": "limit",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false,
+              "bounds": {
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "vertexCount",
+            "origin": "hostOutput",
+            "shape": "number"
+          },
+          {
+            "name": "vertexRuns",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "members": [
+                {
+                  "name": "start",
+                  "origin": "hostOutput",
+                  "shape": "number"
+                },
+                {
+                  "name": "count",
+                  "origin": "hostOutput",
+                  "shape": "number"
+                }
+              ]
+            }
+          },
+          {
+            "name": "total",
+            "origin": "hostOutput",
+            "shape": "number"
+          },
+          {
+            "name": "nextOffset",
+            "origin": "hostOutput",
+            "shape": "number"
+          }
+        ]
       }
     },
     {
@@ -10046,6 +9643,177 @@
       }
     },
     {
+      "tool": "model_find_unpaired_mirror_vertices",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "pmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
+              "name": "axis",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": true
+            },
+            {
+              "name": "indices",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "name": "range",
+              "origin": "hostInput",
+              "members": [
+                {
+                  "name": "start",
+                  "origin": "hostInput",
+                  "shape": "number",
+                  "required": true,
+                  "bounds": {
+                    "minimum": 0
+                  }
+                },
+                {
+                  "name": "count",
+                  "origin": "hostInput",
+                  "shape": "number",
+                  "required": true,
+                  "bounds": {
+                    "minimum": 1
+                  }
+                }
+              ]
+            },
+            {
+              "name": "ranges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "all",
+              "origin": "hostInput",
+              "shape": "boolean"
+            },
+            {
+              "name": "selected",
+              "origin": "hostInput",
+              "shape": "boolean"
+            },
+            {
+              "name": "materialIndices",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "name": "offset",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false,
+              "default": 0,
+              "bounds": {
+                "minimum": 0
+              }
+            },
+            {
+              "name": "limit",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false,
+              "bounds": {
+                "minimum": 1
+              }
+            }
+          ],
+          "choices": [
+            {
+              "names": [
+                "all",
+                "indices",
+                "materialIndices",
+                "range",
+                "ranges",
+                "selected"
+              ],
+              "required": true
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "count",
+            "origin": "hostOutput",
+            "shape": "number"
+          },
+          {
+            "name": "vertices",
+            "origin": "hostOutput",
+            "element": {
+              "origin": "hostOutput",
+              "members": [
+                {
+                  "name": "vertex",
+                  "origin": "hostOutput",
+                  "shape": "number"
+                },
+                {
+                  "name": "gap",
+                  "origin": "hostOutput",
+                  "shape": "number"
+                }
+              ]
+            }
+          },
+          {
+            "name": "nextOffset",
+            "origin": "hostOutput",
+            "shape": "number"
+          }
+        ]
+      }
+    },
+    {
       "tool": "model_find_vertex_bounds",
       "branches": [
         {
@@ -10191,6 +9959,31 @@
               "origin": "hostInput",
               "shape": "boolean",
               "required": false
+            },
+            {
+              "name": "morphs",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "index",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "value",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             }
           ],
           "choices": [
@@ -11041,6 +10834,12 @@
               "origin": "hostInput",
               "shape": "text",
               "required": false
+            },
+            {
+              "name": "sourcePmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
             }
           ],
           "choices": [
@@ -11083,13 +10882,19 @@
               "name": "kind",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "face"
+              ]
             },
             {
               "name": "operation",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "clone"
+              ]
             },
             {
               "name": "modelIndices",
@@ -11100,8 +10905,34 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             },
             {
               "name": "at",
@@ -11113,7 +10944,15 @@
               }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -11841,8 +11680,28 @@
               "element": {
                 "origin": "hostInput",
                 "shape": "number"
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             },
             {
               "name": "fields",
@@ -11870,7 +11729,15 @@
               "required": false
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         },
         {
           "branch": "heldParent",
@@ -16670,11 +16537,39 @@
               "element": {
                 "origin": "hostInput",
                 "shape": "number"
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         },
         {
           "branch": "heldParent",
@@ -18210,6 +18105,12 @@
               "bounds": {
                 "minimum": 0
               }
+            },
+            {
+              "name": "givenOrder",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
             }
           ],
           "choices": [
@@ -18252,7 +18153,10 @@
               "name": "kind",
               "origin": "hostInput",
               "shape": "text",
-              "required": true
+              "required": true,
+              "allowed": [
+                "face"
+              ]
             },
             {
               "name": "modelIndices",
@@ -18263,8 +18167,34 @@
                 "bounds": {
                   "minimum": 0
                 }
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
             },
             {
               "name": "move",
@@ -18280,9 +18210,23 @@
               "bounds": {
                 "minimum": 0
               }
+            },
+            {
+              "name": "givenOrder",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
             }
           ],
-          "choices": []
+          "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            }
+          ]
         }
       ],
       "output": {
@@ -18767,6 +18711,149 @@
       }
     },
     {
+      "tool": "model_set_pass_groups",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "pmxHandle",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": false
+            },
+            {
+              "name": "suppressUndo",
+              "origin": "hostInput",
+              "shape": "boolean",
+              "required": false
+            },
+            {
+              "name": "kind",
+              "origin": "hostInput",
+              "shape": "text",
+              "required": false
+            },
+            {
+              "name": "indices",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "shape": "number",
+                "bounds": {
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "name": "range",
+              "origin": "hostInput",
+              "members": [
+                {
+                  "name": "start",
+                  "origin": "hostInput",
+                  "shape": "number",
+                  "required": true,
+                  "bounds": {
+                    "minimum": 0
+                  }
+                },
+                {
+                  "name": "count",
+                  "origin": "hostInput",
+                  "shape": "number",
+                  "required": true,
+                  "bounds": {
+                    "minimum": 1
+                  }
+                }
+              ]
+            },
+            {
+              "name": "ranges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true,
+                    "bounds": {
+                      "minimum": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "all",
+              "origin": "hostInput",
+              "shape": "boolean"
+            },
+            {
+              "name": "selected",
+              "origin": "hostInput",
+              "shape": "boolean"
+            },
+            {
+              "name": "passGroup",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "shape": "boolean"
+              }
+            },
+            {
+              "name": "passGroups",
+              "origin": "hostInput",
+              "required": false,
+              "element": {
+                "origin": "hostInput",
+                "element": {
+                  "origin": "hostInput",
+                  "shape": "boolean"
+                }
+              }
+            }
+          ],
+          "choices": [
+            {
+              "names": [
+                "all",
+                "indices",
+                "range",
+                "ranges",
+                "selected"
+              ],
+              "required": true
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "changed",
+            "origin": "hostOutput",
+            "shape": "number"
+          }
+        ]
+      }
+    },
+    {
       "tool": "model_set_pmd_bone_kind_bone",
       "branches": [
         {
@@ -19005,32 +19092,6 @@
       "output": {
         "origin": "hostOutput",
         "element": {}
-      }
-    },
-    {
-      "tool": "model_spray_off",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "model_spray_on",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
       }
     },
     {
@@ -20178,8 +20239,28 @@
               "element": {
                 "origin": "hostInput",
                 "shape": "number"
-              },
-              "required": true
+              }
+            },
+            {
+              "name": "modelRanges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
             },
             {
               "name": "value",
@@ -20222,6 +20303,13 @@
             }
           ],
           "choices": [
+            {
+              "names": [
+                "modelIndices",
+                "modelRanges"
+              ],
+              "required": true
+            },
             {
               "names": [
                 "value",
@@ -27872,67 +27960,6 @@
       }
     },
     {
-      "tool": "motion_add_bone_vme_group_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "el",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "el",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "motion_add_bones_vme_group_bone",
       "branches": [
         {
@@ -27968,67 +27995,6 @@
                     "name": "elArr",
                     "required": true,
                     "element": {}
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_add_element_vme_group",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "el",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "el",
-                    "required": true
                   }
                 ]
               }
@@ -28151,67 +28117,6 @@
       "output": {
         "origin": "hostOutput",
         "element": {}
-      }
-    },
-    {
-      "tool": "motion_add_morph_vme_group_morph",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "el",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "el",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
       }
     },
     {
@@ -28822,91 +28727,7 @@
       }
     },
     {
-      "tool": "motion_bone_vme_result",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "boneIndex",
-                  "required": true
-                }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_bs_vme_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_c_vme_light",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_c_vme_light_state",
       "branches": [
         {
           "branch": "held",
@@ -28949,127 +28770,6 @@
       "output": {
         "origin": "hostOutput",
         "element": {}
-      }
-    },
-    {
-      "tool": "motion_camera_vme_result",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clear_a_vme_quaternion_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_clear_a_vme_single_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_clear_a_vme_vector_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
       }
     },
     {
@@ -29132,122 +28832,6 @@
     },
     {
       "tool": "motion_clear_keys_vmd",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_clear_v_vme_quaternion_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_clear_v_vme_single_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_clear_v_vme_vector_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_clear_vmd_bone_pose_state",
       "branches": [
         {
           "branch": "held",
@@ -29363,35 +28947,6 @@
       }
     },
     {
-      "tool": "motion_clear_vme_direction_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "motion_clear_vme_light_result",
       "branches": [
         {
@@ -29422,35 +28977,6 @@
     },
     {
       "tool": "motion_clear_vme_morph_result",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_clear_vme_path",
       "branches": [
         {
           "branch": "held",
@@ -29618,52 +29144,6 @@
       }
     },
     {
-      "tool": "motion_clone_vmd_bone_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vmd_camera_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_clone_vmd_frame_key",
       "branches": [
         {
@@ -29733,145 +29213,7 @@
       }
     },
     {
-      "tool": "motion_clone_vmd_light_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vmd_morph_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vmd_self_shadow_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_clone_vmd_visible_ik_key",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vme_bone_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vme_camera_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vme_direction",
       "branches": [
         {
           "branch": "held",
@@ -29917,52 +29259,6 @@
       }
     },
     {
-      "tool": "motion_clone_vme_light_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vme_position",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_clone_vme_quaternion_value",
       "branches": [
         {
@@ -29986,53 +29282,7 @@
       }
     },
     {
-      "tool": "motion_clone_vme_scale",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_clone_vme_single_value",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_clone_vme_single_value_state",
       "branches": [
         {
           "branch": "held",
@@ -30121,520 +29371,6 @@
       "output": {
         "origin": "hostOutput",
         "element": {}
-      }
-    },
-    {
-      "tool": "motion_compare_to_vmd_bone_key",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "other",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "other",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "shape": "number"
-        }
-      }
-    },
-    {
-      "tool": "motion_compare_to_vmd_camera_key",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "other",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "other",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "shape": "number"
-        }
-      }
-    },
-    {
-      "tool": "motion_compare_to_vmd_frame_key",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "other",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "other",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "shape": "number"
-        }
-      }
-    },
-    {
-      "tool": "motion_compare_to_vmd_light_key",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "other",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "other",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "shape": "number"
-        }
-      }
-    },
-    {
-      "tool": "motion_compare_to_vmd_morph_key",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "other",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "other",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "shape": "number"
-        }
-      }
-    },
-    {
-      "tool": "motion_compare_to_vmd_self_shadow_key",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "other",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "other",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "shape": "number"
-        }
-      }
-    },
-    {
-      "tool": "motion_compare_to_vmd_visible_ik_key",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "other",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "other",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "shape": "number"
-        }
-      }
-    },
-    {
-      "tool": "motion_create_front_directions_vme_path",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "pos",
-                  "required": true,
-                  "element": {}
-                },
-                {
-                  "name": "interval",
-                  "required": true
-                },
-                {
-                  "name": "sameLength",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "pos",
-                    "required": true,
-                    "element": {}
-                  },
-                  {
-                    "name": "interval",
-                    "required": true
-                  },
-                  {
-                    "name": "sameLength",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "members": [
-            {
-              "name": "total",
-              "origin": "hostOutput",
-              "shape": "number"
-            },
-            {
-              "name": "items",
-              "origin": "hostOutput",
-              "element": {}
-            },
-            {
-              "name": "nextOffset",
-              "origin": "hostOutput",
-              "shape": "number"
-            }
-          ]
-        }
       }
     },
     {
@@ -31076,98 +29812,6 @@
       }
     },
     {
-      "tool": "motion_d_vme_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_d_vme_bone_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_d_vme_light",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_d_vme_light_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_direction_vme_bone",
       "branches": [
         {
@@ -31544,75 +30188,6 @@
       }
     },
     {
-      "tool": "motion_get_a_vme_quaternion_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_get_a_vme_single_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_get_a_vme_vector_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_get_bone_index_vmd",
       "branches": [
         {
@@ -31877,40 +30452,6 @@
       }
     },
     {
-      "tool": "motion_get_bone_vme_group_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "boneIndex",
-                  "required": true
-                }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_get_camera_pos_vme_camera",
       "branches": [
         {
@@ -32113,32 +30654,6 @@
       }
     },
     {
-      "tool": "motion_get_group_bones_vme_group_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "element": {}
-        }
-      }
-    },
-    {
       "tool": "motion_get_group_elements_vme_group",
       "branches": [
         {
@@ -32162,78 +30677,6 @@
           "origin": "hostOutput",
           "element": {}
         }
-      }
-    },
-    {
-      "tool": "motion_get_group_morphs_vme_group_morph",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {
-          "origin": "hostOutput",
-          "element": {}
-        }
-      }
-    },
-    {
-      "tool": "motion_get_gs_vme_scaling_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_get_ip_vme_position_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
       }
     },
     {
@@ -32535,40 +30978,6 @@
       }
     },
     {
-      "tool": "motion_get_morph_vme_group_morph",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "boneIndex",
-                  "required": true
-                }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_get_path_point_vme_path",
       "branches": [
         {
@@ -32851,75 +31260,6 @@
       }
     },
     {
-      "tool": "motion_get_v_vme_quaternion_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_get_v_vme_single_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_get_v_vme_vector_value_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_get_view_matrix_vme_camera",
       "branches": [
         {
@@ -33016,52 +31356,6 @@
             }
           }
         ]
-      }
-    },
-    {
-      "tool": "motion_get_vme_direction_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_get_vme_position_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
       }
     },
     {
@@ -34238,40 +32532,6 @@
                 "origin": "hostInput",
                 "shape": "number"
               },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_light_vme_result",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                }
-              ],
               "required": true
             }
           ]
@@ -36625,44 +34885,6 @@
       }
     },
     {
-      "tool": "motion_morph_vme_result",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "morphIndex",
-                  "required": true
-                }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_move_free_vme_position_event_operator",
       "branches": [
         {
@@ -37042,121 +35264,6 @@
       }
     },
     {
-      "tool": "motion_p_vme_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_p_vme_bone_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_p_vme_camera_position",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_p_vme_camera_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_pos_vme_camera",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_position_vme_bone",
       "branches": [
         {
@@ -37354,52 +35461,6 @@
                 "args",
                 "argsList"
               ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_r_vme_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_r_vme_bone_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
               "required": true
             }
           ]
@@ -38708,44 +36769,6 @@
       }
     },
     {
-      "tool": "motion_rotate_bone_about_axis",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "axis",
-              "origin": "hostInput",
-              "required": true,
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              }
-            },
-            {
-              "name": "angle",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "rotateXyz",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "shape": "number"
-            }
-          }
-        ]
-      }
-    },
-    {
       "tool": "motion_rotate_vme_bone",
       "branches": [
         {
@@ -38902,52 +36925,6 @@
                   "required": true
                 }
               ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_s_vme_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_s_vme_bone_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
               "required": true
             }
           ]
@@ -40496,6 +38473,36 @@
       }
     },
     {
+      "tool": "motion_set_transform_view_frame",
+      "branches": [
+        {
+          "branch": "only",
+          "inputs": [
+            {
+              "name": "frame",
+              "origin": "hostInput",
+              "shape": "number",
+              "required": true,
+              "bounds": {
+                "minimum": 0,
+                "maximum": 2147483647
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "origin": "hostOutput",
+        "members": [
+          {
+            "name": "frame",
+            "origin": "hostOutput",
+            "shape": "number"
+          }
+        ]
+      }
+    },
+    {
       "tool": "motion_set_transform_view_ik",
       "branches": [
         {
@@ -41463,67 +39470,6 @@
                   },
                   {
                     "name": "op",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_set_vmd_vme",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "vmd",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "vmd",
                     "required": true
                   }
                 ]
@@ -42804,743 +40750,7 @@
       "output": {}
     },
     {
-      "tool": "motion_set_zero_a_vme_quaternion_value_event_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "id",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "frame",
-                    "required": true
-                  },
-                  {
-                    "name": "id",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_set_zero_a_vme_single_value_event_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "id",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "frame",
-                    "required": true
-                  },
-                  {
-                    "name": "id",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_set_zero_a_vme_vector_value_event_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "id",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "frame",
-                    "required": true
-                  },
-                  {
-                    "name": "id",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_set_zero_v_vme_quaternion_value_event_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "id",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "frame",
-                    "required": true
-                  },
-                  {
-                    "name": "id",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_set_zero_v_vme_single_value_event_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "id",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "frame",
-                    "required": true
-                  },
-                  {
-                    "name": "id",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_set_zero_v_vme_vector_value_event_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "id",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "frame",
-                    "required": true
-                  },
-                  {
-                    "name": "id",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_set_zero_vme_quaternion_value_event_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "id",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "frame",
-                    "required": true
-                  },
-                  {
-                    "name": "id",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_set_zero_vme_single_value_event_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "id",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "frame",
-                    "required": true
-                  },
-                  {
-                    "name": "id",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_set_zero_vme_vector_value_event_operator",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "frame",
-                  "required": true
-                },
-                {
-                  "name": "id",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "frame",
-                    "required": true
-                  },
-                  {
-                    "name": "id",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "invoked",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "motion_t_vme_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_t_vme_bone_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_t_vme_camera_position",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_t_vme_camera_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_target_vme_camera",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_tgt_vme_camera",
       "branches": [
         {
           "branch": "held",
@@ -43604,171 +40814,6 @@
       }
     },
     {
-      "tool": "motion_to_bone_state_vme_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "state",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "state",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_to_bs_vme_bone",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "state",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "state",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_to_camera_state_vme_camera_position",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "state",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "state",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_to_camera_vmd_vme_result",
       "branches": [
         {
@@ -43795,61 +40840,6 @@
                   "name": "margin",
                   "required": true
                 }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_to_cs_vme_camera_position",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "state",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "state",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
               ],
               "required": true
             }
@@ -43931,61 +40921,6 @@
       }
     },
     {
-      "tool": "motion_to_light_state_vme_light",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "state",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "state",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_to_light_vmd_vme_result",
       "branches": [
         {
@@ -44008,61 +40943,6 @@
                   "name": "preSkip",
                   "required": true
                 }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_to_ls_vme_light",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "state",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "name": "argsList",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "members": [
-                  {
-                    "name": "state",
-                    "required": true
-                  }
-                ]
-              }
-            }
-          ],
-          "choices": [
-            {
-              "names": [
-                "args",
-                "argsList"
               ],
               "required": true
             }
@@ -44173,74 +41053,6 @@
             }
           ]
         }
-      }
-    },
-    {
-      "tool": "motion_to_value_state_vme_single_value_element",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "state",
-                  "required": true
-                }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_to_vs_vme_single_value_element",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            },
-            {
-              "name": "args",
-              "origin": "hostInput",
-              "members": [
-                {
-                  "name": "state",
-                  "required": true
-                }
-              ],
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
       }
     },
     {
@@ -46132,52 +42944,6 @@
       }
     },
     {
-      "tool": "motion_v_vme_single_value_element",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
-      "tool": "motion_v_vme_single_value_state",
-      "branches": [
-        {
-          "branch": "held",
-          "inputs": [
-            {
-              "name": "handles",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "number"
-              },
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "element": {}
-      }
-    },
-    {
       "tool": "motion_value_vme_single_value_element",
       "branches": [
         {
@@ -46248,21 +43014,6 @@
     },
     {
       "tool": "session_append_pmd_file",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "path",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {}
-    },
-    {
-      "tool": "session_append_x_file",
       "branches": [
         {
           "branch": "only",
@@ -46398,86 +43149,6 @@
     },
     {
       "tool": "session_find_pe_plugins",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "menuText",
-              "required": true,
-              "nullable": true
-            },
-            {
-              "name": "contains",
-              "required": true
-            },
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "session_find_registered_plugins_from_menu_text",
       "branches": [
         {
           "branch": "only",
@@ -46695,7 +43366,7 @@
       }
     },
     {
-      "tool": "session_get_c_plugin_info_system_connector",
+      "tool": "session_get_c_plugin_info",
       "branches": [
         {
           "branch": "only",
@@ -46735,43 +43406,6 @@
                 "name": "registerMenuText"
               }
             ]
-          },
-          {
-            "name": "version"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "session_get_c_plugin_info_system_control",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "assemblyPath"
-          },
-          {
-            "name": "className"
-          },
-          {
-            "name": "description"
-          },
-          {
-            "name": "menuText"
-          },
-          {
-            "name": "name"
           },
           {
             "name": "version"
@@ -46983,43 +43617,6 @@
           },
           {
             "name": "vertexItemsCount"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "session_get_pe_plugin_info",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "assemblyPath"
-          },
-          {
-            "name": "className"
-          },
-          {
-            "name": "description"
-          },
-          {
-            "name": "menuText"
-          },
-          {
-            "name": "name"
-          },
-          {
-            "name": "version"
           }
         ]
       }
@@ -47265,116 +43862,6 @@
       }
     },
     {
-      "tool": "session_get_system_control",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "fields",
-              "origin": "hostInput",
-              "element": {
-                "origin": "hostInput",
-                "shape": "text"
-              },
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "cPluginCount"
-          },
-          {
-            "name": "pePluginCount"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "session_get_view_axis",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "c",
-              "origin": "hostInput",
-              "shape": "number",
-              "injected": true
-            },
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "session_import_x_file",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "path",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {}
-    },
-    {
-      "tool": "session_initialize_pmd",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
       "tool": "session_initialize_pmx",
       "branches": [
         {
@@ -47388,7 +43875,7 @@
       }
     },
     {
-      "tool": "session_open_pmd_file",
+      "tool": "session_open_pmx_file",
       "branches": [
         {
           "branch": "only",
@@ -47403,7 +43890,7 @@
       "output": {}
     },
     {
-      "tool": "session_open_pmx_file",
+      "tool": "session_open_x_file",
       "branches": [
         {
           "branch": "only",
@@ -47541,21 +44028,6 @@
       }
     },
     {
-      "tool": "session_remove_share_data",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "key",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {}
-    },
-    {
       "tool": "session_remove_share_object",
       "branches": [
         {
@@ -47571,43 +44043,7 @@
       "output": {}
     },
     {
-      "tool": "session_run_c_plugin_system_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "session_run_c_plugin_system_control",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "session_run_pe_plugin",
+      "tool": "session_run_c_plugin",
       "branches": [
         {
           "branch": "only",
@@ -47632,24 +44068,6 @@
           "inputs": [
             {
               "name": "n",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "session_save_material_name",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "path",
               "required": true
             }
           ]
@@ -47902,25 +44320,6 @@
           },
           {
             "name": "redoCount",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "session_update_all_lists",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "updated",
             "origin": "hostOutput",
             "shape": "number"
           }
@@ -48576,53 +44975,7 @@
       }
     },
     {
-      "tool": "view_get_body_visibles_body_joint_visibility",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_body_visibles_view_control",
+      "tool": "view_get_body_visibles",
       "branches": [
         {
           "branch": "only",
@@ -48901,53 +45254,7 @@
       "output": {}
     },
     {
-      "tool": "view_get_joint_visibles_body_joint_visibility",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_joint_visibles_view_control",
+      "tool": "view_get_joint_visibles",
       "branches": [
         {
           "branch": "only",
@@ -49126,7 +45433,7 @@
       "output": {}
     },
     {
-      "tool": "view_get_selected_body_indices_c_plugin_connector",
+      "tool": "view_get_selected_body_indices",
       "branches": [
         {
           "branch": "only",
@@ -49197,149 +45504,7 @@
       }
     },
     {
-      "tool": "view_get_selected_body_indices_pmd_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_selected_bone_indices_c_plugin_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_selected_bone_indices_pmd_view_connector",
+      "tool": "view_get_selected_bone_indices",
       "branches": [
         {
           "branch": "only",
@@ -49565,7 +45730,7 @@
       }
     },
     {
-      "tool": "view_get_selected_joint_indices_c_plugin_connector",
+      "tool": "view_get_selected_joint_indices",
       "branches": [
         {
           "branch": "only",
@@ -49636,149 +45801,7 @@
       }
     },
     {
-      "tool": "view_get_selected_joint_indices_pmd_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_selected_vertex_indices_c_plugin_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_selected_vertex_indices_pmd_view_connector",
+      "tool": "view_get_selected_vertex_indices",
       "branches": [
         {
           "branch": "only",
@@ -50264,52 +46287,6 @@
       }
     },
     {
-      "tool": "view_get_view_axis",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
       "tool": "view_get_view_control",
       "branches": [
         {
@@ -50513,77 +46490,6 @@
           },
           {
             "name": "visibleWeightMap"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_get_visible_material_indices",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "offset",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false,
-              "default": 0,
-              "bounds": {
-                "minimum": 0
-              }
-            },
-            {
-              "name": "limit",
-              "origin": "hostInput",
-              "shape": "number",
-              "required": false
-            },
-            {
-              "name": "runs",
-              "origin": "hostInput",
-              "shape": "boolean",
-              "required": false
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "total",
-            "origin": "hostOutput",
-            "shape": "number"
-          },
-          {
-            "name": "items",
-            "origin": "hostOutput",
-            "element": {}
-          },
-          {
-            "name": "itemRuns",
-            "origin": "hostOutput",
-            "element": {
-              "origin": "hostOutput",
-              "members": [
-                {
-                  "name": "start",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                },
-                {
-                  "name": "count",
-                  "origin": "hostOutput",
-                  "shape": "number"
-                }
-              ]
-            }
-          },
-          {
-            "name": "nextOffset",
-            "origin": "hostOutput",
-            "shape": "number"
           }
         ]
       }
@@ -52232,26 +48138,7 @@
       }
     },
     {
-      "tool": "view_set_body_visibles_body_joint_visibility",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "v",
-              "required": true,
-              "element": {}
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "view_set_body_visibles_view_control",
+      "tool": "view_set_body_visibles",
       "branches": [
         {
           "branch": "only",
@@ -52562,32 +48449,6 @@
       }
     },
     {
-      "tool": "view_set_camera_parameter",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "target",
-              "required": true
-            },
-            {
-              "name": "pos",
-              "required": true
-            },
-            {
-              "name": "up",
-              "required": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
       "tool": "view_set_camera_rotate_center",
       "branches": [
         {
@@ -52721,26 +48582,7 @@
       }
     },
     {
-      "tool": "view_set_joint_visibles_body_joint_visibility",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "v",
-              "required": true,
-              "element": {}
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "view_set_joint_visibles_view_control",
+      "tool": "view_set_joint_visibles",
       "branches": [
         {
           "branch": "only",
@@ -52926,7 +48768,7 @@
       }
     },
     {
-      "tool": "view_set_selected_body_indices_c_plugin_connector",
+      "tool": "view_set_selected_body_indices",
       "branches": [
         {
           "branch": "only",
@@ -52952,59 +48794,7 @@
       }
     },
     {
-      "tool": "view_set_selected_body_indices_pmd_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "indices",
-              "required": true,
-              "element": {},
-              "emptyAllowed": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "selected",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_set_selected_bone_indices_c_plugin_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "indices",
-              "required": true,
-              "element": {},
-              "emptyAllowed": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "selected",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_set_selected_bone_indices_pmd_view_connector",
+      "tool": "view_set_selected_bone_indices",
       "branches": [
         {
           "branch": "only",
@@ -53037,9 +48827,38 @@
           "inputs": [
             {
               "name": "indices",
-              "required": true,
               "element": {},
               "emptyAllowed": true
+            },
+            {
+              "name": "ranges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
+            }
+          ],
+          "choices": [
+            {
+              "names": [
+                "indices",
+                "ranges"
+              ],
+              "required": true
             }
           ]
         }
@@ -53063,9 +48882,38 @@
           "inputs": [
             {
               "name": "indices",
-              "required": true,
               "element": {},
               "emptyAllowed": true
+            },
+            {
+              "name": "ranges",
+              "origin": "hostInput",
+              "element": {
+                "origin": "hostInput",
+                "members": [
+                  {
+                    "name": "start",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "origin": "hostInput",
+                    "shape": "number",
+                    "required": true
+                  }
+                ]
+              }
+            }
+          ],
+          "choices": [
+            {
+              "names": [
+                "indices",
+                "ranges"
+              ],
+              "required": true
             }
           ]
         }
@@ -53082,7 +48930,7 @@
       }
     },
     {
-      "tool": "view_set_selected_joint_indices_c_plugin_connector",
+      "tool": "view_set_selected_joint_indices",
       "branches": [
         {
           "branch": "only",
@@ -53108,59 +48956,7 @@
       }
     },
     {
-      "tool": "view_set_selected_joint_indices_pmd_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "indices",
-              "required": true,
-              "element": {},
-              "emptyAllowed": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "selected",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_set_selected_vertex_indices_c_plugin_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": [
-            {
-              "name": "indices",
-              "required": true,
-              "element": {},
-              "emptyAllowed": true
-            }
-          ]
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "members": [
-          {
-            "name": "selected",
-            "origin": "hostOutput",
-            "shape": "number"
-          }
-        ]
-      }
-    },
-    {
-      "tool": "view_set_selected_vertex_indices_pmd_view_connector",
+      "tool": "view_set_selected_vertex_indices",
       "branches": [
         {
           "branch": "only",
@@ -54611,19 +50407,6 @@
     },
     {
       "tool": "view_update_view_sub_view_connector",
-      "branches": [
-        {
-          "branch": "only",
-          "inputs": []
-        }
-      ],
-      "output": {
-        "origin": "hostOutput",
-        "shape": "null_value"
-      }
-    },
-    {
-      "tool": "view_update_view_view_control",
       "branches": [
         {
           "branch": "only",

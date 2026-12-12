@@ -18,6 +18,10 @@ namespace PmxEditorMcp.Tests
 
         private const int ManyFaces = 10000;
 
+        private const string SourcePmxHandle = "sourcePmxHandle";
+
+        private const string GivenOrder = "givenOrder";
+
         private static readonly TimeSpan TimeLimit = TimeSpan.FromSeconds(2);
 
         private readonly ComposedEditFixture _fixture = new ComposedEditFixture();
@@ -146,6 +150,326 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
+        public void MovingInTheGivenOrderPutsThemInTheOrderTheyWereListed()
+        {
+            Bones("一", "二", "三", "四", "五");
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("indices", new object[] { 3, 0, 2 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, true)));
+
+            Assert.Equal(new[] { "四", "一", "三", "二", "五" }, Names());
+            Assert.Equal(new[] { "0+3" }, Moved(value));
+            Assert.Equal(1, _fixture.Commits);
+        }
+
+        [Fact]
+        public void MovingInTheGivenOrderToAPositionRearrangesABlockWhereItStands()
+        {
+            Bones("一", "二", "三", "四", "五");
+
+            Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("indices", new object[] { 3, 1, 2 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.To),
+                ComposedEditFixture.Given(ModelReorderElements.ToIndexName, 1),
+                ComposedEditFixture.Given(GivenOrder, true));
+
+            Assert.Equal(new[] { "一", "四", "二", "三", "五" }, Names());
+        }
+
+        [Fact]
+        public void MovingInTheGivenOrderTakesRunsInTheOrderTheyWereListed()
+        {
+            Bones("一", "二", "三", "四", "五");
+
+            Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("ranges", new object[] { Span(3, 2), Span(0, 1) }),
+                ComposedEditFixture.Given(
+                    ModelReorderElements.MoveName, ModelReorderElements.Bottom),
+                ComposedEditFixture.Given(GivenOrder, true));
+
+            Assert.Equal(new[] { "二", "三", "四", "五", "一" }, Names());
+        }
+
+        [Fact]
+        public void MovingBonesInTheGivenOrderKeepsWhatPointsAtThem()
+        {
+            Bones("親", "子");
+            IPXBone parent = _fixture.Model.Bone[0];
+            IPXBone child = _fixture.Model.Bone[1];
+            child.Parent = parent;
+            _fixture.Model.Body.Add(new FakeBody("剛体") { Bone = child });
+            FakeMorph morph = new FakeMorph("ボーンモーフ", MorphKind.Bone);
+            morph.Offsets.Add(new FakeBoneMorphOffset(child));
+            _fixture.Model.Morph.Add(morph);
+            FakeNode node = new FakeNode("枠");
+            node.Items.Add(new FakeBoneNodeItem(child));
+            _fixture.Model.Node.Add(node);
+
+            ComposedEditFixture.Value(Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("indices", new object[] { 1, 0 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, true)));
+
+            Assert.Equal(new[] { "子", "親" }, Names());
+            IPXBone movedChild = _fixture.Model.Bone[0];
+            Assert.Same(_fixture.Model.Bone[1], movedChild.Parent);
+            Assert.Same(movedChild, _fixture.Model.Body[0].Bone);
+            Assert.Same(
+                movedChild, ((IPXBoneMorphOffset)_fixture.Model.Morph[0].Offsets[0]).Bone);
+            Assert.Same(movedChild, _fixture.Model.Node[0].Items[0].BoneItem.Bone);
+        }
+
+        [Fact]
+        public void MovingBodiesInTheGivenOrderKeepsTheJointsOnTheirBodies()
+        {
+            _fixture.Model.Body.Add(new FakeBody("A"));
+            _fixture.Model.Body.Add(new FakeBody("B"));
+            _fixture.Model.Body.Add(new FakeBody("C"));
+            _fixture.Model.Joint.Add(new FakeJoint("J")
+            {
+                BodyA = _fixture.Model.Body[0],
+                BodyB = _fixture.Model.Body[2],
+            });
+
+            ComposedEditFixture.Value(Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Body),
+                ComposedEditFixture.Given("indices", new object[] { 2, 0, 1 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, true)));
+
+            Assert.Equal(
+                new[] { "C", "A", "B" }, _fixture.Model.Body.Select(body => body.Name).ToArray());
+            Assert.Same(_fixture.Model.Body[1], _fixture.Model.Joint[0].BodyA);
+            Assert.Same(_fixture.Model.Body[0], _fixture.Model.Joint[0].BodyB);
+        }
+
+        [Fact]
+        public void FacesMovedInTheGivenOrderByNumberLineUpInsideEachMaterial()
+        {
+            FakeVertex[] at = Enumerable.Range(0, 5).Select(x => new FakeVertex(x, 0f, 0f)).ToArray();
+            foreach (FakeVertex vertex in at)
+            {
+                _fixture.Model.Vertex.Add(vertex);
+            }
+
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial second = new FakeMaterial("二");
+            Now(first).Faces.Add(new FakeFace(at[0], at[0], at[0]));
+            Now(first).Faces.Add(new FakeFace(at[1], at[1], at[1]));
+            Now(second).Faces.Add(new FakeFace(at[2], at[2], at[2]));
+            Now(second).Faces.Add(new FakeFace(at[3], at[3], at[3]));
+            Now(second).Faces.Add(new FakeFace(at[4], at[4], at[4]));
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(second);
+
+            ComposedEditFixture.Value(Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("modelIndices", new object[] { 4, 1, 2, 0 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, true)));
+
+            Assert.Equal(
+                new IPXVertex[] { Now(at[1]), Now(at[0]) },
+                _fixture.Model.Material[0].Faces.Select(face => face.Vertex1).ToArray());
+            Assert.Equal(
+                new IPXVertex[] { Now(at[4]), Now(at[2]), Now(at[3]) },
+                _fixture.Model.Material[1].Faces.Select(face => face.Vertex1).ToArray());
+        }
+
+        [Fact]
+        public void FacesMovedInTheGivenOrderByRunsOfNumbersLineUpInsideEachMaterial()
+        {
+            FakeVertex[] at = Enumerable.Range(0, 5).Select(x => new FakeVertex(x, 0f, 0f)).ToArray();
+            foreach (FakeVertex vertex in at)
+            {
+                _fixture.Model.Vertex.Add(vertex);
+            }
+
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial second = new FakeMaterial("二");
+            Now(first).Faces.Add(new FakeFace(at[0], at[0], at[0]));
+            Now(first).Faces.Add(new FakeFace(at[1], at[1], at[1]));
+            Now(second).Faces.Add(new FakeFace(at[2], at[2], at[2]));
+            Now(second).Faces.Add(new FakeFace(at[3], at[3], at[3]));
+            Now(second).Faces.Add(new FakeFace(at[4], at[4], at[4]));
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(second);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given(
+                    "modelRanges", new object[] { Span(4, 1), Span(1, 2), Span(0, 1) }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.To),
+                ComposedEditFixture.Given(ModelReorderElements.ToIndexName, 1),
+                ComposedEditFixture.Given(GivenOrder, true)));
+
+            Assert.Equal(
+                new IPXVertex[] { Now(at[1]), Now(at[0]) },
+                _fixture.Model.Material[0].Faces.Select(face => face.Vertex1).ToArray());
+            Assert.Equal(
+                new IPXVertex[] { Now(at[3]), Now(at[4]), Now(at[2]) },
+                _fixture.Model.Material[1].Faces.Select(face => face.Vertex1).ToArray());
+            Assert.Equal(new[] { "0+2", "3+2" }, Moved(value));
+        }
+
+        [Fact]
+        public void NodesMovedInTheGivenOrderAheadOfTheFixedOnesAreRefusedAndStayPut()
+        {
+            _fixture.Model.Node.Add(new FakeNode("枠"));
+
+            IDictionary<string, object> envelope = Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Node),
+                ComposedEditFixture.Given("indices", new object[] { 1, 0 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, true));
+
+            Assert.Equal(ToolEnvelope.OperationFailed, ComposedEditFixture.Code(envelope));
+            Assert.Equal(
+                new[] { "Root", "表情", "枠" },
+                ReferenceCleanup.Nodes(_fixture.Model).Select(node => node.Name).ToArray());
+            Assert.Equal(0, _fixture.Commits);
+        }
+
+        [Fact]
+        public void FacesMovedInTheGivenOrderUnderAParentLineUpAsListed()
+        {
+            FakeVertex[] at = Enumerable.Range(0, 3).Select(x => new FakeVertex(x, 0f, 0f)).ToArray();
+            foreach (FakeVertex vertex in at)
+            {
+                _fixture.Model.Vertex.Add(vertex);
+            }
+
+            FakeMaterial material = new FakeMaterial("材質");
+            foreach (FakeVertex vertex in at)
+            {
+                Now(material).Faces.Add(new FakeFace(vertex, vertex, vertex));
+            }
+
+            _fixture.Model.Material.Add(material);
+
+            ComposedEditFixture.Value(Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("parentIndices", new object[] { 0 }),
+                ComposedEditFixture.Given("indices", new object[] { 2, 0, 1 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, true)));
+
+            Assert.Equal(
+                new IPXVertex[] { Now(at[2]), Now(at[0]), Now(at[1]) },
+                _fixture.Model.Material[0].Faces.Select(face => face.Vertex1).ToArray());
+        }
+
+        [Theory]
+        [InlineData(ModelReorderElements.Up)]
+        [InlineData(ModelReorderElements.Down)]
+        public void TheGivenOrderIsRefusedForAStepUpOrDown(string move)
+        {
+            Bones("一", "二", "三");
+
+            IDictionary<string, object> envelope = Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("indices", new object[] { 2, 1 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, move),
+                ComposedEditFixture.Given(GivenOrder, true));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Contains(GivenOrder, ComposedEditFixture.Message(envelope));
+            Assert.DoesNotContain("知らない引数", ComposedEditFixture.Message(envelope));
+            Assert.Equal(new[] { "一", "二", "三" }, Names());
+            Assert.Equal(0, _fixture.Commits);
+        }
+
+        [Fact]
+        public void TheGivenOrderIsRefusedForAWayOfPickingThatListsNoOrder()
+        {
+            Bones("一", "二", "三");
+            KeyValuePair<string, object>[] picks =
+            {
+                ComposedEditFixture.Given("range", Span(0, 2)),
+                ComposedEditFixture.Given("all", true),
+                ComposedEditFixture.Given("selected", true),
+            };
+
+            foreach (KeyValuePair<string, object> pick in picks)
+            {
+                IDictionary<string, object> envelope = Reorder(
+                    ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                    pick,
+                    ComposedEditFixture.Given(
+                        ModelReorderElements.MoveName, ModelReorderElements.Top),
+                    ComposedEditFixture.Given(GivenOrder, true));
+
+                Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+                Assert.Contains(GivenOrder, ComposedEditFixture.Message(envelope));
+                Assert.DoesNotContain("知らない引数", ComposedEditFixture.Message(envelope));
+            }
+
+            Assert.Equal(new[] { "一", "二", "三" }, Names());
+            Assert.Equal(0, _fixture.Commits);
+        }
+
+        [Fact]
+        public void TheGivenOrderRefusesAPositionListedTwiceOrPastTheEnd()
+        {
+            Bones("一", "二", "三");
+
+            IDictionary<string, object> twice = Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("indices", new object[] { 2, 0, 2 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, true));
+            IDictionary<string, object> past = Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("indices", new object[] { 2, 3 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, true));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(twice));
+            Assert.Contains("二度", ComposedEditFixture.Message(twice));
+            Assert.Equal(ToolEnvelope.IndexOutOfRange, ComposedEditFixture.Code(past));
+            Assert.Equal(new[] { "一", "二", "三" }, Names());
+            Assert.Equal(0, _fixture.Commits);
+        }
+
+        [Fact]
+        public void TheGivenOrderThatIsNotTrueOrFalseIsRefused()
+        {
+            Bones("一", "二", "三");
+
+            IDictionary<string, object> envelope = Reorder(
+                _fixture.HoldModel(),
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("indices", new object[] { 2, 1 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, "yes"));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Contains(GivenOrder, ComposedEditFixture.Message(envelope));
+            Assert.DoesNotContain("知らない引数", ComposedEditFixture.Message(envelope));
+            Assert.Equal(new[] { "一", "二", "三" }, Names());
+        }
+
+        [Fact]
+        public void TheGivenOrderSetToFalseKeepsThePickedOnesInTheOrderTheyStoodIn()
+        {
+            Bones("一", "二", "三");
+
+            ComposedEditFixture.Value(Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("indices", new object[] { 2, 1 }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Top),
+                ComposedEditFixture.Given(GivenOrder, false)));
+
+            Assert.Equal(new[] { "二", "三", "一" }, Names());
+        }
+
+        [Fact]
         public void MovingToAPositionWithoutSayingWhereIsRefused()
         {
             Bones("一", "二");
@@ -171,20 +495,6 @@ namespace PmxEditorMcp.Tests
                 ComposedEditFixture.Given(ModelReorderElements.ToIndexName, 1));
 
             Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
-        }
-
-        [Fact]
-        public void APositionOutsideTheListIsRefused()
-        {
-            Bones("一", "二");
-
-            IDictionary<string, object> envelope = Reorder(
-                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
-                ComposedEditFixture.Given("indices", new object[] { 0 }),
-                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.To),
-                ComposedEditFixture.Given(ModelReorderElements.ToIndexName, 5));
-
-            Assert.Equal(ToolEnvelope.IndexOutOfRange, ComposedEditFixture.Code(envelope));
         }
 
         [Fact]
@@ -344,6 +654,7 @@ namespace PmxEditorMcp.Tests
                     ModelInsertElements.OperationName, ModelInsertElements.New));
 
             Assert.Equal(2, _fixture.Model.Bone.Count);
+            Assert.Equal("一", _fixture.Model.Bone[0].Name);
         }
 
         [Fact]
@@ -415,17 +726,303 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void APositionPastTheEndOfTheListIsRefused()
+        public void CloningFromAnotherModelPutsCopiesOfItsRunInWithoutTouchingIt()
+        {
+            FakePmx source = new FakePmx();
+            for (int at = 0; at < 1248; at++)
+            {
+                source.Vertex.Add(new FakeVertex(at, 0f, 0f));
+            }
+
+            _fixture.Model.Vertex.Add(new FakeVertex(-1f, 0f, 0f));
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Vertex),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("range", Span(1, 1247))));
+
+            Assert.Equal(new[] { "1+1247" }, Landed(value));
+            Assert.Equal(1248, _fixture.Model.Vertex.Count);
+            Assert.Equal(-1f, _fixture.Model.Vertex[0].Position.X);
+            Assert.Equal(1f, _fixture.Model.Vertex[1].Position.X);
+            Assert.Equal(1247f, _fixture.Model.Vertex[1247].Position.X);
+            Assert.Equal(1248, source.Vertex.Count);
+            Assert.DoesNotContain(source.Vertex, vertex => _fixture.Model.Vertex.Contains(vertex));
+            Assert.Equal(1, _fixture.Commits);
+        }
+
+        [Fact]
+        public void CopiesFromAnotherModelPointAtTheBonesStandingAtTheSamePositionsHere()
+        {
+            FakePmx source = new FakePmx();
+            source.Bone.Add(new FakeBone("元の一"));
+            source.Bone.Add(new FakeBone("元の二"));
+            FakeVertex weighed = new FakeVertex(5f, 0f, 0f) { Bone1 = source.Bone[1], Weight1 = 1f };
+            source.Vertex.Add(weighed);
+            Bones("一", "二");
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Vertex),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("all", true));
+
+            IPXVertex landed = Assert.Single(_fixture.Model.Vertex);
+            Assert.Same(_fixture.Model.Bone[1], landed.Bone1);
+            Assert.Same(source.Bone[1], weighed.Bone1);
+        }
+
+        [Fact]
+        public void CopiedBonesFromAnotherModelHangUnderTheBoneAtTheSamePositionHere()
+        {
+            FakePmx source = new FakePmx();
+            source.Bone.Add(new FakeBone("元の親"));
+            source.Bone.Add(new FakeBone("元の子") { Parent = source.Bone[0] });
+            Bones("親");
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("indices", new object[] { 1 }));
+
+            Assert.Equal(new[] { "親", "元の子" }, Names());
+            Assert.Same(_fixture.Model.Bone[0], _fixture.Model.Bone[1].Parent);
+        }
+
+        [Fact]
+        public void CopiedJointsFromAnotherModelJoinTheBodiesAtTheSamePositionsHere()
+        {
+            FakePmx source = new FakePmx();
+            source.Body.Add(new FakeBody("元のA"));
+            source.Body.Add(new FakeBody("元のB"));
+            source.Joint.Add(new FakeJoint("元のJ") { BodyA = source.Body[0], BodyB = source.Body[1] });
+            _fixture.Model.Body.Add(new FakeBody("A"));
+            _fixture.Model.Body.Add(new FakeBody("B"));
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Joint),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("all", true));
+
+            IPXJoint landed = Assert.Single(_fixture.Model.Joint);
+            Assert.Same(_fixture.Model.Body[0], landed.BodyA);
+            Assert.Same(_fixture.Model.Body[1], landed.BodyB);
+        }
+
+        [Fact]
+        public void CopiesFromAnotherModelOffsetTheVerticesAtTheSamePositionsHere()
+        {
+            FakePmx source = new FakePmx();
+            source.Vertex.Add(new FakeVertex(0f, 0f, 0f));
+            source.Vertex.Add(new FakeVertex(1f, 0f, 0f));
+            FakeMorph morph = new FakeMorph("元の笑い", MorphKind.Vertex);
+            morph.Offsets.Add(new FakeVertexMorphOffset(source.Vertex[1]));
+            source.Morph.Add(morph);
+            _fixture.Model.Vertex.Add(new FakeVertex(10f, 0f, 0f));
+            _fixture.Model.Vertex.Add(new FakeVertex(11f, 0f, 0f));
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Morph),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("all", true));
+
+            IPXMorph landed = Assert.Single(_fixture.Model.Morph);
+            IPXVertexMorphOffset offset = (IPXVertexMorphOffset)Assert.Single(landed.Offsets);
+            Assert.Same(_fixture.Model.Vertex[1], offset.Vertex);
+        }
+
+        [Fact]
+        public void CopiesPointingPastWhatThisModelHasAreRefusedAndNothingGoesIn()
+        {
+            FakePmx source = new FakePmx();
+            source.Bone.Add(new FakeBone("元の一"));
+            source.Bone.Add(new FakeBone("元の二"));
+            source.Vertex.Add(new FakeVertex(5f, 0f, 0f) { Bone1 = source.Bone[1], Weight1 = 1f });
+            Bones("一");
+            _fixture.Model.Vertex.Add(new FakeVertex(1f, 0f, 0f));
+            IPXVertex standing = _fixture.Model.Vertex[0];
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            IDictionary<string, object> envelope = Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Vertex),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("all", true),
+                _fixture.HoldModel());
+
+            Assert.Equal(ToolEnvelope.IndexOutOfRange, ComposedEditFixture.Code(envelope));
+            Assert.Same(standing, Assert.Single(_fixture.Model.Vertex));
+        }
+
+        [Fact]
+        public void CopiesWhoseRelinkingBreaksOffLeaveTheModelAsItWas()
+        {
+            FakePmx source = new FakePmx();
+            source.Bone.Add(new FakeBone("元の一"));
+            source.Vertex.Add(new FakeVertex(5f, 0f, 0f) { Bone1 = source.Bone[0], Weight1 = 1f });
+            Bones("一");
+            _fixture.Model.Vertex.Add(new FakeVertex(1f, 0f, 0f));
+            IPXVertex standing = _fixture.Model.Vertex[0];
+            _fixture.Model.RootNode = null;
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            IDictionary<string, object> envelope = Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Vertex),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("all", true),
+                _fixture.HoldModel());
+
+            Assert.False((bool)envelope["ok"], "包みが失敗でない。");
+            Assert.Same(standing, Assert.Single(_fixture.Model.Vertex));
+        }
+
+        [Fact]
+        public void CopiesPutAheadOfTheBonesHerePointAtWhatStoodAtThatPositionBeforeTheyWentIn()
+        {
+            FakePmx source = new FakePmx();
+            source.Bone.Add(new FakeBone("元の親"));
+            source.Bone.Add(new FakeBone("元の子") { Parent = source.Bone[0] });
+            Bones("既存の親");
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("indices", new object[] { 1 }),
+                ComposedEditFixture.Given(ModelInsertElements.AtName, 0));
+
+            Assert.Equal(new[] { "元の子", "既存の親" }, Names());
+            Assert.Same(_fixture.Model.Bone[1], _fixture.Model.Bone[0].Parent);
+        }
+
+        [Fact]
+        public void CopiesPointingAtEachOtherPointAtWhatStoodHereBeforeTheyWentIn()
+        {
+            FakePmx source = new FakePmx();
+            source.Bone.Add(new FakeBone("元の親"));
+            source.Bone.Add(new FakeBone("元の子") { Parent = source.Bone[0] });
+            Bones("既存");
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("all", true));
+
+            Assert.Equal(new[] { "既存", "元の親", "元の子" }, Names());
+            Assert.Same(_fixture.Model.Bone[0], _fixture.Model.Bone[2].Parent);
+        }
+
+        [Fact]
+        public void CopiesPointingAtEachOtherIntoAModelWithoutThatPositionAreRefused()
+        {
+            FakePmx source = new FakePmx();
+            source.Bone.Add(new FakeBone("元の親"));
+            source.Bone.Add(new FakeBone("元の子") { Parent = source.Bone[0] });
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            IDictionary<string, object> envelope = Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("all", true),
+                _fixture.HoldModel());
+
+            Assert.Equal(ToolEnvelope.IndexOutOfRange, ComposedEditFixture.Code(envelope));
+            Assert.Empty(_fixture.Model.Bone);
+        }
+
+        [Fact]
+        public void CloningFromAModelTheHandleDoesNotHoldIsRefused()
         {
             Bones("一");
 
             IDictionary<string, object> envelope = Insert(
                 ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
                 ComposedEditFixture.Given(
-                    ModelInsertElements.OperationName, ModelInsertElements.New),
-                ComposedEditFixture.Given(ModelInsertElements.AtName, 2));
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, 987654L),
+                ComposedEditFixture.Given("indices", new object[] { 0 }));
 
-            Assert.Equal(ToolEnvelope.IndexOutOfRange, ComposedEditFixture.Code(envelope));
+            Assert.Equal(ToolEnvelope.InvalidHandle, ComposedEditFixture.Code(envelope));
+            Assert.Single(_fixture.Model.Bone);
+        }
+
+        [Fact]
+        public void CloningFromAnotherModelTheKindsThatHangUnderAParentIsRefused()
+        {
+            FakePmx source = new FakePmx();
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+            FakeMaterial material = new FakeMaterial("材質");
+            _fixture.Model.Material.Add(material);
+
+            IDictionary<string, object> envelope = Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("parentIndices", new object[] { 0 }),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("indices", new object[] { 0 }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Contains(SourcePmxHandle, ComposedEditFixture.Message(envelope));
+        }
+
+        [Fact]
+        public void CloningTheScreenSelectionFromAnotherModelIsRefused()
+        {
+            FakePmx source = new FakePmx();
+            source.Vertex.Add(new FakeVertex(0f, 0f, 0f));
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            IDictionary<string, object> envelope = Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Vertex),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle),
+                ComposedEditFixture.Given("selected", true));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Contains(SourcePmxHandle, ComposedEditFixture.Message(envelope));
+        }
+
+        [Fact]
+        public void MakingNewOnesWhileNamingAModelToCopyFromIsRefused()
+        {
+            FakePmx source = new FakePmx();
+            int handle = _fixture.Handles.Issue(typeof(IPXPmx).FullName, source, () => { });
+
+            IDictionary<string, object> envelope = Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.New),
+                ComposedEditFixture.Given(SourcePmxHandle, (long)handle));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.Contains(SourcePmxHandle, ComposedEditFixture.Message(envelope));
+            Assert.Empty(_fixture.Model.Bone);
         }
 
         [Theory]
@@ -771,7 +1368,6 @@ namespace PmxEditorMcp.Tests
 
         [Theory]
         [InlineData(0)]
-        [InlineData(-1)]
         [InlineData(1.5)]
         public void AHowManyThatIsNotAPositiveWholeNumberIsRefused(object count)
         {
@@ -788,25 +1384,11 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void APositionBeforeTheStartOfTheListIsRefused()
+        public void AnInsertPositionIsRefusedBeyondTheEndOfTheListAndBelowZeroAndAcceptedAtTheEnd()
         {
             Bones("一");
 
-            IDictionary<string, object> envelope = Insert(
-                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
-                ComposedEditFixture.Given(
-                    ModelInsertElements.OperationName, ModelInsertElements.New),
-                ComposedEditFixture.Given(ModelInsertElements.AtName, -1));
-
-            Assert.Equal(ToolEnvelope.IndexOutOfRange, ComposedEditFixture.Code(envelope));
-        }
-
-        [Fact]
-        public void AnInsertPositionIsRefusedBeyondTheEndOfTheListAndAcceptedAtTheEnd()
-        {
-            Bones("一");
-
-            foreach (object at in new object[] { 2, 100, -1 })
+            foreach (object at in new object[] { 2, -1 })
             {
                 IDictionary<string, object> refused = Insert(
                     ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
@@ -995,6 +1577,129 @@ namespace PmxEditorMcp.Tests
             Assert.Equal(2, value[ModelDeleteElements.RemovedName]);
             Assert.Single(Now(first).Faces);
             Assert.Empty(Now(second).Faces);
+        }
+
+        [Fact]
+        public void FacesAreDeletedByRunsOfTheirNumberCountedOverTheWholeModel()
+        {
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial second = new FakeMaterial("二");
+            Now(first).Faces.Add(Triangle());
+            Now(first).Faces.Add(Triangle());
+            Now(second).Faces.Add(Triangle());
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(second);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Delete(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(1, 2) })));
+
+            Assert.Equal(2, value[ModelDeleteElements.RemovedName]);
+            Assert.Single(Now(first).Faces);
+            Assert.Empty(Now(second).Faces);
+        }
+
+        [Fact]
+        public void RunsOfFaceNumbersSkipAMaterialWithoutFaces()
+        {
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial empty = new FakeMaterial("空");
+            FakeMaterial third = new FakeMaterial("三");
+            Now(first).Faces.Add(Triangle());
+            Now(first).Faces.Add(Triangle());
+            Now(third).Faces.Add(Triangle());
+            Now(third).Faces.Add(Triangle());
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(empty);
+            _fixture.Model.Material.Add(third);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Delete(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(1, 2) })));
+
+            Assert.Equal(2, value[ModelDeleteElements.RemovedName]);
+            Assert.Equal(
+                new[] { 1, 0, 1 }, new[] { Now(first), Now(empty), Now(third) }.Select(material => material.Faces.Count).ToArray());
+        }
+
+        [Fact]
+        public void FacesAreMovedByRunsOfTheirNumberCountedOverTheWholeModel()
+        {
+            FakeVertex one = new FakeVertex();
+            FakeVertex two = new FakeVertex(1f, 0f, 0f);
+            FakeVertex three = new FakeVertex(2f, 0f, 0f);
+            _fixture.Model.Vertex.Add(one);
+            _fixture.Model.Vertex.Add(two);
+            _fixture.Model.Vertex.Add(three);
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial second = new FakeMaterial("二");
+            Now(first).Faces.Add(new FakeFace(one, one, one));
+            Now(second).Faces.Add(new FakeFace(two, two, two));
+            Now(second).Faces.Add(new FakeFace(three, three, three));
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(second);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Reorder(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(2, 1) }),
+                ComposedEditFixture.Given(ModelReorderElements.MoveName, ModelReorderElements.Up)));
+
+            Assert.Equal(
+                new IPXVertex[] { Now(three), Now(two) },
+                _fixture.Model.Material[1].Faces.Select(face => face.Vertex1).ToArray());
+            Assert.Equal(new[] { "1+1" }, Moved(value));
+        }
+
+        [Fact]
+        public void CopiesOfFacesPickedByRunsOfNumbersLandInTheMaterialsThatOwnThem()
+        {
+            FakeMaterial first = new FakeMaterial("一");
+            FakeMaterial second = new FakeMaterial("二");
+            Now(first).Faces.Add(Triangle());
+            Now(second).Faces.Add(Triangle());
+            Now(second).Faces.Add(Triangle());
+            _fixture.Model.Material.Add(first);
+            _fixture.Model.Material.Add(second);
+
+            IDictionary<string, object> value = ComposedEditFixture.Value(Insert(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given(
+                    ModelInsertElements.OperationName, ModelInsertElements.Clone),
+                ComposedEditFixture.Given(
+                    "modelRanges", new object[] { Span(0, 1), Span(2, 1) })));
+
+            Assert.Equal(2, Now(first).Faces.Count);
+            Assert.Equal(3, Now(second).Faces.Count);
+            Assert.Equal(new[] { "1+1", "4+1" }, Landed(value));
+        }
+
+        [Fact]
+        public void RunsOfNumbersAreRefusedForAKindThatIsNotAFace()
+        {
+            Bones("一");
+
+            IDictionary<string, object> envelope = Delete(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Bone),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(0, 1) }));
+
+            Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
+            Assert.DoesNotContain("知らない引数", ComposedEditFixture.Message(envelope));
+            Assert.Single(_fixture.Model.Bone);
+        }
+
+        [Fact]
+        public void RunsOfNumbersPastTheWholeModelAreRefusedAndDeleteNothing()
+        {
+            FakeMaterial first = new FakeMaterial("一");
+            Now(first).Faces.Add(Triangle());
+            _fixture.Model.Material.Add(first);
+
+            IDictionary<string, object> envelope = Delete(
+                ComposedEditFixture.Given(ElementKinds.KindName, ElementKinds.Face),
+                ComposedEditFixture.Given("modelRanges", new object[] { Span(0, 2) }));
+
+            Assert.Equal(ToolEnvelope.IndexOutOfRange, ComposedEditFixture.Code(envelope));
+            Assert.Single(Now(first).Faces);
         }
 
         [Fact]
@@ -1357,7 +2062,7 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void MovingEveryVertexOfALargeModelToTheBottomFinishesInTime()
+        public void MovingEveryVertexButTheFirstOfALargeModelToTheTopFinishesInTime()
         {
             for (int at = 0; at < ManyElements; at++)
             {

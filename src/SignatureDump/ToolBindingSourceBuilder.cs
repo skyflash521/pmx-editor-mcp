@@ -125,7 +125,8 @@ namespace PmxEditorMcp.SignatureDump
                 signatures.Values);
             IDictionary<string, TypeRoleRecord> owned = ElementToolRule.Elements(
                 map, signatures, roles);
-            IDictionary<string, AccessPath> paths = ElementPathEvidence.Resolve(inventory, roles);
+            IDictionary<string, AccessPath> paths =
+                ElementPathEvidence.Resolve(inventory, roles, map.SignatureKeys);
             IDictionary<string, IList<string>> aside = ElementCollectionEvidence.Aside(
                 signatures,
                 new HashSet<string>(
@@ -336,7 +337,7 @@ namespace PmxEditorMcp.SignatureDump
 
         /// <summary>
         /// 応答をハンドルの並びで返すツールの名前。呼び分けのどれかが並びを預けるなら、どの
-        /// 呼び分けでも並びで返す。頼まれた数だけ発行できる行も並びで返す。
+        /// 呼び分けでも並びで返す。指定された数だけ発行できる行も並びで返す。
         /// </summary>
         private static ISet<string> Responding(
             ToolMap map,
@@ -365,6 +366,83 @@ namespace PmxEditorMcp.SignatureDump
             }
 
             return responding;
+        }
+
+        public static IDictionary<string, ISet<string>> Unread(
+            ToolMap map, TypeRoleTable roles, InventoryRecord inventory)
+        {
+            if (map == null)
+            {
+                throw new ArgumentNullException(nameof(map));
+            }
+
+            if (roles == null)
+            {
+                throw new ArgumentNullException(nameof(roles));
+            }
+
+            if (inventory == null)
+            {
+                throw new ArgumentNullException(nameof(inventory));
+            }
+
+            IDictionary<string, SignatureRecord> signatures = inventory.Signatures.ToDictionary(
+                s => s.Key, s => s, StringComparer.Ordinal);
+            IDictionary<string, TypeRoleRecord> byType = roles.Types.ToDictionary(
+                t => TypeDefinitionName.OfElement(t.TypeName), t => t, StringComparer.Ordinal);
+            IDictionary<string, IList<string>> concrete = ElementCollectionEvidence.ConcreteTypes(
+                inventory,
+                roles.Types.ToDictionary(
+                    t => TypeDefinitionName.OfElement(t.TypeName), t => t.Role, StringComparer.Ordinal));
+            Dictionary<string, Dictionary<string, HashSet<string>>> sets =
+                new Dictionary<string, Dictionary<string, HashSet<string>>>(StringComparer.Ordinal);
+            foreach (ToolMapRow row in map.Rows)
+            {
+                SignatureRecord signature;
+                if (!signatures.TryGetValue(row.SignatureKey, out signature)
+                    || (signature.MemberKind != MemberKind.Property
+                        && signature.MemberKind != MemberKind.Field))
+                {
+                    continue;
+                }
+
+                foreach (Embedding target in Aggregations(row, signature, byType, concrete))
+                {
+                    Dictionary<string, HashSet<string>> kinds;
+                    if (!sets.TryGetValue(target.Tool, out kinds))
+                    {
+                        kinds = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+                        sets.Add(target.Tool, kinds);
+                    }
+
+                    string kind = target.ItemType ?? string.Empty;
+                    HashSet<string> names;
+                    if (!kinds.TryGetValue(kind, out names))
+                    {
+                        names = new HashSet<string>(StringComparer.Ordinal);
+                        kinds.Add(kind, names);
+                    }
+
+                    names.Add(SdkShapeEvidence.MemberNameOf(signature.MemberName));
+                }
+            }
+
+            Dictionary<string, ISet<string>> unread =
+                new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
+            foreach (KeyValuePair<string, Dictionary<string, HashSet<string>>> tool in sets)
+            {
+                HashSet<string> declared;
+                if (tool.Value.Count > 1 && tool.Value.TryGetValue(string.Empty, out declared))
+                {
+                    HashSet<string> only = new HashSet<string>(declared, StringComparer.Ordinal);
+                    only.ExceptWith(tool.Value
+                        .Where(k => k.Key.Length > 0)
+                        .SelectMany(k => k.Value));
+                    unread.Add(tool.Key, only);
+                }
+            }
+
+            return unread;
         }
 
         /// <summary>
@@ -815,7 +893,7 @@ namespace PmxEditorMcp.SignatureDump
                 && role.Role == TypeRole.HandleTarget;
         }
 
-        /// <summary>その行の受け手を、橋渡しから得るか。所有の根から得る受け手は当たらない。</summary>
+        /// <summary>その行の受け手を、橋渡しから得るか。所有の起点から得る受け手は当たらない。</summary>
         private static bool Bridges(
             SignatureRecord signature, AccessPath path, ISet<string> bridged)
         {
@@ -1243,7 +1321,7 @@ namespace PmxEditorMcp.SignatureDump
         }
 
         /// <summary>
-        /// 受け手の得方。所有の根の型はどのPMXを見るかの切り替えで選び、ほかは接続の道から得る。
+        /// 受け手の得方。所有の起点の型はどのPMXを見るかの切り替えで選び、ほかは接続の道から得る。
         /// 静的なメンバーは相手を取らない。
         /// </summary>
         private static string Receiver(
@@ -1378,22 +1456,25 @@ namespace PmxEditorMcp.SignatureDump
                 ? string.Empty
                 : ", " + CSharpText.Quote(UndoRow(assignments, signatures, commit, StopUndoMember))
                     + ", " + CSharpText.Quote(UndoRow(assignments, signatures, commit, ResumeUndoMember));
-            string partial = Partial(assignments, signatures, commit);
+            string partial = Partial(assignments, signatures, commit, "System.Int32");
+            string indexed = Partial(assignments, signatures, commit, "System.Int32[]");
 
             return "new PmxFlow(" + CSharpText.Quote(read) + ", " + CSharpText.Quote(commit) + ", "
                 + (received ? CSharpText.Quote(DeclaringTypeOf(read)) : "null") + ", "
                 + Slots(signatures, read) + ", " + Slots(signatures, commit) + paired
-                + (partial == null ? string.Empty : ", partialCommit: " + CSharpText.Quote(partial)) + ")";
+                + (partial == null ? string.Empty : ", partialCommit: " + CSharpText.Quote(partial))
+                + (indexed == null ? string.Empty : ", indexedCommit: " + CSharpText.Quote(indexed)) + ")";
         }
 
         /// <summary>
-        /// 反映と同じ受け手が持つ、複製と反映する区分と位置を取る反映の行。複製編集の流れへ
-        /// 割り当てた行のうち、この形のものを採る。持たない流れでは null。
+        /// 反映と同じ受け手が持つ、複製と反映する区分と、<paramref name="position"/> の型の位置を取る
+        /// 反映の行。複製編集の流れへ割り当てた行のうち、この形のものを採る。持たない流れでは null。
         /// </summary>
         private static string Partial(
             CommonAssignmentTable assignments,
             IDictionary<string, SignatureRecord> signatures,
-            string commit)
+            string commit,
+            string position)
         {
             string owner = DeclaringTypeOf(commit);
             string[] found = assignments.Assignments
@@ -1402,18 +1483,18 @@ namespace PmxEditorMcp.SignatureDump
                     && signatures.ContainsKey(a.SignatureKey)
                     && string.Equals(DeclaringTypeOf(a.SignatureKey), owner, StringComparison.Ordinal))
                 .Select(a => a.SignatureKey)
-                .Where(key => PartialShape(signatures[key].Parameters))
+                .Where(key => PartialShape(signatures[key].Parameters, position))
                 .ToArray();
 
             return found.Length == 1 ? found[0] : null;
         }
 
-        private static bool PartialShape(IList<ParameterRecord> parameters)
+        private static bool PartialShape(IList<ParameterRecord> parameters, string position)
         {
             return parameters.Count == 3
                 && string.Equals(parameters[0].TypeName, PmxTypeName, StringComparison.Ordinal)
                 && string.Equals(parameters[1].TypeName, UpdateObjectTypeName, StringComparison.Ordinal)
-                && string.Equals(parameters[2].TypeName, "System.Int32", StringComparison.Ordinal);
+                && string.Equals(parameters[2].TypeName, position, StringComparison.Ordinal);
         }
 
         /// <summary>その反映が、Undoの記録を止めるかどうかを引数で取るか。</summary>

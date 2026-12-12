@@ -11,6 +11,10 @@ namespace PmxEditorMcp.SignatureDump
     /// </summary>
     public static class ToolDescriptionEvidence
     {
+        private const string HandlesName = "handles";
+
+        private const string CloneAction = "clone";
+
         /// <summary>ツールごとの材料を、ツール名の順に返す。</summary>
         public static IList<ToolDescriptionMaterial> Collect(
             ToolMap map,
@@ -21,7 +25,9 @@ namespace PmxEditorMcp.SignatureDump
             IDictionary<string, string> contractNotes,
             IDictionary<string, string> methodNotes,
             IDictionary<string, string> propertyNotes,
-            ToolSchemaTable schemas)
+            ToolSchemaTable schemas,
+            IDictionary<SchemaItem, string> sdkTypes = null,
+            IDictionary<string, ISet<string>> unread = null)
         {
             if (map == null)
             {
@@ -76,10 +82,46 @@ namespace PmxEditorMcp.SignatureDump
                 .ToDictionary(t => TypeDefinitionName.OfElement(t.TypeName), StringComparer.Ordinal);
             IDictionary<string, string> japanese = JapaneseNames(names, signatures, propertyNotes);
             ISet<string> listedTypes = new HashSet<string>(
-                ElementPathEvidence.Resolve(inventory, roles)
+                ElementPathEvidence.Resolve(inventory, roles, map.SignatureKeys)
                     .Where(p => p.Value.Kind == AccessPathKind.Element && p.Value.Listed)
                     .Select(p => p.Key),
                 StringComparer.Ordinal);
+            IList<Aggregated> aggregations =
+                Aggregations(map, byType, toolNames, inventory, roles).ToList();
+            IDictionary<string, string> heldNotes = sdkTypes == null
+                ? new Dictionary<string, string>(StringComparer.Ordinal)
+                : HeldPositionRule.Notes(
+                    map,
+                    roles,
+                    inventory,
+                    toolNames,
+                    aggregations
+                        .Where(a => string.Equals(
+                            a.Tool,
+                            ToolNameRule.OfRole(a.Holder, ToolVerb.Update),
+                            StringComparison.Ordinal))
+                        .ToDictionary(a => a.Tool, a => a.Holder, StringComparer.Ordinal),
+                    schemasByTool,
+                    sdkTypes);
+            IList<HandleSource> issuing = Issuing(map, toolNames, signatures).ToList();
+            IDictionary<string, ICollection<string>> bases = BaseTypes(inventory);
+            IDictionary<string, string> sources = HandleMakerRule.Sources(
+                issuing,
+                new HashSet<string>(
+                    roles.Issuances.Where(i => !i.Issues).Select(i => i.SignatureKey),
+                    StringComparer.Ordinal),
+                ListOwners(roles, signatures),
+                bases);
+            ISet<string> copied = new HashSet<string>(
+                issuing
+                    .Where(s => s.Method && string.Equals(s.Type, s.DeclaringType, StringComparison.Ordinal))
+                    .Select(s => s.Type),
+                StringComparer.Ordinal);
+            IList<HandleTarget> targets = Targets(
+                map, roles, inventory, signatures, schemasByTool, bases, copied);
+            IDictionary<string, IList<string>> makers = HandleMakerRule.Makers(sources, targets, byType);
+            IDictionary<string, IndexTerm> madeTerms = HandleMakerRule.Terms(sources, makers, byType);
+            heldNotes = Prefixed(heldNotes, HandleMakerRule.KindMatched(targets, makers));
 
             List<ToolDescriptionMaterial> materials = new List<ToolDescriptionMaterial>();
             foreach (IGrouping<string, ToolMapRow> tool in map.Rows
@@ -99,10 +141,14 @@ namespace PmxEditorMcp.SignatureDump
                     propertyNotes,
                     null,
                     schemasByTool,
-                    listedTypes));
+                    listedTypes,
+                    heldNotes,
+                    makers,
+                    madeTerms,
+                    unread));
             }
 
-            foreach (Aggregated tool in Aggregations(map, byType, toolNames, inventory, roles))
+            foreach (Aggregated tool in aggregations)
             {
                 materials.Add(Material(
                     tool.Tool,
@@ -116,7 +162,11 @@ namespace PmxEditorMcp.SignatureDump
                     propertyNotes,
                     tool.Holder,
                     schemasByTool,
-                    listedTypes));
+                    listedTypes,
+                    heldNotes,
+                    makers,
+                    madeTerms,
+                    unread));
             }
 
             foreach (KeyValuePair<string, TypeRoleRecord> element in ElementTools(
@@ -134,13 +184,140 @@ namespace PmxEditorMcp.SignatureDump
                     propertyNotes,
                     element.Value,
                     schemasByTool,
-                    listedTypes));
+                    listedTypes,
+                    heldNotes,
+                    makers,
+                    madeTerms,
+                    unread));
             }
 
             materials.Sort(
                 (first, second) => StringComparer.Ordinal.Compare(first.Tool, second.Tool));
 
             return new ReadOnlyCollection<ToolDescriptionMaterial>(materials);
+        }
+
+        /// <summary>ツールごとの追記の頭へ、そのツールの前置きを置いたもの。</summary>
+        private static IDictionary<string, string> Prefixed(
+            IDictionary<string, string> notes, IDictionary<string, string> heads)
+        {
+            Dictionary<string, string> joined = new Dictionary<string, string>(notes, StringComparer.Ordinal);
+            foreach (KeyValuePair<string, string> head in heads)
+            {
+                string note;
+                joined[head.Key] = head.Value + (joined.TryGetValue(head.Key, out note) ? note : string.Empty);
+            }
+
+            return joined;
+        }
+
+        /// <summary>ツールを持ち、ハンドルを返す行。</summary>
+        private static IEnumerable<HandleSource> Issuing(
+            ToolMap map,
+            IDictionary<string, string> toolNames,
+            IDictionary<string, SignatureRecord> signatures)
+        {
+            foreach (ToolMapRow row in map.Rows.Where(r => toolNames.ContainsKey(r.SignatureKey)))
+            {
+                SignatureRecord signature = Signature(row.SignatureKey, signatures);
+                if (HandleIssuanceEvidence.Issues(row, signature))
+                {
+                    yield return new HandleSource(
+                        toolNames[row.SignatureKey],
+                        row.SignatureKey,
+                        TypeDefinitionName.OfElement(HandleIssuanceEvidence.Issued(signature)),
+                        TypeDefinitionName.OfElement(signature.DeclaringType),
+                        signature.MemberKind == MemberKind.Method);
+                }
+            }
+        }
+
+        /// <summary>型の名前から、その型を並べる所有リストを持つ型へ。</summary>
+        private static IDictionary<string, ICollection<string>> ListOwners(
+            TypeRoleTable roles, IDictionary<string, SignatureRecord> signatures)
+        {
+            Dictionary<string, ICollection<string>> owners =
+                new Dictionary<string, ICollection<string>>(StringComparer.Ordinal);
+            foreach (string key in roles.Collections.Where(c => c.Owns).Select(c => c.SignatureKey))
+            {
+                SignatureRecord signature = Signature(key, signatures);
+                string element = TypeDefinitionName.OfElement(ValueTypeName.Contained(signature.ValueType));
+                ICollection<string> owning;
+                if (!owners.TryGetValue(element, out owning))
+                {
+                    owning = new HashSet<string>(StringComparer.Ordinal);
+                    owners.Add(element, owning);
+                }
+
+                owning.Add(TypeDefinitionName.OfElement(signature.DeclaringType));
+            }
+
+            return owners;
+        }
+
+        /// <summary>型の名前から、それが継承する型へ。</summary>
+        private static IDictionary<string, ICollection<string>> BaseTypes(InventoryRecord inventory)
+        {
+            Dictionary<string, ICollection<string>> bases =
+                new Dictionary<string, ICollection<string>>(StringComparer.Ordinal);
+            foreach (TypeRecord type in inventory.Types.Concat(inventory.ReferencedTypes))
+            {
+                bases[TypeDefinitionName.Of(type.Name)] = new HashSet<string>(
+                    type.BaseTypes.Select(TypeDefinitionName.Of), StringComparer.Ordinal);
+            }
+
+            return bases;
+        }
+
+        /// <summary>
+        /// handles を受け取る、要素を足すツールごとの受け取る型。<paramref name="bases"/> は型の名前から
+        /// それが継承する型へ引く表、<paramref name="copied"/> は写しを作るツールを持つ型である。
+        /// </summary>
+        private static IList<HandleTarget> Targets(
+            ToolMap map,
+            TypeRoleTable roles,
+            InventoryRecord inventory,
+            IDictionary<string, SignatureRecord> signatures,
+            IDictionary<string, ToolSchema> schemasByTool,
+            IDictionary<string, ICollection<string>> bases,
+            ISet<string> copied)
+        {
+            IDictionary<string, IList<string>> concrete = ElementCollectionEvidence.ConcreteTypes(
+                inventory,
+                roles.Types.ToDictionary(
+                    t => TypeDefinitionName.OfElement(t.TypeName),
+                    t => t.Role,
+                    StringComparer.Ordinal));
+            List<HandleTarget> targets = new List<HandleTarget>();
+            foreach (TypeRoleRecord element in ElementToolRule.Elements(map, signatures, roles).Values)
+            {
+                string tool = ToolNameRule.OfRole(element, ToolVerb.Add);
+                ToolSchema schema;
+                if (!schemasByTool.TryGetValue(tool, out schema)
+                    || !schema.Branches.SelectMany(b => b.Inputs).SelectMany(i => i.WithNested).Any(
+                        i => !i.Injected && string.Equals(i.Name, HandlesName, StringComparison.Ordinal)))
+                {
+                    continue;
+                }
+
+                string type = TypeDefinitionName.OfElement(element.TypeName);
+                IList<string> branches;
+                IList<string> leaves = concrete.TryGetValue(type, out branches) && branches.Count != 0
+                    ? branches
+                    : new[] { type };
+                IEnumerable<string> copiedBases = leaves
+                    .Where(bases.ContainsKey)
+                    .SelectMany(l => bases[l])
+                    .Where(copied.Contains);
+                targets.Add(new HandleTarget(
+                    tool,
+                    new[] { type }.Concat(leaves).Concat(copiedBases)
+                        .Distinct(StringComparer.Ordinal)
+                        .ToList(),
+                    leaves));
+            }
+
+            return targets;
         }
 
         /// <summary>
@@ -309,7 +486,11 @@ namespace PmxEditorMcp.SignatureDump
             IDictionary<string, string> propertyNotes,
             TypeRoleRecord named,
             IDictionary<string, ToolSchema> schemasByTool,
-            ISet<string> listedTypes)
+            ISet<string> listedTypes,
+            IDictionary<string, string> heldNotes,
+            IDictionary<string, IList<string>> makers,
+            IDictionary<string, IndexTerm> madeTerms,
+            IDictionary<string, ISet<string>> unread)
         {
             SignatureRecord signature = named == null
                 ? OneType(tool, rows, signatures)
@@ -317,34 +498,63 @@ namespace PmxEditorMcp.SignatureDump
             TypeRoleRecord role = named ?? Role(signature.DeclaringType, byType, tool);
             string group = ToolGroups.TokenOf(role.Group);
             string qualifier = Qualifier(tool, group, role);
+            string action = ActionWord(tool, group, qualifier);
+            ISet<string> skipped;
+            if (unread == null || !unread.TryGetValue(tool, out skipped))
+            {
+                skipped = new HashSet<string>(StringComparer.Ordinal);
+            }
+
+            IList<ToolMapRow> described = rows
+                .Where(r => !skipped.Contains(
+                    SdkShapeEvidence.MemberNameOf(Signature(r.SignatureKey, signatures).MemberName)))
+                .ToList();
+            IList<string> made;
+            string usage = Usage(
+                tool,
+                schemasByTool,
+                listedTypes.Contains(
+                    TypeDefinitionName.OfElement(
+                        named == null ? signature.DeclaringType : named.TypeName)),
+                heldNotes);
+            ToolSchema schema;
+            if (string.Equals(action, CloneAction, StringComparison.Ordinal)
+                && schemasByTool.TryGetValue(tool, out schema))
+            {
+                usage = (usage ?? string.Empty) + ToolUsageNoteRule.Copies(
+                    schema, makers.Values.Any(m => m.Contains(tool)));
+            }
 
             return new ToolDescriptionMaterial(
                 tool,
                 group,
-                ActionWord(tool, group, qualifier),
+                action,
                 qualifier,
                 role.ElementNoun,
                 signature.DeclaringType,
-                Joined(rows.Select(r => Contract(r.SignatureKey, contractNotes))),
-                Joined(rows.Select(r => Note(
+                Joined(described.Select(r => Contract(r.SignatureKey, contractNotes))),
+                Joined(described.Select(r => Note(
                     Signature(r.SignatureKey, signatures), methodNotes, propertyNotes))),
-                Usage(
-                    tool,
-                    schemasByTool,
-                    listedTypes.Contains(
-                        TypeDefinitionName.OfElement(
-                            named == null ? signature.DeclaringType : named.TypeName))),
-                IndexTerms(tool, map, japanese, signatures));
+                usage,
+                IndexTerms(tool, map, japanese, signatures, madeTerms, unread),
+                makers.TryGetValue(tool, out made) ? made : null);
         }
 
         /// <summary>そのツールの呼び方。スキーマ正本に無いツールでは null。</summary>
         private static string Usage(
-            string tool, IDictionary<string, ToolSchema> schemasByTool, bool listedUnderParents)
+            string tool,
+            IDictionary<string, ToolSchema> schemasByTool,
+            bool listedUnderParents,
+            IDictionary<string, string> heldNotes)
         {
             ToolSchema schema;
+            string held;
 
             return schemasByTool.TryGetValue(tool, out schema)
-                ? ToolUsageNoteRule.Compose(schema, listedUnderParents)
+                ? ToolUsageNoteRule.Compose(
+                    schema,
+                    listedUnderParents,
+                    heldNotes.TryGetValue(tool, out held) ? held : null)
                 : null;
         }
 
@@ -398,19 +608,38 @@ namespace PmxEditorMcp.SignatureDump
             return first;
         }
 
-        // 索引語は、そのツールへ埋め込まれた項目の名前と日本語名。
+        // 索引語は、そのツールが返すハンドルの要素の種類と、そのツールへ埋め込まれた項目の名前と日本語名。
         private static IList<IndexTerm> IndexTerms(
             string tool,
             ToolMap map,
             IDictionary<string, string> japanese,
-            IDictionary<string, SignatureRecord> signatures)
+            IDictionary<string, SignatureRecord> signatures,
+            IDictionary<string, IndexTerm> madeTerms,
+            IDictionary<string, ISet<string>> unread)
         {
+            ISet<string> skipped;
+            if (unread == null || !unread.TryGetValue(tool, out skipped))
+            {
+                skipped = new HashSet<string>(StringComparer.Ordinal);
+            }
+
             List<IndexTerm> terms = new List<IndexTerm>();
+            IndexTerm made;
+            if (madeTerms.TryGetValue(tool, out made))
+            {
+                terms.Add(made);
+            }
+
             foreach (ToolMapRow row in map.Rows
                 .Where(r => r.EmbeddedIn != null && r.EmbeddedIn.Contains(tool, StringComparer.Ordinal))
                 .OrderBy(r => r.SignatureKey, StringComparer.Ordinal))
             {
                 SignatureRecord signature = Signature(row.SignatureKey, signatures);
+                if (skipped.Contains(SdkShapeEvidence.MemberNameOf(signature.MemberName)))
+                {
+                    continue;
+                }
+
                 string name;
                 if (!japanese.TryGetValue(row.SignatureKey, out name))
                 {
@@ -451,7 +680,7 @@ namespace PmxEditorMcp.SignatureDump
         }
 
         /// <summary>
-        /// 値を持つメンバーの行キーごとの日本語名。名前を起こした項目は正本から採り、ほかは
+        /// 値を持つメンバーの行キーごとの日本語名。名前を付けた項目は正本から採り、ほかは
         /// 記載から採る。
         /// </summary>
         private static IDictionary<string, string> JapaneseNames(

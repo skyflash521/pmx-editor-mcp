@@ -291,8 +291,6 @@ namespace PmxEditorMcp.SignatureDump
                 return;
             }
 
-            // 対象の集合を持つのは、リストの中の1件を相手にする受け手だけである。所有の根そのものも、
-            // 根から1つに決まる子も、どのPMXを見るかの切り替えだけで相手が決まる。
             if (role == TypeRole.OperationTarget
                 && Listed(paths, signature.DeclaringType)
                 && !schema.Branches.All(b => TargetSelectors.Any(n => HasDirectInput(b, n))))
@@ -345,7 +343,7 @@ namespace PmxEditorMcp.SignatureDump
         }
 
         /// <summary>
-        /// 頼まれた数だけ発行できる行のツールが、発行する数をどの呼び分けでも受け取り、ハンドルを
+        /// 指定された数だけ発行できる行のツールが、発行する数をどの呼び分けでも受け取り、ハンドルを
         /// 並びで返すことを求める。数を受け取らなければ、要素の数だけ呼び出しの往復が要る。並びで
         /// 返さなければ、数を渡したときに2個目から先を受け取る場所が無い。
         /// </summary>

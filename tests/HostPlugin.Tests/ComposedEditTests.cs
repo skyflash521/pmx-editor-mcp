@@ -38,7 +38,6 @@ namespace PmxEditorMcp.Tests
             Assert.Equal(7, envelope["value"]);
             Assert.NotSame(_fixture.Model, seen);
             Assert.Equal("書いた", _fixture.Model.ModelInfo.ModelName);
-            Assert.Equal(1, _fixture.Clones);
             Assert.Equal(1, _fixture.Commits);
         }
 
@@ -75,7 +74,7 @@ namespace PmxEditorMcp.Tests
         {
             _fixture.Call(
                 Method((context, pmx) =>
-                    ComposedEditResult.Refuse(ToolEnvelope.InvalidArgument, "断る")),
+                    ComposedEditResult.Refuse(ToolEnvelope.InvalidArgument, "拒否する")),
                 ComposedEditFixture.Arguments());
 
             Assert.Empty(_fixture.Form.Updated);
@@ -101,7 +100,6 @@ namespace PmxEditorMcp.Tests
                     ComposedEditFixture.Given(PmxSession.HandleName, handle)));
 
             Assert.Same(held, seen);
-            Assert.Equal(0, _fixture.Clones);
             Assert.Equal(0, _fixture.Commits);
             Assert.Empty(_fixture.Form.Updated);
             Assert.Equal(0, _fixture.View.Repaints);
@@ -120,14 +118,13 @@ namespace PmxEditorMcp.Tests
         }
 
         [Fact]
-        public void AnArgumentTheToolDoesNotTakeIsRefusedBeforeTheCloneIsTaken()
+        public void AnArgumentTheToolDoesNotTakeIsRefused()
         {
             IDictionary<string, object> envelope = _fixture.Call(
                 Method((context, pmx) => ComposedEditResult.Complete(null)),
                 ComposedEditFixture.Arguments(ComposedEditFixture.Given("知らない項目", 1)));
 
             Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
-            Assert.Equal(0, _fixture.Clones);
         }
 
         [Fact]
@@ -195,7 +192,7 @@ namespace PmxEditorMcp.Tests
                 ComposedEditFixture.Arguments(
                     ComposedEditFixture.Given(UndoBarrier.SuppressName, true)));
 
-            Assert.True(_fixture.Suppressed, "抑止の頼みが反映へ届いていない。");
+            Assert.True(_fixture.Suppressed, "抑止の指定が反映へ届いていない。");
             Assert.False(_fixture.UndoLocked, "Undoの記録を止めたまま戻していない。");
         }
 
@@ -207,7 +204,7 @@ namespace PmxEditorMcp.Tests
                 ComposedEditFixture.Arguments());
 
             Assert.Equal(1, _fixture.Commits);
-            Assert.False(_fixture.Suppressed, "頼んでいない抑止が反映へ届いた。");
+            Assert.False(_fixture.Suppressed, "指定していない抑止が反映へ届いた。");
             Assert.Equal(0, _fixture.Resumes);
         }
 
@@ -230,7 +227,7 @@ namespace PmxEditorMcp.Tests
                     ComposedEditFixture.Given(UndoBarrier.SuppressName, true)));
 
             Assert.Equal(ToolEnvelope.InvalidArgument, ComposedEditFixture.Code(envelope));
-            Assert.False(ran, "断るべき呼び出しで中身が走った。");
+            Assert.False(ran, "拒否すべき呼び出しで中身が走った。");
         }
 
         [Fact]

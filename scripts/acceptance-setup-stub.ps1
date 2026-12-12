@@ -1,8 +1,8 @@
 # 受入の導入の前置のうち、実行器自身を確かめる経路。
-# 実機を導入せず、応答を作って返すだけのMCPサーバーを起こす相手として返す。
+# 実機を導入せず、応答を作って返すだけのMCPサーバーを、起動する対象として返す。
 [CmdletBinding()]
 param(
-    # 行う前置。prepare は起こす相手を書き出す。
+    # 行う前置。prepare は起動する対象を書き出す。
     [Parameter(Mandatory = $true)]
     [ValidateSet("prepare")]
     [string]$Action,
@@ -11,7 +11,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$Cases,
 
-    # 期待と違えるものの名前。空だと何も違えない。
+    # 期待どおりにしない項目の種類。空ならすべて期待どおりにする。
     [Parameter(Mandatory = $true)]
     [AllowEmptyString()]
     [ValidateSet(
@@ -19,7 +19,8 @@ param(
         "code", "image", "image.differsFrom", "imageAsText", "events", "file")]
     [string]$Broken,
 
-    # 期待と違えるツールの呼び出しの番。
+    # 期待どおりの応答を返さないツールの呼び出しの番号。呼び出しそのものは行う。file と imageAsText はこの番号を
+    # 見ず、どの呼び出しにも効く。
     [int]$At = 0
 )
 

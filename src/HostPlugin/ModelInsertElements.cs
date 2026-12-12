@@ -24,6 +24,8 @@ namespace PmxEditorMcp
 
         public const string VariantName = "variant";
 
+        public const string SourcePmxHandleName = "sourcePmxHandle";
+
         public const string VertexMorph = "vertex";
 
         public const string UvMorph = "uv";
@@ -99,10 +101,12 @@ namespace PmxEditorMcp
                 TargetNames.Element.All,
                 TargetNames.Element.Selected,
                 TargetNames.Element.Numbered,
+                TargetNames.Element.NumberedRanges,
                 OperationName,
                 AtName,
                 CountName,
                 VariantName,
+                SourcePmxHandleName,
             };
             methods.Add(
                 ToolName, edit.Method(known, (context, pmx) => Run(context, pmx, builder)));
@@ -123,6 +127,17 @@ namespace PmxEditorMcp
             }
 
             bool copying = string.Equals(operation, Clone, StringComparison.Ordinal);
+            object source;
+            if (!TrySource(context, kind, copying, out source, out code, out message))
+            {
+                return ComposedEditResult.Refuse(code, message);
+            }
+
+            if (ReferenceEquals(source, pmx))
+            {
+                source = null;
+            }
+
             int count;
             int? at;
             string variant;
@@ -148,15 +163,26 @@ namespace PmxEditorMcp
                     OperationName + " が " + New + " のときは、写す元を指さない。");
             }
 
+            IList<object> holders = source == null
+                ? owners
+                : owners.Select(owner => ElementKinds.Owners(source, kind)[0]).ToList();
+            IList<IList<int>> pointed = null;
+            if (copying
+                && !ElementScope.TryPositions(
+                    context, source ?? pmx, kind, holders, out pointed, out code, out message))
+            {
+                return ComposedEditResult.Refuse(code, message);
+            }
+
             List<IList<object>> makes = new List<IList<object>>();
-            foreach (object owner in owners)
+            for (int each = 0; each < owners.Count; each++)
             {
                 IList<object> made;
                 if (!TryMade(
-                    context,
-                    pmx,
                     kind,
-                    owner,
+                    owners[each],
+                    holders[each],
+                    copying ? pointed[each] : null,
                     builder,
                     copying,
                     count,
@@ -171,7 +197,7 @@ namespace PmxEditorMcp
                 makes.Add(made);
             }
 
-            bool numbered = context.Params.ContainsKey(TargetNames.Element.Numbered);
+            bool numbered = TargetInput.Numbers(context.Params, TargetNames.Element);
             List<int> bases = new List<int>();
             List<int> numbers = new List<int>();
             if (numbered)
@@ -180,7 +206,7 @@ namespace PmxEditorMcp
                 for (int each = 0; each < owners.Count; each++)
                 {
                     bases.Add(before);
-                    before += kind.Items(owners[each]).Count + makes[each].Count;
+                    before += kind.Count(owners[each]) + makes[each].Count;
                 }
 
                 List<int> receiving = Enumerable.Range(0, owners.Count)
@@ -195,7 +221,7 @@ namespace PmxEditorMcp
             List<object> landed = new List<object>();
             for (int each = 0; each < owners.Count; each++)
             {
-                int length = kind.Items(owners[each]).Count;
+                int length = kind.Count(owners[each]);
                 int put = at ?? length;
                 if (!PositionInput.TryWithin(put, length + 1, AtName, out code, out message))
                 {
@@ -230,21 +256,47 @@ namespace PmxEditorMcp
                     "入った位置が値の枠に収まらないので、何も入れなかった。親を分けて呼ぶ。");
             }
 
-            for (int each = 0; each < owners.Count; each++)
+            List<IList<object>> kept = owners.Select(owner => kind.Items(owner)).ToList();
+            IDictionary<string, IList<object>> standing = source == null
+                ? null
+                : ReferenceEdges.TargetKinds.ToDictionary(
+                    target => target, target => ReferenceEdges.Listed(pmx, target), StringComparer.Ordinal);
+            bool settled = false;
+            try
             {
-                List<object> written = new List<object>(kind.Items(owners[each]));
-                written.InsertRange(puts[each], makes[each]);
-                kind.Replace(owners[each], written);
+                for (int each = 0; each < owners.Count; each++)
+                {
+                    List<object> written = new List<object>(kept[each]);
+                    written.InsertRange(puts[each], makes[each]);
+                    kind.Replace(owners[each], written);
+                }
+
+                if (source != null && !TryRelink(source, pmx, standing, out code, out message))
+                {
+                    return ComposedEditResult.Refuse(code, message);
+                }
+
+                settled = true;
+            }
+            finally
+            {
+                if (!settled)
+                {
+                    for (int each = 0; each < owners.Count; each++)
+                    {
+                        kind.Replace(owners[each], kept[each]);
+                    }
+                }
             }
 
             return ComposedEditResult.Complete(answer);
         }
 
         private static bool TryMade(
-            McpMethodContext context,
-            object pmx,
             ElementKind kind,
             object owner,
+            object holder,
+            IList<int> chosen,
             Func<object> builder,
             bool copying,
             int count,
@@ -283,15 +335,151 @@ namespace PmxEditorMcp
                 return true;
             }
 
-            IList<int> chosen;
-            if (!ElementScope.TryPositions(
-                context, pmx, kind, owner, out chosen, out code, out message))
+            IList<object> items = kind.Items(holder);
+            made = chosen.Select(at => kind.CloneOf(items[at])).ToList();
+
+            return true;
+        }
+
+        private static bool TryRelink(
+            object source,
+            object pmx,
+            IDictionary<string, IList<object>> standing,
+            out string code,
+            out string message)
+        {
+            Dictionary<object, object> landing =
+                new Dictionary<object, object>(ReferenceComparer<object>.Instance);
+            Dictionary<object, KeyValuePair<string, int>> missing =
+                new Dictionary<object, KeyValuePair<string, int>>(ReferenceComparer<object>.Instance);
+            Dictionary<string, int> ceilings = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (string kind in ReferenceEdges.TargetKinds)
             {
+                IList<object> from = ReferenceEdges.Listed(source, kind);
+                IList<object> here = standing[kind];
+                ceilings.Add(kind, here.Count);
+                for (int at = 0; at < from.Count; at++)
+                {
+                    if (from[at] == null || landing.ContainsKey(from[at]) || missing.ContainsKey(from[at]))
+                    {
+                        continue;
+                    }
+
+                    if (at < here.Count)
+                    {
+                        landing.Add(from[at], here[at]);
+                    }
+                    else
+                    {
+                        missing.Add(from[at], new KeyValuePair<string, int>(kind, at));
+                    }
+                }
+            }
+
+            KeyValuePair<string, int>? missed = null;
+            Func<object, object> moved = held =>
+            {
+                object found;
+                if (landing.TryGetValue(held, out found))
+                {
+                    return found;
+                }
+
+                KeyValuePair<string, int> place;
+                if (missed == null && missing.TryGetValue(held, out place))
+                {
+                    missed = place;
+                }
+
+                return held;
+            };
+            foreach (ReferenceEdge edge in ReferenceEdges.All)
+            {
+                edge.Retarget(pmx, moved);
+            }
+
+            code = null;
+            message = null;
+            if (missed == null)
+            {
+                return true;
+            }
+
+            PositionInput.TryWithin(
+                missed.Value.Value,
+                ceilings[missed.Value.Key],
+                SourcePmxHandleName + " のモデルの写しが指す " + missed.Value.Key,
+                out code,
+                out message,
+                PositionInput.ListCountName);
+
+            return false;
+        }
+
+        private static bool TrySource(
+            McpMethodContext context,
+            ElementKind kind,
+            bool copying,
+            out object source,
+            out string code,
+            out string message)
+        {
+            source = null;
+            code = ToolEnvelope.InvalidArgument;
+            message = null;
+            object given;
+            if (!context.Params.TryGetValue(SourcePmxHandleName, out given))
+            {
+                code = null;
+
+                return true;
+            }
+
+            if (!copying)
+            {
+                message = SourcePmxHandleName + " を渡せるのは " + OperationName + " が " + Clone
+                    + " のときだけである。";
+
                 return false;
             }
 
-            IList<object> items = kind.Items(owner);
-            made = chosen.Select(at => kind.CloneOf(items[at])).ToList();
+            if (kind.Owner != null)
+            {
+                message = SourcePmxHandleName + " を渡せるのは、PMXが直に並べる種類だけである。"
+                    + kind.Name + " は " + kind.Owner.Name + " ごとに並ぶ。";
+
+                return false;
+            }
+
+            if (context.Params.ContainsKey(TargetNames.Element.Selected))
+            {
+                message = SourcePmxHandleName + " を渡したときは " + TargetNames.Element.Selected
+                    + " で写す元を指せない。画面の選択は編集中のモデルのものである。";
+
+                return false;
+            }
+
+            long id;
+            if (given == null || !ValueInput.TryInteger(given, out id))
+            {
+                message = SourcePmxHandleName + " は整数でなければならない。";
+
+                return false;
+            }
+
+            object held;
+            if (id < int.MinValue || id > int.MaxValue
+                || !context.Handles.TryGet((int)id, out held)
+                || !(held is IPXPmx))
+            {
+                code = ToolEnvelope.InvalidHandle;
+                message = SourcePmxHandleName + " が指すハンドルがモデルを持っていない: " + id;
+
+                return false;
+            }
+
+            source = held;
+            code = null;
 
             return true;
         }
@@ -303,7 +491,8 @@ namespace PmxEditorMcp
                 || string.Equals(name, TargetNames.Element.Ranges, StringComparison.Ordinal)
                 || string.Equals(name, TargetNames.Element.All, StringComparison.Ordinal)
                 || string.Equals(name, TargetNames.Element.Selected, StringComparison.Ordinal)
-                || string.Equals(name, TargetNames.Element.Numbered, StringComparison.Ordinal);
+                || string.Equals(name, TargetNames.Element.Numbered, StringComparison.Ordinal)
+                || string.Equals(name, TargetNames.Element.NumberedRanges, StringComparison.Ordinal);
         }
 
         private static bool TryOperation(
@@ -362,7 +551,7 @@ namespace PmxEditorMcp
         }
 
         /// <summary>
-        /// モーフを新しく作るとき以外に渡されていれば偽で、断る内容を渡す。渡されていなければ空を
+        /// モーフを新しく作るとき以外に渡されていれば偽で、拒否の内容を渡す。渡されていなければ空を
         /// 渡し、作る相手が決める種類のままにする。
         /// </summary>
         private static bool TryVariant(
